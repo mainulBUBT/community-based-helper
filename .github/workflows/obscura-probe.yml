@@ -1,0 +1,27 @@
+name: obscura-probe
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - workers/obscura-probe.mjs
+      - .github/workflows/obscura-probe.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL -o /tmp/obscura.tar.gz https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-x86_64-linux-stealth.tar.gz
+          mkdir -p /tmp/obscura
+          tar xzf /tmp/obscura.tar.gz -C /tmp/obscura
+          /tmp/obscura/obscura --version
+      - run: node workers/obscura-probe.mjs
+        env:
+          OBSCURA: /tmp/obscura/obscura
