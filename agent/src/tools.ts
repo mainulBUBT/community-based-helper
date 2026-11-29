@@ -89,6 +89,8 @@ interface WeakRow {
   sellers: number;
   last_checked: string | null;
   views: number;
+  // দরকারি স্টকসহ দোকান: কমোডিটি পণ্যে ১, বাকিতে ২
+  needed: number;
 }
 
 interface AddedProductRow {
@@ -195,7 +197,7 @@ export const TOOLS: Record<string, Tool> = {
   weak_products: {
     access: "read",
     description:
-      "যে পণ্য সাইটে রাখার মানে কম, কারণসহ: স্টকসহ দাম ২টার কম দোকানে (নিয়ম ভাঙে), দাম ৭ দিনের বেশি যাচাই হয়নি, গত ৩০ দিনে কেউ খোলেনি, ৩ বছরের বেশি পুরনো মডেল। মালিককে লুকানো বা বাদের পরামর্শ দিতে",
+      "যে পণ্য সাইটে রাখার মানে কম, কারণসহ: স্টকসহ দাম দরকারি সংখ্যার কম দোকানে (নিয়ম ভাঙে; কমোডিটি পণ্যে ১টা, বাকিতে ২টা), দাম ৭ দিনের বেশি যাচাই হয়নি, গত ৩০ দিনে কেউ খোলেনি, ৩ বছরের বেশি পুরনো মডেল। মালিককে লুকানো বা বাদের পরামর্শ দিতে",
     parameters: noArgs,
     async run(env) {
       const rows = await rpc<WeakRow[]>(env, "weak_products");
@@ -206,13 +208,13 @@ export const TOOLS: Record<string, Tool> = {
         category: r.category,
         link: `https://dordam.app/product/${r.slug}/`,
         reasons: [
-          r.in_stock < 2 && `স্টকসহ দোকান ${bn(r.in_stock)}টা (মোট দামসহ ${bn(r.sellers)}টা)`,
+          r.in_stock < r.needed && `স্টকসহ দোকান ${bn(r.in_stock)}টা, দরকার ${bn(r.needed)}টা (মোট দামসহ ${bn(r.sellers)}টা)`,
           r.last_checked && Date.parse(r.last_checked) < stale && "দাম ৭ দিনের বেশি যাচাই হয়নি",
           r.views === 0 && "৩০ দিনে কেউ খোলেনি",
           r.release_year && r.release_year <= year - OLD_YEARS && `${bn(r.release_year)} সালের মডেল`,
         ].filter(Boolean),
       }));
-      const breaksRule = rows.filter((r) => r.in_stock < 2).length;
+      const breaksRule = rows.filter((r) => r.in_stock < r.needed).length;
       return {
         data: { total: items.length, breaksRule, items: items.slice(0, 40) },
         result: `${bn(items.length)}টা দুর্বল পণ্য · ${bn(breaksRule)}টা নিয়ম ভাঙে`,

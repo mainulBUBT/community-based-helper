@@ -76,7 +76,7 @@ async function save(shop: Shop, spot: Spot): Promise<boolean> {
       return false;
     }
   }
-  await upsertOffer({ variantId: spot.variant.id, sellerId: shop.seller.id, condition: spot.condition, url: spot.listing.url }, spot.offer);
+  await upsertOffer({ variantId: spot.variant.id, sellerId: shop.seller.id, condition: spot.condition, url: spot.listing.url, title: spot.listing.title }, spot.offer);
   shop.tally.added++;
   return true;
 }

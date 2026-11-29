@@ -247,3 +247,10 @@
     width: 90%;
   }
 }
+
+/* স্প্ল্যাশ শুধু অ্যাপ চালু হওয়ায়; রিফ্রেশ (pull-to-refresh সহ) হলে আর দেখায় না */
+@media (display-mode: standalone) {
+  .splash-seen .splash {
+    display: none;
+  }
+}

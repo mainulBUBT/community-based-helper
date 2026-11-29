@@ -129,7 +129,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb }: 
   const inCategory = summaries.filter(belongs);
   const prices = inCategory.map((s) => s.lowest).filter((p): p is number => p !== null);
   const facets: Facets = {
-    brands: byCount(inCategory.map((s) => s.product.brand)),
+    brands: byCount(inCategory.filter((s) => !s.product.commodity).map((s) => s.product.brand)),
     axes: (find(filters.category)?.axes ?? AXES).map((axis) => ({ axis, values: axisValues(inCategory, axis) })).filter((f) => f.values.length > 1),
     priceFloor: prices.length ? Math.floor(Math.min(...prices) / 1000) * 1000 : 0,
     priceCeil: prices.length ? Math.ceil(Math.max(...prices) / 1000) * 1000 : 0,

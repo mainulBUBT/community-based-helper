@@ -19,6 +19,7 @@ import type { Condition } from "@/types/catalog";
 import { conditionLabel } from "@/utils/categories";
 import { formatTaka } from "@/utils/format";
 import { matchesQuery } from "@/utils/search";
+import { shortName } from "@/utils/catalog";
 
 type Detail = NonNullable<Awaited<ReturnType<typeof getSellerDetail>>>;
 type Listing = Detail["listings"][number];
@@ -153,7 +154,7 @@ export function SellerView({ initial }: { initial: Detail }) {
                   <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <span className="flex min-w-0 flex-col">
                       <span className="text-xs text-dim">{[product.brand, shared].filter(Boolean).join(" · ")}</span>
-                      <span className="line-clamp-2 text-[15px] font-semibold group-hover:text-brand">{product.name}</span>
+                      <span className="line-clamp-2 text-[15px] font-semibold group-hover:text-brand">{product.commodity ? shortName(product.name) : product.name}</span>
                     </span>
                     <span className="flex flex-wrap gap-1.5">
                       {items.map(({ offer, variant }) => {

@@ -9,6 +9,7 @@ import { useI18n } from "@/hooks/useI18n";
 import type { ComparePick } from "@/services/catalog-core";
 import { formatTaka } from "@/utils/format";
 import { ProductIcon } from "./ProductIcon";
+import { shortName } from "@/utils/catalog";
 
 // প্রতিবার পাতা খুললে একবার; পাতার ভেতরে ঘোরাঘুরিতে কার্ড বদলায় না
 const seed = typeof window === "undefined" ? 0 : Math.random();
@@ -58,7 +59,7 @@ export function CompareCard({ picks }: { picks: ComparePick[] }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={photo}
-              alt={`${product.brand} ${product.name}`}
+              alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setFailed(true)}
@@ -77,7 +78,7 @@ export function CompareCard({ picks }: { picks: ComparePick[] }) {
             href={link}
             className="mt-1 block line-clamp-2 text-[15px] leading-snug font-semibold text-ink after:absolute after:inset-0 hover:text-brand"
           >
-            {product.name}
+            {product.commodity ? shortName(product.name) : product.name}
           </Link>
           {pick.variantLabel && (
             <span className="mt-0.5 block truncate text-[11px] text-dim">{pick.variantLabel}</span>

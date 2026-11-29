@@ -60,6 +60,8 @@ Supabase, Cloudflare আর ডোমেইনে চালু করার প�
 32. ⬜ **১৪ নভেম্বরের RAM আর অটো-সিঙ্ক লাইভে নেওয়া, এই ক্রমেই:** (১) `npm run db:push` (migration `20261114034745_catalog-commit.sql` আর `20261114050429_ram-category.sql`); (২) `npx supabase db query --linked -f supabase/batches/2026-11-14-ram.sql` (১৪ পণ্য, ২১ ভার্সন, ৭২টা স্টকে থাকা দাম, এক্সেসরিজের নিচে `ram`); (৩) `npx supabase db query --linked -f supabase/batches/2026-11-14-macbook-air-m2-stock.sql`; (৪) push; বাকি দোকানের RAM-এর দাম discover খুঁজবে। matcher-এ নতুন: RAM-এ RGB আর সাধারণ মডেল আলাদা, ভার্সনে MHz না মিললে বসে না, একমাত্র ভার্সনের পণ্যে পাতার GB না মিললে বসে না। দেখুন [12-workers-cron](features/12-workers-cron.md)।
 11. ✅ `/about/` পেজ (`/about/` বাংলা, `/en/about/` English), সব লেখা অ্যাডমিন থেকে বদলানো যায়।
 
+33. ⬜ **১–২ ডিসেম্বরের কমোডিটি পণ্য (গুড় আর মধুর ধরন) লাইভে নেওয়া, এই ক্রমেই (মালিকের অনুমতি লাগে):** (১) `npm run db:push` (migration `20261201090000_commodity-products.sql`: `products.commodity`, `offers.title`, আর `weak_products()`-এ কমোডিটিতে ১ দোকানই যথেষ্ট), (২) `npm run db:seed` (seed.sql এখন `commodity` আর `offers.title` কলামে লেখে — তাই (১) আগে, নইলে seed ভাঙে; ১০টা কমোডিটি পণ্য, ২৬ ভার্সন, ৬৪ অফার), (৩) `rebuild`। মালিকের ঠিক করা কাঠামো: একটা ধরন = একটা পণ্য (পাটালি/ঝোলা/নলেন/কিউব/পাউডার গুড়; কালোজিরা/সুন্দরবন/লিচু/সরিষা/মিশ্র ফুলের মধু), এক পণ্যে ভিন্ন ব্র্যান্ডের অফার, ওজন ভার্সনে; কমোডিটি পণ্যে ব্র্যান্ডের ঘরে জাত থাকে আর পাতায় সেই জাতই দেখায় (“সব ব্র্যান্ড” নয়), দোকানের ব্র্যান্ড অফারের নিজের শিরোনামে থাকে। ডেমোতে দেখানো হয়েছে (`npm run dev -- -p 3100`, পণ্যের পাতা: `/product/khejur-patali-gur/`, `/product/khejur-jhola-gur/`, `/product/modhu-black-seed-flower-honey/`); ডেমোর দামগুলো স্ক্যানের সময়কার, লাইভে নতুন `discover`/`prices` দিয়ে বসবে। দেখুন [data-sources](features/17-data-sources.md)।
+
 ## ফিচার ট্র্যাকার
 
 | # | ফিচার | অবস্থা | ফাইল |
@@ -70,7 +72,7 @@ Supabase, Cloudflare আর ডোমেইনে চালু করার প�
 | 4 | বিক্রেতা, ফোন নম্বর, যাচাই ব্যাজ | ✅ | [04-sellers](features/04-sellers.md) |
 | 5 | ক্রেতার পাঠানো দাম | 🟡 | [05-price-reports](features/05-price-reports.md) |
 | 6 | বাংলা/English আর লাইট/ডার্ক | ✅ | [06-i18n-theme](features/06-i18n-theme.md) |
-| 7 | PWA (অ্যাপ নামানো, অফলাইন) | 🟡 | [07-pwa](features/07-pwa.md) |
+| 7 | PWA (অ্যাপ নামানো, অফলাইন) | 🟡 স্প্ল্যাশ এখন শুধু অ্যাপ চালু হওয়ায়, রিফ্রেশে নয় | [07-pwa](features/07-pwa.md) |
 | 8 | SEO | 🟡 | [08-seo](features/08-seo.md) |
 | 9 | অ্যাডমিন প্যানেল | ✅ | [09-admin-panel](features/09-admin-panel.md) |
 | 10 | লগইন | ⛔ | [10-auth](features/10-auth.md) |
@@ -80,7 +82,7 @@ Supabase, Cloudflare আর ডোমেইনে চালু করার প�
 | 14 | ভিজিটর গোনা আর লগ | 🟡 পপআপ ব্যানার আর মৌসুমি টাইলের দেখা-ক্লিক গোনা হয় (অ্যাডমিন → ভিজিটর; migration push করা বাকি) | [14-analytics-logs](features/14-analytics-logs.md) |
 | 15 | দোকানের জন্য Telegram bot | ⬜ | [15-telegram-bot](features/15-telegram-bot.md) |
 | 16 | Deploy আর ডোমেইন | 🟡 `dordam.app` চালু, SEO লিংক ঠিক; Auth URL, Search Console বাকি | [16-deploy](features/16-deploy.md) |
-| 17 | ডেটার উৎস আর নিয়ম | ✅ সিদ্ধান্ত (১ নভেম্বর: Shaver Shop, Trimmer Shop BD, Salextra, UCC, Skyland যোগ; স্পিকার + SSD ব্যাচ) | [17-data-sources](features/17-data-sources.md) |
+| 17 | ডেটার উৎস আর নিয়ম | ✅ সিদ্ধান্ত (১ নভেম্বর: Shaver Shop, Trimmer Shop BD, Salextra, UCC, Skyland যোগ; স্পিকার + SSD ব্যাচ)। কমোডিটি পণ্য: একটা পণ্য = একটা ধরন (গুড়ে পাটালি/ঝোলা/নলেন/কিউব/পাউডার, মধুে কালোজিরা/সুন্দরবন/লিচু/সরিষা/মিশ্র ফুল), ভিন্ন ব্র্যান্ডের অফার একই পণ্যে, ওজন ভার্সনে — অফারে দোকানের নিজের শিরোনাম; ব্র্যান্ডের ঘরে জাত, পাতায় স্লটে জাত আর ছোট নাম (“Black Seed Honey”), বাংলা ধরন নামের নিচে; নিয়মে কমোডিটিতে ১ দোকানই যথেষ্ট (১–২ ডিসেম্বর; ১০টা কমোডিটি পণ্য ডেমোতে দেখানো; `20261201090000_commodity-products.sql` push বাকি) | [17-data-sources](features/17-data-sources.md) |
 | 18 | নিরাপত্তা | 🟡 ড্যাশবোর্ড সেটিং বাকি | [18-security](features/18-security.md) |
 | 19 | AI ম্যানেজার (Telegram আর অ্যাডমিনে কথা, সকালের রিপোর্ট, পাহারা) | 🟡 Tier 1/2 code আছে: hidden product add ও strict-gated publish; migration ২৬ নভেম্বর push হয়েছে, validation pass; deploy done (Nov 26); live test pending | [19-ai-manager](features/19-ai-manager.md) |
 

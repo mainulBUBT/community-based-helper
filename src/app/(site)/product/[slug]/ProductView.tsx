@@ -23,7 +23,7 @@ import { useRecentlyViewed, useRecordView } from "@/hooks/useRecentlyViewed";
 import { useSaved } from "@/hooks/useSaved";
 import type { RegionNote } from "@/types/admin";
 import { AXES, type Axis, type Condition, type OfferView, type ProductDetail, type SpecGroup, type Variant } from "@/types/catalog";
-import { byStock, neverCharged, realOldPrice } from "@/utils/catalog";
+import { banglaVariant, byStock, neverCharged, realOldPrice, shortName } from "@/utils/catalog";
 import { categoryConditions, conditionLabel, isReplica } from "@/utils/categories";
 import { isComparable } from "@/utils/compare";
 import { formatTaka, telLink } from "@/utils/format";
@@ -205,6 +205,7 @@ function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | n
 export function ProductView({ initial, regionNotes }: { initial: ProductDetail; regionNotes: RegionNote[] }) {
   const { lang, t, num, ago, prefix } = useI18n();
   const { product, offers, history, category, alternatives, startVariant } = initial;
+  const bnVariant = product.commodity ? banglaVariant(product.name) : null;
   const { slugs, isSaved } = useSaved();
   useRecordView({ slug: product.slug, name: product.name, category: product.category });
   const comparable = isComparable(product);
@@ -252,7 +253,7 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
     .sort((a, b) => byStock(a, b) || a.price - b.price || (a.condition === b.condition ? 0 : a.condition === "official" ? -1 : b.condition === "official" ? 1 : 0));
   const best = shown[0];
   const samePriceCount = best ? shown.filter((o) => o.price === best.price).length : 0;
-  const fullName = `${product.brand} ${product.name}`;
+  const fullName = product.commodity ? shortName(product.name) : `${product.brand} ${product.name}`;
 
   const official = variant?.officialPrice ?? null;
   const reference = best ? Math.max(realOldPrice(neverCharged(best, history) ? null : best.oldPrice, official) ?? 0, best.condition === "official" || (!warranty && !isReplica(best.condition)) ? (official ?? 0) : 0) : 0;
@@ -300,11 +301,15 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
           {categoryLabel}
         </Link>
         <ChevronRight size={13} aria-hidden="true" />
-        <Link href={brandPath(prefix, product.brand)} className="hover:text-brand">
-          {product.brand}
-        </Link>
-        <ChevronRight size={13} aria-hidden="true" />
-        <span className="truncate text-ink">{product.name}</span>
+        {!product.commodity && (
+          <>
+            <Link href={brandPath(prefix, product.brand)} className="hover:text-brand">
+              {product.brand}
+            </Link>
+            <ChevronRight size={13} aria-hidden="true" />
+          </>
+        )}
+        <span className="truncate text-ink">{product.commodity ? (lang === "bn" ? bnVariant ?? shortName(product.name) : shortName(product.name)) : product.name}</span>
       </nav>
 
       <SectionNav sections={sections} hero="price" />
@@ -315,10 +320,16 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
-              <Link href={brandPath(prefix, product.brand)} className="text-xs font-semibold tracking-wider text-brand uppercase hover:underline">
-                {product.brand}
-              </Link>
-              <h1 className="text-[20px] leading-tight font-semibold tracking-tight text-ink md:text-[24px]">{product.name}</h1>
+              {product.commodity ? (
+                <span className="text-xs font-semibold tracking-wider text-brand uppercase">{product.brand}</span>
+              ) : (
+                <Link href={brandPath(prefix, product.brand)} className="text-xs font-semibold tracking-wider text-brand uppercase hover:underline">
+                  {product.brand}
+                </Link>
+              )}
+              <h1 className="text-[20px] leading-tight font-semibold tracking-tight text-ink md:text-[24px]">{product.commodity ? shortName(product.name) : product.name}</h1>
+              {/* কমোডিটি পণ্যের বাংলা ধরন নামের নিচে লেখা থাকে (খেজুরের পাটালি গুড়) */}
+              {product.commodity && lang === "bn" && bnVariant && <p className="text-[13px] text-dim">{bnVariant}</p>}
             </div>
             <div className="flex shrink-0 gap-2">
               <ShareButton title={fullName} className="flex size-11 items-center justify-center rounded-md border border-line bg-surface text-dim hover:border-dim hover:text-ink" />
