@@ -19,10 +19,13 @@ const PANEL_HEIGHT = "max-h-[min(620px,calc(100dvh-7rem))]";
 // তালিকার নিচে আরও থাকলে হালকা ছায়া; শেষে পৌঁছালে এটাই শেষ সারির নিচে ফাঁকা জায়গা
 const SCROLL_FADE = "pointer-events-none sticky bottom-0 h-6 shrink-0 bg-gradient-to-t from-surface";
 
-// ব্র্যান্ড আর তার পণ্যের সংখ্যা, বেশি পণ্য আগে
+// ব্র্যান্ড আর তার পণ্যের সংখ্যা, বেশি পণ্য আগে; কমোডিটি পণ্যের ব্র্যান্ড নেই, তাই বাদ
 function byCount(summaries: ProductSummary[]) {
   const counts = new Map<string, number>();
-  for (const s of summaries) counts.set(s.product.brand, (counts.get(s.product.brand) ?? 0) + 1);
+  for (const s of summaries) {
+    if (s.product.commodity) continue;
+    counts.set(s.product.brand, (counts.get(s.product.brand) ?? 0) + 1);
+  }
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 

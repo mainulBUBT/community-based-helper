@@ -52,7 +52,7 @@ export function ProductCard({ summary, deal, badge, category, compact, loading =
         {photo ? (
           <img
             src={photo}
-            alt={`${product.brand} ${product.name}`}
+            alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
             loading={loading}
             decoding="async"
             referrerPolicy="no-referrer"
@@ -72,7 +72,9 @@ export function ProductCard({ summary, deal, badge, category, compact, loading =
 
       <div className="flex flex-1 flex-col border-t border-line-soft p-3">
         <span className="flex min-w-0 items-center gap-1.5">
-          <span className="truncate text-[9.5px] font-bold tracking-widest text-faint uppercase">{product.brand}</span>
+          <span className="truncate text-[9.5px] font-bold tracking-widest text-faint uppercase">
+            {product.brand}
+          </span>
           {condition && isReplica(condition) && <span className="shrink-0 rounded-xs bg-surface-2 px-1 text-[10px] font-semibold text-dim">{t.condition.replica}</span>}
         </span>
         <Link

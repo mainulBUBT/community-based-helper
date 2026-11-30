@@ -162,7 +162,7 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
                 <>
                   <ProductIcon product={option.summary.product} size="xs" />
                   <span className="min-w-0 flex-1 truncate font-semibold">
-                    {option.summary.product.brand} {option.summary.product.name}
+                    {`${option.summary.product.brand} ${option.summary.product.name}`}
                   </span>
                   {option.summary.lowest && <span className="text-sm font-bold">{formatTaka(option.summary.lowest, lang)}</span>}
                 </>

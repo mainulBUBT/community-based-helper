@@ -8,10 +8,10 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useCategories } from "@/hooks/useCategories";
 import { useI18n } from "@/hooks/useI18n";
 import type { CategoryInfo, ProductSummary } from "@/types/catalog";
-import { byStock } from "@/utils/catalog";
 import { formatTaka } from "@/utils/format";
 import { categoryPath } from "@/utils/url";
 import { SectionEyebrow } from "./Shelf";
+import { byStock } from "@/utils/catalog";
 
 const TURN_KEY = "spotlight-turn";
 let turn: number | null = null;

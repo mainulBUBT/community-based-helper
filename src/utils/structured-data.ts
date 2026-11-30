@@ -16,7 +16,7 @@ export function productData(product: Product, offers: OfferView[], path: string,
     name: `${product.brand} ${product.name}`,
     description: description.slice(0, 5000),
     ...(alternateName && { alternateName }),
-    brand: { "@type": "Brand", name: product.brand },
+    ...{ brand: { "@type": "Brand", name: product.brand } },
     url: absolute(path),
     ...(product.images?.length && { image: product.images.slice(0, 4).map(absolute) }),
     ...(prices.length && {

@@ -32,6 +32,17 @@ async function jinaGet(url: string, rawHtml: boolean): Promise<string | null> {
   return res.ok ? res.text() : null;
 }
 
+// দাম-বিহীন পাতা (অফার, ডেলিভারি নীতি): Jina-র Markdown লেখাটাই যথেষ্ট, parser বা AI লাগে না
+export async function jinaText(url: string): Promise<string | null> {
+  if (quotaOut) return null;
+  try {
+    const body = await jinaGet(url, false);
+    return body && !isChallenge(body) ? body : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function jinaRead(store: Store, url: string): Promise<Page | null> {
   if (quotaOut) return null;
   const site = new URL(url).host.replace(/^www\./, "");

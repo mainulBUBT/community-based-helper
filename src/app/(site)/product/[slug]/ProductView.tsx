@@ -300,10 +300,14 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
           {categoryLabel}
         </Link>
         <ChevronRight size={13} aria-hidden="true" />
-        <Link href={brandPath(prefix, product.brand)} className="hover:text-brand">
-          {product.brand}
-        </Link>
-        <ChevronRight size={13} aria-hidden="true" />
+        {!product.commodity && (
+          <>
+            <Link href={brandPath(prefix, product.brand)} className="hover:text-brand">
+              {product.brand}
+            </Link>
+            <ChevronRight size={13} aria-hidden="true" />
+          </>
+        )}
         <span className="truncate text-ink">{product.name}</span>
       </nav>
 
@@ -315,9 +319,13 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
-              <Link href={brandPath(prefix, product.brand)} className="text-xs font-semibold tracking-wider text-brand uppercase hover:underline">
-                {product.brand}
-              </Link>
+              {product.commodity ? (
+                <span className="text-xs font-semibold tracking-wider text-brand uppercase">{product.brand}</span>
+              ) : (
+                <Link href={brandPath(prefix, product.brand)} className="text-xs font-semibold tracking-wider text-brand uppercase hover:underline">
+                  {product.brand}
+                </Link>
+              )}
               <h1 className="text-[20px] leading-tight font-semibold tracking-tight text-ink md:text-[24px]">{product.name}</h1>
             </div>
             <div className="flex shrink-0 gap-2">

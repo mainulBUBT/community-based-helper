@@ -3,7 +3,7 @@ import Script from "next/script";
 import type { ReactNode } from "react";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 import { Toaster } from "@/components/ui/Toaster";
-import { preferencesInitScript, type Lang } from "@/lib/preferences";
+import { preferencesInitScript, splashInitScript, type Lang } from "@/lib/preferences";
 import { getSiteSettings } from "@/services/catalog.server";
 import "@/app/globals.css";
 
@@ -17,6 +17,7 @@ export async function RootDocument({ lang, children }: { lang: Lang; children: R
     <html lang={lang} className={`${latin.variable} ${bengali.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: preferencesInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: splashInitScript }} />
         {children}
         <Toaster />
         <ServiceWorker />

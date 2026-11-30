@@ -31,8 +31,15 @@ const LOCAL_HOSTS = [
 // GitHub এর IP তে 403, তবে দাম Jina দিয়ে GitHub থেকেই আসে; শুধু নতুন পণ্য খোঁজা (পুরো তালিকা) ঘরের IP থেকে
 const LOCAL_DISCOVER_HOSTS = ["onixbd.com"];
 
+// রোকমারির robots.txt সার্চ ইঞ্জিন ছাড়া অন্য crawler-কে admin@rokomari.com-এ অনুমতি চাইতে বলে (docs/features/17-data-sources.md)।
+// তাই ওখানে নতুন পণ্য খোঁজা হয় না — কনফিগ ছাড়া genericStore-এর sitemap খোঁজা প্রতি local_discover run ব্যর্থ করত।
+// হাতে বসানো পুরনো লিংকের দাম অবশ্য ঘরের IP থেকেই পড়া হয়, তাই হোস্টটা LOCAL_HOSTS-এ থাকে।
+const NOT_DISCOVERED = ["rokomari.com"];
+
 const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 
 export const isLocalUrl = (url: string) => LOCAL_HOSTS.includes(host(url));
 
-export const discoversLocally = (url: string) => isLocalUrl(url) || LOCAL_DISCOVER_HOSTS.includes(host(url));
+export const discoverable = (url: string) => !NOT_DISCOVERED.includes(host(url));
+
+export const discoversLocally = (url: string) => (isLocalUrl(url) || LOCAL_DISCOVER_HOSTS.includes(host(url))) && discoverable(url);

@@ -62,6 +62,8 @@ export interface Product {
   colors?: string[];
   regions?: string[];
   tags?: string[];
+  // true: একই জাতের পণ্য ভিন্ন ব্র্যান্ডে বিক্রি হয় (খেজুরের গুড়, মধু) — এক পাতা, অফারের শিরোনামে দোকানের ব্র্যান্ড
+  commodity?: boolean;
   comparable?: boolean;
   description?: string | null;
   descriptionEn?: string | null;
@@ -105,6 +107,10 @@ export interface Offer {
   oldPrice: number | null;
   inStock: boolean | null;
   url: string | null;
+  // দোকানে পণ্যটির নিজের নাম (কমোডিটি পণ্যে ব্র্যান্ড এখানেই থাকে)
+  title?: string | null;
+  // কোন ব্র্যান্ডের প্যাকেট (কমোডিটি পণ্যের দোকান-তালিকায় লেবেল)
+  brand?: string | null;
   source: OfferSource;
   published: boolean;
   checkedAt: string;

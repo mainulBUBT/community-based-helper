@@ -69,6 +69,7 @@ function DetailsForm({ product, onSaved }: { product: Product; onSaved: () => vo
           specs: textToSpecs(String(form.get("specs") ?? "")),
           specsSource: text("specsSource"),
           active: form.get("active") === "on",
+          commodity: form.get("commodity") === "on",
         }),
       t.admin.common.saved,
     );
@@ -98,6 +99,13 @@ function DetailsForm({ product, onSaved }: { product: Product; onSaved: () => vo
             <span className="flex flex-col gap-0.5">
               <span className="font-semibold">{t.admin.editor.showOnSite}</span>
               <span className="text-xs text-dim">{t.admin.editor.showOnSiteHint}</span>
+            </span>
+          </label>
+          <label className="flex items-start gap-3 text-sm md:col-span-3">
+            <input type="checkbox" name="commodity" defaultChecked={product.commodity === true} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
+            <span className="flex flex-col gap-0.5">
+              <span className="font-semibold">{t.admin.editor.commodity}</span>
+              <span className="text-xs text-dim">{t.admin.editor.commodityHint}</span>
             </span>
           </label>
         </div>

@@ -17,7 +17,7 @@ export interface NewProduct {
 }
 
 export type ProductFields = Pick<Product, "brand" | "name" | "category" | "releaseYear" | "popularity"> &
-  Required<Pick<Product, "images" | "colors" | "regions" | "tags" | "description" | "descriptionEn" | "specs" | "specsSource" | "active">>;
+  Required<Pick<Product, "images" | "colors" | "regions" | "tags" | "description" | "descriptionEn" | "specs" | "specsSource" | "active" | "commodity">>;
 
 export async function getProduct(id: string): Promise<Product | null> {
   if (!supabase) return (await loadSampleCatalog()).sampleProducts.find((p) => p.id === id) ?? null;
@@ -87,6 +87,7 @@ export async function updateProduct(product: Product, entered: ProductFields) {
         specs: fields.specs,
         specs_source: fields.specsSource,
         active: fields.active,
+        commodity: fields.commodity,
       })
       .eq("id", product.id);
     if (error) throw error;

@@ -33,12 +33,20 @@ export function sameProduct(a: { brand: string; name: string }, b: { brand: stri
 
 export const byPopularity = (a: ProductSummary, b: ProductSummary) => b.product.popularity - a.product.popularity;
 
+// নামের বন্ধনীর বাংলা অংশ — "Gur (খেজুরের পাটালি গুড়)" → "খেজুরের পাটালি গুড়" (JSON-LD-র alternateName)
+export function banglaVariant(name: string) {
+  const m = name.match(/\(([^()]*)\)/);
+  if (!m) return null;
+  const text = m[1].trim();
+  return /[\u0980-\u09FF]/.test(text) ? text : null;
+}
+
 // স্টকে আছে বা জানা নেই আগে, "আপাতত নেই" শেষে; বাকি ক্রম আগের মতোই থাকে
 export const byStock = (a: { inStock: boolean | null }, b: { inStock: boolean | null }) => Number(b.inStock !== false) - Number(a.inStock !== false);
 
 export function toCard(summary: ProductSummary): ProductSummary {
-  const { id, slug, name, brand, category, releaseYear, popularity, variants, images, tags } = summary.product;
-  return { ...summary, product: { id, slug, name, brand, category, releaseYear, popularity, variants, images: images?.slice(0, 1), ...(tags?.length ? { tags } : {}), ...(isComparable(summary.product) ? { comparable: true } : {}) } };
+  const { id, slug, name, brand, category, releaseYear, popularity, variants, images, tags, commodity } = summary.product;
+  return { ...summary, product: { id, slug, name, brand, category, releaseYear, popularity, variants, images: images?.slice(0, 1), ...(tags?.length ? { tags } : {}), ...(commodity ? { commodity: true } : {}), ...(isComparable(summary.product) ? { comparable: true } : {}) } };
 }
 
 export function lowestOffer(offers: OfferView[]) {

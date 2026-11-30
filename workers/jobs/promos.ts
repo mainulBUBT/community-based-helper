@@ -1,6 +1,7 @@
 import { db, must } from "../lib/db";
 import { StoreBlocked, message } from "../lib/errors";
 import { mainText } from "../lib/html";
+import { jinaText } from "../lib/jina";
 import { askJson, llmReady } from "../lib/llm";
 import { sellersByStore } from "../services/sellers";
 import { pageHtml } from "../stores/page";
@@ -73,7 +74,16 @@ export async function readPromos(outOfTime: () => boolean = () => false): Promis
       break;
     }
     try {
-      const text = mainText(await pageHtml(store, store.promoUrl)).slice(0, 8000);
+      // GitHub এর IP আটকে দিলে (Gadget & Gear) Jina-র সার্ভার দিয়ে অফার পাতার লেখা আনা হয়
+      let html: string;
+      try {
+        html = await pageHtml(store, store.promoUrl);
+      } catch (error) {
+        if (!(error instanceof StoreBlocked)) throw error;
+        html = (await jinaText(store.promoUrl)) ?? "";
+        if (!html) throw error;
+      }
+      const text = mainText(html).slice(0, 8000);
       if (text.length < MIN_TEXT) {
         notes.push(`${store.name}: অফার পাতায় লেখা নেই (JavaScript দিয়ে আসে)`);
         continue;

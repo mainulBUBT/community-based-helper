@@ -58,7 +58,7 @@ export function CompareCard({ picks }: { picks: ComparePick[] }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={photo}
-              alt={`${product.brand} ${product.name}`}
+              alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setFailed(true)}
