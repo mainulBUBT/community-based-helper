@@ -158,7 +158,8 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
       </div>
 
       <div className="col-start-1 row-start-2 flex min-w-0 flex-col gap-1 pl-10">
-        {offer.title && <span className="truncate text-xs text-dim">{offer.title}</span>}
+        {/* ছোট স্ক্রিনেও পুরো টাইটেল পড়া যায় — ছাঁটা নয়, ভেঙে দুই লাইন */}
+        {offer.title && <span className="text-xs text-dim">{offer.title}</span>}
         <span className="flex items-center gap-1.5 text-xs text-dim">
           <span className="flex size-3.5 shrink-0 items-center justify-center" aria-hidden="true">
             <span className={`size-1.5 rounded-full ${stockDot}`} />
