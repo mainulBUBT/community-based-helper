@@ -267,7 +267,8 @@ function commodityFits(title: string, ordered: string[], product: CatalogProduct
     // নামে ল্যাটিন শব্দ নেই (শুধু বাংলা) — ব্র্যান্ডই পাতা চিহ্নিত করে, নাহলে যে কোনো লিস্টিং মিলে যাবে
     return brandTokens(product.brand).some((t) => listing.has(t));
   }
-  const variety = varietyOf(required);
+  // নতুন নামে জাত থাকে না ("Gur (খেজুরের পাটালি গুড়)") — জাত ব্র্যান্ডের ঘরে (পাটালি), তাই দুই জায়গা মিলিয়ে খোঁজা হয়
+  const variety = varietyOf([...brandTokens(product.brand), ...required]);
   // ধরনের নামের বিকল্পগুলো মিললেই ওই লিস্টিং আলাদা পণ্য নয় (নলেন গুড় = semi liquid)
   const allowed = new Set(required);
   if (variety) for (const phrase of variety.phrases) for (const word of phrase) allowed.add(word);
@@ -341,6 +342,13 @@ function rivalsOf<T extends CatalogProduct>(catalog: T[]) {
   return cached;
 }
 
+// কমোডিটি পণ্যের জাত (ব্র্যান্ডের ঘরে) লিস্টিংয়ের কোনো বিকল্প শব্দে মিললে ১ — tie-break-এ ব্যবহার হয়
+function varietyOverlap(product: CatalogProduct, listing: Set<string>) {
+  if (!product.commodity) return 0;
+  const variety = varietyOf([...brandTokens(product.brand), ...tokens(product.name)]);
+  return variety && variety.phrases.some((phrase) => phrase.every((t) => listing.has(t))) ? 1 : 0;
+}
+
 export function findProducts<T extends CatalogProduct>(title: string, catalog: T[]): T[] {
   const accessory = isAccessory(title);
   const listing = tokens(title);
@@ -355,7 +363,8 @@ export function findProducts<T extends CatalogProduct>(title: string, catalog: T
   const best = Math.max(...fit.map((p) => tokens(p.name).length));
   const picked = fit.filter((p) => tokens(p.name).length === best);
   // সমান দৈর্ঘ্যে শিরোনামের সাথে বেশি শব্দ মেলা পণ্যটা ("macbook air 15 m5" এ 15", 13" নয় — নাম ভেঙে ইঞ্চি কাটা যায়)
-  const overlap = (p: T) => tokens(p.name).filter((t) => listingSet.has(t)).length;
+  // কমোডিটির জাত বিকল্প শব্দেও লেখা হয় ("Dabur Honey Sundarbans" → সুন্দরবন) — জাত মিললে সেটাই বেশি নির্দিষ্ট
+  const overlap = (p: T) => tokens(p.name).filter((t) => listingSet.has(t)).length + varietyOverlap(p, listingSet);
   const top = Math.max(...picked.map(overlap));
   return picked.filter((p) => overlap(p) === top);
 }

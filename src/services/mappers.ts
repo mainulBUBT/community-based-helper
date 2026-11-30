@@ -92,6 +92,7 @@ export const toOffer = (row: Row): Offer => ({
   inStock: (row.in_stock as boolean | null) ?? null,
   url: safeUrl(row.url),
   title: str(row.title),
+  brand: str(row.brand),
   source: row.source as Offer["source"],
   published: Boolean(row.published),
   checkedAt: String(row.checked_at),

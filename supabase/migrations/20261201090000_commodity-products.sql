@@ -3,6 +3,8 @@
 
 alter table products add column if not exists commodity boolean not null default false;
 alter table offers add column if not exists title text;
+-- কোন ব্র্যান্ডের প্যাকেট সেই অফারে বিক্রি হচ্ছে (কমোডিটি পণ্যের দোকান-তালিকায় লেবেল)
+alter table offers add column if not exists brand text;
 
 -- কমোডিটি পণ্যে ১টা স্টকসহ দোকানই যথেষ্ট; বাকি সব পণ্যে আগের মতো ২টা
 drop function if exists weak_products();

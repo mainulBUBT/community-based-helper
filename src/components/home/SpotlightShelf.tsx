@@ -11,7 +11,7 @@ import type { CategoryInfo, ProductSummary } from "@/types/catalog";
 import { formatTaka } from "@/utils/format";
 import { categoryPath } from "@/utils/url";
 import { SectionEyebrow } from "./Shelf";
-import { byStock, shortName } from "@/utils/catalog";
+import { byStock } from "@/utils/catalog";
 
 const TURN_KEY = "spotlight-turn";
 let turn: number | null = null;
@@ -105,7 +105,7 @@ export function SpotlightShelf({ summaries }: { summaries: ProductSummary[] }) {
                   {product.brand}
                 </span>
                 <span className="line-clamp-2 text-sm font-semibold group-hover:text-brand">
-                  {product.commodity ? shortName(product.name) : product.name}
+                  {product.name}
                 </span>
               </div>
               {lowest && (

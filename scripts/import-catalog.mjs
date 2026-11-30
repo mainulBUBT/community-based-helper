@@ -84,6 +84,7 @@ for (const file of files) {
         inStock: typeof offer.inStock === "boolean" ? offer.inStock : null,
         url,
         title: typeof offer.title === "string" ? offer.title : null,
+        brand: typeof offer.brand === "string" ? offer.brand : null,
         checkedAt: offer.checkedAt ?? new Date().toISOString().slice(0, 10),
       });
     }
@@ -156,6 +157,7 @@ export const catalogOffers: Offer[] = JSON.parse(${JSON.stringify(JSON.stringify
     inStock: o.inStock,
     url: o.url,
     title: o.title ?? null,
+    brand: o.brand ?? null,
     source: "site",
     published: true,
     checkedAt: new Date(`${o.checkedAt}T09:00:00+06:00`).toISOString(),
@@ -190,7 +192,7 @@ for (const p of products) {
 lines.push("");
 for (const o of offers) {
   lines.push(
-    `insert into offers (variant_id, seller_id, condition, region, price, old_price, in_stock, url, title, source, checked_at) select md5(${sql(`variant:${o.variantId}`)})::uuid, s.id, ${sql(o.condition)}, ${sql(o.region)}, ${o.price}, ${sql(o.oldPrice)}, ${sql(o.inStock)}, ${sql(o.url)}, ${sql(o.title)}, 'site', ${sql(`${o.checkedAt} 09:00+06`)} from sellers s where s.website ilike ${sql(`%${o.host}%`)} limit 1 on conflict (variant_id, seller_id, condition) do nothing;`,
+    `insert into offers (variant_id, seller_id, condition, region, price, old_price, in_stock, url, title, brand, source, checked_at) select md5(${sql(`variant:${o.variantId}`)})::uuid, s.id, ${sql(o.condition)}, ${sql(o.region)}, ${o.price}, ${sql(o.oldPrice)}, ${sql(o.inStock)}, ${sql(o.url)}, ${sql(o.title)}, ${sql(o.brand)}, 'site', ${sql(`${o.checkedAt} 09:00+06`)} from sellers s where s.website ilike ${sql(`%${o.host}%`)} limit 1 on conflict (variant_id, seller_id, condition) do nothing;`,
   );
 }
 writeFileSync("supabase/seed.sql", `${lines.join("\n")}\n`);

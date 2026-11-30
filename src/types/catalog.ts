@@ -109,6 +109,8 @@ export interface Offer {
   url: string | null;
   // দোকানে পণ্যটির নিজের নাম (কমোডিটি পণ্যে ব্র্যান্ড এখানেই থাকে)
   title?: string | null;
+  // কোন ব্র্যান্ডের প্যাকেট (কমোডিটি পণ্যের দোকান-তালিকায় লেবেল)
+  brand?: string | null;
   source: OfferSource;
   published: boolean;
   checkedAt: string;

@@ -1,17 +1,15 @@
 import { SITE_URL } from "@/config/site";
 import type { OfferView, Product } from "@/types/catalog";
-import { shortName } from "@/utils/catalog";
 
 const absolute = (path: string) => new URL(path, SITE_URL).href;
 
 export function productData(product: Product, offers: OfferView[], path: string, description: string, alternateName: string | null = null) {
   const available = offers.filter((o) => o.inStock !== false);
   const prices = (available.length ? available : offers).map((o) => o.price);
-  // কমোডিটি পণ্যের একটা ব্র্যান্ড নেই — ব্র্যান্ড থাকে প্রতিটা অফারের নিজের শিরোনামে
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.commodity ? shortName(product.name) : `${product.brand} ${product.name}`,
+    name: `${product.brand} ${product.name}`,
     description: description.slice(0, 5000),
     ...(alternateName && { alternateName }),
     ...{ brand: { "@type": "Brand", name: product.brand } },
@@ -42,7 +40,7 @@ export function itemListData(products: Product[], prefix: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(`${prefix}/product/${p.slug}/`), name: p.commodity ? shortName(p.name) : `${p.brand} ${p.name}` })),
+    itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(`${prefix}/product/${p.slug}/`), name: `${p.brand} ${p.name}` })),
   };
 }
 
