@@ -139,8 +139,12 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
               {seller.name}
             </Link>
             <VerifiedBadge verified={seller.verified} />
-            {/* কমোডিটি পণ্যে দোকান যে ব্র্যান্ডের প্যাকেট বেচে সেটাই আলাদা — নামের পাশে লেবেল */}
-            {offer.brand && <Badge tone="neutral">{offer.brand}</Badge>}
+            {/* কমোডিটি পণ্যে দোকান যে ব্র্যান্ডের প্যাকেট বেচে সেটাই আলাদা — নামের পাশে লেবেল; ছোট স্ক্রিনে ছোট সাইজ */}
+            {offer.brand && (
+              <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[10px] font-bold text-dim md:rounded-md md:px-2 md:py-0.5 md:text-xs md:font-semibold">
+                {offer.brand}
+              </span>
+            )}
           </span>
           {showCondition ? (
             <Badge tone={TONE[offer.condition] ?? "neutral"}>
