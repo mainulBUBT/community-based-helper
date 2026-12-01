@@ -98,6 +98,7 @@ for (const file of files) {
       releaseYear: Number.isInteger(item.releaseYear) ? item.releaseYear : null,
       popularity: Math.min(100, 50 + shops * 8 + (item.popular ? 10 : 0)),
       commodity: item.commodity === true,
+      tags: item.tags ?? [],
       variants,
       images: (item.images ?? []).map(httpUrl).filter(Boolean).slice(0, 5),
       colors: item.colors ?? [],
@@ -179,7 +180,7 @@ lines.push("");
 for (const p of products) {
   const pid = `md5(${sql(`product:${p.slug}`)})::uuid`;
   lines.push(
-    `insert into products (id, slug, name, brand, category, release_year, popularity, images, colors, regions, specs, specs_source, commodity) values (${pid}, ${sql(p.slug)}, ${sql(p.name)}, ${sql(p.brand)}, ${sql(p.category)}, ${sql(p.releaseYear)}, ${p.popularity}, ${sql(pgArray(p.images))}, ${sql(pgArray(p.colors))}, ${sql(pgArray(p.regions))}, ${sql(JSON.stringify(p.specs))}::jsonb, ${sql(p.specsSource)}, ${p.commodity ? "true" : "false"}) on conflict (slug) do nothing;`,
+    `insert into products (id, slug, name, brand, category, release_year, popularity, images, colors, regions, specs, specs_source, commodity, tags) values (${pid}, ${sql(p.slug)}, ${sql(p.name)}, ${sql(p.brand)}, ${sql(p.category)}, ${sql(p.releaseYear)}, ${p.popularity}, ${sql(pgArray(p.images))}, ${sql(pgArray(p.colors))}, ${sql(pgArray(p.regions))}, ${sql(JSON.stringify(p.specs))}::jsonb, ${sql(p.specsSource)}, ${p.commodity ? "true" : "false"}, ${sql(pgArray(p.tags))}) on conflict (slug) do nothing;`,
   );
   p.variants.forEach((v, position) => {
     lines.push(

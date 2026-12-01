@@ -1046,6 +1046,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-18-pro~v1",
@@ -1321,6 +1322,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-18-pro-max~v1",
@@ -1596,6 +1598,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-duo~v1",
@@ -1864,6 +1867,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-17-pro-max~v1",
@@ -2135,6 +2139,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-17-pro~v1",
@@ -2399,6 +2404,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-air~v1",
@@ -2663,6 +2669,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-17~v1",
@@ -2919,6 +2926,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-17e~v1",
@@ -3156,6 +3164,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-16~v1",
@@ -3393,6 +3402,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-11-inch-a16~v1",
@@ -3580,6 +3590,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-mini-a17-pro~v1",
@@ -3743,6 +3754,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-air-11-inch-m4~v1",
@@ -3919,6 +3931,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-air-13-inch-m4~v1",
@@ -4093,6 +4106,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-pro-11-inch-m5~v1",
@@ -4266,6 +4280,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-pro-13-inch-m5~v1",
@@ -4448,6 +4463,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-a9-8-7-inch-lte~v1",
@@ -4594,6 +4610,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 58,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "teclast-p30t-10-1-inch~v1",
@@ -4733,6 +4750,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-pad-7-11-2-inch~v1",
@@ -4892,6 +4910,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-idea-tab-11-inch~v1",
@@ -5100,6 +5119,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "huawei-matepad-11-5-inch~v1",
@@ -5276,6 +5296,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-airpods-pro-3~v1",
@@ -5352,6 +5373,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-buds3-pro~v1",
@@ -5437,6 +5459,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "sony-wf-1000xm6~v1",
@@ -5522,6 +5545,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-soundcore-p40i~v1",
@@ -5585,6 +5609,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cmf-by-nothing-buds-2~v1",
@@ -5671,6 +5696,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "sony-wh-1000xm6~v1",
@@ -5762,6 +5788,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "sony-wh-ch720n~v1",
@@ -5849,6 +5876,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "jbl-tune-770nc~v1",
@@ -5931,6 +5959,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-soundcore-space-one~v1",
@@ -6009,6 +6038,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-buds-6-play~v1",
@@ -6093,6 +6123,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-freepods-4~v1",
@@ -6152,6 +6183,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-bullets-wireless-z3~v1",
@@ -6242,6 +6274,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-bullets-wireless-z2-anc~v1",
@@ -6324,6 +6357,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-bullets-wireless-z2-neckband~v1",
@@ -6406,6 +6440,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-necklace-5-anc-oeb-611~v1",
@@ -6472,6 +6507,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-necklace-neo-oeb-310~v1",
@@ -6542,6 +6578,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-necklace-lite-oeb-311~v1",
@@ -6604,6 +6641,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-necklace-4-oeb-e50d~v1",
@@ -6652,6 +6690,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "qcy-bassbloom-anc-n2~v1",
@@ -6731,6 +6770,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "qcy-tunearc-n1~v1",
@@ -6802,6 +6842,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-buds-wireless-5-anc~v1",
@@ -6864,6 +6905,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-buds-wireless-5-lite~v1",
@@ -6933,6 +6975,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-buds-wireless-3-neo~v1",
@@ -7001,6 +7044,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "edifier-w280nb-pro~v1",
@@ -7078,6 +7122,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "jbl-tune-125bt~v1",
@@ -7156,6 +7201,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2021,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-soundcore-r500~v1",
@@ -7212,6 +7258,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-soundcore-life-u2i~v1",
@@ -7282,6 +7329,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "baseus-bowie-p1x~v1",
@@ -7356,6 +7404,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-enco-m33~v1",
@@ -7411,6 +7460,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2020,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-sonicbass~v1",
@@ -7473,6 +7523,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-he05x-ii~v1",
@@ -7547,6 +7598,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hoco-es70~v1",
@@ -7617,6 +7669,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hoco-es69~v1",
@@ -7695,6 +7748,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hoco-es62-plus~v1",
@@ -7765,6 +7819,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "foneng-bl34~v1",
@@ -7827,6 +7882,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "foneng-bl40~v1",
@@ -7889,6 +7945,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "acefast-n9~v1",
@@ -7981,6 +8038,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hifuture-futuremate~v1",
@@ -8033,6 +8091,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "qcy-t13-anc-2~v1",
@@ -8100,6 +8159,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "qcy-ht05-melobuds-anc~v1",
@@ -8167,6 +8227,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "qcy-melobuds-n20~v1",
@@ -8245,6 +8306,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "qcy-ht15-buds-anc~v1",
@@ -8311,6 +8373,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-buds-5~v1",
@@ -8403,6 +8466,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-buds-6-active~v1",
@@ -8479,6 +8543,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-buds-6-lite~v1",
@@ -8559,6 +8624,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-soundcore-r50i~v1",
@@ -8621,6 +8687,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-soundcore-p25i~v1",
@@ -8688,6 +8755,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-freepods-neo~v1",
@@ -8754,6 +8822,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-spacebuds-neo~v1",
@@ -8803,6 +8872,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-freepods-lite-otw-330~v1",
@@ -8869,6 +8939,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-nord-buds-3r~v1",
@@ -8959,6 +9030,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "soundpeats-q3-pro~v1",
@@ -9021,6 +9093,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "haylou-x1-neo~v1",
@@ -9075,6 +9148,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "baseus-encok-wm01~v1",
@@ -9137,6 +9211,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cmf-by-nothing-buds-2a~v1",
@@ -9237,6 +9312,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-buds-t200~v1",
@@ -9323,6 +9399,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-soundcore-r60i-nc~v1",
@@ -9404,6 +9481,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "qcy-melobuds-n20-pro~v1",
@@ -9485,6 +9563,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "aveeno-baby-daily-care-moisturising-lotion~v1",
@@ -9549,6 +9628,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "neocare-baby-wipes~v1",
@@ -9596,6 +9676,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "sudocrem-antiseptic-healing-cream~v1",
@@ -9635,6 +9716,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "himalaya-baby-lotion~v1",
@@ -9686,6 +9768,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "himalaya-baby-cream~v1",
@@ -9741,6 +9824,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "himalaya-baby-powder~v1",
@@ -9788,6 +9872,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "himalaya-gentle-baby-soap~v1",
@@ -9839,6 +9924,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "sebamed-baby-cream-extra-soft~v1",
@@ -9902,6 +9988,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "supermom-premium-mild-baby-wipes~v1",
@@ -9961,6 +10048,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "parachute-just-for-baby-lotion~v1",
@@ -10016,6 +10104,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "parachute-just-for-baby-wash~v1",
@@ -10063,6 +10152,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "parachute-just-for-baby-face-cream~v1",
@@ -10115,6 +10205,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "parachute-just-for-baby-powder~v1",
@@ -10166,6 +10257,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "parachute-just-for-baby-oil~v1",
@@ -10217,6 +10309,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "parachute-just-for-baby-shampoo~v1",
@@ -10277,6 +10370,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "meril-baby-powder~v1",
@@ -10316,6 +10410,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "meril-baby-oil~v1",
@@ -10363,6 +10458,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "meril-baby-shampoo~v1",
@@ -10410,6 +10506,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "meril-baby-lotion~v1",
@@ -10453,6 +10550,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "meril-baby-cream-soap-bar~v1",
@@ -10496,6 +10594,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "johnsons-baby-shampoo~v1",
@@ -10551,6 +10650,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "johnsons-baby-oil-with-vitamin-e~v1",
@@ -10614,6 +10714,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kodomo-anti-rash-moisturizing-baby-lotion~v1",
@@ -10643,6 +10744,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kodomo-pink-hanabaki-baby-cream~v1",
@@ -10702,6 +10804,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "savlon-twinkle-baby-pant-diaper~v1",
@@ -10827,6 +10930,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "neocare-premium-belt-baby-diaper~v1",
@@ -10898,6 +11002,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "neocare-new-born-baby-diaper~v1",
@@ -10949,6 +11054,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cerave-baby-moisturizing-lotion~v1",
@@ -11013,6 +11119,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cetaphil-baby-daily-lotion~v1",
@@ -11076,6 +11183,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "johnsons-baby-lotion~v1",
@@ -11152,6 +11260,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "johnsons-baby-cream~v1",
@@ -11203,6 +11312,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-zolo-20w-type-c-charger-a2699~v1",
@@ -11279,6 +11389,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-zolo-30w-type-c-charger-a2698~v1",
@@ -11355,6 +11466,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-nano-45w-type-c-charger-a2692~v1",
@@ -11426,6 +11538,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-nano-45w-smart-display-charger-a121d~v1",
@@ -11501,6 +11614,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-25w-type-c-compact-charger-a2656~v1",
@@ -11577,6 +11691,12 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": true,
+  "tags": [
+   "gur",
+   "patali gur",
+   "khejur gur",
+   "খেজুরের পাটালি গুড়"
+  ],
   "variants": [
    {
     "id": "khejur-patali-gur~v1",
@@ -11598,7 +11718,7 @@ export const catalogProducts: Product[] = [
   "images": [
    "https://cdn.khaasfood.com/products/products/2026/10/21/3bcfc6df7fba473c849723f84e56b713-d51393871f9c499895854dc1b74a53ab-New-Project--99-.webp",
    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC82MDc2NVwvNjA3NjUtS2hlanVyLVBhdGFsaS1HdXItUHJlbWl1bS1CYXItY29weS1janc0cHouanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
-   "https://i.chaldn.com/_mpimage/farmers-gold-khejurer-patali-gur-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D122685&q=best&v=1"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=122685"
   ],
   "colors": [],
   "regions": [],
@@ -11614,6 +11734,12 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": true,
+  "tags": [
+   "gur",
+   "jhola gur",
+   "khejur gur",
+   "খেজুরের ঝোলা গুড়"
+  ],
   "variants": [
    {
     "id": "khejur-jhola-gur~v1",
@@ -11633,10 +11759,9 @@ export const catalogProducts: Product[] = [
    }
   ],
   "images": [
-   "https://cdn.khaasfood.com/products/products/2026/04/08/e07a90050423444fb11095a1268e2049-WhatsApp-Image-2025-01-23-at-11.50.57-AM.jpeg",
-   "https://i.chaldn.com/_mpimage/khaas-food-khejur-gur-jhola-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D129724&q=best&v=1",
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=129724",
    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNjBcLzYwNzU5LUtoZWp1ci1KaG9sYS1HdXItNTAwZ20tc2M4Ni5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-   "https://i.chaldn.com/_mpimage/farmers-gold-khejurer-jhola-gur-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D122686&q=best&v=1"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=122686"
   ],
   "colors": [],
   "regions": [],
@@ -11652,6 +11777,12 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 58,
   "commodity": true,
+  "tags": [
+   "gur",
+   "nolen gur",
+   "khejur gur",
+   "নলেন গুড়"
+  ],
   "variants": [
    {
     "id": "khejur-nolen-gur~v1",
@@ -11677,6 +11808,12 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": true,
+  "tags": [
+   "gur",
+   "gur cubes",
+   "khejur gur",
+   "খেজুর গুড়ের কিউব"
+  ],
   "variants": [
    {
     "id": "khejur-date-jaggery-cubes~v1",
@@ -11689,7 +11826,7 @@ export const catalogProducts: Product[] = [
   ],
   "images": [
    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81Nzc0N1wvNTc3NDctUm9vdC1EYXRlLUphZ2dlcnktQ3ViZXMtNDAwZy1jb3B5LXFxMHQwNi5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-   "https://i.chaldn.com/_mpimage/root-khejur-gur-cubes-400-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D186108&q=best&v=1"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=186108"
   ],
   "colors": [],
   "regions": [],
@@ -11705,6 +11842,12 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": true,
+  "tags": [
+   "gur",
+   "gur powder",
+   "khejur gur",
+   "খেজুর গুড়ের পাউডার"
+  ],
   "variants": [
    {
     "id": "khejur-date-jaggery-powder~v1",
@@ -11725,7 +11868,7 @@ export const catalogProducts: Product[] = [
   ],
   "images": [
    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81Nzc0OFwvNTc3NDgtUm9vdC1EYXRlLUphZ2dlcnktUG93ZGVyLTE1MGctY29weS05azRieXouanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
-   "https://i.chaldn.com/_mpimage/my-organic-bd-root-khejur-gur-powder-150-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D101631&q=best&v=1"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=101631"
   ],
   "colors": [],
   "regions": [],
@@ -11741,6 +11884,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "ajwa-dates~v1",
@@ -11786,6 +11930,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "maryam-mabroom-dates~v1",
@@ -11831,6 +11976,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "safawi-kalmi-dates~v1",
@@ -11866,6 +12012,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "sukkari-dates~v1",
@@ -11903,6 +12050,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "medjool-dates~v1",
@@ -11948,6 +12096,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "rongdhonu-premium-dry-dates-khurma~v1",
@@ -11993,6 +12142,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "amber-dates~v1",
@@ -12005,7 +12155,7 @@ export const catalogProducts: Product[] = [
   ],
   "images": [
    "https://erp.haramainstore.com/files/1cf9e0f.webp",
-   "https://i.chaldn.com/_mpimage/amber-dates-premium-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D98147&q=best&v=1"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=98147"
   ],
   "colors": [],
   "regions": [],
@@ -12021,6 +12171,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "mashrook-dates~v1",
@@ -12033,7 +12184,7 @@ export const catalogProducts: Product[] = [
   ],
   "images": [
    "https://erp.haramainstore.com/files/3.webp",
-   "https://i.chaldn.com/_mpimage/mashruk-dates-premium-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D98154&q=best&v=1"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=98154"
   ],
   "colors": [],
   "regions": [],
@@ -12049,6 +12200,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dabbas-dates~v1",
@@ -12076,9 +12228,9 @@ export const catalogProducts: Product[] = [
    }
   ],
   "images": [
-   "https://i.chaldn.com/_mpimage/crown-dabbas-dates-400-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D128226&q=best&v=1",
-   "https://i.chaldn.com/_mpimage/dabbas-dates-khejur-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D184068&q=best&v=1",
-   "https://i.chaldn.com/_mpimage/crown-dabbas-dates-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D129412&q=best&v=1"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=128226",
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=184068",
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=129412"
   ],
   "colors": [],
   "regions": [],
@@ -12094,6 +12246,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dell-optiplex-7020-mt~v1",
@@ -12242,6 +12395,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dell-tower-ect1250~v1",
@@ -12369,6 +12523,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dell-pro-tower-qct1250~v1",
@@ -12496,6 +12651,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-pro-tower-280-g9~v1",
@@ -12633,6 +12789,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-ideacentre-08irh9~v1",
@@ -12744,6 +12901,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dell-pro-slim-qcs1250~v1",
@@ -12865,6 +13023,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-expertcenter-aio-p440vak~v1",
@@ -12996,6 +13155,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "jisulife-life1-fa26-portable-desk-fan~v1",
@@ -13085,6 +13245,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2021,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "jisulife-fa19-portable-rechargeable-fan~v1",
@@ -13167,6 +13328,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2021,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-solove-f5-desktop-stand-fan~v1",
@@ -13237,6 +13399,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-solove-f5-pro-desktop-fan~v1",
@@ -13299,6 +13462,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-solove-f5-pro-max-rechargeable-fan~v1",
@@ -13369,6 +13533,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2021,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-solove-f3-mini-clip-fan~v1",
@@ -13469,6 +13634,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hoco-hx65-portable-table-fan~v1",
@@ -13562,6 +13728,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hoco-hx66-portable-table-fan~v1",
@@ -13651,6 +13818,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "wiwu-fs03-2-in-1-table-clip-fan~v1",
@@ -13737,6 +13905,11 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": true,
+  "tags": [
+   "modhu",
+   "kalojira modhu",
+   "কালোজিরা মধু"
+  ],
   "variants": [
    {
     "id": "modhu-black-seed-flower-honey~v1",
@@ -13800,6 +13973,11 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": true,
+  "tags": [
+   "modhu",
+   "sundarban modhu",
+   "সুন্দরবনের মধু"
+  ],
   "variants": [
    {
     "id": "modhu-sundarban-natural-honey~v1",
@@ -13855,6 +14033,11 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": true,
+  "tags": [
+   "modhu",
+   "lichi modhu",
+   "লিচুর মধু"
+  ],
   "variants": [
    {
     "id": "modhu-litchi-flower-honey~v1",
@@ -13908,6 +14091,11 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": true,
+  "tags": [
+   "modhu",
+   "sorisha modhu",
+   "সরিষা ফুলের মধু"
+  ],
   "variants": [
    {
     "id": "modhu-mustard-flower-honey~v1",
@@ -13953,6 +14141,10 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": true,
+  "tags": [
+   "modhu",
+   "মিশ্র ফুলের মধু"
+  ],
   "variants": [
    {
     "id": "modhu-mixed-flower-honey~v1",
@@ -13992,6 +14184,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dabur-honey~v1",
@@ -14061,6 +14254,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "saffola-honey~v1",
@@ -14106,6 +14300,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hamdard-honey~v1",
@@ -14151,6 +14346,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "al-shifa-natural-honey~v1",
@@ -14187,7 +14383,7 @@ export const catalogProducts: Product[] = [
   ],
   "images": [
    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Al_Shifa_Natural_Honey_250_Gm-ALSHIFA-5e9d9-319846.png",
-   "https://i.chaldn.com/_mpimage/alshifa-natural-floral-honey-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D123292&q=best&v=1"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=123292"
   ],
   "colors": [],
   "regions": [],
@@ -14203,6 +14399,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "al-shifa-acacia-honey~v1",
@@ -14229,10 +14426,7 @@ export const catalogProducts: Product[] = [
     "officialPrice": 2032
    }
   ],
-  "images": [
-   "https://images.othoba.com/images/thumbs/2691378_al-shifa-acacia-honey-125gm.jpeg",
-   "https://images.othoba.com/images/thumbs/2691377_al-shifa-acacia-honey-250gm.jpeg"
-  ],
+  "images": [],
   "colors": [],
   "regions": [],
   "specs": [],
@@ -14247,6 +14441,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "al-shifa-black-forest-honey~v1",
@@ -14281,10 +14476,7 @@ export const catalogProducts: Product[] = [
     "officialPrice": 2726
    }
   ],
-  "images": [
-   "https://images.othoba.com/images/thumbs/2691392_al-shifa-black-forest-honey-125gm.jpeg",
-   "https://images.othoba.com/images/thumbs/2691381_al-shifa-black-forest-honey-250gm.png"
-  ],
+  "images": [],
   "colors": [],
   "regions": [],
   "specs": [],
@@ -14299,6 +14491,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hosen-pure-honey~v1",
@@ -14317,10 +14510,7 @@ export const catalogProducts: Product[] = [
     "officialPrice": 742
    }
   ],
-  "images": [
-   "https://images.othoba.com/images/thumbs/0350175_hosen-pure-honey-400gm.jpeg",
-   "https://images.othoba.com/images/thumbs/0350174_hosen-pure-honey-500gm.jpeg"
-  ],
+  "images": [],
   "colors": [],
   "regions": [],
   "specs": [],
@@ -14335,6 +14525,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "karkuma-organic-honey~v1",
@@ -14372,6 +14563,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "shefaa-natural-honey~v1",
@@ -14383,8 +14575,7 @@ export const catalogProducts: Product[] = [
    }
   ],
   "images": [
-   "https://i.chaldn.com/_mpimage/shefaa-honey-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D81150&q=best&v=1",
-   "https://images.othoba.com/images/thumbs/1574500_shefaa-natural-honey-500gdubai.png"
+   "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=81150"
   ],
   "colors": [],
   "regions": [],
@@ -14400,6 +14591,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "american-gourmet-honey~v1",
@@ -14411,8 +14603,7 @@ export const catalogProducts: Product[] = [
    }
   ],
   "images": [
-   "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC84OTE4OFwvODkxODgtQW1lcmljYW4tR291cm1ldC1Ib25leS01MDBnLTEwMC1QdXJlLU5hdHVyYWwtSG9uZXktTWFkZS1pbi1BdXN0cmFsaWEtajZudTAzLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
-   "https://images.othoba.com/images/thumbs/1360064_international-australian-product-american-gurmet-honey-500-gm.jpeg"
+   "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC84OTE4OFwvODkxODgtQW1lcmljYW4tR291cm1ldC1Ib25leS01MDBnLTEwMC1QdXJlLU5hdHVyYWwtSG9uZXktTWFkZS1pbi1BdXN0cmFsaWEtajZudTAzLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0="
   ],
   "colors": [],
   "regions": [],
@@ -14428,6 +14619,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-16-plus~v1",
@@ -14682,6 +14874,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-16-pro~v1",
@@ -14945,6 +15138,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-16-pro-max~v1",
@@ -15202,6 +15396,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-16e~v1",
@@ -15446,6 +15641,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-15~v1",
@@ -15702,6 +15898,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-15-plus~v1",
@@ -15958,6 +16155,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-15-pro~v1",
@@ -16227,6 +16425,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-15-pro-max~v1",
@@ -16485,6 +16684,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-14~v1",
@@ -16730,6 +16930,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-14-plus~v1",
@@ -16974,6 +17175,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2021,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-iphone-13~v1",
@@ -17212,6 +17414,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-loq-15ahp9~v1",
@@ -17314,6 +17517,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-ideapad-slim-3-15abr8~v1",
@@ -17641,6 +17845,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-ideapad-slim-3-14irh10~v1",
@@ -17963,6 +18168,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-15-fd0180nia~v1",
@@ -18056,6 +18262,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dell-pro-15-essential~v1",
@@ -18346,6 +18553,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-250r-g10~v1",
@@ -18646,6 +18854,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-probook-440-g11~v1",
@@ -18929,6 +19138,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-probook-460-g11~v1",
@@ -19229,6 +19439,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-thinkpad-e14-gen-7~v1",
@@ -19581,6 +19792,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-thinkpad-e14-gen-6~v1",
@@ -19884,6 +20096,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-tuf-gaming-a15-fa506ncg~v1",
@@ -20212,6 +20425,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-tuf-gaming-a16-fa607nug~v1",
@@ -20496,6 +20710,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-tuf-gaming-a16-fa607nuq~v1",
@@ -20786,6 +21001,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-tuf-gaming-a16-fa608uh~v1",
@@ -21073,6 +21289,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-rog-strix-g16-g614pr~v1",
@@ -21391,6 +21608,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-rog-strix-g16-g615lm~v1",
@@ -21710,6 +21928,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-vivobook-15-a1504va~v1",
@@ -22032,6 +22251,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-zenbook-14-oled-um3406ga~v1",
@@ -22351,6 +22571,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-zenbook-14-oled-ux3405ca~v1",
@@ -22647,6 +22868,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-v16-v3607vh~v1",
@@ -22958,6 +23180,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-victus-15-fa2013dx~v1",
@@ -23234,6 +23457,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-victus-15-fb3093dx~v1",
@@ -23506,6 +23730,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-15-fc0074nia~v1",
@@ -23737,6 +23962,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-15-fd2104tu~v1",
@@ -23992,6 +24218,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-loq-15irx10~v1",
@@ -24342,6 +24569,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-legion-5-15iax10~v1",
@@ -24666,6 +24894,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-legion-pro-5-16iax10~v1",
@@ -25012,6 +25241,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-loq-15irx9~v1",
@@ -25269,6 +25499,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-loq-15ahp10~v1",
@@ -25531,6 +25762,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-legion-5-15ahp10~v1",
@@ -25800,6 +26032,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-ideapad-slim-3-15irh10~v1",
@@ -26059,6 +26292,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-tuf-gaming-f16-fx608jhi~v1",
@@ -26361,6 +26595,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-rog-zephyrus-g14-ga403wp~v1",
@@ -26651,6 +26886,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2020,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-13-m1~v1",
@@ -26881,6 +27117,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-13-m2~v1",
@@ -27126,6 +27363,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-15-m2~v1",
@@ -27371,6 +27609,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-13-m3~v1",
@@ -27596,6 +27835,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-15-m3~v1",
@@ -27873,6 +28113,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-13-m4~v1",
@@ -28125,6 +28366,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-15-m4~v1",
@@ -28381,6 +28623,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m4~v1",
@@ -28639,6 +28882,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m4-pro~v1",
@@ -28878,6 +29122,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m4-max~v1",
@@ -29055,6 +29300,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-16-m4-pro~v1",
@@ -29305,6 +29551,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-16-m4-max~v1",
@@ -29549,6 +29796,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-mini-m4~v1",
@@ -29686,6 +29934,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-mini-m4-pro~v1",
@@ -29788,6 +30037,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-studio-m4-max~v1",
@@ -29953,6 +30203,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-studio-m3-ultra~v1",
@@ -30055,6 +30306,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-imac-24-m3~v1",
@@ -30257,6 +30509,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-neo~v1",
@@ -30542,6 +30795,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-13-m5~v1",
@@ -30831,6 +31085,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-air-15-m5~v1",
@@ -31116,6 +31371,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m5~v1",
@@ -31389,6 +31645,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m6~v1",
@@ -31670,6 +31927,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m5-pro~v1",
@@ -31945,6 +32203,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m5-max~v1",
@@ -32204,6 +32463,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-16-m5-pro~v1",
@@ -32478,6 +32738,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-16-m5-max~v1",
@@ -32752,6 +33013,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-imac-24-m4~v1",
@@ -32893,6 +33155,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-mini-m6~v1",
@@ -33019,6 +33282,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-mini-m5-pro~v1",
@@ -33121,6 +33385,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-studio-m5-max~v1",
@@ -33224,6 +33489,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "essence-lash-princess-false-lash-effect-mascara~v1",
@@ -33286,6 +33552,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "essence-lash-princess-false-lash-effect-waterproof-mascara~v1",
@@ -33348,6 +33615,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "essence-i-love-extreme-crazy-volume-mascara~v1",
@@ -33410,6 +33678,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "maybelline-colossal-kajal~v1",
@@ -33459,6 +33728,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "maybelline-lash-sensational-sky-high-mascara~v1",
@@ -33516,6 +33786,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lakme-eyeconic-kajal~v1",
@@ -33569,6 +33840,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "w7-liquid-eyeliner-pot~v1",
@@ -33618,6 +33890,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "technic-mega-lash-water-resistant-mascara~v1",
@@ -33663,6 +33936,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "technic-mega-lash-volumising-mascara~v1",
@@ -33712,6 +33986,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "ponds-bright-miracle-bb-cream~v1",
@@ -33761,6 +34036,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "maybelline-baby-lips-color-lip-balm-spf11~v1",
@@ -33814,6 +34090,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "wet-n-wild-megalast-liquid-catsuit-matte-lipstick~v1",
@@ -33863,6 +34140,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "wet-n-wild-photo-focus-dewy-foundation~v1",
@@ -33920,6 +34198,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "wet-n-wild-photo-focus-matte-foundation~v1",
@@ -33969,6 +34248,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "maybelline-superstay-matte-ink-liquid-lipstick~v1",
@@ -34022,6 +34302,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "maybelline-superstay-vinyl-ink-liquid-lipstick~v1",
@@ -34075,6 +34356,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "maybelline-fit-me-matte-poreless-foundation~v1",
@@ -34130,6 +34412,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lor-al-paris-infallible-32h-fresh-wear-foundation~v1",
@@ -34190,6 +34473,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-9~v1",
@@ -34637,6 +34921,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-9-pro~v1",
@@ -35099,6 +35384,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-9-pro-xl~v1",
@@ -35562,6 +35848,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-9a~v1",
@@ -36001,6 +36288,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-10~v1",
@@ -36448,6 +36736,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-10-pro~v1",
@@ -36910,6 +37199,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-10-pro-xl~v1",
@@ -37364,6 +37654,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-10-pro-fold~v1",
@@ -37801,6 +38092,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-10a~v1",
@@ -38246,6 +38538,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-14-4g~v1",
@@ -38704,6 +38997,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-14-5g~v1",
@@ -39176,6 +39470,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-14-pro-4g~v1",
@@ -39623,6 +39918,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-14-pro-5g~v1",
@@ -40088,6 +40384,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-14-pro-plus-5g~v1",
@@ -40549,6 +40846,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-15-4g~v1",
@@ -40987,6 +41285,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-15-5g~v1",
@@ -41458,6 +41757,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-15-pro-4g~v1",
@@ -41920,6 +42220,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-15-pro-5g~v1",
@@ -42392,6 +42693,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-15-pro-plus-5g~v1",
@@ -42859,6 +43161,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-15~v1",
@@ -43296,6 +43599,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-15c~v1",
@@ -43750,6 +44054,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-15~v1",
@@ -44223,6 +44528,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-15t~v1",
@@ -44672,6 +44978,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-15t-pro~v1",
@@ -45125,6 +45432,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-x7-pro~v1",
@@ -45591,6 +45899,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-f7~v1",
@@ -46049,6 +46358,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-f7-pro~v1",
@@ -46499,6 +46809,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-m7-5g~v1",
@@ -46928,6 +47239,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-m7-pro-5g~v1",
@@ -47362,6 +47674,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-13~v1",
@@ -47829,6 +48142,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-13r~v1",
@@ -48284,6 +48598,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-13s~v1",
@@ -48741,6 +49056,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-nord-5~v1",
@@ -49223,6 +49539,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nothing-phone-3~v1",
@@ -49676,6 +49993,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nothing-phone-3a~v1",
@@ -50109,6 +50427,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nothing-phone-3a-pro~v1",
@@ -50555,6 +50874,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nothing-cmf-phone-2-pro~v1",
@@ -50984,6 +51304,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-9-pro-fold~v1",
@@ -51435,6 +51756,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-15-5g~v1",
@@ -51868,6 +52190,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-x7~v1",
@@ -52321,6 +52644,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-m7-plus~v1",
@@ -52775,6 +53099,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-13t~v1",
@@ -53219,6 +53544,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nothing-phone-3a-lite~v1",
@@ -53658,6 +53984,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a07~v1",
@@ -53911,6 +54238,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a17-5g~v1",
@@ -54166,6 +54494,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a57-5g~v1",
@@ -54421,6 +54750,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-17~v1",
@@ -54659,6 +54989,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-17-4g~v1",
@@ -54912,6 +55243,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-note-17-pro-5g~v1",
@@ -55159,6 +55491,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-c100~v1",
@@ -55398,6 +55731,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-15-pro-5g~v1",
@@ -55645,6 +55979,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-a6~v1",
@@ -55882,6 +56217,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-reno15-f-5g~v1",
@@ -56126,6 +56462,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-y31d~v1",
@@ -56368,6 +56705,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-v70-fe-5g~v1",
@@ -56631,6 +56969,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-nord-ce5-5g~v1",
@@ -57105,6 +57444,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-nord-4~v1",
@@ -57560,6 +57900,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-nord-ce4-lite-5g~v1",
@@ -58007,6 +58348,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-8a~v1",
@@ -58459,6 +58801,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-14-pro-5g~v1",
@@ -58893,6 +59236,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-14-5g~v1",
@@ -59133,6 +59477,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-c75~v1",
@@ -59557,6 +59902,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "huawei-nova-y74~v1",
@@ -59940,6 +60286,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-x5c~v1",
@@ -60143,6 +60490,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-x5c-plus~v1",
@@ -60363,6 +60711,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-x6c~v1",
@@ -60606,6 +60955,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-x6e~v1",
@@ -60834,6 +61184,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-x7d~v1",
@@ -61071,6 +61422,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-x7e~v1",
@@ -61305,6 +61657,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-x8d~v1",
@@ -61541,6 +61894,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-x9d~v1",
@@ -61792,6 +62146,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-400~v1",
@@ -62215,6 +62570,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-400-pro~v1",
@@ -62469,6 +62825,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-600~v1",
@@ -62901,6 +63258,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-600-pro~v1",
@@ -63165,6 +63523,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tecno-spark-go-3~v1",
@@ -63387,6 +63746,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tecno-spark-50c~v1",
@@ -63612,6 +63972,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tecno-spark-50~v1",
@@ -64046,6 +64407,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tecno-spark-50-pro~v1",
@@ -64283,6 +64645,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tecno-camon-50~v1",
@@ -64525,6 +64888,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tecno-pova-curve-2-5g~v1",
@@ -64791,6 +65155,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tecno-camon-air~v1",
@@ -65044,6 +65409,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tecno-camon-slim-5g~v1",
@@ -65457,6 +65823,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "infinix-smart-20~v1",
@@ -65707,6 +66074,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "infinix-hot-70~v1",
@@ -65973,6 +66341,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "infinix-note-edge~v1",
@@ -66226,6 +66595,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "infinix-note-60~v1",
@@ -66472,6 +66842,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "infinix-note-60-pro~v1",
@@ -66719,6 +67090,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-edge-70-pro~v1",
@@ -67176,6 +67548,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-edge-70-pro-plus~v1",
@@ -67620,6 +67993,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-edge-70~v1",
@@ -68065,6 +68439,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-edge-70-fusion~v1",
@@ -68523,6 +68898,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-signature~v1",
@@ -68997,6 +69373,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-moto-g67-power~v1",
@@ -69434,6 +69811,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-moto-g57-power~v1",
@@ -69846,6 +70224,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-moto-g06-power~v1",
@@ -70246,6 +70625,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "motorola-moto-g86-power~v1",
@@ -70682,6 +71062,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s26~v1",
@@ -70929,6 +71310,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s26-plus~v1",
@@ -71388,6 +71770,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s26-ultra~v1",
@@ -71653,6 +72036,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s26-fe~v1",
@@ -72104,6 +72488,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-z-fold8~v1",
@@ -72545,6 +72930,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-z-flip8~v1",
@@ -72982,6 +73368,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a37-5g~v1",
@@ -73247,6 +73634,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a27-5g~v1",
@@ -73503,6 +73891,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-11-pro~v1",
@@ -73943,6 +74332,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-11-pro-xl~v1",
@@ -74383,6 +74773,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-11-pro-fold~v1",
@@ -74822,6 +75213,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-17t~v1",
@@ -75074,6 +75466,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-17t-pro~v1",
@@ -75537,6 +75930,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-f8-pro~v1",
@@ -75979,6 +76373,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-poco-x8-pro~v1",
@@ -76440,6 +76835,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-15~v1",
@@ -76907,6 +77303,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-15r~v1",
@@ -77364,6 +77761,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-nord-6~v1",
@@ -77827,6 +78225,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-nord-ce6~v1",
@@ -78274,6 +78673,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-x300~v1",
@@ -78723,6 +79123,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-x300-pro~v1",
@@ -79185,6 +79586,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-x300-ultra~v1",
@@ -79640,6 +80042,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-x300-fe~v1",
@@ -80101,6 +80504,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-v70~v1",
@@ -80560,6 +80964,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-find-x9~v1",
@@ -81014,6 +81419,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-find-x9-pro~v1",
@@ -81463,6 +81869,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-find-x9-ultra~v1",
@@ -81907,6 +82314,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-reno15~v1",
@@ -82370,6 +82778,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-reno15-pro~v1",
@@ -82819,6 +83228,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-16-pro~v1",
@@ -83266,6 +83676,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-magic8-pro~v1",
@@ -83709,6 +84120,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nothing-phone-4a~v1",
@@ -84163,6 +84575,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nothing-phone-4a-pro~v1",
@@ -84613,6 +85026,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-v70-elite~v1",
@@ -85062,6 +85476,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "zte-nubia-a36~v1",
@@ -85279,6 +85694,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-a7-pro~v1",
@@ -85517,6 +85933,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-note-80~v1",
@@ -85754,6 +86171,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-a6x~v1",
@@ -85986,6 +86404,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oppo-a6c~v1",
@@ -86214,6 +86633,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-y05~v1",
@@ -86443,6 +86863,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "realme-c100i~v1",
@@ -86665,6 +87086,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vivo-y05e~v1",
@@ -86903,6 +87325,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "iqoo-z10x~v1",
@@ -87325,6 +87748,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "iqoo-neo-10~v1",
@@ -87767,6 +88191,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "iqoo-neo-11~v1",
@@ -88200,6 +88625,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "iqoo-15~v1",
@@ -88639,6 +89065,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-200-5g~v1",
@@ -89092,6 +89519,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-proart-display-pa279cv-27-inch-4k~v1",
@@ -89333,6 +89761,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lg-34u650a-b-34-inch-ultrawide-wqhd-curved~v1",
@@ -89538,6 +89967,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-rog-strix-xg27acmes-27-inch-qhd-255hz~v1",
@@ -89757,6 +90187,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-proart-display-pa278qgv-27-inch-qhd~v1",
@@ -89982,6 +90413,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-proart-display-pa248qfv-24-1-inch-wuxga~v1",
@@ -90211,6 +90643,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lg-24u631a-b-23-8-inch-qhd~v1",
@@ -90400,6 +90833,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "viewsonic-va2214-h-22-inch-fhd~v1",
@@ -90589,6 +91023,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "viewsonic-va2432a-h-24-inch-fhd~v1",
@@ -90782,6 +91217,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-vz24ehf-23-8-inch-fhd~v1",
@@ -90955,6 +91391,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-vp229hf-21-5-inch-fhd~v1",
@@ -91127,6 +91564,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "philips-22e1n1200a-21-5-inch-fhd~v1",
@@ -91336,6 +91774,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2019,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "benq-gw2283-21-5-inch-fhd~v1",
@@ -91525,6 +91964,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "benq-gw2291-21-5-inch-fhd~v1",
@@ -91718,6 +92158,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dahua-dhi-lm22-a201yfs-21-5-inch-fhd~v1",
@@ -91867,6 +92308,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dahua-dhi-lm22-a211y-21-5-inch-fhd~v1",
@@ -92032,6 +92474,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "viewsonic-va221a-h-22-inch-fhd~v1",
@@ -92213,6 +92656,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "benq-gw2491-23-8-inch-fhd~v1",
@@ -92398,6 +92842,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "viewsonic-va2732-27-inch-fhd~v1",
@@ -92567,6 +93012,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "viewsonic-vx24g30-24-inch-fhd-240hz~v1",
@@ -92743,6 +93189,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "viewsonic-va24g1-24-inch-fhd-144hz~v1",
@@ -92932,6 +93379,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-vg249q5r-23-8-inch-fhd-144hz~v1",
@@ -93133,6 +93581,12 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": true,
+  "tags": [
+   "tel",
+   "sorisha tel",
+   "sorisa tel",
+   "সরিষার তেল"
+  ],
   "variants": [
    {
     "id": "sorisha-tel~v1",
@@ -93194,6 +93648,12 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": true,
+  "tags": [
+   "ghi",
+   "gawa ghi",
+   "desi ghi",
+   "গাওয়া ঘি"
+  ],
   "variants": [
    {
     "id": "gawa-ghi~v1",
@@ -93287,6 +93747,11 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": true,
+  "tags": [
+   "tel",
+   "narkel tel",
+   "নারকেল তেল"
+  ],
   "variants": [
    {
     "id": "virgin-narkel-tel~v1",
@@ -93323,7 +93788,9 @@ export const catalogProducts: Product[] = [
   ],
   "images": [
    "https://cdn.ghorerbazar.com/productImages/jGgvE1792932433-light-1000x1000.jpg",
-   "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNjJcLzYyMTE5LVZpcmdpbi1HcmFkZS1Db2NvbnV0LU9pbC01MDBnbS1jZXQwLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ=="
+   "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNjJcLzYyMTE5LVZpcmdpbi1HcmFkZS1Db2NvbnV0LU9pbC01MDBnbS1jZXQwLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
+   "https://holybasketbd.com/images/uploads/2026/02/Ceylon-Organic-Extra-Virgin-Coconut-Oil.jpg",
+   "https://bk.shajgoj.com/storage/2026/11/44507.png"
   ],
   "colors": [],
   "regions": [],
@@ -93339,6 +93806,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-toast-opb-7100q-10000mah-power-bank~v1",
@@ -93412,6 +93880,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-powernova-l11-10000mah-power-bank~v1",
@@ -93484,6 +93953,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-powernova-q21-20000mah-power-bank~v1",
@@ -93553,6 +94023,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "baseus-extreme-ppjp312-20000mah-power-bank~v1",
@@ -93642,6 +94113,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-zolo-a110e-20000mah-power-bank~v1",
@@ -93717,6 +94189,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "baseus-adaman-ppadm20s-20000mah-power-bank~v1",
@@ -93788,6 +94261,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-slice-link-pro-10000mah-power-bank~v1",
@@ -93858,6 +94332,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-magpower-15-10000mah-wireless-power-bank~v1",
@@ -93930,6 +94405,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-c6~v1",
@@ -94026,6 +94502,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-c64~v1",
@@ -94130,6 +94607,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-c54~v1",
@@ -94226,6 +94704,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-c50~v1",
@@ -94330,6 +94809,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-c24~v1",
@@ -94434,6 +94914,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-c80~v1",
@@ -94534,6 +95015,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-ax12~v1",
@@ -94638,6 +95120,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-ax53~v1",
@@ -94730,6 +95213,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-ax73~v1",
@@ -94834,6 +95318,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-archer-be400~v1",
@@ -94932,6 +95417,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tenda-ac10~v1",
@@ -95028,6 +95514,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tenda-tx12-pro~v1",
@@ -95114,6 +95601,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "mercusys-ac10~v1",
@@ -95213,6 +95701,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cudy-wr1200~v1",
@@ -95308,6 +95797,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cudy-wr1500~v1",
@@ -95395,6 +95885,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cudy-wr3000~v1",
@@ -95489,6 +95980,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cudy-wr3600e~v1",
@@ -95589,6 +96081,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "asus-rt-ax52~v1",
@@ -95684,6 +96177,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-deco-m4~v1",
@@ -95810,6 +96304,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-deco-e4~v1",
@@ -95932,6 +96427,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-deco-x10~v1",
@@ -96041,6 +96537,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-deco-x20~v1",
@@ -96161,6 +96658,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "tp-link-deco-x50~v1",
@@ -96265,6 +96763,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cudy-m1300~v1",
@@ -96383,6 +96882,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cudy-m3000~v1",
@@ -96493,6 +96993,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s25-ultra~v1",
@@ -96782,6 +97283,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s25-plus~v1",
@@ -97055,6 +97557,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s25~v1",
@@ -97329,6 +97832,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s25-fe~v1",
@@ -97594,6 +98098,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s25-edge~v1",
@@ -97856,6 +98361,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s24-ultra~v1",
@@ -98112,6 +98618,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s24~v1",
@@ -98353,6 +98860,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s24-fe~v1",
@@ -98613,6 +99121,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-z-fold7~v1",
@@ -98881,6 +99390,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-z-flip7~v1",
@@ -99146,6 +99656,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-z-flip7-fe~v1",
@@ -99264,6 +99775,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a56-5g~v1",
@@ -99528,6 +100040,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a36-5g~v1",
@@ -99803,6 +100316,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a26-5g~v1",
@@ -100066,6 +100580,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a16-5g~v1",
@@ -100331,6 +100846,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a16-4g~v1",
@@ -100529,6 +101045,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a06~v1",
@@ -100775,6 +101292,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m36-5g~v1",
@@ -100959,6 +101477,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m17-5g~v1",
@@ -101208,6 +101727,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m47-5g~v1",
@@ -101392,6 +101912,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-s24-plus~v1",
@@ -101632,6 +102153,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-a06-5g~v1",
@@ -101789,6 +102311,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m06-5g~v1",
@@ -101952,6 +102475,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m07~v1",
@@ -102123,6 +102647,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m16-5g~v1",
@@ -102296,6 +102821,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m17e-5g~v1",
@@ -102512,6 +103038,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m35-5g~v1",
@@ -102695,6 +103222,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-m56-5g~v1",
@@ -102856,6 +103384,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2021,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m1-pro~v1",
@@ -103033,6 +103562,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2021,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-16-m1-pro~v1",
@@ -103173,6 +103703,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-macbook-pro-14-m2-pro~v1",
@@ -103406,6 +103937,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-mini-m2~v1",
@@ -103508,6 +104040,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-mac-mini-m2-pro~v1",
@@ -103609,6 +104142,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-13~v1",
@@ -103868,6 +104402,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-turbo-4-pro~v1",
@@ -104107,6 +104642,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "google-pixel-8-pro~v1",
@@ -104367,6 +104903,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-pad-8-11-2-inch~v1",
@@ -104529,6 +105066,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "huawei-watch-fit-5~v1",
@@ -104606,6 +105144,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "hp-255r-g10~v1",
@@ -104865,6 +105404,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2019,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anker-soundcore-motion~v1",
@@ -104920,6 +105460,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "simple-refreshing-facial-wash-150ml~v1",
@@ -104975,6 +105516,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cerave-hydrating-cleanser-236ml~v1",
@@ -105033,6 +105575,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cerave-moisturizing-cream-56ml~v1",
@@ -105088,6 +105631,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-advanced-snail-96-mucin-power-essence-100ml~v1",
@@ -105143,6 +105687,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "beauty-of-joseon-relief-sun-rice-probiotics-spf50-pa-50ml~v1",
@@ -105188,6 +105733,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "streax-vitariche-gloss-hair-serum-115ml~v1",
@@ -105234,6 +105780,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "livon-hair-serum-100ml~v1",
@@ -105280,6 +105827,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dot-key-10-vitamin-c-e-5-niacinamide-serum-30ml~v1",
@@ -105343,6 +105891,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "the-derma-co-10-niacinamide-face-serum-for-acne-marks-30ml~v1",
@@ -105402,6 +105951,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "deconstruct-oil-free-moisturizer-50g~v1",
@@ -105457,6 +106007,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dot-key-watermelon-cooling-sunscreen-spf50-pa-80g~v1",
@@ -105499,6 +106050,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "the-ordinary-niacinamide-10-zinc-1-30ml~v1",
@@ -105549,6 +106101,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cetaphil-gentle-skin-cleanser-236ml~v1",
@@ -105594,6 +106147,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "neutrogena-hydro-boost-water-gel-50ml~v1",
@@ -105649,6 +106203,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "some-by-mi-aha-bha-pha-30-days-miracle-toner-150ml~v1",
@@ -105709,6 +106264,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anua-heartleaf-77-soothing-toner-250ml~v1",
@@ -105764,6 +106320,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "torriden-dive-in-low-molecule-hyaluronic-acid-serum-50ml~v1",
@@ -105805,6 +106362,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "isntree-hyaluronic-acid-toner-200ml~v1",
@@ -105856,6 +106414,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-advanced-snail-92-all-in-one-cream-100g~v1",
@@ -105911,6 +106470,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "klairs-supple-preparation-unscented-toner-180ml~v1",
@@ -105960,6 +106520,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "skin1004-madagascar-centella-ampoule-50ml~v1",
@@ -106010,6 +106571,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "round-lab-birch-juice-moisturizing-cream-80ml~v1",
@@ -106064,6 +106626,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-low-ph-good-morning-gel-cleanser-150ml~v1",
@@ -106115,6 +106678,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-salicylic-acid-daily-gentle-cleanser-150ml~v1",
@@ -106166,6 +106730,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-acne-pimple-master-patch-24pcs~v1",
@@ -106207,6 +106772,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "round-lab-1025-dokdo-toner-100ml~v1",
@@ -106257,6 +106823,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "isntree-green-tea-fresh-toner-200ml~v1",
@@ -106315,6 +106882,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "skin1004-madagascar-centella-ampoule-100ml~v1",
@@ -106366,6 +106934,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "etude-dear-darling-water-tint~v1",
@@ -106414,6 +106983,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "beauty-glazed-glazed-glow-lip-oil~v1",
@@ -106456,6 +107026,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "swiss-beauty-dip-tint-lip-oil~v1",
@@ -106498,6 +107069,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "laneige-lip-sleeping-mask-berry~v1",
@@ -106549,6 +107121,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "wishcare-ceramide-lip-balm-spf-50~v1",
@@ -106605,6 +107178,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-propolis-lip-sleeping-mask~v1",
@@ -106648,6 +107222,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "laneige-water-sleeping-mask~v1",
@@ -106708,6 +107283,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "medicube-collagen-night-wrapping-mask~v1",
@@ -106768,6 +107344,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "beauty-of-joseon-ground-rice-and-honey-glow-mask~v1",
@@ -106820,6 +107397,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "st-ives-fresh-skin-apricot-scrub~v1",
@@ -106876,6 +107454,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-full-fit-honey-sugar-lip-scrub~v1",
@@ -106919,6 +107498,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "purito-dermide-cica-barrier-sleeping-pack~v1",
@@ -106962,6 +107542,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "anua-heartleaf-pore-clay-pack~v1",
@@ -107014,6 +107595,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-aloe-soothing-sun-cream~v1",
@@ -107066,6 +107648,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "isntree-hyaluronic-acid-watery-sun-gel~v1",
@@ -107134,6 +107717,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "skin1004-hyalu-cica-water-fit-sun-serum~v1",
@@ -107202,6 +107786,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "beauty-of-joseon-revive-eye-serum~v1",
@@ -107253,6 +107838,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cosrx-advanced-snail-peptide-eye-cream~v1",
@@ -107305,6 +107891,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "the-ordinary-caffeine-solution-5-egcg~v1",
@@ -107352,6 +107939,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cerave-moisturising-lotion~v1",
@@ -107428,6 +108016,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nivea-soft~v1",
@@ -107496,6 +108085,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nivea-nourishing-body-lotion~v1",
@@ -107551,6 +108141,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vaseline-intensive-care-cocoa-radiant-lotion~v1",
@@ -107614,6 +108205,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vaseline-lip-therapy-original~v1",
@@ -107670,6 +108262,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vaseline-lip-therapy-rosy-lips~v1",
@@ -107729,6 +108322,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vaseline-original-petroleum-jelly~v1",
@@ -107801,6 +108395,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cetaphil-moisturizing-cream~v1",
@@ -107905,6 +108500,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "cetaphil-moisturizing-lotion~v1",
@@ -108000,6 +108596,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nike-air-force-1~v1",
@@ -108028,6 +108625,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-campus-00s~v1",
@@ -108056,6 +108654,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-samba-og~v1",
@@ -108084,6 +108683,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 58,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-samba-vegan~v1",
@@ -108112,6 +108712,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "onitsuka-tiger-mexico-66~v1",
@@ -108140,6 +108741,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "onitsuka-tiger-tokuten~v1",
@@ -108168,6 +108770,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "converse-chuck-70-high~v1",
@@ -108196,6 +108799,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "converse-chuck-taylor-all-star-high~v1",
@@ -108224,6 +108828,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "jordan-air-jordan-1-low~v1",
@@ -108252,6 +108857,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "jordan-air-jordan-1-retro-high~v1",
@@ -108280,6 +108886,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "jordan-air-jordan-4-retro~v1",
@@ -108308,6 +108915,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nike-sb-dunk-low~v1",
@@ -108336,6 +108944,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "new-balance-9060~v1",
@@ -108364,6 +108973,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "new-balance-530~v1",
@@ -108392,6 +109002,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "puma-speedcat-og~v1",
@@ -108420,6 +109031,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-gazelle-indoor~v1",
@@ -108448,6 +109060,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vans-knu-skool~v1",
@@ -108476,6 +109089,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-adizero-evo-sl~v1",
@@ -108504,6 +109118,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-adizero-adios-pro-evo-1~v1",
@@ -108532,6 +109147,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-adizero-adios-pro-4~v1",
@@ -108560,6 +109176,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-yeezy-boost-350-v2~v1",
@@ -108588,6 +109205,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "jordan-air-jordan-3-retro~v1",
@@ -108616,6 +109234,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nike-air-max-97~v1",
@@ -108644,6 +109263,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "nike-air-zoom-pegasus-41~v1",
@@ -108672,6 +109292,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "adidas-handball-spezial~v1",
@@ -108700,6 +109321,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-10-9-inch-a14~v1",
@@ -108938,6 +109560,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-air-11-inch-m3~v1",
@@ -109109,6 +109732,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-air-13-inch-m3~v1",
@@ -109333,6 +109957,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-air-11-inch-m2~v1",
@@ -109580,6 +110205,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-air-13-inch-m2~v1",
@@ -109827,6 +110453,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-pro-11-inch-m4~v1",
@@ -110007,6 +110634,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-pro-13-inch-m4~v1",
@@ -110187,6 +110815,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-s10-fe~v1",
@@ -110361,6 +110990,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-s9-fe~v1",
@@ -110545,6 +111175,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-a9-plus~v1",
@@ -110733,6 +111364,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-pad-2-11-inch~v1",
@@ -110899,6 +111531,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-pad-pro-12-1-inch~v1",
@@ -111065,6 +111698,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-pad-se-11-inch~v1",
@@ -111286,6 +111920,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-pad-se-8-7-inch~v1",
@@ -111431,6 +112066,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-pad-7-pro-11-2-inch~v1",
@@ -111598,6 +112234,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-pad-6-11-inch~v1",
@@ -111777,6 +112414,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2021,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-ipad-mini-a15~v1",
@@ -112015,6 +112653,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-s10-fe-plus~v1",
@@ -112197,6 +112836,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-s10-plus~v1",
@@ -112385,6 +113025,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-s10-ultra~v1",
@@ -112573,6 +113214,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-s11~v1",
@@ -112757,6 +113399,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-s11-ultra~v1",
@@ -112940,6 +113583,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-a11~v1",
@@ -113109,6 +113753,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-tab-a11-plus~v1",
@@ -113284,6 +113929,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-pad-2-pro-12-1-inch~v1",
@@ -113446,6 +114092,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-pad-2-9-7-inch~v1",
@@ -113647,6 +114294,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-pad-3-13-2-inch~v1",
@@ -113849,6 +114497,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-pad-lite-11-inch~v1",
@@ -114021,6 +114670,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-pad-go-2-12-1-inch~v1",
@@ -114189,6 +114839,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-pad-x8a-11-inch~v1",
@@ -114351,6 +115002,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-pad-10-12-1-inch~v1",
@@ -114564,6 +115216,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "honor-pad-x9-11-5-inch~v1",
@@ -114719,6 +115372,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "lenovo-tab-m11-11-inch~v1",
@@ -114814,6 +115468,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 66,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oneplus-pad-go-11-35-inch~v1",
@@ -114949,6 +115604,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vgr-v-937-professional-hair-trimmer~v1",
@@ -115015,6 +115671,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vgr-v-932-pocket-hair-trimmer~v1",
@@ -115098,6 +115755,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vgr-v-963-beard-and-hair-trimmer~v1",
@@ -115168,6 +115826,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "vgr-v-185-professional-hair-trimmer~v1",
@@ -115275,6 +115934,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kemei-km-5017-hair-trimmer~v1",
@@ -115341,6 +116001,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kemei-km-6330-3-in-1-hair-trimmer~v1",
@@ -115399,6 +116060,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "enchen-boost-hair-trimmer~v1",
@@ -115482,6 +116144,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "enchen-boost-2-hair-trimmer~v1",
@@ -115577,6 +116240,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "enchen-boost-3-hair-trimmer~v1",
@@ -115684,6 +116348,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "enchen-beardo-trimmer~v1",
@@ -115787,6 +116452,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dizo-trimmer-neo~v1",
@@ -115866,6 +116532,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-beard-trimmer-2c~v1",
@@ -115944,6 +116611,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-grooming-kit-pro~v1",
@@ -116043,6 +116711,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-hair-clipper-2~v1",
@@ -116130,6 +116799,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-smart-trimmer-2-opc-tr12~v1",
@@ -116241,6 +116911,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "philips-bt1230-beard-trimmer~v1",
@@ -116327,6 +116998,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "philips-bt3101-beard-trimmer~v1",
@@ -116401,6 +117073,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-easycut-hair-clipper-ocl-230~v1",
@@ -116471,6 +117144,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kemei-km-9050-hair-trimmer~v1",
@@ -116537,6 +117211,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kemei-km-234-hair-trimmer~v1",
@@ -116611,6 +117286,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kemei-km-600-6-in-1-grooming-kit~v1",
@@ -116699,6 +117375,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "htc-at-530-beard-trimmer~v1",
@@ -116769,6 +117446,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "enchen-beardo-3-trimmer~v1",
@@ -116876,6 +117554,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "enchen-sharp-3s-hair-clipper~v1",
@@ -116975,6 +117654,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "dizo-trimmer-kit-dt2126~v1",
@@ -117053,6 +117733,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-huanxing-ec101-mini-hair-trimmer~v1",
@@ -117131,6 +117812,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kemei-km-3024-4-in-1-shaver-for-women~v1",
@@ -117198,6 +117880,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kemei-km-6637-4-in-1-shaver-for-women~v1",
@@ -117269,6 +117952,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-huanxing-hn3-nose-trimmer~v1",
@@ -117331,6 +118015,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "enchen-blackstone-electric-shaver~v1",
@@ -117402,6 +118087,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-electric-shaver-s500~v1",
@@ -117477,6 +118163,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kemei-km-5015-hair-trimmer~v1",
@@ -117560,6 +118247,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "htc-at-538-beard-trimmer~v1",
@@ -117630,6 +118318,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "htc-at-505-beard-trimmer~v1",
@@ -117709,6 +118398,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-mijia-s100-electric-shaver~v1",
@@ -117808,6 +118498,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-watch-series-11~v1",
@@ -117933,6 +118624,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-watch8~v1",
@@ -118037,6 +118729,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "amazfit-active-2-premium~v1",
@@ -118136,6 +118829,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "huawei-watch-fit-4~v1",
@@ -118213,6 +118907,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 74,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-watch-6-active~v1",
@@ -118302,6 +118997,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "amazfit-bip-5-unity-smart-watch~v1",
@@ -118379,6 +119075,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "huawei-watch-gt-4-46mm~v1",
@@ -118461,6 +119158,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-redmi-watch-5~v1",
@@ -118537,6 +119235,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "apple-watch-se-2nd-gen~v1",
@@ -118629,6 +119328,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "huawei-watch-gt-6-46mm~v1",
@@ -118707,6 +119407,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-watch-s4~v1",
@@ -118792,6 +119493,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "haylou-solar-lite-2~v1",
@@ -118876,6 +119578,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "imiki-st2-bluetooth-calling-smart-watch~v1",
@@ -118953,6 +119656,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kospet-orb-2-smart-watch~v1",
@@ -119045,6 +119749,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "imiki-frame-2-pro-smart-watch~v1",
@@ -119121,6 +119826,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-watch-5-lite~v1",
@@ -119201,6 +119907,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kospet-tank-t4c-smart-watch~v1",
@@ -119285,6 +119992,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "haylou-watch-4-with-gps~v1",
@@ -119365,6 +120073,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-watch-6-osw-807~v1",
@@ -119438,6 +120147,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kospet-orb-smart-watch~v1",
@@ -119527,6 +120237,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2023,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kospet-tank-t3-ultra-smart-watch~v1",
@@ -119612,6 +120323,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kieslect-actor-bt-calling-smart-watch~v1",
@@ -119693,6 +120405,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "oraimo-watch-nova-2r~v1",
@@ -119762,6 +120475,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "amazfit-bip-6~v1",
@@ -119843,6 +120557,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2025,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "amazfit-active-2~v1",
@@ -119920,6 +120635,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 100,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "xiaomi-watch-2~v1",
@@ -120005,6 +120721,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 92,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "huawei-watch-fit-3~v1",
@@ -120074,6 +120791,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2024,
   "popularity": 84,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "samsung-galaxy-watch-7-40mm~v1",
@@ -120153,6 +120871,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2026,
   "popularity": 76,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "huawei-watch-gt-7-46mm~v1",
@@ -120250,6 +120969,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "pureit-classic-23l~v1",
@@ -120341,6 +121061,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "pureit-marina-ro-uv-mf-6l~v1",
@@ -120477,6 +121198,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 98,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "pureit-wave-ro-mf-6l~v1",
@@ -120610,6 +121332,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": 2022,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "pureit-vital-max-ro-uv-7l~v1",
@@ -120750,6 +121473,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 82,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "pureit-ultima-mineral-ro-uv-mf-10l~v1",
@@ -120891,6 +121615,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "pureit-ultima-pro-ro-mf-dual-uv-9l~v1",
@@ -121031,6 +121756,7 @@ export const catalogProducts: Product[] = [
   "releaseYear": null,
   "popularity": 90,
   "commodity": false,
+  "tags": [],
   "variants": [
    {
     "id": "kent-grand-star-ro-uv-uf-9l~v1",

@@ -531,7 +531,7 @@
    "colors": [],
    "images": [
     "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Al_Shifa_Natural_Honey_250_Gm-ALSHIFA-5e9d9-319846.png",
-    "https://i.chaldn.com/_mpimage/alshifa-natural-floral-honey-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D123292&q=best&v=1"
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=123292"
    ],
    "specsSource": null,
    "offers": [
@@ -643,10 +643,7 @@
     }
    ],
    "colors": [],
-   "images": [
-    "https://images.othoba.com/images/thumbs/2691378_al-shifa-acacia-honey-125gm.jpeg",
-    "https://images.othoba.com/images/thumbs/2691377_al-shifa-acacia-honey-250gm.jpeg"
-   ],
+   "images": [],
    "specsSource": null,
    "offers": [
     {
@@ -742,10 +739,7 @@
     }
    ],
    "colors": [],
-   "images": [
-    "https://images.othoba.com/images/thumbs/2691392_al-shifa-black-forest-honey-125gm.jpeg",
-    "https://images.othoba.com/images/thumbs/2691381_al-shifa-black-forest-honey-250gm.png"
-   ],
+   "images": [],
    "specsSource": null,
    "offers": [
     {
@@ -838,10 +832,7 @@
     }
    ],
    "colors": [],
-   "images": [
-    "https://images.othoba.com/images/thumbs/0350175_hosen-pure-honey-400gm.jpeg",
-    "https://images.othoba.com/images/thumbs/0350174_hosen-pure-honey-500gm.jpeg"
-   ],
+   "images": [],
    "specsSource": null,
    "offers": [
     {
@@ -981,8 +972,7 @@
    ],
    "colors": [],
    "images": [
-    "https://i.chaldn.com/_mpimage/shefaa-honey-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D81150&q=best&v=1",
-    "https://images.othoba.com/images/thumbs/1574500_shefaa-natural-honey-500gdubai.png"
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=81150"
    ],
    "specsSource": null,
    "offers": [
@@ -1026,8 +1016,7 @@
    ],
    "colors": [],
    "images": [
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC84OTE4OFwvODkxODgtQW1lcmljYW4tR291cm1ldC1Ib25leS01MDBnLTEwMC1QdXJlLU5hdHVyYWwtSG9uZXktTWFkZS1pbi1BdXN0cmFsaWEtajZudTAzLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
-    "https://images.othoba.com/images/thumbs/1360064_international-australian-product-american-gurmet-honey-500-gm.jpeg"
+    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC84OTE4OFwvODkxODgtQW1lcmljYW4tR291cm1ldC1Ib25leS01MDBnLTEwMC1QdXJlLU5hdHVyYWwtSG9uZXktTWFkZS1pbi1BdXN0cmFsaWEtajZudTAzLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0="
    ],
    "specsSource": null,
    "offers": [

@@ -861,7 +861,7 @@
    "colors": [],
    "images": [
     "https://erp.haramainstore.com/files/1cf9e0f.webp",
-    "https://i.chaldn.com/_mpimage/amber-dates-premium-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D98147&q=best&v=1"
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=98147"
    ],
    "specsSource": null,
    "offers": [
@@ -906,7 +906,7 @@
    "colors": [],
    "images": [
     "https://erp.haramainstore.com/files/3.webp",
-    "https://i.chaldn.com/_mpimage/mashruk-dates-premium-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D98154&q=best&v=1"
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=98154"
    ],
    "specsSource": null,
    "offers": [
@@ -964,9 +964,9 @@
    ],
    "colors": [],
    "images": [
-    "https://i.chaldn.com/_mpimage/crown-dabbas-dates-400-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D128226&q=best&v=1",
-    "https://i.chaldn.com/_mpimage/dabbas-dates-khejur-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D184068&q=best&v=1",
-    "https://i.chaldn.com/_mpimage/crown-dabbas-dates-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D129412&q=best&v=1"
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=128226",
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=184068",
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=129412"
    ],
    "specsSource": null,
    "offers": [

@@ -79,7 +79,7 @@
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81MzI2NFwvNTMyNjQtS2hhYXMtRm9vZC1CbGFjay1TZWVkLUhvbmV5LTI1MGctY29weS12Mm12bzcud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81NDAyOVwvNTQwMjktMi0yMDI2LTEwLTI3VDEwMDU0My1tNTQ1ejEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81NTU2OFwvNTU1NjgtYmxhY2stc2VlZC1ob25leS0xTC02MDB4NjAwLW1xYmt4ai53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://i.chaldn.com/_mpimage/khaas-food-black-seed-honey-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D108999&q=best&v=1",
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=108999",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83NTc2N1wvNzU3NjctQmxhY2stQ3VtaW4tSG9uZXktMzc1Z20tY29weS1tMmZld2kuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNjBcLzYwNzM0LUJsYWNrLVNlZWQtRmxvd2VyLUhvbmV5LTI1MGdtLW9ub3IuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ=="
    ],
@@ -242,7 +242,12 @@
      "checkedAt": "2026-12-01"
     }
    ],
-   "slug": "modhu-black-seed-flower-honey"
+   "slug": "modhu-black-seed-flower-honey",
+   "tags": [
+    "modhu",
+    "kalojira modhu",
+    "কালোজিরা মধু"
+   ]
   },
   {
    "brand": "Sundarban",
@@ -290,7 +295,7 @@
     "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Sundarban_Flower_Honey_250g-Ashol-5c7f7-210659.png",
     "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Sundarban_Flower_Honey_500g-Ashol-315bd-210660.png",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNTJcLzUyNjI2LURhYnVyLUhvbmV5LVN1bmRhcmJhbnMtNTAwZy0xMDAtUHVyZS1XaWxkLUZvcmVzdC1Ib25leS1SYXctVW5wcm9jZXNzZWQtSG9uZXktTmF0dXJhbGx5LVJpY2gtaW4tQW50aW94aWRhbnRzLTUwMGdtLTUwMGdtLWFkb2wuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
-    "https://i.chaldn.com/_mpimage/dabur-sundarbans-honey-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D156648&q=best&v=1"
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=156648"
    ],
    "specsSource": null,
    "offers": [
@@ -451,7 +456,12 @@
      "checkedAt": "2026-12-01"
     }
    ],
-   "slug": "modhu-sundarban-natural-honey"
+   "slug": "modhu-sundarban-natural-honey",
+   "tags": [
+    "modhu",
+    "sundarban modhu",
+    "সুন্দরবনের মধু"
+   ]
   },
   {
    "brand": "Litchi",
@@ -594,7 +604,12 @@
      "checkedAt": "2026-12-01"
     }
    ],
-   "slug": "modhu-litchi-flower-honey"
+   "slug": "modhu-litchi-flower-honey",
+   "tags": [
+    "modhu",
+    "lichi modhu",
+    "লিচুর মধু"
+   ]
   },
   {
    "brand": "Mustard",
@@ -706,7 +721,12 @@
      "checkedAt": "2026-12-01"
     }
    ],
-   "slug": "modhu-mustard-flower-honey"
+   "slug": "modhu-mustard-flower-honey",
+   "tags": [
+    "modhu",
+    "sorisha modhu",
+    "সরিষা ফুলের মধু"
+   ]
   },
   {
    "brand": "Mixed Flower",
@@ -737,7 +757,7 @@
     "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Acure_Honey_Modhu_250gm-ACURE-cbbdb-287427.png",
     "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Acure_Honey_Modhu_500_gm-ACURE-017d8-287430.png",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83NDYzOFwvNzQ2MzgtQUNJLVB1cmUtSG9uZXktMjUwZ20tYTBnYnM2LmpwZWciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
-    "https://i.chaldn.com/_mpimage/aci-pure-multifloral-honey-250-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D174546&q=best&v=1"
+    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=174546"
    ],
    "specsSource": null,
    "offers": [
@@ -862,7 +882,11 @@
      "checkedAt": "2026-12-01"
     }
    ],
-   "slug": "modhu-mixed-flower-honey"
+   "slug": "modhu-mixed-flower-honey",
+   "tags": [
+    "modhu",
+    "মিশ্র ফুলের মধু"
+   ]
   }
  ]
 }
