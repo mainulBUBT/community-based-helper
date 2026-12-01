@@ -225,10 +225,10 @@ function nameKey(product: CatalogProduct) {
 // প্রতিটি ধরন = একটা বিকল্প শব্দের তালিকা; পণ্যের নামে যেটা থাকে আর লিস্টিংয়ে যেটা থাকে — দুই জায়গাতেই যেকোনোটা মিললেই চলে
 const VARIETIES: string[][][] = [
   [["black", "seed"], ["blackseed"], ["kalojira"], ["cumin"], ["kaljeera"]],
-  [["litchi"], ["lychee"], ["lichi"]],
-  [["sundarban"], ["sundarbans"], ["sundarbon"]],
-  [["mustard"], ["sorisa"], ["sarisha"]],
-  [["mixed", "flower"], ["blended", "floral"], ["multifloral"], ["multi", "flower"]],
+  [["litchi"], ["lychee"], ["lichi"], ["licu"], ["lichu"]],
+  [["sundarban"], ["sundarbans"], ["sundarbon"], ["sundrbner"], ["sundorboner"]],
+  [["mustard"], ["sorisa"], ["sarisha"], ["srisha"], ["sorisha"]],
+  [["mixed", "flower"], ["blended", "floral"], ["multifloral"], ["multi", "flower"], ["misro"], ["misr"]],
   [["patali"], ["patoly"], ["pataly"]],
   [["jhola"], ["jola"]],
   [["nolen"], ["semi", "liquid"], ["semiliquid"]],
@@ -248,9 +248,10 @@ const WORD_ALIASES: Record<string, string[]> = {
   gur: ["gur", "gura", "jaggery"],
   gura: ["gur", "gura", "jaggery"],
   jaggery: ["gur", "gura", "jaggery"],
-  honey: ["honey", "modhu", "madhu"],
-  modhu: ["honey", "modhu", "madhu"],
-  madhu: ["honey", "modhu", "madhu"],
+  honey: ["honey", "modhu", "madhu", "mdhu"],
+  modhu: ["honey", "modhu", "madhu", "mdhu"],
+  madhu: ["honey", "modhu", "madhu", "mdhu"],
+  mdhu: ["honey", "modhu", "madhu", "mdhu"],
 };
 
 function varietyOf(nameTokens: string[]) {
@@ -360,11 +361,18 @@ export function findProducts<T extends CatalogProduct>(title: string, catalog: T
   });
   const coded = catalog.filter((p) => p.variants.some((v) => hasCode(title, v.sku)));
   if (coded.length) return fit.filter((p) => coded.includes(p));
-  const best = Math.max(...fit.map((p) => tokens(p.name).length));
-  const picked = fit.filter((p) => tokens(p.name).length === best);
+  // কমোডিটির নাম সাধারণ ("Honey (কালোজিরা ফুলের মধু)") — ব্র্যান্ডেই জাত আছে, তাই মিল দেখতে ব্র্যান্ড শব্দও নামের সাথে ধরা হয়
+  const keyTokens = (p: T) => {
+    if (!p.commodity) return tokens(p.name);
+    const extra = varietyOf([...brandTokens(p.brand), ...tokens(p.name)])?.phrases[0] ?? [];
+    const soft = [...listingSet].filter((t) => SOFT_WORDS.has(t));
+    return [...new Set([...tokens(`${p.brand} ${p.name}`), ...extra, ...soft])];
+  };
+  const best = Math.max(...fit.map((p) => keyTokens(p).length));
+  const picked = fit.filter((p) => keyTokens(p).length === best);
   // সমান দৈর্ঘ্যে শিরোনামের সাথে বেশি শব্দ মেলা পণ্যটা ("macbook air 15 m5" এ 15", 13" নয় — নাম ভেঙে ইঞ্চি কাটা যায়)
   // কমোডিটির জাত বিকল্প শব্দেও লেখা হয় ("Dabur Honey Sundarbans" → সুন্দরবন) — জাত মিললে সেটাই বেশি নির্দিষ্ট
-  const overlap = (p: T) => tokens(p.name).filter((t) => listingSet.has(t)).length + varietyOverlap(p, listingSet);
+  const overlap = (p: T) => keyTokens(p).filter((t) => listingSet.has(t)).length + varietyOverlap(p, listingSet);
   const top = Math.max(...picked.map(overlap));
   return picked.filter((p) => overlap(p) === top);
 }

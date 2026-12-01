@@ -575,3 +575,40 @@ export function embeddedVariants(html: string, url: string): ShopVariant[] {
   const shown = structuredQuote(html)?.price;
   return shown && !out.some((row) => row.price === shown || row.oldPrice === shown) ? [] : out;
 }
+
+// Kamran Honey: ওজন বাটনে প্রতিটা সাইজের দাম আছে (.weight-btn data-price data-unit)
+export function kamranVariants(html: string): ShopVariant[] {
+  const out: ShopVariant[] = [];
+  for (const m of html.matchAll(/class="weight-btn[^"]*"[^>]*data-price="([\d.]+)"[^>]*data-unit="([^"]+)"/g)) {
+    const price = Number(m[1]);
+    if (!price) continue;
+    out.push({ options: [m[2].trim()], region: null, price, oldPrice: null, inStock: true });
+  }
+  return out;
+}
+
+// Root Foods: এক পাতায় JSON-LD-র offers অ্যারেতে প্রতিটা ওজনের আলাদা অফার (name = "150 g box")
+export function rootfoodsVariants(html: string): ShopVariant[] {
+  const out: ShopVariant[] = [];
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data: unknown;
+    try { data = JSON.parse(m[1]); } catch { continue; }
+    const list = (Array.isArray(data) ? data : [data]) as Record<string, unknown>[];
+    for (const p of list) {
+      if (p["@type"] !== "Product") continue;
+      const bnDigits: Record<string, string> = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+      const pageText = stripTags(html).replace(/[০-৯]/g, (d) => bnDigits[d] ?? d);
+      for (const raw of ([] as unknown[]).concat(p.offers ?? [])) {
+        const offer = raw as Record<string, unknown>;
+        const price = toTaka(offer.price);
+        if (!price || offer.priceCurrency !== "BDT") continue;
+        const size = String(offer.name ?? "").match(/([\d.]+)\s*(g|kg|gm|কেজি|গ্রাম)/i) ?? pageText.match(/([\d.]+)\s*(কেজি|g|gm|kg|গ্রাম)(?!\w)/);
+        if (!size) continue;
+        const kg = /k|কেজি/i.test(size[2]) ? Number(size[1]) : Number(size[1]) / 1000;
+        const label = kg < 1 ? `${Math.round(kg * 1000)}g` : `${kg % 1 ? kg : kg}kg`;
+        out.push({ options: [label], region: null, price, oldPrice: null, inStock: offer.availability === "https://schema.org/InStock" });
+      }
+    }
+  }
+  return out;
+}

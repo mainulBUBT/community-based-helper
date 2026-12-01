@@ -795,3 +795,20 @@ mobile, tablet, earbuds, speaker, ssd, desktop-এর ৮০টা স্পে�
 ১ ডিসেম্বর আবার দেখা: Ghorer Bazar-এর sitemap আর পণ্যের পাতার JSON-LD (দাম, স্টক, ব্র্যান্ড) এখন সাধারণ fetch-এ খোলে — Cloudflare challenge নেই, তাই `worker:check` দিয়ে দেখার মতো (ফাঁকি কোড নয়)। Shwapno-র `/tac` ধারা ১১.৫–১১.৬ এখনো automated collection নিষেধ করে, তাই বাদই থাকল। Meena Bazar (SPA) আর Unimart (sitemap-এ পণ্য নেই) আগের মতোই বাদ।
 
 - **ভাঙা ছবির ঝাড়ু (১ ডিসেম্বর):** সব পণ্যের ২৯৭২টা ছবির URL ব্রাউজারে আলাদা করে যাচাই করা হয়েছে (python-এর TLS পুরনো বলে gadgetbreeze/selltech-এর মতো ভালো হোস্ট ভুল ভেবে ভাঙা দেখাচ্ছিল)। নিশ্চিত মরা ৫৫টা URL (colorworld ১৭, koreanmart .jpg ১২, computervillage ১০, cdn.executivemachines ৩, onixbd ৩, hklifestyle ২, cdn.chaldal ২, startech xdot ২, motionview/selltech/images.chaldal/shavershop একটা করে) migration `20261201130000_broken-image-cleanup.sql`-এ পণ্যের images অ্যারে থেকে বাদ। প্রতিটা আক্রান্ত পণ্যে অন্তত একটা বাঁচা ছবি আছে। URL-এর বিকল্প রূপ (-500x500 বাদ, /image/catalog, http) পরীক্ষা করে দেখা গেছে ফাইলগুলোই মুছে গেছে। Chaldal-এর `i.chaldn.com/_mpimage` মাঝে মাঝে কাজ করে — ওগুলো রাখা হয়েছে, UI fallback সামলায়: `ProductGallery`-তে এখন `onError` fallback (ভাঙা ছবি লুকিয়ে পরেরটা, সব ভাঙলে পণ্যের আইকন), `ProductCard`-এ আগে থেকেই ছিল।
+
+### নতুন দোকান: খাঁটি মধু/গুড়ের নির্ভরযোগ্য সাইট (১ ডিসেম্বর ২০২৬)
+
+গুড়-মধুর জন্য নতুন দোকান খোঁজা: GhorerBazar (ওদের তথ্য মালিক পড়তে চাননি) আর Shwapno (নিষেধ) বাদ দিয়ে তিনটা নির্ভরযোগ্য সাইট worker-এ যোগ হয়েছে —
+
+- **Root Foods** (rootfoods.com.bd): নাটোরের নিজস্ব কারখানা (২০০৮ থেকে), BSTI + BCSIR পরীক্ষিত; ক্ষীরের পাটালি/পাউডার/কিউব/তরল, তালের গুড়, মধু। `sitemapStore` + নতুন `rootfoodsVariants` পার্সার — এক পাতার JSON-LD-র offers অ্যারেতে প্রতিটা ওজনের আলাদা অফার (name: "150 g box", "500 g"), অফারে `name` না থাকলে পাতার লেখা থেকে (বাংলা সংখ্যা রূপান্তরসহ)।
+- **Kamran Honey** (kamranhoney.com): মধুর বিশেষজ্ঞ — কালোজিরা, সুন্দরবন, সরিষা, লিচু, মিশ্র (৬ জাত); sitemap নেই, হোমপেজ থেকে লিংক আনে; ওজন বোতামে `data-price/data-unit` (`kamranVariants` পার্সার)।
+- **খাঁটি মধু ডটকম** (khatimodhu.com): WooCommerce, পণ্য পাতায় `data-product_variations`-এ ওজন-প্রতি দাম (`wooVariants` পার্সার কনফিগে)।
+
+ফল: ১৯টা নতুন অফার — Kamran ১০ (পাঁচ মধু জাতের ২৫০g+500g), খাঁটি মধু ৫ (কালোজিরা 500g+1kg, সরিষা/সুন্দরবন/লিচু 500g), Root Foods ৪ (পাটালি 1kg, পাউডার 400g+150g, কিউব 400g)। অফারে ব্র্যান্ড লেবেল (Root / Kamran Honey / খাঁটি মধু) বসানো হয়েছে।
+
+সাথে কমোডিটি ম্যাচিংয়ের দুটো ঠিক:
+
+- `workers/services/catalog.ts` এখন কমোডিটি ঘরও আনে (আগে select-এ পড়ত না — নতুন দোকানে গুড়-মধু মিলতই না)।
+- `findProducts`-এ পাতার টাইটেল মেলানো: কমোডিটি পণ্যের নাম ছোট ("Honey (কালোজিরা ফুলের মধু)"), আর পুরনো ব্র্যান্ড-পণ্যের নাম লম্বা হওয়ায় দোকানের পাতার শিরোনামে পুরনো পণ্যই জিতত। এখন কমোডিটির নাম-টোকেনে ব্র্যান্ড (জাত) শব্দ আর পাতায় থাকা নরম শব্দ (Raw/Natural/Premium/Flower) যোগ হয় — "Black Seed Flower Honey" এখন কমোডিটি মধুতেই বসে, "Dabur Honey" আগের মতো Dabur পণ্যেই থাকে।
+
+মালিকের জন্য টিপস: `discover_requested_at` আর `sellers.discovered_at`-এর সময়-তুলনায় পণ্য "নতুন" হয় — বার্তা টাইমস্ট্যাম্পের ঠিক পরপরই run চালালে (সেকেন্ড-ফার্ক) পণ্য স্কিপ হয়; বাম্পে সামান্য ভবিষ্যতের সময় দিলে নিশ্চিত চলে। আর `review_queue`-তে রিভিউ থাকা লিংক `reviewedUrls`-এ থাকায় রেজলভ হওয়া লিংক আবার স্ক্যান হয় না (Root-এর পাউডারের 150g হাতে বসাতে হয়েছিল)।

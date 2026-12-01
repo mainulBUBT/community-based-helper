@@ -4,7 +4,7 @@ import { getJson, getText } from "../lib/http";
 import { pace } from "../lib/limiter";
 import { toTaka } from "../lib/price";
 import { findSitemap, productPaths, sitemapUrls } from "../lib/sitemap";
-import { appleGadgetsVariants, aurevaVariants, bartonProduct, chardikeVariants, dazzleVariants, embeddedVariants, gadgetAndGearVariants, hhsVariants, hnstechProduct, hnstechVariants, kryVariants, hkLifestyleVariants, maczenVariants, othobaVariants, pchouseVariants, perfectoVariants, rioVariants, shajgojVariants, shopifyProduct, startechVariants, sumashVariants, themallVariants, wooVariants } from "./parsers";
+import { appleGadgetsVariants, aurevaVariants, bartonProduct, chardikeVariants, dazzleVariants, embeddedVariants, gadgetAndGearVariants, hhsVariants, hnstechProduct, hnstechVariants, kryVariants, hkLifestyleVariants, maczenVariants, othobaVariants, pchouseVariants, perfectoVariants, rioVariants, shajgojVariants, shopifyProduct, startechVariants, sumashVariants, themallVariants, wooVariants, rootfoodsVariants, kamranVariants } from "./parsers";
 import { isReplica } from "../../src/utils/categories";
 import type { Condition, Listing, Store } from "./types";
 export type { Condition, Listing, Store };
@@ -456,6 +456,44 @@ export const stores: Store[] = [
     path: "/product/",
     condition: "official",
     variants: embeddedVariants,
+  }),
+  // খেজুর গুড়: নিজস্ব কারখানা (নাটোর), BSTI+BCSIR; পাতায় JSON-LD Product+Offer আছে
+  sitemapStore({
+    id: "rootfoods",
+    name: "Root Foods",
+    origin: "https://rootfoods.com.bd",
+    sample: "https://rootfoods.com.bd/product/110/root-premium-khejur-gur-patali-bangladesh",
+    sitemap: "https://rootfoods.com.bd/sitemap.xml",
+    path: "/product/",
+    condition: "official",
+    variants: rootfoodsVariants,
+  }),
+  // মধু: বিশেষজ্ঞ রিফাইনার (BSTI, USFDA, ISO, HACCP); sitemap নেই, হোম পাতার লিংক থেকে তালিকা;
+  // ওজন বাটনে প্রতিটা সাইজের দাম (kamranVariants)
+  {
+    id: "kamranhoney",
+    name: "Kamran Honey",
+    origin: "https://kamranhoney.com",
+    sample: "https://kamranhoney.com/product/kalojira-fuler-mdhu",
+    promoUrl: null,
+    rendered: false,
+    condition: "official" as Condition,
+    async discover() {
+      const html = await getText("https://kamranhoney.com/");
+      return [...html.matchAll(/href="https:\/\/kamranhoney\.com\/product\/[^"#]+"/g)].map((m) => slugListing(m[0].slice(6, -1)));
+    },
+    variants: kamranVariants,
+  },
+  // মধু: WooCommerce, sitemap সহ, পাতায় JSON-LD
+  sitemapStore({
+    id: "khatimodhu",
+    name: "খাঁটি মধু ডটকম",
+    origin: "https://khatimodhu.com",
+    sample: "https://khatimodhu.com/product/sundorboner-modhu/",
+    sitemap: "https://khatimodhu.com/sitemap_index.xml",
+    path: "/product/",
+    condition: "official",
+    variants: wooVariants,
   }),
   sitemapStore({
     id: "holybasket",
