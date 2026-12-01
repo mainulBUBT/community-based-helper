@@ -139,11 +139,11 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   const relevance = new Map(ranked.map((r) => [r.item, r.score]));
   const approximate = Boolean(query) && ranked.some((r) => r.partial);
   const byRelevance = (a: ProductSummary, b: ProductSummary) => (relevance.get(b) ?? 0) - (relevance.get(a) ?? 0);
-  const results = ranked
-    .map((r) => r.item)
+  // কালেকশনের পাতায় (শীত) এডমিনের সাজানো ক্রমই থাকে — রেলেভ্যান্স/জনপ্রিয়তা দিয়ে আবার এলোমেলো করা হয় না
+  const curatedOrder = curated && !query && sort === "popular";
+  const results = (curatedOrder ? inCategory : ranked.map((r) => r.item))
     .filter((s) => belongs(s) && matches(s, filters))
-    // কালেকশনের পাতায় (শীত) এডমিনের সাজানো ক্রমই থাকে — "জনপ্রিয়" দিয়ে আবার এলোমেলো করা হয় না
-    .sort((a, b) => (curated && !query && sort === "popular" ? byStock(a, b) : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b)));
+    .sort((a, b) => (curatedOrder ? byStock(a, b) : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b)));
   const paged = paginate(results, Number(params.get("page")) || 1, PAGE_SIZE);
   const goTo = (page: number) => {
     update({ page: page > 1 ? String(page) : null });
