@@ -25,7 +25,7 @@ export function textToSpecs(text: string): SpecGroup[] {
   return groups.filter((g) => g.items.length);
 }
 
-export const KEY_SPECS = ["display", "chip", "graphics", "rearCamera", "frontCamera", "battery", "charging", "os", "network", "water", "weight"] as const;
+export const KEY_SPECS = ["display", "chip", "graphics", "rearCamera", "frontCamera", "battery", "charging", "os", "network", "water", "weight", "foodType", "foodOrigin", "shelfLife"] as const;
 export type KeySpec = (typeof KEY_SPECS)[number];
 
 interface Rule {
@@ -72,6 +72,19 @@ const RULES: Record<KeySpec, Rule> = {
   weight: {
     group: /physical|design|body|build|dimension|main feature|general|exterior|weight/i,
     labels: [/^weight$/i],
+  },
+  // খাবার জাতীয় পণ্যের স্পেক (গুড়, মধু)
+  foodType: {
+    group: /general|product|food/i,
+    labels: [/^product\s*type$/i, /^variety$/i],
+  },
+  foodOrigin: {
+    group: /general|product|food/i,
+    labels: [/^origin$/i, /^source$/i],
+  },
+  shelfLife: {
+    group: /general|product|food|shelf/i,
+    labels: [/^shelf\s*life$/i, /^best\s*before$/i, /^expiry/i],
   },
 };
 

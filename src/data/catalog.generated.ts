@@ -11590,7 +11590,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Patali (পাটালি)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "৬ মাস–১ বছর"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11628,7 +11650,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Jhola (ঝোলা)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "৩–৬ মাস"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11653,7 +11697,29 @@ export const catalogProducts: Product[] = [
   "images": [],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Nolen (নলেন)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২–৩ মাস (ফ্রিজে)"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11681,7 +11747,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Cubes (কিউব)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "১ বছরের বেশি"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11717,7 +11805,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Powder (পাউডার)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "১ বছরের বেশি"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -13776,7 +13886,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Black seed (কালোজিরা)"
+     },
+     {
+      "label": "Origin",
+      "value": "কালোজিরা ক্ষেত (black cumin field)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -13831,7 +13963,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Sundarban (সুন্দরবন)"
+     },
+     {
+      "label": "Origin",
+      "value": "সুন্দরবন সীমান্তের মৌখোলা"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -13884,7 +14038,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Litchi (লিচু)"
+     },
+     {
+      "label": "Origin",
+      "value": "লিচু বাগান, রাজশাহী-দিনাজপুর অঞ্চল"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -13929,7 +14105,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Mustard (সরিষা)"
+     },
+     {
+      "label": "Origin",
+      "value": "সরিষা ক্ষেত (mustard field)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -13968,7 +14166,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "Mixed flower (মিশ্র ফুল)"
+     },
+     {
+      "label": "Origin",
+      "value": "নানা ফুলের এলাকা (mixed floral)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {

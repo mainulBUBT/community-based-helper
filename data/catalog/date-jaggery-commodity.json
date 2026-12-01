@@ -46,7 +46,6 @@
         "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC82MDc2NVwvNjA3NjUtS2hlanVyLVBhdGFsaS1HdXItUHJlbWl1bS1CYXItY29weS1janc0cHouanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
         "https://i.chaldn.com/_mpimage/farmers-gold-khejurer-patali-gur-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D122685&q=best&v=1"
       ],
-      "specsSource": null,
       "offers": [
         {
           "variant": "500g",
@@ -114,7 +113,30 @@
           "brand": "Khaas Food"
         }
       ],
-      "slug": "khejur-patali-gur"
+      "slug": "khejur-patali-gur",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "Patali (পাটালি)"
+            },
+            {
+              "label": "Origin",
+              "value": "খেজুরের রস (date palm sap)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "৬ মাস–১ বছর"
+            },
+            {
+              "label": "Storage",
+              "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+            }
+          ]
+        }
+      ]
     },
     {
       "brand": "Jhola",
@@ -145,7 +167,6 @@
         "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNjBcLzYwNzU5LUtoZWp1ci1KaG9sYS1HdXItNTAwZ20tc2M4Ni5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
         "https://i.chaldn.com/_mpimage/farmers-gold-khejurer-jhola-gur-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D122686&q=best&v=1"
       ],
-      "specsSource": null,
       "offers": [
         {
           "variant": "500g",
@@ -187,7 +208,30 @@
           "brand": "Farmer's Gold"
         }
       ],
-      "slug": "khejur-jhola-gur"
+      "slug": "khejur-jhola-gur",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "Jhola (ঝোলা)"
+            },
+            {
+              "label": "Origin",
+              "value": "খেজুরের রস (date palm sap)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "৩–৬ মাস"
+            },
+            {
+              "label": "Storage",
+              "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+            }
+          ]
+        }
+      ]
     },
     {
       "brand": "Nolen",
@@ -206,7 +250,6 @@
       ],
       "colors": [],
       "images": [],
-      "specsSource": null,
       "offers": [
         {
           "variant": "500g",
@@ -222,7 +265,30 @@
           "brand": "Root"
         }
       ],
-      "slug": "khejur-nolen-gur"
+      "slug": "khejur-nolen-gur",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "Nolen (নলেন)"
+            },
+            {
+              "label": "Origin",
+              "value": "খেজুরের রস (date palm sap)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "২–৩ মাস (ফ্রিজে)"
+            },
+            {
+              "label": "Storage",
+              "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+            }
+          ]
+        }
+      ]
     },
     {
       "brand": "Cubes",
@@ -244,7 +310,6 @@
         "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81Nzc0N1wvNTc3NDctUm9vdC1EYXRlLUphZ2dlcnktQ3ViZXMtNDAwZy1jb3B5LXFxMHQwNi5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
         "https://i.chaldn.com/_mpimage/root-khejur-gur-cubes-400-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D186108&q=best&v=1"
       ],
-      "specsSource": null,
       "offers": [
         {
           "variant": "400g",
@@ -273,7 +338,30 @@
           "brand": "Root"
         }
       ],
-      "slug": "khejur-date-jaggery-cubes"
+      "slug": "khejur-date-jaggery-cubes",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "Cubes (কিউব)"
+            },
+            {
+              "label": "Origin",
+              "value": "খেজুরের রস (date palm sap)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "১ বছরের বেশি"
+            },
+            {
+              "label": "Storage",
+              "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+            }
+          ]
+        }
+      ]
     },
     {
       "brand": "Powder",
@@ -302,7 +390,6 @@
         "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81Nzc0OFwvNTc3NDgtUm9vdC1EYXRlLUphZ2dlcnktUG93ZGVyLTE1MGctY29weS05azRieXouanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
         "https://i.chaldn.com/_mpimage/my-organic-bd-root-khejur-gur-powder-150-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D101631&q=best&v=1"
       ],
-      "specsSource": null,
       "offers": [
         {
           "variant": "150g",
@@ -344,7 +431,30 @@
           "brand": "Root"
         }
       ],
-      "slug": "khejur-date-jaggery-powder"
+      "slug": "khejur-date-jaggery-powder",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "Powder (পাউডার)"
+            },
+            {
+              "label": "Origin",
+              "value": "খেজুরের রস (date palm sap)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "১ বছরের বেশি"
+            },
+            {
+              "label": "Storage",
+              "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

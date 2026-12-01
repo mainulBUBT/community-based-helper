@@ -55,6 +55,9 @@ const KEY_ALIASES: Record<KeySpec, RegExp> = {
   network: /^network|^connection type$|^connectivity$|^wifi$|^bluetooth$/i,
   water: /ip ?rating|ip\d|water|rugged/i,
   weight: /^weight$/i,
+  foodType: /product type|variety/i,
+  foodOrigin: /^origin$|^source$/i,
+  shelfLife: /shelf life|best before|expiry/i,
 };
 
 const BAR_WIDTHS = ["w-1/12", "w-2/12", "w-3/12", "w-4/12", "w-5/12", "w-6/12", "w-7/12", "w-8/12", "w-9/12", "w-10/12", "w-11/12", "w-full"];
