@@ -91,4 +91,5 @@ export const DEFAULT_CATEGORIES: CategoryInfo[] = [
   { slug: "honey", name: "মধু", nameEn: "Honey", icon: "bean", axes: ["capacity"], position: 17, active: true, warranty: false, conditions: ["official"], verifyNote: true },
   { slug: "dates", name: "খেজুর", nameEn: "Dates", icon: "apple", axes: ["capacity"], position: 18, active: true, warranty: false, conditions: ["official"], qualityNote: true },
   { slug: "date-jaggery", name: "খেজুরের গুড়", nameEn: "Date Jaggery", icon: "coffee", axes: ["capacity"], position: 19, active: true, warranty: false, conditions: ["official"], qualityNote: true },
+  { slug: "oil-ghee", name: "তেল ও ঘি", nameEn: "Oil & Ghee", icon: "droplet", axes: ["capacity"], position: 20, active: true, warranty: false, conditions: ["official"], qualityNote: true },
 ];

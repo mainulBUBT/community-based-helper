@@ -240,8 +240,8 @@ const VARIETIES: string[][][] = [
 // পণ্যের নামে থাকা এই শব্দগুলো দোকানের লিস্টিংয়ে না থাকলেও চলে (ফুল, ন্যাচারাল আর প্যাকেজের বর্ণনা)
 const SOFT_WORDS = new Set(["flower", "floral", "natural", "nature", "pure", "premium", "organic", "wild", "forest", "blossom", "raw", "desi", "gold"]);
 
-// লিস্টিংয়ে এই শব্দগুলো থাকলে সেটা আলাদা পণ্য — পণ্যের নামে না থাকলে মিলবে না (গুড়ের বার, পাউডার, আখের গুড়)
-const EXCLUSIVE_WORDS = new Set(["bar", "powder", "cube", "cubes", "semi", "liquid", "sugarcane", "akher", "akhi", "taler", "spread"]);
+// লিস্টিংয়ে এই শব্দগুলো থাকলে সেটা আলাদা পণ্য — পণ্যের নামে না থাকলে মিলবে না (গুড়ের বার, পাউডার, আখের গুড়, মহিষের ঘি)
+const EXCLUSIVE_WORDS = new Set(["bar", "powder", "cube", "cubes", "semi", "liquid", "sugarcane", "akher", "akhi", "taler", "spread", "buffalo"]);
 
 // একই জিনিস বাজারভেদে ভিন্ন নামে লেখা হয় (গুড়/মধু)
 const WORD_ALIASES: Record<string, string[]> = {
@@ -315,7 +315,7 @@ function productFits(title: string, ordered: string[], product: CatalogProduct, 
 // চার্জার-ফ্যান এখন নিজেরাই ক্যাটাগরি — ওদের লিস্টিং accessory-ফাঁদ নয়
 const GADGET_CATEGORIES = new Set(["charger", "fan"]);
 // এদের লিস্টিংয়ে "for", "skin", "used" সাধারণ শব্দ ("for Oily Skin"); ফোন-কেস ফাঁদ এখানে খাটে না
-const NON_GADGET_CATEGORIES = new Set(["skincare", "makeup", "baby-care", "diapers", "honey", "dates", "date-jaggery"]);
+const NON_GADGET_CATEGORIES = new Set(["skincare", "makeup", "baby-care", "diapers", "honey", "dates", "date-jaggery", "oil-ghee"]);
 
 // লিস্টিংয়ে কোনো ভার্সনের part number থাকলে শুধু সেই পণ্য; অন্য পণ্যের নাম মিললেও নয়
 // প্রতি ব্র্যান্ডের "প্রতিদ্বন্দ্বী ব্র্যান্ডের শব্দ" ক্যাটালগ পিছু একবার; আগে প্রতি লিস্টিংয়ে প্রতি পণ্যে নতুন করে বানানো হতো
