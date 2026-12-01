@@ -1,5 +1,6 @@
 import { bn } from "../lib/bn";
 import { all, db, must } from "../lib/db";
+import { offerBrand } from "../../src/utils/catalog";
 import type { PageOffer } from "../lib/variants";
 import { closeAnomaly, enqueue, pendingAnomaly, rejectedAnomaly } from "./review";
 
@@ -91,6 +92,7 @@ export interface NewOffer {
 }
 
 export async function upsertOffer(target: NewOffer, found: Pick<PageOffer, "price" | "oldPrice" | "inStock"> & Partial<Pick<PageOffer, "key" | "region">>) {
+  const brand = target.title ? offerBrand(target.title) : null;
   await must(
     db()
       .from("offers")
@@ -104,7 +106,7 @@ export async function upsertOffer(target: NewOffer, found: Pick<PageOffer, "pric
           old_price: found.oldPrice,
           in_stock: found.inStock,
           url: target.url,
-          ...(target.title ? { title: target.title } : {}),
+          ...(target.title ? { title: target.title, ...(brand && { brand }) } : {}),
           variant_key: found.key ?? null,
           source: "site",
           published: true,

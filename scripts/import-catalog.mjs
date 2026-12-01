@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CONDITIONS } from "../src/types/catalog.ts";
-import { sameProduct } from "../src/utils/catalog.ts";
+import { offerBrand, sameProduct } from "../src/utils/catalog.ts";
 import { canonicalRegion } from "../src/utils/region.ts";
 
 const DIR = "data/catalog";
@@ -85,7 +85,8 @@ for (const file of files) {
         inStock: typeof offer.inStock === "boolean" ? offer.inStock : null,
         url,
         title: typeof offer.title === "string" ? offer.title : null,
-        brand: typeof offer.brand === "string" ? offer.brand : null,
+        // টাইটেলে ব্র্যান্ড লেখা থাকলে চেনা যায় (Danish, Pran, Vitacare...); ডেটা ফাইলে দেওয়া থাকলে সেটাই থাকে
+        brand: typeof offer.brand === "string" && offer.brand ? offer.brand : offerBrand(typeof offer.title === "string" ? offer.title : "") || null,
         checkedAt: offer.checkedAt ?? new Date().toISOString().slice(0, 10),
       });
     }

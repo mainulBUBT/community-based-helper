@@ -148,3 +148,30 @@ export function dailyRange(history: PricePoint[], offers: { id: string; price: n
   }
   return result;
 }
+
+// প্রাইস-লিস্টের অফারের টাইটেল থেকে ব্র্যান্ড চেনা: কমোডিটি পণ্যে প্রতিটা দোকান ভিন্ন ব্র্যান্ডের প্যাক বেচে
+// (Danish, Pran, Vitacare, Khaas Food...), দামের পাশে ব্র্যান্ড-ট্যাগ দেখাতে হয়। বড় নাম আগে মেলে,
+// নইলে "Ceylon Naturals" এর বদলে "Ceylon" ধরে ফেলত; অ্যাপোস্ট্রফি ফেলে মিলানো হয় ("Farmer's Gold" = "Farmers Gold")
+const OFFER_BRANDS = [
+  "Khaas Food", "Shosti Food", "Farmer's Gold", "Fit For Life", "Gio Naturals", "Akor Food",
+  "Ceylon Naturals", "Ceylon Organic", "Ceylon Tropics", "Naturel Organic", "Coconut Merchant",
+  "Lucy Bee", "Modern Herbal", "Green Harvest", "Aarong Dairy", "Meena Sweets", "Sun Premium",
+  "Root Premium", "Amader Danadar", "American Gourmet", "Al Shifa", "ACI Pure", "Shukran Pakao",
+  "AgriLife", "Happy Life",
+  "Danish", "Pran", "Vitacare", "Ashol", "Acure", "Teer", "Fresh", "Foodela", "Rahul", "Sunshine",
+  "Radhuni", "Aarong", "Ultra", "Dabur", "Saffola", "Hamdard", "Hosen", "Karkuma", "Shefaa",
+  "Amanot", "Modhumoy", "Buniyadi", "Lira", "Pusti", "Rupchanda", "Bashundhara", "ACI", "Tropica", "Eastern",
+  "Root", "Ecory",
+];
+
+export function offerBrand(title: string): string | null {
+  const words = title.toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+  if (!words.length) return null;
+  for (const brand of OFFER_BRANDS) {
+    const parts = brand.toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+    for (let i = 0; i + parts.length <= words.length; i++) {
+      if (parts.every((p, j) => words[i + j] === p)) return brand;
+    }
+  }
+  return null;
+}
