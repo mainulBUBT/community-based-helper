@@ -341,6 +341,8 @@ export const adminEn: AdminMessages = {
     popularityHint: "Higher shows earlier on the home page",
     showOnSite: "Show on site",
     showOnSiteHint: "Turning it off doesn't delete the product; it just stops showing on the site from the next build",
+    commodity: "Commodity product (same kind, many brands)",
+    commodityHint: "For things like date jaggery or honey: put the variety in the brand field (e.g. Patali, Black Seed) — that is what the page shows; shops sell different brands of the same thing, so every offer lands on this one page and each offer shows the shop's own title",
     variantsTitle: "Versions",
     variantLabel: "Version name",
     variantLabelAuto: "Leave empty to build it from the fields",

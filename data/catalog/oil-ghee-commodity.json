@@ -1,0 +1,1066 @@
+{
+ "category": "oil-ghee",
+ "sites": [
+  {
+   "name": "Khaas Food",
+   "website": "https://www.khaasfood.com",
+   "note": "নিজের ব্র্যান্ড; এক পাতায় সব প্যাক, দাম পাতার ভেতরের JSON-এ।"
+  },
+  {
+   "name": "Ghorer Bazar",
+   "website": "https://ghorerbazar.com",
+   "note": "নিজের ব্র্যান্ড (Shosti food); প্রতি প্যাক আলাদা পাতা, JSON-LD-এ দাম।"
+  },
+  {
+   "name": "Arogga",
+   "website": "https://www.arogga.com",
+   "note": "product sitemap; JSON-LD-এ দাম।"
+  },
+  {
+   "name": "Chaldal",
+   "website": "https://chaldal.com",
+   "note": "ক্যাটাগরি পাতায় SSR দাম; পণ্যের লিংক নাম+সাইজ থেকে (chaldal.com/radhuni-pure-mustard-oil-1-ltr), শুধু Radhuni 1L ক্লিক করে যাচাই।"
+  },
+  {
+   "name": "Othoba",
+   "website": "https://othoba.com",
+   "note": "মার্কেটপ্লেস (অনেক বিক্রেতা); পণ্যের পাতার JSON-LD-এ দাম।"
+  }
+ ],
+ "products": [
+  {
+   "brand": "Mustard",
+   "name": "Mustard Oil (সরিষার তেল)",
+   "slug": "sorisha-tel",
+   "category": "oil-ghee",
+   "releaseYear": null,
+   "commodity": true,
+   "variants": [
+    {
+     "label": "250ml",
+     "attributes": {
+      "capacity": "250ml"
+     },
+     "officialPrice": 105
+    },
+    {
+     "label": "500ml",
+     "attributes": {
+      "capacity": "500ml"
+     },
+     "officialPrice": 190
+    },
+    {
+     "label": "1L",
+     "attributes": {
+      "capacity": "1L"
+     },
+     "officialPrice": 360
+    },
+    {
+     "label": "2L",
+     "attributes": {
+      "capacity": "2L"
+     },
+     "officialPrice": 690
+    },
+    {
+     "label": "5L",
+     "attributes": {
+      "capacity": "5L"
+     },
+     "officialPrice": 1650
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://cdn.khaasfood.com/products/products/2026/07/23/fb58e1a09d9847beb055e06f12240f11-Mustard-Oil-5-Litre.png",
+    "https://cdn.khaasfood.com/products/products/2026/07/23/3b45dbd22f774469983b7a82a3c95fb3-Mustard-oil--1L.webp",
+    "https://cdn.ghorerbazar.com/productImages/ETt5J1767248095.jpg"
+   ],
+   "specsSource": null,
+   "offers": [
+    {
+     "variant": "250ml",
+     "site": "Khaas Food",
+     "title": "Khaas Food Mustard Oil - 250 ml",
+     "url": "https://www.khaasfood.com/product/mustard-oil",
+     "price": 105,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Khaas Food",
+     "title": "Khaas Food Mustard Oil - 500 ml",
+     "url": "https://www.khaasfood.com/product/mustard-oil",
+     "price": 200,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Khaas Food",
+     "title": "Khaas Food Mustard Oil - 1 ltr",
+     "url": "https://www.khaasfood.com/product/mustard-oil",
+     "price": 380,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "5L",
+     "site": "Khaas Food",
+     "title": "Khaas Food Mustard Oil - 5 ltr",
+     "url": "https://www.khaasfood.com/product/mustard-oil",
+     "price": 1700,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Deshi Mustard Oil 500 ml",
+     "url": "https://ghorerbazar.com/products/deshi-mustard-oil-500ml",
+     "price": 200,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Deshi Mustard Oil 1 liter",
+     "url": "https://ghorerbazar.com/products/deshi-mustard-oil-1ltr",
+     "price": 380,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "2L",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Deshi Mustard Oil 2 liter",
+     "url": "https://ghorerbazar.com/products/deshi-mustard-oil-2ltr",
+     "price": 680,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "5L",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Deshi Mustard Oil 5 liter",
+     "url": "https://ghorerbazar.com/products/local-maghi-sarisha-oil-5-ltr",
+     "price": 1700,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Arogga",
+     "title": "Ashol Mustard Oil (সরিষার তেল) 500ml",
+     "url": "https://www.arogga.com/product/58601/ashol-mustard-oil-500ml",
+     "price": 178,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Arogga",
+     "title": "Khaas Food Mustard Oil (সরিষার তেল) 500ml",
+     "url": "https://www.arogga.com/product/55689/khaas-food-mustard-oil",
+     "price": 180,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Arogga",
+     "title": "Acure Mustard Oil - একিউর সরিষা তেল 1ltr",
+     "url": "https://www.arogga.com/product/58032/acure-mustard-oil-1ltr",
+     "price": 350,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Arogga",
+     "title": "Teer Mustard Oil - 1000ml",
+     "url": "https://www.arogga.com/product/59385/teer-mustard-oil-1000ml",
+     "price": 314,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "2L",
+     "site": "Arogga",
+     "title": "Acure Mustard Oil - একিউর সরিষা তেল 2ltr",
+     "url": "https://www.arogga.com/product/58031/acure-mustard-oil-2ltr",
+     "price": 684,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Chaldal",
+     "title": "Fresh Mustard Oil 500 ml",
+     "url": "https://chaldal.com/fresh-mustard-oil-500-ml",
+     "price": 180,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Chaldal",
+     "title": "Foodela Mustard Oil 500 ml",
+     "url": "https://chaldal.com/foodela-mustard-oil-500-ml",
+     "price": 180,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Chaldal",
+     "title": "Pran Mustard Oil 500 ml",
+     "url": "https://chaldal.com/pran-mustard-oil-500-ml",
+     "price": 170,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Chaldal",
+     "title": "Radhuni Pure Mustard Oil 500 ml",
+     "url": "https://chaldal.com/radhuni-pure-mustard-oil-500-ml",
+     "price": 200,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Chaldal",
+     "title": "Fresh Mustard Oil 1 ltr",
+     "url": "https://chaldal.com/fresh-mustard-oil-1-ltr",
+     "price": 330,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Chaldal",
+     "title": "Foodela Mustard Oil 1 ltr",
+     "url": "https://chaldal.com/foodela-mustard-oil-1-ltr",
+     "price": 360,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Chaldal",
+     "title": "Pran Mustard Oil 1 ltr",
+     "url": "https://chaldal.com/pran-mustard-oil-1-ltr",
+     "price": 340,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Chaldal",
+     "title": "Radhuni Pure Mustard Oil 1 ltr",
+     "url": "https://chaldal.com/radhuni-pure-mustard-oil-1-ltr",
+     "price": 380,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Chaldal",
+     "title": "Rahul Pure Mustard Oil 1 ltr",
+     "url": "https://chaldal.com/rahul-pure-mustard-oil-1-ltr",
+     "price": 355,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Chaldal",
+     "title": "Sunshine Mustard Oil 1 ltr",
+     "url": "https://chaldal.com/sunshine-mustard-oil-1-ltr",
+     "price": 360,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "2L",
+     "site": "Chaldal",
+     "title": "Radhuni Pure Mustard Oil 2 ltr",
+     "url": "https://chaldal.com/radhuni-pure-mustard-oil-2-ltr",
+     "price": 750,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Othoba",
+     "title": "PRAN Mustard Oil 500ml",
+     "url": "https://othoba.com/pran-mustard-oil-500ml-3500000015",
+     "price": 185,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Othoba",
+     "title": "Shukran Pakao (Mustard Oil) 500 ml",
+     "url": "https://othoba.com/shukran-pakao-mustard-oil-500-ml",
+     "price": 200,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Othoba",
+     "title": "Mustard Oil (সরিষার তেলঘানি ভাঙ্গ) 1 liter (Akor Food)",
+     "url": "https://othoba.com/mustard-oil-%E0%A6%B8%E0%A6%B0%E0%A6%B7%E0%A6%B0-%E0%A6%A4%E0%A6%B2%E0%A6%98%E0%A6%A8-%E0%A6%AD%E0%A6%99%E0%A6%97-1-liter-akor-food-%E0%A6%86%E0%A6%95%E0%A6%B0-%E0%A6%AB%E0%A6%A1-910015",
+     "price": 310,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Othoba",
+     "title": "PRAN Mustard Oil 1000ml",
+     "url": "https://othoba.com/pran-mustard-oil-1000ml-3500000019",
+     "price": 360,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Othoba",
+     "title": "Mustard Oil Ghani 1 ltr (Gio Naturals)",
+     "url": "https://othoba.com/gn-mustard-oil-ghani-1-ltr-gio-naturals-924146",
+     "price": 400,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "5L",
+     "site": "Othoba",
+     "title": "Pure Mustard Oil (5 Liter) (Modhumoy)",
+     "url": "https://othoba.com/pure-mustard-oil-5-liter-modhumoy-1041291",
+     "price": 1500,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "5L",
+     "site": "Othoba",
+     "title": "Mustard Oil Ghani 5 ltr (Gio Naturals)",
+     "url": "https://othoba.com/gn-mustard-oil-ghani-5-ltr-gio-naturals-924175",
+     "price": 1700,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "brand": "Gawa",
+   "name": "Ghee (গাওয়া ঘি)",
+   "slug": "gawa-ghi",
+   "category": "oil-ghee",
+   "releaseYear": null,
+   "commodity": true,
+   "variants": [
+    {
+     "label": "100g",
+     "attributes": {
+      "capacity": "100g"
+     },
+     "officialPrice": 200
+    },
+    {
+     "label": "175g",
+     "attributes": {
+      "capacity": "175g"
+     },
+     "officialPrice": 300
+    },
+    {
+     "label": "200g",
+     "attributes": {
+      "capacity": "200g"
+     },
+     "officialPrice": 390
+    },
+    {
+     "label": "250g",
+     "attributes": {
+      "capacity": "250g"
+     },
+     "officialPrice": 490
+    },
+    {
+     "label": "350g",
+     "attributes": {
+      "capacity": "350g"
+     },
+     "officialPrice": 725
+    },
+    {
+     "label": "400g",
+     "attributes": {
+      "capacity": "400g"
+     },
+     "officialPrice": 780
+    },
+    {
+     "label": "500g",
+     "attributes": {
+      "capacity": "500g"
+     },
+     "officialPrice": 970
+    },
+    {
+     "label": "900g",
+     "attributes": {
+      "capacity": "900g"
+     },
+     "officialPrice": 1450
+    },
+    {
+     "label": "1kg",
+     "attributes": {
+      "capacity": "1kg"
+     },
+     "officialPrice": 1700
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://cdn.khaasfood.com/products/products/2026/04/22/4b879543c98c4117b1615a41626a8da8-New-Project--75-.jpg",
+    "https://cdn.ghorerbazar.com/productImages/YPsni1793513651-light-1000x1000.jpg",
+    "https://cdn.ghorerbazar.com/productImages/u7PCK1790829036-light-1000x1000.jpg"
+   ],
+   "specsSource": null,
+   "offers": [
+    {
+     "variant": "250g",
+     "site": "Khaas Food",
+     "title": "Khaas Food Pure Ghee (গাওয়া ঘি) - 250 g",
+     "url": "https://www.khaasfood.com/product/pure-ghee",
+     "price": 530,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500g",
+     "site": "Khaas Food",
+     "title": "Khaas Food Pure Ghee (গাওয়া ঘি) - 500 g",
+     "url": "https://www.khaasfood.com/product/pure-ghee",
+     "price": 1030,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "100g",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Gawa Ghee 100gm",
+     "url": "https://ghorerbazar.com/products/gawa-ghee-100gm",
+     "price": 200,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "200g",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Gawa Ghee 200gm",
+     "url": "https://ghorerbazar.com/products/gawa-ghee-200gm",
+     "price": 400,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "250g",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Gawa Ghee 250gm",
+     "url": "https://ghorerbazar.com/products/gawa-ghee-250gm",
+     "price": 500,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "400g",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Gawa Ghee 400gm",
+     "url": "https://ghorerbazar.com/products/gawa-ghee-400gm",
+     "price": 800,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500g",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Gawa Ghee 500gm",
+     "url": "https://ghorerbazar.com/products/shosti-ghee-500gm",
+     "price": 1000,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1kg",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Gawa Ghee 1kg",
+     "url": "https://ghorerbazar.com/products/gawa-ghee-1kg",
+     "price": 1940,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "175g",
+     "site": "Arogga",
+     "title": "Farmer's Gold Ghee (ঘি) 175g",
+     "url": "https://www.arogga.com/product/60511/farmer-s-gold-ghee-175g",
+     "price": 297,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "200g",
+     "site": "Arogga",
+     "title": "Acure Ghee - একিউর ঘি 200gm",
+     "url": "https://www.arogga.com/product/58037/acure-ghee",
+     "price": 306,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "200g",
+     "site": "Arogga",
+     "title": "Sun Premium Ghee (200gm)",
+     "url": "https://www.arogga.com/product/53883/sun-premium-ghee-200gm",
+     "price": 403,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500g",
+     "site": "Arogga",
+     "title": "Fit For Life Gawa Ghee (দেশি গরুর দুধের প্রিমিয়াম গাওয়া ঘি) - 500g",
+     "url": "https://www.arogga.com/product/62118/fit-for-life-gawa-ghee-500g",
+     "price": 850,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "900g",
+     "site": "Arogga",
+     "title": "Acure Ghee - একিউর ঘি 900gm",
+     "url": "https://www.arogga.com/product/58034/acure-ghee",
+     "price": 1170,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "100g",
+     "site": "Chaldal",
+     "title": "Pran Premium Ghee 100 gm",
+     "url": "https://chaldal.com/pran-premium-ghee-100-gm",
+     "price": 190,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "100g",
+     "site": "Chaldal",
+     "title": "Foodela Ghee 100 gm",
+     "url": "https://chaldal.com/foodela-ghee-100-gm",
+     "price": 215,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "100g",
+     "site": "Chaldal",
+     "title": "Radhuni Premium Ghee 100 gm",
+     "url": "https://chaldal.com/radhuni-premium-ghee-100-gm",
+     "price": 230,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "200g",
+     "site": "Chaldal",
+     "title": "Pran Premium Ghee 200 gm",
+     "url": "https://chaldal.com/pran-premium-ghee-200-gm",
+     "price": 350,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "200g",
+     "site": "Chaldal",
+     "title": "Aarong Dairy Pure Ghee 200 gm",
+     "url": "https://chaldal.com/aarong-dairy-pure-ghee-200-gm",
+     "price": 390,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "200g",
+     "site": "Chaldal",
+     "title": "Foodela Ghee 200 gm",
+     "url": "https://chaldal.com/foodela-ghee-200-gm",
+     "price": 390,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "200g",
+     "site": "Chaldal",
+     "title": "Radhuni Premium Ghee 200 gm",
+     "url": "https://chaldal.com/radhuni-premium-ghee-200-gm",
+     "price": 415,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "400g",
+     "site": "Chaldal",
+     "title": "Pran Premium Ghee 400 gm",
+     "url": "https://chaldal.com/pran-premium-ghee-400-gm",
+     "price": 760,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "400g",
+     "site": "Chaldal",
+     "title": "Foodela Ghee 400 gm",
+     "url": "https://chaldal.com/foodela-ghee-400-gm",
+     "price": 785,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500g",
+     "site": "Chaldal",
+     "title": "Meena sweets Ghee 500 gm",
+     "url": "https://chaldal.com/meena-sweets-ghee-500-gm",
+     "price": 1075,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "900g",
+     "site": "Chaldal",
+     "title": "Ultra Ghee 900 gm",
+     "url": "https://chaldal.com/ultra-ghee-900-gm",
+     "price": 1450,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "900g",
+     "site": "Chaldal",
+     "title": "Aarong Dairy Pure Ghee 900 gm",
+     "url": "https://chaldal.com/aarong-dairy-pure-ghee-900-gm",
+     "price": 1735,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "100g",
+     "site": "Othoba",
+     "title": "PURE GAWA GHEE - 100 GM (Amanot Online Store)",
+     "url": "https://othoba.com/pure-gawa-ghee-100-gm-amanot-online-store-884183",
+     "price": 160,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "250g",
+     "site": "Othoba",
+     "title": "Amader Danadar Gawa Ghee 250 GM",
+     "url": "https://othoba.com/amader-gawa-ghee-250-gm",
+     "price": 450,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "350g",
+     "site": "Othoba",
+     "title": "Gawa ghee 350 gm (Gio Naturals)",
+     "url": "https://othoba.com/gn-gawa-ghee-350-gm-gio-naturals-924171",
+     "price": 650,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "350g",
+     "site": "Othoba",
+     "title": "Root Premium Cow Gawa Ghee (350 gm)",
+     "url": "https://othoba.com/root-premium-cow-gawa-ghee350-gm-rootfoods-1096955",
+     "price": 800,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500g",
+     "site": "Othoba",
+     "title": "Amader Danadar Gawa Ghee 500 GM",
+     "url": "https://othoba.com/amader-gawa-ghee-500-gm",
+     "price": 900,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1kg",
+     "site": "Othoba",
+     "title": "Amader Danadar Gawa Ghee 1 KG",
+     "url": "https://othoba.com/amader-gawa-ghee-1-kg",
+     "price": 1600,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "brand": "Virgin",
+   "name": "Virgin Coconut Oil (ভার্জিন নারকেল তেল)",
+   "slug": "virgin-narkel-tel",
+   "category": "oil-ghee",
+   "releaseYear": null,
+   "commodity": true,
+   "variants": [
+    {
+     "label": "200ml",
+     "attributes": {
+      "capacity": "200ml"
+     },
+     "officialPrice": 500
+    },
+    {
+     "label": "250ml",
+     "attributes": {
+      "capacity": "250ml"
+     },
+     "officialPrice": 530
+    },
+    {
+     "label": "500ml",
+     "attributes": {
+      "capacity": "500ml"
+     },
+     "officialPrice": 1200
+    },
+    {
+     "label": "1L",
+     "attributes": {
+      "capacity": "1L"
+     },
+     "officialPrice": 1700
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://cdn.ghorerbazar.com/productImages/jGgvE1792932433-light-1000x1000.jpg",
+    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNjJcLzYyMTE5LVZpcmdpbi1HcmFkZS1Db2NvbnV0LU9pbC01MDBnbS1jZXQwLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ=="
+   ],
+   "specsSource": null,
+   "offers": [
+    {
+     "variant": "200ml",
+     "site": "Khaas Food",
+     "title": "Khaas Food Virgin Coconut Oil - 200 ml",
+     "url": "https://www.khaasfood.com/product/virgin-coconut-oil",
+     "price": 425,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Virgin Coconut Oil 500ml",
+     "url": "https://ghorerbazar.com/products/virgin-coconut-oil-500ml",
+     "price": 850,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "1L",
+     "site": "Ghorer Bazar",
+     "title": "Shosti food Virgin Coconut Oil 1L",
+     "url": "https://ghorerbazar.com/products/virgin-coconut-oil-1l",
+     "price": 1700,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Arogga",
+     "title": "Virgin Grade Coconut Oil (ভার্জিন গ্রাদে নারকেল তেল) 500g",
+     "url": "https://www.arogga.com/product/62119/virgin-grade-coconut-oil-500g",
+     "price": 1008,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "200ml",
+     "site": "Chaldal",
+     "title": "Ceylon Organic Extra Virgin Coconut Oil 200 ml",
+     "url": "https://chaldal.com/ceylon-organic-extra-virgin-coconut-oil-200-ml",
+     "price": 600,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Chaldal",
+     "title": "Ceylon Organic Extra Virgin Coconut Oil 500 ml",
+     "url": "https://chaldal.com/ceylon-organic-extra-virgin-coconut-oil-500-ml",
+     "price": 1590,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Chaldal",
+     "title": "Naturel Organic Extra Virgin Coconut Oil 500 ml",
+     "url": "https://chaldal.com/naturel-organic-extra-virgin-coconut-oil-500-ml",
+     "price": 1525,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "250ml",
+     "site": "Othoba",
+     "title": "Coconut Oil (নারিকেল তেল) extra virgin 250 ml (Akor Food)",
+     "url": "https://othoba.com/coconut-oil-%E0%A6%A8%E0%A6%B0%E0%A6%95%E0%A6%B2-%E0%A6%A4%E0%A6%B2extra-virgin-250-ml-akor-food-%E0%A6%86%E0%A6%95%E0%A6%B0-%E0%A6%AB%E0%A6%A1-910025",
+     "price": 530,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    },
+    {
+     "variant": "500ml",
+     "site": "Othoba",
+     "title": "Ceylon Naturals Extra Virgin Coconut Oil-500ml",
+     "url": "https://othoba.com/ceylon-naturals-extra-virgin-coconut-oil-500ml",
+     "price": 1700,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-01"
+    }
+   ]
+  }
+ ]
+}

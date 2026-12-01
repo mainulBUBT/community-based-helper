@@ -86,6 +86,8 @@ export interface NewOffer {
   sellerId: string;
   condition: string;
   url: string;
+  // দোকানে পণ্যটির নিজের নাম; কমোডিটি পণ্যে ব্র্যান্ড এখানেই থাকে
+  title?: string;
 }
 
 export async function upsertOffer(target: NewOffer, found: Pick<PageOffer, "price" | "oldPrice" | "inStock"> & Partial<Pick<PageOffer, "key" | "region">>) {
@@ -102,6 +104,7 @@ export async function upsertOffer(target: NewOffer, found: Pick<PageOffer, "pric
           old_price: found.oldPrice,
           in_stock: found.inStock,
           url: target.url,
+          ...(target.title ? { title: target.title } : {}),
           variant_key: found.key ?? null,
           source: "site",
           published: true,

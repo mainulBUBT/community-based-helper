@@ -9,6 +9,8 @@ export interface CatalogProduct {
   name: string;
   brand: string;
   category?: string | null;
+  // একই জাতের পণ্য ভিন্ন ব্র্যান্ডে বিক্রি হয় (খেজুরের গুড়, মধু) — ব্র্যান্ডের বদলে নামেই মেলানো হয়
+  commodity?: boolean;
   variants: CatalogVariant[];
 }
 
@@ -219,9 +221,74 @@ function nameKey(product: CatalogProduct) {
   return key;
 }
 
+// একই জাতের গুড়/মধু দোকানভেদে নাম আলাদা লেখা হয়: "কালোজিরা ফুলের মধু" = black seed honey = blackseed = black cumin
+// প্রতিটি ধরন = একটা বিকল্প শব্দের তালিকা; পণ্যের নামে যেটা থাকে আর লিস্টিংয়ে যেটা থাকে — দুই জায়গাতেই যেকোনোটা মিললেই চলে
+const VARIETIES: string[][][] = [
+  [["black", "seed"], ["blackseed"], ["kalojira"], ["cumin"], ["kaljeera"]],
+  [["litchi"], ["lychee"], ["lichi"]],
+  [["sundarban"], ["sundarbans"], ["sundarbon"]],
+  [["mustard"], ["sorisa"], ["sarisha"]],
+  [["mixed", "flower"], ["blended", "floral"], ["multifloral"], ["multi", "flower"]],
+  [["patali"], ["patoly"], ["pataly"]],
+  [["jhola"], ["jola"]],
+  [["nolen"], ["semi", "liquid"], ["semiliquid"]],
+  [["danadar"], ["danar"], ["granular"]],
+  [["powder"]],
+  [["cubes"], ["cube"]],
+];
+
+// পণ্যের নামে থাকা এই শব্দগুলো দোকানের লিস্টিংয়ে না থাকলেও চলে (ফুল, ন্যাচারাল আর প্যাকেজের বর্ণনা)
+const SOFT_WORDS = new Set(["flower", "floral", "natural", "nature", "pure", "premium", "organic", "wild", "forest", "blossom", "raw", "desi", "gold"]);
+
+// লিস্টিংয়ে এই শব্দগুলো থাকলে সেটা আলাদা পণ্য — পণ্যের নামে না থাকলে মিলবে না (গুড়ের বার, পাউডার, আখের গুড়, মহিষের ঘি)
+const EXCLUSIVE_WORDS = new Set(["bar", "powder", "cube", "cubes", "semi", "liquid", "sugarcane", "akher", "akhi", "taler", "spread", "buffalo"]);
+
+// একই জিনিস বাজারভেদে ভিন্ন নামে লেখা হয় (গুড়/মধু)
+const WORD_ALIASES: Record<string, string[]> = {
+  gur: ["gur", "gura", "jaggery"],
+  gura: ["gur", "gura", "jaggery"],
+  jaggery: ["gur", "gura", "jaggery"],
+  honey: ["honey", "modhu", "madhu"],
+  modhu: ["honey", "modhu", "madhu"],
+  madhu: ["honey", "modhu", "madhu"],
+};
+
+function varietyOf(nameTokens: string[]) {
+  for (const phrases of VARIETIES) {
+    const hit = phrases.find((phrase) => phrase.every((t) => nameTokens.includes(t)));
+    if (hit) return { phrases, words: new Set(hit) };
+  }
+  return null;
+}
+
+function commodityFits(title: string, ordered: string[], product: CatalogProduct, required: string[]): boolean {
+  const listing = new Set(ordered);
+  if (!required.length) {
+    // নামে ল্যাটিন শব্দ নেই (শুধু বাংলা) — ব্র্যান্ডই পাতা চিহ্নিত করে, নাহলে যে কোনো লিস্টিং মিলে যাবে
+    return brandTokens(product.brand).some((t) => listing.has(t));
+  }
+  const variety = varietyOf(required);
+  // ধরনের নামের বিকল্পগুলো মিললেই ওই লিস্টিং আলাদা পণ্য নয় (নলেন গুড় = semi liquid)
+  const allowed = new Set(required);
+  if (variety) for (const phrase of variety.phrases) for (const word of phrase) allowed.add(word);
+  if ([...listing].some((t) => EXCLUSIVE_WORDS.has(t) && !allowed.has(t))) return false;
+  if (!variety) return required.every((t) => listing.has(t)) && sameSpec(title, product.name);
+  // ধরনের শব্দ লিস্টিংয়ে থাকতে হবে (একটা বিকল্প)
+  if (!variety.phrases.some((phrase) => phrase.every((t) => listing.has(t)))) return false;
+  // বাকি নামের শব্দ মিলতে হবে; তবে "ফুল" আর সমানার্থ শব্দ (গুড়/জাগেরি, মধু/মোধু) এক হলেই চলে
+  for (const word of required) {
+    if (variety.words.has(word) || SOFT_WORDS.has(word)) continue;
+    if (listing.has(word) || (WORD_ALIASES[word] ?? []).some((alias) => listing.has(alias))) continue;
+    return false;
+  }
+  return sameSpec(title, product.name);
+}
+
 function productFits(title: string, ordered: string[], product: CatalogProduct, rivals: Set<string>): boolean {
   const listing = new Set(ordered);
   const { required, glued: gluedParts } = nameKey(product);
+  // কমোডিটি পণ্যে প্রতিটা দোকান নিজের ব্র্যান্ডে বিক্রি করে, তাই ব্র্যান্ডের শর্ত খাটে না — ধরন আর সাইজ মিললেই হয়
+  if (product.commodity) return commodityFits(title, ordered, product, required);
   if (!required.every((t) => listing.has(t))) return false;
   if (!gluedParts.every((parts) => adjacent(ordered, parts))) return false;
   const own = brandTokens(product.brand);
@@ -248,7 +315,7 @@ function productFits(title: string, ordered: string[], product: CatalogProduct, 
 // চার্জার-ফ্যান এখন নিজেরাই ক্যাটাগরি — ওদের লিস্টিং accessory-ফাঁদ নয়
 const GADGET_CATEGORIES = new Set(["charger", "fan"]);
 // এদের লিস্টিংয়ে "for", "skin", "used" সাধারণ শব্দ ("for Oily Skin"); ফোন-কেস ফাঁদ এখানে খাটে না
-const NON_GADGET_CATEGORIES = new Set(["skincare", "makeup", "baby-care", "diapers", "honey", "dates", "date-jaggery"]);
+const NON_GADGET_CATEGORIES = new Set(["skincare", "makeup", "baby-care", "diapers", "honey", "dates", "date-jaggery", "oil-ghee"]);
 
 // লিস্টিংয়ে কোনো ভার্সনের part number থাকলে শুধু সেই পণ্য; অন্য পণ্যের নাম মিললেও নয়
 // প্রতি ব্র্যান্ডের "প্রতিদ্বন্দ্বী ব্র্যান্ডের শব্দ" ক্যাটালগ পিছু একবার; আগে প্রতি লিস্টিংয়ে প্রতি পণ্যে নতুন করে বানানো হতো
@@ -260,7 +327,12 @@ const rivalCache = new WeakMap<object, { size: number; own: Map<string, string[]
 function rivalsOf<T extends CatalogProduct>(catalog: T[]) {
   let cached = rivalCache.get(catalog);
   if (!cached || cached.size !== catalog.length) {
-    const own = new Map(catalog.map((p) => [p.brand, brandTokens(p.brand)]));
+    // কমোডিটি পণ্যের "ব্র্যান্ড" আসলে জাত (পাটালি, কালোজিরা) — প্রতিদ্বন্দ্বী ব্র্যান্ড নয়, তাই বাদ
+    const own = new Map(
+      catalog
+        .filter((p) => !p.commodity)
+        .map((p) => [p.brand, brandTokens(p.brand)] as const),
+    );
     const all = [...own.values()].flat();
     const rivals = new Map([...own].map(([brand, tokensOfBrand]) => [brand, new Set(all.filter((t) => !tokensOfBrand.includes(t) && RIVAL_WORD.test(t)))]));
     cached = { size: catalog.length, own, rivals };

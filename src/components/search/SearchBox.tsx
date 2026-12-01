@@ -13,6 +13,7 @@ import { listSummaries } from "@/services/catalog";
 import type { ProductSummary } from "@/types/catalog";
 import { hasTypo, rankProducts, suggestQueries } from "@/utils/search";
 import { formatTaka } from "@/utils/format";
+import { shortName } from "@/utils/catalog";
 
 type Option = { kind: "product"; summary: ProductSummary } | { kind: "recent"; text: string } | { kind: "smart"; text: string };
 
@@ -162,7 +163,7 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
                 <>
                   <ProductIcon product={option.summary.product} size="xs" />
                   <span className="min-w-0 flex-1 truncate font-semibold">
-                    {option.summary.product.brand} {option.summary.product.name}
+                    {option.summary.product.commodity ? shortName(option.summary.product.name) : `${option.summary.product.brand} ${option.summary.product.name}`}
                   </span>
                   {option.summary.lowest && <span className="text-sm font-bold">{formatTaka(option.summary.lowest, lang)}</span>}
                 </>

@@ -118,7 +118,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
   const [viewer, setViewer] = useState(false);
   const images = product.images ?? [];
   const current = images[active];
-  const alt = `${product.brand} ${product.name}`;
+  const alt = product.commodity ? product.name : `${product.brand} ${product.name}`;
   const step = (by: number) => setActive((i) => (i + by + images.length) % images.length);
   const { drag, handlers } = useSwipe(
     (by) => images.length > 1 && step(by),
@@ -222,7 +222,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                   i === active ? "ring-2 ring-brand" : "ring-line hover:ring-brand/60"
                 }`}
               >
-                <img src={src} alt={`${product.brand} ${product.name} ${num(i + 1)}`} loading="lazy" referrerPolicy="no-referrer" className="size-full object-contain p-1" />
+                <img src={src} alt={`${alt} ${num(i + 1)}`} loading="lazy" referrerPolicy="no-referrer" className="size-full object-contain p-1" />
               </button>
             ))}
           </div>

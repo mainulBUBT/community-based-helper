@@ -9,6 +9,8 @@ const THEME_KEY = "theme";
 
 export const preferencesInitScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="dark")document.documentElement.dataset.theme=t;var p=location.pathname;if(/^\\/en(\\/|$)/.test(p))document.documentElement.lang="en";else if(localStorage.getItem("${LANG_KEY}")==="en"&&/^\\/($|about|search|sellers|saved|privacy\\/|terms\\/|faq\\/|contact\\/|product\\/|seller\\/|category\\/|brand\\/)/.test(p))location.replace("/en"+(p==="/"?"/":p)+location.search+location.hash)}catch(e){}`;
 
+export const splashInitScript = `try{if(sessionStorage.getItem("splashSeen"))document.documentElement.classList.add("splash-seen");else sessionStorage.setItem("splashSeen","1")}catch(e){}`;
+
 function read<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   if (typeof window === "undefined") return fallback;
   try {
