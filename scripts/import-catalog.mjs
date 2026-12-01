@@ -60,7 +60,8 @@ for (const file of files) {
       attributes: Object.fromEntries(Object.entries(v.attributes ?? {}).filter(([k, value]) => AXES.includes(k) && value)),
       officialPrice: Number.isInteger(v.officialPrice) ? v.officialPrice : null,
     }));
-    const specs = item.specsSource ? specsCache[item.specsSource] ?? [] : [];
+    // খাবার জাতীয় পণ্যে specs সরাসরি JSON-এ লেখা হয়; গ্যাজেটে specsSource দিয়ে Star Tech-এর টেবিল
+    const specs = (Array.isArray(item.specs) && item.specs.length ? item.specs : null) ?? (item.specsSource ? specsCache[item.specsSource] ?? [] : []);
     const kept = [];
     for (const offer of item.offers ?? []) {
       const url = httpUrl(offer.url);
@@ -84,6 +85,7 @@ for (const file of files) {
         inStock: typeof offer.inStock === "boolean" ? offer.inStock : null,
         url,
         title: typeof offer.title === "string" ? offer.title : null,
+        brand: typeof offer.brand === "string" ? offer.brand : null,
         checkedAt: offer.checkedAt ?? new Date().toISOString().slice(0, 10),
       });
     }
@@ -157,6 +159,7 @@ export const catalogOffers: Offer[] = JSON.parse(${JSON.stringify(JSON.stringify
     inStock: o.inStock,
     url: o.url,
     title: o.title ?? null,
+    brand: o.brand ?? null,
     source: "site",
     published: true,
     checkedAt: new Date(`${o.checkedAt}T09:00:00+06:00`).toISOString(),
@@ -180,7 +183,7 @@ lines.push("");
 for (const p of products) {
   const pid = `md5(${sql(`product:${p.slug}`)})::uuid`;
   lines.push(
-    `insert into products (id, slug, name, brand, category, release_year, popularity, images, colors, regions, specs, specs_source, commodity, tags) values (${pid}, ${sql(p.slug)}, ${sql(p.name)}, ${sql(p.brand)}, ${sql(p.category)}, ${sql(p.releaseYear)}, ${p.popularity}, ${sql(pgArray(p.images))}, ${sql(pgArray(p.colors))}, ${sql(pgArray(p.regions))}, ${sql(JSON.stringify(p.specs))}::jsonb, ${sql(p.specsSource)}, ${p.commodity ? "true" : "false"}, ${sql(pgArray(p.tags))}) on conflict (slug) do nothing;`,
+    `insert into products (id, slug, name, brand, category, release_year, popularity, images, colors, regions, specs, specs_source, commodity, tags) values (${pid}, ${sql(p.slug)}, ${sql(p.name)}, ${sql(p.brand)}, ${sql(p.category)}, ${sql(p.releaseYear)}, ${p.popularity}, ${sql(pgArray(p.images))}, ${sql(pgArray(p.colors))}, ${sql(pgArray(p.regions))}, ${sql(JSON.stringify(p.specs))}::jsonb, ${sql(p.specsSource)}, ${p.commodity ? "true" : "false"}, ${sql(pgArray(p.tags))}) on conflict (slug) do update set specs = excluded.specs;`,
   );
   p.variants.forEach((v, position) => {
     lines.push(
@@ -191,7 +194,7 @@ for (const p of products) {
 lines.push("");
 for (const o of offers) {
   lines.push(
-    `insert into offers (variant_id, seller_id, condition, region, price, old_price, in_stock, url, title, source, checked_at) select md5(${sql(`variant:${o.variantId}`)})::uuid, s.id, ${sql(o.condition)}, ${sql(o.region)}, ${o.price}, ${sql(o.oldPrice)}, ${sql(o.inStock)}, ${sql(o.url)}, ${sql(o.title)}, 'site', ${sql(`${o.checkedAt} 09:00+06`)} from sellers s where s.website ilike ${sql(`%${o.host}%`)} limit 1 on conflict (variant_id, seller_id, condition) do nothing;`,
+    `insert into offers (variant_id, seller_id, condition, region, price, old_price, in_stock, url, title, brand, source, checked_at) select md5(${sql(`variant:${o.variantId}`)})::uuid, s.id, ${sql(o.condition)}, ${sql(o.region)}, ${o.price}, ${sql(o.oldPrice)}, ${sql(o.inStock)}, ${sql(o.url)}, ${sql(o.title)}, ${sql(o.brand)}, 'site', ${sql(`${o.checkedAt} 09:00+06`)} from sellers s where s.website ilike ${sql(`%${o.host}%`)} limit 1 on conflict (variant_id, seller_id, condition) do nothing;`,
   );
 }
 writeFileSync("supabase/seed.sql", `${lines.join("\n")}\n`);

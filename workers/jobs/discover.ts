@@ -270,7 +270,8 @@ export async function discoverStore(store: Store, seller: SellerRef, since?: str
     const listings = fetched.flatMap((listing) => {
       const products = reviewed.has(listing.url) ? [] : findProducts(listing.title, catalog);
       const done = known.has(listing.url) && products.every((p) => !fresh.has(p.id));
-      return products.some((p) => wanted.has(p.id)) && !done && !read(listing.url, products) ? [{ listing, products }] : [];
+      const keep = products.some((p) => wanted.has(p.id)) && !done && !read(listing.url, products);
+      return keep ? [{ listing, products }] : [];
     });
     await pool(
       listings,

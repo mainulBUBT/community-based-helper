@@ -33,13 +33,7 @@ export function sameProduct(a: { brand: string; name: string }, b: { brand: stri
 
 export const byPopularity = (a: ProductSummary, b: ProductSummary) => b.product.popularity - a.product.popularity;
 
-// কমোডিটি পণ্যের নাম "Black Seed Honey (কালোজিরা ফুলের মধু)" — পাতায় ইংরেজি অংশটা দেখায়, বাংলাটা নামের নিচে
-export function shortName(name: string) {
-  const i = name.indexOf(" (");
-  return i > 0 ? name.slice(0, i) : name;
-}
-
-// নামের বন্ধনীর বাংলা অংশ — "Patali Gur (খেজুরের পাটালি গুড়)" → "খেজুরের পাটালি গুড়"
+// নামের বন্ধনীর বাংলা অংশ — "Gur (খেজুরের পাটালি গুড়)" → "খেজুরের পাটালি গুড়" (JSON-LD-র alternateName)
 export function banglaVariant(name: string) {
   const m = name.match(/\(([^()]*)\)/);
   if (!m) return null;

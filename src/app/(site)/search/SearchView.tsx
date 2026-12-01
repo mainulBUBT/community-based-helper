@@ -85,7 +85,7 @@ function GridSkeleton() {
 }
 
 // ক্যাটাগরি পেজে সার্ভার ওই ভাগের পণ্য দিয়ে দেয়, তখন পুরো ক্যাটালগ আর নামাতে হয় না
-export function SearchView({ category, brand, initial, extra, heading, crumb }: { category?: string; brand?: string; initial?: ProductSummary[]; extra?: ReactNode; heading?: string; crumb?: string }) {
+export function SearchView({ category, brand, initial, extra, heading, crumb, curated = false }: { category?: string; brand?: string; initial?: ProductSummary[]; extra?: ReactNode; heading?: string; crumb?: string; curated?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -139,10 +139,11 @@ export function SearchView({ category, brand, initial, extra, heading, crumb }: 
   const relevance = new Map(ranked.map((r) => [r.item, r.score]));
   const approximate = Boolean(query) && ranked.some((r) => r.partial);
   const byRelevance = (a: ProductSummary, b: ProductSummary) => (relevance.get(b) ?? 0) - (relevance.get(a) ?? 0);
-  const results = ranked
-    .map((r) => r.item)
+  // কালেকশনের পাতায় (শীত) এডমিনের সাজানো ক্রমই থাকে — রেলেভ্যান্স/জনপ্রিয়তা দিয়ে আবার এলোমেলো করা হয় না
+  const curatedOrder = curated && !query && sort === "popular";
+  const results = (curatedOrder ? inCategory : ranked.map((r) => r.item))
     .filter((s) => belongs(s) && matches(s, filters))
-    .sort((a, b) => (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b));
+    .sort((a, b) => (curatedOrder ? byStock(a, b) : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b)));
   const paged = paginate(results, Number(params.get("page")) || 1, PAGE_SIZE);
   const goTo = (page: number) => {
     update({ page: page > 1 ? String(page) : null });

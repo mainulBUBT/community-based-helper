@@ -1,892 +1,1028 @@
 {
- "category": "honey",
- "sites": [
-  {
-   "name": "Arogga",
-   "website": "https://www.arogga.com",
-   "note": "product sitemap; JSON-LD-এ দাম। মধু আর খেজুরের বড় তালিকা।"
-  },
-  {
-   "name": "Chaldal",
-   "website": "https://chaldal.com",
-   "note": "পণ্যের লিংক নাম+সাইজ থেকে (chaldal.com/dabur-honey-250-gm); itemprop দাম।"
-  },
-  {
-   "name": "Othoba",
-   "website": "https://othoba.com",
-   "note": "মার্কেটপ্লেস (অনেক বিক্রেতা); /honey আর /dates ক্যাটাগরি পাতা।"
-  },
-  {
-   "name": "Rokomari",
-   "website": "https://www.rokomari.com",
-   "note": "product sitemap নেই, /search robots-এ বন্ধ; ক্যাটাগরি পাতা থেকে লিংক।"
-  },
-  {
-   "name": "Khaas Food",
-   "website": "https://www.khaasfood.com",
-   "note": "নিজের ব্র্যান্ড; এক পাতায় সব প্যাক, দাম পাতার ভেতরের JSON-এ (embeddedVariants)।"
-  }
- ],
- "products": [
-  {
-   "brand": "Black Seed",
-   "name": "Black Seed Honey (কালোজিরা ফুলের মধু)",
-   "category": "honey",
-   "releaseYear": null,
-   "commodity": true,
-   "variants": [
+  "category": "honey",
+  "sites": [
     {
-     "label": "250g",
-     "attributes": {
-      "capacity": "250g"
-     },
-     "officialPrice": 374
+      "name": "Arogga",
+      "website": "https://www.arogga.com",
+      "note": "product sitemap; JSON-LD-এ দাম। মধু আর খেজুরের বড় তালিকা।"
     },
     {
-     "label": "375g",
-     "attributes": {
-      "capacity": "375g"
-     },
-     "officialPrice": 308
+      "name": "Chaldal",
+      "website": "https://chaldal.com",
+      "note": "পণ্যের লিংক নাম+সাইজ থেকে (chaldal.com/dabur-honey-250-gm); itemprop দাম।"
     },
     {
-     "label": "500g",
-     "attributes": {
-      "capacity": "500g"
-     },
-     "officialPrice": 713
+      "name": "Othoba",
+      "website": "https://othoba.com",
+      "note": "মার্কেটপ্লেস (অনেক বিক্রেতা); /honey আর /dates ক্যাটাগরি পাতা।"
     },
     {
-     "label": "600g",
-     "attributes": {
-      "capacity": "600g"
-     },
-     "officialPrice": 731
+      "name": "Rokomari",
+      "website": "https://www.rokomari.com",
+      "note": "product sitemap নেই, /search robots-এ বন্ধ; ক্যাটাগরি পাতা থেকে লিংক।"
     },
     {
-     "label": "1kg",
-     "attributes": {
-      "capacity": "1kg"
-     },
-     "officialPrice": 1299
+      "name": "Khaas Food",
+      "website": "https://www.khaasfood.com",
+      "note": "নিজের ব্র্যান্ড; এক পাতায় সব প্যাক, দাম পাতার ভেতরের JSON-এ (embeddedVariants)।"
     }
-   ],
-   "colors": [],
-   "images": [
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81ODYxMlwvNTg2MTItQXNob2wtSG9uZXktQmxhY2tzZWVkLUZsb3dlci1Ib25leS0yNTBnLWNvcHktdnNqeGhwLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0M1wvNzE0NDMtV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLTk3cmFpMC5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Black_Seed_Honey_250g-Ashol-1d390-210613.png",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81MzI2NFwvNTMyNjQtS2hhYXMtRm9vZC1CbGFjay1TZWVkLUhvbmV5LTI1MGctY29weS12Mm12bzcud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81NDAyOVwvNTQwMjktMi0yMDI2LTEwLTI3VDEwMDU0My1tNTQ1ejEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81NTU2OFwvNTU1NjgtYmxhY2stc2VlZC1ob25leS0xTC02MDB4NjAwLW1xYmt4ai53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=108999",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83NTc2N1wvNzU3NjctQmxhY2stQ3VtaW4tSG9uZXktMzc1Z20tY29weS1tMmZld2kuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNjBcLzYwNzM0LUJsYWNrLVNlZWQtRmxvd2VyLUhvbmV5LTI1MGdtLW9ub3IuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ=="
-   ],
-   "specsSource": null,
-   "offers": [
+  ],
+  "products": [
     {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Khaas Food Black Seed Honey 250g",
-     "url": "https://www.arogga.com/product/53264/khaas-food-black-seed-honey-250g",
-     "price": 374,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
+      "brand": "Black Seed",
+      "name": "Honey (কালোজিরা ফুলের মধু)",
+      "category": "honey",
+      "releaseYear": null,
+      "commodity": true,
+      "variants": [
+        {
+          "label": "250g",
+          "attributes": {
+            "capacity": "250g"
+          },
+          "officialPrice": 374
+        },
+        {
+          "label": "375g",
+          "attributes": {
+            "capacity": "375g"
+          },
+          "officialPrice": 308
+        },
+        {
+          "label": "500g",
+          "attributes": {
+            "capacity": "500g"
+          },
+          "officialPrice": 713
+        },
+        {
+          "label": "600g",
+          "attributes": {
+            "capacity": "600g"
+          },
+          "officialPrice": 731
+        },
+        {
+          "label": "1kg",
+          "attributes": {
+            "capacity": "1kg"
+          },
+          "officialPrice": 1299
+        }
+      ],
+      "colors": [],
+      "images": [
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81ODYxMlwvNTg2MTItQXNob2wtSG9uZXktQmxhY2tzZWVkLUZsb3dlci1Ib25leS0yNTBnLWNvcHktdnNqeGhwLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0M1wvNzE0NDMtV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLTk3cmFpMC5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Black_Seed_Honey_250g-Ashol-1d390-210613.png",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81MzI2NFwvNTMyNjQtS2hhYXMtRm9vZC1CbGFjay1TZWVkLUhvbmV5LTI1MGctY29weS12Mm12bzcud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81NDAyOVwvNTQwMjktMi0yMDI2LTEwLTI3VDEwMDU0My1tNTQ1ejEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81NTU2OFwvNTU1NjgtYmxhY2stc2VlZC1ob25leS0xTC02MDB4NjAwLW1xYmt4ai53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://i.chaldn.com/_mpimage/khaas-food-black-seed-honey-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D108999&q=best&v=1",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83NTc2N1wvNzU3NjctQmxhY2stQ3VtaW4tSG9uZXktMzc1Z20tY29weS1tMmZld2kuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNjBcLzYwNzM0LUJsYWNrLVNlZWQtRmxvd2VyLUhvbmV5LTI1MGdtLW9ub3IuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ=="
+      ],
+      "offers": [
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Khaas Food Black Seed Honey 250g",
+          "url": "https://www.arogga.com/product/53264/khaas-food-black-seed-honey-250g",
+          "price": 374,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Khaas Food Black Seed Honey 500g",
+          "url": "https://www.arogga.com/product/54029/khaas-food-black-seed-honey-500g",
+          "price": 713,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "1kg",
+          "site": "Arogga",
+          "title": "Khaas Food Black Seed Honey 1kg",
+          "url": "https://www.arogga.com/product/55568/khaas-food-black-seed-honey-1kg",
+          "price": 1299,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Ashol Honey Blackseed Flower Honey 250g",
+          "url": "https://www.arogga.com/product/58612/ashol-honey-blackseed-flower-honey-250g",
+          "price": 350,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Ashol Blackseed Flower Honey 500gm",
+          "url": "https://www.arogga.com/product/71443/ashol-blackseed-flower-honey-500gm",
+          "price": 675,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Farmer's Gold Black Seed Flower Honey 250g",
+          "url": "https://www.arogga.com/product/60734/farmer-s-gold-black-seed-flower-honey-250g",
+          "price": 371,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Farmer's Gold"
+        },
+        {
+          "variant": "600g",
+          "site": "Arogga",
+          "title": "Green Harvest Black Seed Honey 600g",
+          "url": "https://www.arogga.com/product/62887/green-harvest-black-seed-honey-600g",
+          "price": 731,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Green Harvest"
+        },
+        {
+          "variant": "375g",
+          "site": "Arogga",
+          "title": "Modern Herbal Black Cumin Honey 375g",
+          "url": "https://www.arogga.com/product/75767/modern-herbal-black-cumin-honey-375g",
+          "price": 308,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Modern Herbal"
+        },
+        {
+          "variant": "500g",
+          "site": "Chaldal",
+          "title": "Khaas Food Black Seed Honey 500gm",
+          "url": "https://chaldal.com/khaas-food-black-seed-honey-500-gm",
+          "price": 740,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "250g",
+          "site": "Othoba",
+          "title": "Farmers Gold Black Seed Honey 250g",
+          "url": "https://othoba.com/farmers-gold-black-seed-honey-250g",
+          "price": 385,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Farmer's Gold"
+        },
+        {
+          "variant": "375g",
+          "site": "Othoba",
+          "title": "Modern Herbal Black Cumin Flower Honey 375gm",
+          "url": "https://othoba.com/honey-modern-herbal-kalojeera-fuler-modhu-375gm-sunnahealth-681015",
+          "price": 317,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Modern Herbal"
+        },
+        {
+          "variant": "250g",
+          "site": "Rokomari",
+          "title": "Ashol Blackseed Flower Honey 250gm",
+          "url": "https://www.rokomari.com/product/210613/ashol-blackseed-flower-honey-kalojira-fhuler-modhu-250gm",
+          "price": 389,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Rokomari",
+          "title": "Ashol Blackseed Flower Honey 500gm",
+          "url": "https://www.rokomari.com/product/210614/ashol-blackseed-flower-honey-kalojira-fhuler-modhu-500gm",
+          "price": 599,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        }
+      ],
+      "slug": "modhu-black-seed-flower-honey",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "কালোজিরা (Black seed)"
+            },
+            {
+              "label": "Origin",
+              "value": "কালোজিরা ক্ষেত (black cumin field)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "২ বছর (ঘরের তাপমাত্রায়)"
+            },
+            {
+              "label": "Storage",
+              "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+            }
+          ]
+        }
+      ]
     },
     {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Khaas Food Black Seed Honey 500g",
-     "url": "https://www.arogga.com/product/54029/khaas-food-black-seed-honey-500g",
-     "price": 713,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
+      "brand": "Sundarban",
+      "name": "Honey (সুন্দরবনের মধু)",
+      "category": "honey",
+      "releaseYear": null,
+      "commodity": true,
+      "variants": [
+        {
+          "label": "250g",
+          "attributes": {
+            "capacity": "250g"
+          },
+          "officialPrice": 459
+        },
+        {
+          "label": "500g",
+          "attributes": {
+            "capacity": "500g"
+          },
+          "officialPrice": 902
+        },
+        {
+          "label": "600g",
+          "attributes": {
+            "capacity": "600g"
+          },
+          "officialPrice": 590
+        },
+        {
+          "label": "1kg",
+          "attributes": {
+            "capacity": "1kg"
+          },
+          "officialPrice": 1791
+        }
+      ],
+      "colors": [],
+      "images": [
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0N1wvNzE0NDctV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLW0zd3lscS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0OFwvNzE0NDgtV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLWthOXkzZy5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Sundarban_Natural_Honey_250g-Ashol-75d31-210661.png",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4NjE0LUhvbmV5LVN1bmRhcmJhbi1GbG93ZXItSG9uZXktMjUwZ20taTR3bi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0NFwvNzE0NDQtV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLTF1OXJ1OS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Sundarban_Flower_Honey_250g-Ashol-5c7f7-210659.png",
+        "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Sundarban_Flower_Honey_500g-Ashol-315bd-210660.png",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNTJcLzUyNjI2LURhYnVyLUhvbmV5LVN1bmRhcmJhbnMtNTAwZy0xMDAtUHVyZS1XaWxkLUZvcmVzdC1Ib25leS1SYXctVW5wcm9jZXNzZWQtSG9uZXktTmF0dXJhbGx5LVJpY2gtaW4tQW50aW94aWRhbnRzLTUwMGdtLTUwMGdtLWFkb2wuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
+        "https://i.chaldn.com/_mpimage/dabur-sundarbans-honey-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D156648&q=best&v=1"
+      ],
+      "offers": [
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Khaas Food Sundarban Natural Honey 500g",
+          "url": "https://www.arogga.com/product/55703/khaas-food-sundarban-natural-honey-500g",
+          "price": 960,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "1kg",
+          "site": "Arogga",
+          "title": "Khaas Food Sundarban Natural Honey 1kg",
+          "url": "https://www.arogga.com/product/55701/khaas-food-sundarban-natural-honey-1kg",
+          "price": 1791,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Ashol Sundarban Natural Honey 250gm",
+          "url": "https://www.arogga.com/product/71448/ashol-sundarban-natural-honey-250gm",
+          "price": 459,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Ashol Sundarban Natural Honey 500gm",
+          "url": "https://www.arogga.com/product/71447/ashol-sundarban-natural-honey-500gm",
+          "price": 902,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Ashol Sundarban Flower Honey 250gm",
+          "url": "https://www.arogga.com/product/58614/ashol-sundarban-flower-honey",
+          "price": 270,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Sundarban Flower Honey 500gm",
+          "url": "https://www.arogga.com/product/71444/sundarban-flower-honey-500gm",
+          "price": 510,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Dabur Honey Sundarbans 500g",
+          "url": "https://www.arogga.com/product/52626/dabur-honey-sundarbans-500g-100-pure-wild-forest-honey-raw-unprocessed-honey-naturally-rich-in-antioxidants-500gm",
+          "price": 550,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Dabur"
+        },
+        {
+          "variant": "600g",
+          "site": "Arogga",
+          "title": "Green Harvest Sundarban Honey 600g",
+          "url": "https://www.arogga.com/product/62923/green-harvest-sundarban-honey-600g",
+          "price": 590,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Green Harvest"
+        },
+        {
+          "variant": "500g",
+          "site": "Chaldal",
+          "title": "Dabur Sundarbans Honey 500g",
+          "url": "https://chaldal.com/dabur-sundarbans-honey-500-gm",
+          "price": 600,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Dabur"
+        },
+        {
+          "variant": "250g",
+          "site": "Rokomari",
+          "title": "Ashol Sundarban Natural Honey 250gm",
+          "url": "https://www.rokomari.com/product/210661/ashol-sundarban-natural-honey-sundarboner-chaker-modhu-250gm",
+          "price": 399,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Rokomari",
+          "title": "Ashol Sundarban Natural Honey 500gm",
+          "url": "https://www.rokomari.com/product/210662",
+          "price": 779,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "250g",
+          "site": "Rokomari",
+          "title": "Ashol Sundarban Flower Honey 250gm",
+          "url": "https://www.rokomari.com/product/210659/ashol-sundarban-flower-honey-sundarban-fhuler-modhu-250gm",
+          "price": 414,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Rokomari",
+          "title": "Ashol Sundarban Flower Honey 500gm",
+          "url": "https://www.rokomari.com/product/210660/ashol-sundarban-flower-honey-sundarban-fhuler-modhu-500gm",
+          "price": 799,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        }
+      ],
+      "slug": "modhu-sundarban-natural-honey",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "সুন্দরবন (Sundarban)"
+            },
+            {
+              "label": "Origin",
+              "value": "সুন্দরবন সীমান্তের মৌখোলা"
+            },
+            {
+              "label": "Shelf life",
+              "value": "২ বছর (ঘরের তাপমাত্রায়)"
+            },
+            {
+              "label": "Storage",
+              "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+            }
+          ]
+        }
+      ]
     },
     {
-     "variant": "1kg",
-     "site": "Arogga",
-     "title": "Khaas Food Black Seed Honey 1kg",
-     "url": "https://www.arogga.com/product/55568/khaas-food-black-seed-honey-1kg",
-     "price": 1299,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
+      "brand": "Litchi",
+      "name": "Honey (লিচু ফুলের মধু)",
+      "category": "honey",
+      "releaseYear": null,
+      "commodity": true,
+      "variants": [
+        {
+          "label": "250g",
+          "attributes": {
+            "capacity": "250g"
+          },
+          "officialPrice": 340
+        },
+        {
+          "label": "250ml",
+          "attributes": {
+            "capacity": "250ml"
+          },
+          "officialPrice": 248
+        },
+        {
+          "label": "500g",
+          "attributes": {
+            "capacity": "500g"
+          },
+          "officialPrice": 640
+        },
+        {
+          "label": "1kg",
+          "attributes": {
+            "capacity": "1kg"
+          },
+          "officialPrice": 1150
+        }
+      ],
+      "colors": [],
+      "images": [
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4NjE1LUhvbmV5LUx5Y2hlZS1GbG93ZXItSG9uZXktMjUwZ20tNnpsby5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0NVwvNzE0NDUtV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLTJ5dWFudC5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://rokbucket.rokomari.io/ProductNew20190903/260X372/lychee_Flower_Honey_250g-Ashol-dba56-210640.png"
+      ],
+      "offers": [
+        {
+          "variant": "250ml",
+          "site": "Arogga",
+          "title": "Litchi Flower Honey 250ml",
+          "url": "https://www.arogga.com/product/60735/litchi-flower-honey-250ml",
+          "price": 248,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Farmer's Gold"
+        },
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Ashol Lychee Flower Honey 250g",
+          "url": "https://www.arogga.com/product/58615/ashol-lychee-flower-honey-250g",
+          "price": 209,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Ashol Lychee Flower Honey 500g",
+          "url": "https://www.arogga.com/product/71445/ashol-lychee-flower-honey-500g",
+          "price": 418,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "250g",
+          "site": "Rokomari",
+          "title": "Ashol Lychee Flower Honey 250gm",
+          "url": "https://www.rokomari.com/product/210640/ashol-lychee-flower-honey-licu-fhuler-modhu-250gm",
+          "price": 239,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Rokomari",
+          "title": "Ashol Lychee Flower Honey 500gm",
+          "url": "https://www.rokomari.com/product/210641/ashol-lychee-flower-honey-licu-fhuler-modhu-500gm",
+          "price": 469,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "250g",
+          "site": "Khaas Food",
+          "title": "Litchi Flower Honey (লিচু মধু)",
+          "url": "https://www.khaasfood.com/product/litchi-flower-honey",
+          "price": 340,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "500g",
+          "site": "Khaas Food",
+          "title": "Litchi Flower Honey (লিচু মধু)",
+          "url": "https://www.khaasfood.com/product/litchi-flower-honey",
+          "price": 640,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "1kg",
+          "site": "Khaas Food",
+          "title": "Litchi Flower Honey (লিচু মধু)",
+          "url": "https://www.khaasfood.com/product/litchi-flower-honey",
+          "price": 1150,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        }
+      ],
+      "slug": "modhu-litchi-flower-honey",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "লিচু (Litchi)"
+            },
+            {
+              "label": "Origin",
+              "value": "লিচু বাগান, রাজশাহী-দিনাজপুর অঞ্চল"
+            },
+            {
+              "label": "Shelf life",
+              "value": "২ বছর (ঘরের তাপমাত্রায়)"
+            },
+            {
+              "label": "Storage",
+              "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+            }
+          ]
+        }
+      ]
     },
     {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Ashol Honey Blackseed Flower Honey 250g",
-     "url": "https://www.arogga.com/product/58612/ashol-honey-blackseed-flower-honey-250g",
-     "price": 350,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
+      "brand": "Mustard",
+      "name": "Honey (সরিষা ফুলের মধু)",
+      "category": "honey",
+      "releaseYear": null,
+      "commodity": true,
+      "variants": [
+        {
+          "label": "250g",
+          "attributes": {
+            "capacity": "250g"
+          },
+          "officialPrice": 206
+        },
+        {
+          "label": "500g",
+          "attributes": {
+            "capacity": "500g"
+          },
+          "officialPrice": 342
+        },
+        {
+          "label": "600g",
+          "attributes": {
+            "capacity": "600g"
+          },
+          "officialPrice": 431
+        }
+      ],
+      "colors": [],
+      "images": [
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4NjE2LUhvbmV5LU11c3RhcmQtRmxvd2VyLUhvbmV5LTI1MGdtLWMxOTguanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC82Mzc3MFwvNjM3NzAtVW50aXRsZWQtZGVzaWduLTIwMjUtMDgtMjFUMTY0MjI0LXppZ2V0Zy5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
+        "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Ashol_Mustard_Flower_Honey_Sorisa_Fhuler-Ashol-17fd9-210645.png"
+      ],
+      "offers": [
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Mustard Flower Honey (সরিষা ফুলের মধু)",
+          "url": "https://www.arogga.com/product/60727/mustard-flower-honey",
+          "price": 206,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Farmer's Gold"
+        },
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Ashol Mustard Flower Honey 250gm",
+          "url": "https://www.arogga.com/product/58616/ashol-mustard-flower-honey",
+          "price": 180,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Ashol Honey Mustard Flower Honey 500gm",
+          "url": "https://www.arogga.com/product/63770/ashol-honey-mustard-flower-honey",
+          "price": 342,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "600g",
+          "site": "Arogga",
+          "title": "Green Harvest Mustard Flower Honey 600g",
+          "url": "https://www.arogga.com/product/62921/green-harvest-mustard-flower-honey-600g",
+          "price": 431,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Green Harvest"
+        },
+        {
+          "variant": "250g",
+          "site": "Rokomari",
+          "title": "Ashol Mustard Flower Honey 250gm",
+          "url": "https://www.rokomari.com/product/210645/ashol-mustard-flower-honey-sorisa-fhulera-modhu-250-gm",
+          "price": 179,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        },
+        {
+          "variant": "500g",
+          "site": "Rokomari",
+          "title": "Ashol Mustard Flower Honey 500gm",
+          "url": "https://www.rokomari.com/product/210646/ashol-mustard-flower-honey-sorisa-fhulera-modhu-500gm",
+          "price": 349,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Ashol"
+        }
+      ],
+      "slug": "modhu-mustard-flower-honey",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "সরিষা (Mustard)"
+            },
+            {
+              "label": "Origin",
+              "value": "সরিষা ক্ষেত (mustard field)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "২ বছর (ঘরের তাপমাত্রায়)"
+            },
+            {
+              "label": "Storage",
+              "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+            }
+          ]
+        }
+      ]
     },
     {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Ashol Blackseed Flower Honey 500gm",
-     "url": "https://www.arogga.com/product/71443/ashol-blackseed-flower-honey-500gm",
-     "price": 675,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Farmer's Gold Black Seed Flower Honey 250g",
-     "url": "https://www.arogga.com/product/60734/farmer-s-gold-black-seed-flower-honey-250g",
-     "price": 371,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "600g",
-     "site": "Arogga",
-     "title": "Green Harvest Black Seed Honey 600g",
-     "url": "https://www.arogga.com/product/62887/green-harvest-black-seed-honey-600g",
-     "price": 731,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "375g",
-     "site": "Arogga",
-     "title": "Modern Herbal Black Cumin Honey 375g",
-     "url": "https://www.arogga.com/product/75767/modern-herbal-black-cumin-honey-375g",
-     "price": 308,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Chaldal",
-     "title": "Khaas Food Black Seed Honey 500gm",
-     "url": "https://chaldal.com/khaas-food-black-seed-honey-500-gm",
-     "price": 740,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Othoba",
-     "title": "Farmers Gold Black Seed Honey 250g",
-     "url": "https://othoba.com/farmers-gold-black-seed-honey-250g",
-     "price": 385,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "375g",
-     "site": "Othoba",
-     "title": "Modern Herbal Black Cumin Flower Honey 375gm",
-     "url": "https://othoba.com/honey-modern-herbal-kalojeera-fuler-modhu-375gm-sunnahealth-681015",
-     "price": 317,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Rokomari",
-     "title": "Ashol Blackseed Flower Honey 250gm",
-     "url": "https://www.rokomari.com/product/210613/ashol-blackseed-flower-honey-kalojira-fhuler-modhu-250gm",
-     "price": 389,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Rokomari",
-     "title": "Ashol Blackseed Flower Honey 500gm",
-     "url": "https://www.rokomari.com/product/210614/ashol-blackseed-flower-honey-kalojira-fhuler-modhu-500gm",
-     "price": 599,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
+      "brand": "Mixed Flower",
+      "name": "Honey (মিশ্র ফুলের মধু)",
+      "category": "honey",
+      "releaseYear": null,
+      "commodity": true,
+      "variants": [
+        {
+          "label": "250g",
+          "attributes": {
+            "capacity": "250g"
+          },
+          "officialPrice": 275
+        },
+        {
+          "label": "500g",
+          "attributes": {
+            "capacity": "500g"
+          },
+          "officialPrice": 490
+        }
+      ],
+      "colors": [],
+      "images": [
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4MDI5LUFjdXJlLUhvbmV5LTI1MGdtLXh0cnMucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4MDI4LUFjdXJlLUhvbmV5LTUwMGdtLXEyMzIucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
+        "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Acure_Honey_Modhu_250gm-ACURE-cbbdb-287427.png",
+        "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Acure_Honey_Modhu_500_gm-ACURE-017d8-287430.png",
+        "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83NDYzOFwvNzQ2MzgtQUNJLVB1cmUtSG9uZXktMjUwZ20tYTBnYnM2LmpwZWciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
+        "https://i.chaldn.com/_mpimage/aci-pure-multifloral-honey-250-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D174546&q=best&v=1"
+      ],
+      "offers": [
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Mixed Flower Honey 250g",
+          "url": "https://www.arogga.com/product/59511/mixed-flower-honey-250g",
+          "price": 180,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Neo Naturals"
+        },
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "Acure Mixed Flower Honey 250g",
+          "url": "https://www.arogga.com/product/58029/acure-mixed-flower-honey-250g",
+          "price": 220,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Acure"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Acure Mixed Flower Honey 500gm",
+          "url": "https://www.arogga.com/product/58028/acure-mixed-flower-honey-500gm",
+          "price": 431,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Acure"
+        },
+        {
+          "variant": "250g",
+          "site": "Arogga",
+          "title": "ACI Pure Multifloral Honey 250gm",
+          "url": "https://www.arogga.com/product/74638/aci-pure-multifloral-honey-250gm",
+          "price": 215,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "ACI"
+        },
+        {
+          "variant": "500g",
+          "site": "Arogga",
+          "title": "Neo Naturals Premium Mixed Flower Honey 500g",
+          "url": "https://www.arogga.com/product/59512/neo-naturals-premium-mixed-flower-honey-500g",
+          "price": 584,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Neo Naturals"
+        },
+        {
+          "variant": "250g",
+          "site": "Chaldal",
+          "title": "ACI Pure Multifloral Honey 250g",
+          "url": "https://chaldal.com/aci-pure-multifloral-honey-250-gm",
+          "price": 230,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "ACI"
+        },
+        {
+          "variant": "250g",
+          "site": "Rokomari",
+          "title": "Acure Honey (মধু) 250gm",
+          "url": "https://www.rokomari.com/product/287427/acure-honey-modhu-250gm",
+          "price": 250,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Acure"
+        },
+        {
+          "variant": "500g",
+          "site": "Rokomari",
+          "title": "Acure Honey (মধু) 500gm",
+          "url": "https://www.rokomari.com/product/287430/acure-honey-modhu-500-gm",
+          "price": 490,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Acure"
+        },
+        {
+          "variant": "250g",
+          "site": "Khaas Food",
+          "title": "Blended Floral Honey (মিশ্র ফুলের মধু)",
+          "url": "https://www.khaasfood.com/product/blended-floral-honey",
+          "price": 275,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        },
+        {
+          "variant": "500g",
+          "site": "Khaas Food",
+          "title": "Blended Floral Honey (মিশ্র ফুলের মধু)",
+          "url": "https://www.khaasfood.com/product/blended-floral-honey",
+          "price": 490,
+          "oldPrice": null,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-01",
+          "brand": "Khaas Food"
+        }
+      ],
+      "slug": "modhu-mixed-flower-honey",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "মিশ্র ফুল (Mixed flower)"
+            },
+            {
+              "label": "Origin",
+              "value": "নানা ফুলের এলাকা (mixed floral)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "২ বছর (ঘরের তাপমাত্রায়)"
+            },
+            {
+              "label": "Storage",
+              "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+            }
+          ]
+        }
+      ]
     }
-   ],
-   "slug": "modhu-black-seed-flower-honey",
-   "tags": [
-    "modhu",
-    "kalojira modhu",
-    "কালোজিরা মধু"
-   ]
-  },
-  {
-   "brand": "Sundarban",
-   "name": "Sundarban Honey (সুন্দরবনের মধু)",
-   "category": "honey",
-   "releaseYear": null,
-   "commodity": true,
-   "variants": [
-    {
-     "label": "250g",
-     "attributes": {
-      "capacity": "250g"
-     },
-     "officialPrice": 459
-    },
-    {
-     "label": "500g",
-     "attributes": {
-      "capacity": "500g"
-     },
-     "officialPrice": 902
-    },
-    {
-     "label": "600g",
-     "attributes": {
-      "capacity": "600g"
-     },
-     "officialPrice": 590
-    },
-    {
-     "label": "1kg",
-     "attributes": {
-      "capacity": "1kg"
-     },
-     "officialPrice": 1791
-    }
-   ],
-   "colors": [],
-   "images": [
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0N1wvNzE0NDctV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLW0zd3lscS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0OFwvNzE0NDgtV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLWthOXkzZy5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Sundarban_Natural_Honey_250g-Ashol-75d31-210661.png",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4NjE0LUhvbmV5LVN1bmRhcmJhbi1GbG93ZXItSG9uZXktMjUwZ20taTR3bi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0NFwvNzE0NDQtV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLTF1OXJ1OS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Sundarban_Flower_Honey_250g-Ashol-5c7f7-210659.png",
-    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Sundarban_Flower_Honey_500g-Ashol-315bd-210660.png",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNTJcLzUyNjI2LURhYnVyLUhvbmV5LVN1bmRhcmJhbnMtNTAwZy0xMDAtUHVyZS1XaWxkLUZvcmVzdC1Ib25leS1SYXctVW5wcm9jZXNzZWQtSG9uZXktTmF0dXJhbGx5LVJpY2gtaW4tQW50aW94aWRhbnRzLTUwMGdtLTUwMGdtLWFkb2wuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
-    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=156648"
-   ],
-   "specsSource": null,
-   "offers": [
-    {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Khaas Food Sundarban Natural Honey 500g",
-     "url": "https://www.arogga.com/product/55703/khaas-food-sundarban-natural-honey-500g",
-     "price": 960,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "1kg",
-     "site": "Arogga",
-     "title": "Khaas Food Sundarban Natural Honey 1kg",
-     "url": "https://www.arogga.com/product/55701/khaas-food-sundarban-natural-honey-1kg",
-     "price": 1791,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Ashol Sundarban Natural Honey 250gm",
-     "url": "https://www.arogga.com/product/71448/ashol-sundarban-natural-honey-250gm",
-     "price": 459,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Ashol Sundarban Natural Honey 500gm",
-     "url": "https://www.arogga.com/product/71447/ashol-sundarban-natural-honey-500gm",
-     "price": 902,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Ashol Sundarban Flower Honey 250gm",
-     "url": "https://www.arogga.com/product/58614/ashol-sundarban-flower-honey",
-     "price": 270,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Sundarban Flower Honey 500gm",
-     "url": "https://www.arogga.com/product/71444/sundarban-flower-honey-500gm",
-     "price": 510,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Dabur Honey Sundarbans 500g",
-     "url": "https://www.arogga.com/product/52626/dabur-honey-sundarbans-500g-100-pure-wild-forest-honey-raw-unprocessed-honey-naturally-rich-in-antioxidants-500gm",
-     "price": 550,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "600g",
-     "site": "Arogga",
-     "title": "Green Harvest Sundarban Honey 600g",
-     "url": "https://www.arogga.com/product/62923/green-harvest-sundarban-honey-600g",
-     "price": 590,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Chaldal",
-     "title": "Dabur Sundarbans Honey 500g",
-     "url": "https://chaldal.com/dabur-sundarbans-honey-500-gm",
-     "price": 600,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Rokomari",
-     "title": "Ashol Sundarban Natural Honey 250gm",
-     "url": "https://www.rokomari.com/product/210661/ashol-sundarban-natural-honey-sundarboner-chaker-modhu-250gm",
-     "price": 399,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Rokomari",
-     "title": "Ashol Sundarban Natural Honey 500gm",
-     "url": "https://www.rokomari.com/product/210662",
-     "price": 779,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Rokomari",
-     "title": "Ashol Sundarban Flower Honey 250gm",
-     "url": "https://www.rokomari.com/product/210659/ashol-sundarban-flower-honey-sundarban-fhuler-modhu-250gm",
-     "price": 414,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Rokomari",
-     "title": "Ashol Sundarban Flower Honey 500gm",
-     "url": "https://www.rokomari.com/product/210660/ashol-sundarban-flower-honey-sundarban-fhuler-modhu-500gm",
-     "price": 799,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    }
-   ],
-   "slug": "modhu-sundarban-natural-honey",
-   "tags": [
-    "modhu",
-    "sundarban modhu",
-    "সুন্দরবনের মধু"
-   ]
-  },
-  {
-   "brand": "Litchi",
-   "name": "Litchi Flower Honey (লিচু ফুলের মধু)",
-   "category": "honey",
-   "releaseYear": null,
-   "commodity": true,
-   "variants": [
-    {
-     "label": "250g",
-     "attributes": {
-      "capacity": "250g"
-     },
-     "officialPrice": 340
-    },
-    {
-     "label": "250ml",
-     "attributes": {
-      "capacity": "250ml"
-     },
-     "officialPrice": 248
-    },
-    {
-     "label": "500g",
-     "attributes": {
-      "capacity": "500g"
-     },
-     "officialPrice": 640
-    },
-    {
-     "label": "1kg",
-     "attributes": {
-      "capacity": "1kg"
-     },
-     "officialPrice": 1150
-    }
-   ],
-   "colors": [],
-   "images": [
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4NjE1LUhvbmV5LUx5Y2hlZS1GbG93ZXItSG9uZXktMjUwZ20tNnpsby5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTQ0NVwvNzE0NDUtV2hhdHNBcHAtSW1hZ2UtMjAyNC0xMC0yOC1hdC0zLTJ5dWFudC5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/lychee_Flower_Honey_250g-Ashol-dba56-210640.png"
-   ],
-   "specsSource": null,
-   "offers": [
-    {
-     "variant": "250ml",
-     "site": "Arogga",
-     "title": "Litchi Flower Honey 250ml",
-     "url": "https://www.arogga.com/product/60735/litchi-flower-honey-250ml",
-     "price": 248,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Ashol Lychee Flower Honey 250g",
-     "url": "https://www.arogga.com/product/58615/ashol-lychee-flower-honey-250g",
-     "price": 209,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Ashol Lychee Flower Honey 500g",
-     "url": "https://www.arogga.com/product/71445/ashol-lychee-flower-honey-500g",
-     "price": 418,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Rokomari",
-     "title": "Ashol Lychee Flower Honey 250gm",
-     "url": "https://www.rokomari.com/product/210640/ashol-lychee-flower-honey-licu-fhuler-modhu-250gm",
-     "price": 239,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Rokomari",
-     "title": "Ashol Lychee Flower Honey 500gm",
-     "url": "https://www.rokomari.com/product/210641/ashol-lychee-flower-honey-licu-fhuler-modhu-500gm",
-     "price": 469,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Khaas Food",
-     "title": "Litchi Flower Honey (লিচু মধু)",
-     "url": "https://www.khaasfood.com/product/litchi-flower-honey",
-     "price": 340,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Khaas Food",
-     "title": "Litchi Flower Honey (লিচু মধু)",
-     "url": "https://www.khaasfood.com/product/litchi-flower-honey",
-     "price": 640,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "1kg",
-     "site": "Khaas Food",
-     "title": "Litchi Flower Honey (লিচু মধু)",
-     "url": "https://www.khaasfood.com/product/litchi-flower-honey",
-     "price": 1150,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    }
-   ],
-   "slug": "modhu-litchi-flower-honey",
-   "tags": [
-    "modhu",
-    "lichi modhu",
-    "লিচুর মধু"
-   ]
-  },
-  {
-   "brand": "Mustard",
-   "name": "Mustard Flower Honey (সরিষা ফুলের মধু)",
-   "category": "honey",
-   "releaseYear": null,
-   "commodity": true,
-   "variants": [
-    {
-     "label": "250g",
-     "attributes": {
-      "capacity": "250g"
-     },
-     "officialPrice": 206
-    },
-    {
-     "label": "500g",
-     "attributes": {
-      "capacity": "500g"
-     },
-     "officialPrice": 342
-    },
-    {
-     "label": "600g",
-     "attributes": {
-      "capacity": "600g"
-     },
-     "officialPrice": 431
-    }
-   ],
-   "colors": [],
-   "images": [
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4NjE2LUhvbmV5LU11c3RhcmQtRmxvd2VyLUhvbmV5LTI1MGdtLWMxOTguanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ==",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC82Mzc3MFwvNjM3NzAtVW50aXRsZWQtZGVzaWduLTIwMjUtMDgtMjFUMTY0MjI0LXppZ2V0Zy5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
-    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Ashol_Mustard_Flower_Honey_Sorisa_Fhuler-Ashol-17fd9-210645.png"
-   ],
-   "specsSource": null,
-   "offers": [
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Mustard Flower Honey (সরিষা ফুলের মধু)",
-     "url": "https://www.arogga.com/product/60727/mustard-flower-honey",
-     "price": 206,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Ashol Mustard Flower Honey 250gm",
-     "url": "https://www.arogga.com/product/58616/ashol-mustard-flower-honey",
-     "price": 180,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Ashol Honey Mustard Flower Honey 500gm",
-     "url": "https://www.arogga.com/product/63770/ashol-honey-mustard-flower-honey",
-     "price": 342,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "600g",
-     "site": "Arogga",
-     "title": "Green Harvest Mustard Flower Honey 600g",
-     "url": "https://www.arogga.com/product/62921/green-harvest-mustard-flower-honey-600g",
-     "price": 431,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Rokomari",
-     "title": "Ashol Mustard Flower Honey 250gm",
-     "url": "https://www.rokomari.com/product/210645/ashol-mustard-flower-honey-sorisa-fhulera-modhu-250-gm",
-     "price": 179,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Rokomari",
-     "title": "Ashol Mustard Flower Honey 500gm",
-     "url": "https://www.rokomari.com/product/210646/ashol-mustard-flower-honey-sorisa-fhulera-modhu-500gm",
-     "price": 349,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    }
-   ],
-   "slug": "modhu-mustard-flower-honey",
-   "tags": [
-    "modhu",
-    "sorisha modhu",
-    "সরিষা ফুলের মধু"
-   ]
-  },
-  {
-   "brand": "Mixed Flower",
-   "name": "Mixed Flower Honey (মিশ্র ফুলের মধু)",
-   "category": "honey",
-   "releaseYear": null,
-   "commodity": true,
-   "variants": [
-    {
-     "label": "250g",
-     "attributes": {
-      "capacity": "250g"
-     },
-     "officialPrice": 275
-    },
-    {
-     "label": "500g",
-     "attributes": {
-      "capacity": "500g"
-     },
-     "officialPrice": 490
-    }
-   ],
-   "colors": [],
-   "images": [
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4MDI5LUFjdXJlLUhvbmV5LTI1MGdtLXh0cnMucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNThcLzU4MDI4LUFjdXJlLUhvbmV5LTUwMGdtLXEyMzIucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
-    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Acure_Honey_Modhu_250gm-ACURE-cbbdb-287427.png",
-    "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Acure_Honey_Modhu_500_gm-ACURE-017d8-287430.png",
-    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83NDYzOFwvNzQ2MzgtQUNJLVB1cmUtSG9uZXktMjUwZ20tYTBnYnM2LmpwZWciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
-    "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=174546"
-   ],
-   "specsSource": null,
-   "offers": [
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Mixed Flower Honey 250g",
-     "url": "https://www.arogga.com/product/59511/mixed-flower-honey-250g",
-     "price": 180,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "Acure Mixed Flower Honey 250g",
-     "url": "https://www.arogga.com/product/58029/acure-mixed-flower-honey-250g",
-     "price": 220,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Acure Mixed Flower Honey 500gm",
-     "url": "https://www.arogga.com/product/58028/acure-mixed-flower-honey-500gm",
-     "price": 431,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Arogga",
-     "title": "ACI Pure Multifloral Honey 250gm",
-     "url": "https://www.arogga.com/product/74638/aci-pure-multifloral-honey-250gm",
-     "price": 215,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Arogga",
-     "title": "Neo Naturals Premium Mixed Flower Honey 500g",
-     "url": "https://www.arogga.com/product/59512/neo-naturals-premium-mixed-flower-honey-500g",
-     "price": 584,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Chaldal",
-     "title": "ACI Pure Multifloral Honey 250g",
-     "url": "https://chaldal.com/aci-pure-multifloral-honey-250-gm",
-     "price": 230,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Rokomari",
-     "title": "Acure Honey (মধু) 250gm",
-     "url": "https://www.rokomari.com/product/287427/acure-honey-modhu-250gm",
-     "price": 250,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Rokomari",
-     "title": "Acure Honey (মধু) 500gm",
-     "url": "https://www.rokomari.com/product/287430/acure-honey-modhu-500-gm",
-     "price": 490,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "250g",
-     "site": "Khaas Food",
-     "title": "Blended Floral Honey (মিশ্র ফুলের মধু)",
-     "url": "https://www.khaasfood.com/product/blended-floral-honey",
-     "price": 275,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    },
-    {
-     "variant": "500g",
-     "site": "Khaas Food",
-     "title": "Blended Floral Honey (মিশ্র ফুলের মধু)",
-     "url": "https://www.khaasfood.com/product/blended-floral-honey",
-     "price": 490,
-     "oldPrice": null,
-     "inStock": true,
-     "condition": "official",
-     "region": null,
-     "checkedAt": "2026-12-01"
-    }
-   ],
-   "slug": "modhu-mixed-flower-honey",
-   "tags": [
-    "modhu",
-    "মিশ্র ফুলের মধু"
-   ]
-  }
- ]
+  ]
 }

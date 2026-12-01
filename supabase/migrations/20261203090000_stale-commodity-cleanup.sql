@@ -22,4 +22,4 @@ update products set active = false where slug in (
   'ashol-mustard-flower-honey',
   'acure-mixed-flower-honey',
   'aci-pure-multifloral-honey'
-)
+);

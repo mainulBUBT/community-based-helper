@@ -89,7 +89,8 @@ async function main() {
   // যে দোকানের নিজের লোগো ফাইল আছে শুধু তারই পথ; বাকিদের জন্য ব্রাউজার আর ফাঁকা ফাইল খুঁজতে যায় না
   const logos = new Map((await readdir(LOGOS).catch(() => [] as string[])).map((file) => [path.parse(file).name, `/sellers/${file}`]));
   const sellers = source.sellers.map((seller) => ({ ...seller, logo: logos.get(seller.id) ?? null }));
-  const raw = { ...source, categories, sellers, products: source.products.filter((p) => shown.has(p.category)) };
+  // বন্ধ (active=false) পণ্য বেক হয় না — পুরনো পণ্য ক্যাটাগরি আর লিংক থেকে বাদ পড়ে
+  const raw = { ...source, categories, sellers, products: source.products.filter((p) => p.active !== false && shown.has(p.category)) };
 
   // ভ্যারিয়েন্ট আর অফারকে পণ্যের ভাগ অনুযায়ী ফাইলে ভাগ করা — বড় ক্যাটালগে এক ফাইল হালকা থাকে
   const variantCategory = new Map<string, string>();

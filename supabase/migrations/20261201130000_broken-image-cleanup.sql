@@ -62,4 +62,4 @@ with dead(url) as (values
 )
 update products p
 set images = coalesce((select array_agg(x) from unnest(p.images) x where x not in (select url from dead)), p.images)
-where exists (select 1 from unnest(p.images) x join dead d on x = d.url)
+where exists (select 1 from unnest(p.images) x join dead d on x = d.url);

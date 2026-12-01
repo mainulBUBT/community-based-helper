@@ -9,7 +9,6 @@ import type { ProductSummary } from "@/types/catalog";
 import { isReplica } from "@/utils/categories";
 import { formatTaka } from "@/utils/format";
 import { ProductIcon } from "./ProductIcon";
-import { shortName } from "@/utils/catalog";
 
 interface ProductCardProps {
   summary: ProductSummary;
@@ -82,7 +81,7 @@ export function ProductCard({ summary, deal, badge, category, compact, loading =
           href={`${prefix}/product/${product.slug}/`}
           className={`mt-1 line-clamp-2 font-semibold text-ink after:absolute after:inset-0 hover:text-brand ${compact ? "text-[11.5px] leading-[1.42]" : "min-h-[2.5rem] text-sm leading-5"}`}
         >
-          {product.commodity ? shortName(product.name) : product.name}
+          {product.name}
         </Link>
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
           <span className={`font-bold tracking-tight text-ink ${compact ? "text-[13.5px]" : "text-base"}`}>

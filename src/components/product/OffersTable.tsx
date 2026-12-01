@@ -139,6 +139,12 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
               {seller.name}
             </Link>
             <VerifiedBadge verified={seller.verified} />
+            {/* কমোডিটি পণ্যে দোকান যে ব্র্যান্ডের প্যাকেট বেচে সেটাই আলাদা — নামের পাশে লেবেল; ছোট স্ক্রিনে ছোট সাইজ */}
+            {offer.brand && (
+              <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[10px] font-bold text-dim md:rounded-md md:px-2 md:py-0.5 md:text-xs md:font-semibold">
+                {offer.brand}
+              </span>
+            )}
           </span>
           {showCondition ? (
             <Badge tone={TONE[offer.condition] ?? "neutral"}>
@@ -152,7 +158,8 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
       </div>
 
       <div className="col-start-1 row-start-2 flex min-w-0 flex-col gap-1 pl-10">
-        {offer.title && <span className="truncate text-xs text-dim">{offer.title}</span>}
+        {/* ছোট স্ক্রিনেও পুরো টাইটেল পড়া যায় — ছাঁটা নয়, ভেঙে দুই লাইন */}
+        {offer.title && <span className="text-xs text-dim">{offer.title}</span>}
         <span className="flex items-center gap-1.5 text-xs text-dim">
           <span className="flex size-3.5 shrink-0 items-center justify-center" aria-hidden="true">
             <span className={`size-1.5 rounded-full ${stockDot}`} />

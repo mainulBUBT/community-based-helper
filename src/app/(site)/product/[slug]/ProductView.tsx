@@ -23,7 +23,7 @@ import { useRecentlyViewed, useRecordView } from "@/hooks/useRecentlyViewed";
 import { useSaved } from "@/hooks/useSaved";
 import type { RegionNote } from "@/types/admin";
 import { AXES, type Axis, type Condition, type OfferView, type ProductDetail, type SpecGroup, type Variant } from "@/types/catalog";
-import { banglaVariant, byStock, neverCharged, realOldPrice, shortName } from "@/utils/catalog";
+import { byStock, neverCharged, realOldPrice } from "@/utils/catalog";
 import { categoryConditions, conditionLabel, isReplica } from "@/utils/categories";
 import { isComparable } from "@/utils/compare";
 import { formatTaka, telLink } from "@/utils/format";
@@ -178,11 +178,11 @@ function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | n
           </summary>
           {specs.map((g) => (
             <section key={g.group}>
-              <h3 className="border-y border-line-soft bg-surface-2 px-5 py-2 text-xs font-semibold tracking-wide text-dim uppercase">{g.group}</h3>
+              <h3 className="border-y border-line-soft bg-surface-2 px-5 py-2 text-xs font-semibold tracking-wide text-dim uppercase">{(t.specLabels as Record<string, string>)[g.group] ?? g.group}</h3>
               <dl className="divide-y divide-line-soft">
                 {g.items.map((item, i) => (
                   <div key={`${item.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-2.5">
-                    <dt className="text-dim">{item.label}</dt>
+                    <dt className="text-dim">{(t.specLabels as Record<string, string>)[item.label] ?? item.label}</dt>
                     <dd className="break-words whitespace-pre-line text-ink">{item.value}</dd>
                   </div>
                 ))}
@@ -205,7 +205,6 @@ function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | n
 export function ProductView({ initial, regionNotes }: { initial: ProductDetail; regionNotes: RegionNote[] }) {
   const { lang, t, num, ago, prefix } = useI18n();
   const { product, offers, history, category, alternatives, startVariant } = initial;
-  const bnVariant = product.commodity ? banglaVariant(product.name) : null;
   const { slugs, isSaved } = useSaved();
   useRecordView({ slug: product.slug, name: product.name, category: product.category });
   const comparable = isComparable(product);
@@ -253,7 +252,7 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
     .sort((a, b) => byStock(a, b) || a.price - b.price || (a.condition === b.condition ? 0 : a.condition === "official" ? -1 : b.condition === "official" ? 1 : 0));
   const best = shown[0];
   const samePriceCount = best ? shown.filter((o) => o.price === best.price).length : 0;
-  const fullName = product.commodity ? shortName(product.name) : `${product.brand} ${product.name}`;
+  const fullName = `${product.brand} ${product.name}`;
 
   const official = variant?.officialPrice ?? null;
   const reference = best ? Math.max(realOldPrice(neverCharged(best, history) ? null : best.oldPrice, official) ?? 0, best.condition === "official" || (!warranty && !isReplica(best.condition)) ? (official ?? 0) : 0) : 0;
@@ -309,7 +308,7 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
             <ChevronRight size={13} aria-hidden="true" />
           </>
         )}
-        <span className="truncate text-ink">{product.commodity ? (lang === "bn" ? bnVariant ?? shortName(product.name) : shortName(product.name)) : product.name}</span>
+        <span className="truncate text-ink">{product.name}</span>
       </nav>
 
       <SectionNav sections={sections} hero="price" />
@@ -327,9 +326,7 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
                   {product.brand}
                 </Link>
               )}
-              <h1 className="text-[20px] leading-tight font-semibold tracking-tight text-ink md:text-[24px]">{product.commodity ? shortName(product.name) : product.name}</h1>
-              {/* কমোডিটি পণ্যের বাংলা ধরন নামের নিচে লেখা থাকে (খেজুরের পাটালি গুড়) */}
-              {product.commodity && lang === "bn" && bnVariant && <p className="text-[13px] text-dim">{bnVariant}</p>}
+              <h1 className="text-[20px] leading-tight font-semibold tracking-tight text-ink md:text-[24px]">{product.name}</h1>
             </div>
             <div className="flex shrink-0 gap-2">
               <ShareButton title={fullName} className="flex size-11 items-center justify-center rounded-md border border-line bg-surface text-dim hover:border-dim hover:text-ink" />

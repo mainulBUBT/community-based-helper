@@ -82,11 +82,15 @@ export async function getSellersPage() {
 }
 
 // ক্যাটাগরি পেজের স্ট্যাটিক HTML আর প্রথম রেন্ডারের জন্য: ভেতরের ভাগসহ, জনপ্রিয়তা অনুযায়ী
+// কালেকশনের পাতায় (শীত) কালেকশনের নিজস্ব ক্রমই থাকে — এডমিনে সাজানো তালিকা প্রথম ৩০-এ দেখায়
 export async function getCategoryPage(slug: string) {
   const [categories, summaries] = await Promise.all([listCategories(), listSummaries()]);
   const category = categories.find((c) => c.slug === slug);
   if (!category) return null;
-  const items = summaries.filter((s) => belongsToCategory(categories, slug, s.product)).sort((a, b) => byStock(a, b) || b.product.popularity - a.product.popularity);
+  const order = new Map((category.collection ?? []).map((slug2, i) => [slug2, i]));
+  const items = summaries
+    .filter((s) => belongsToCategory(categories, slug, s.product))
+    .sort((a, b) => byStock(a, b) || (order.has(a.product.slug) && order.has(b.product.slug) ? order.get(a.product.slug)! - order.get(b.product.slug)! : b.product.popularity - a.product.popularity));
   const parent = categories.find((c) => c.slug === category.parent) ?? null;
   return { category, parent, summaries: items.map(toCard) };
 }

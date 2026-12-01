@@ -21,7 +21,6 @@ import { compareShare } from "@/utils/compare-share";
 import { formatTaka } from "@/utils/format";
 import { rankProducts } from "@/utils/search";
 import { keySpecs, type KeySpec } from "@/utils/specs";
-import { shortName } from "@/utils/catalog";
 
 const PICK_LIMIT = 8;
 const MIN_KEY_ROWS = 4;
@@ -56,6 +55,9 @@ const KEY_ALIASES: Record<KeySpec, RegExp> = {
   network: /^network|^connection type$|^connectivity$|^wifi$|^bluetooth$/i,
   water: /ip ?rating|ip\d|water|rugged/i,
   weight: /^weight$/i,
+  foodType: /product type|variety/i,
+  foodOrigin: /^origin$|^source$/i,
+  shelfLife: /shelf life|best before|expiry/i,
 };
 
 const BAR_WIDTHS = ["w-1/12", "w-2/12", "w-3/12", "w-4/12", "w-5/12", "w-6/12", "w-7/12", "w-8/12", "w-9/12", "w-10/12", "w-11/12", "w-full"];
@@ -278,7 +280,7 @@ function Picker({ items, summaries, searchRef, onPick, onClose }: { items: Produ
               <button type="button" onClick={() => onPick(s.product.slug)} className="flex w-full items-center gap-3 rounded-md border border-line-soft p-2 text-left transition-colors hover:border-brand">
                 <ProductIcon product={s.product} size="sm" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-sm font-semibold">{s.product.commodity ? shortName(s.product.name) : s.product.name}</span>
+                  <span className="truncate text-sm font-semibold">{s.product.name}</span>
                   <span className="text-xs text-dim">{s.product.brand}</span>
                 </span>
                 {s.lowest !== null && <span className="shrink-0 text-sm font-bold">{formatTaka(s.lowest, lang)}</span>}
@@ -323,7 +325,7 @@ function Column({ view, many, onPick, onRemove }: { view: View; many: boolean; o
       <div className={`flex min-w-0 flex-1 flex-col lg:self-stretch ${many ? "gap-1 sm:gap-1.5" : "gap-1.5"}`}>
         <span className={`truncate text-[11px] font-semibold tracking-wider text-dim uppercase ${many ? "hidden sm:block" : ""}`}>{product.brand}</span>
         <Link href={href} className={`line-clamp-2 font-semibold hover:text-brand ${many ? "min-h-8 text-xs leading-4 sm:min-h-10 sm:text-[13px] sm:leading-5 md:text-sm" : "min-h-10 text-sm leading-5 md:text-base md:leading-6"}`}>
-          {product.commodity ? shortName(product.name) : product.name}
+          {product.name}
         </Link>
         <span className={`leading-tight font-bold tracking-tight text-ink ${many ? "text-sm sm:text-base md:text-lg" : "text-lg md:text-xl"}`}>{lowest !== null ? formatTaka(lowest, lang) : t.compare.noPrice}</span>
         {choices.length > 1 && many && (
@@ -412,7 +414,7 @@ function Edge({ items, rows }: { items: ProductSummary[]; rows: Row[] }) {
               <ProductIcon product={summary.product} size="sm" />
               <div className="flex min-w-0 flex-col gap-2">
                 <span className="text-sm font-semibold">
-                  {summary.product.commodity ? shortName(summary.product.name) : summary.product.name}
+                  {summary.product.name}
                   <span className="font-normal text-dim"> · {wins.length ? t.compare.aheadIn(num(wins.length)) : t.compare.aheadNone}</span>
                 </span>
                 {wins.length > 0 && (
@@ -497,7 +499,7 @@ function Table({ items, prices, labels, rows, loading, failed, onRetry }: { item
               <ProductIcon product={s.product} size="xs" />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-[13px] font-semibold">{s.product.commodity ? shortName(s.product.name) : s.product.name}</span>
+              <span className="truncate text-[13px] font-semibold">{s.product.name}</span>
               {prices[i] != null && (
                 <span className="truncate text-xs text-dim">
                   {formatTaka(prices[i], lang)}
