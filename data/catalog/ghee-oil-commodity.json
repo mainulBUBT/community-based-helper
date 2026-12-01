@@ -1,0 +1,179 @@
+{
+  "category": "ghee-oil",
+  "sites": [
+    {
+      "name": "Khaas Food",
+      "website": "https://www.khaasfood.com",
+      "note": "ghani-ভাঙা ঘি ও সরিষার তেল; পাতার ভেতরের JSON-এ ওজন-প্রতি দাম (embeddedVariants)"
+    },
+    {
+      "name": "Root Foods",
+      "website": "https://rootfoods.com.bd",
+      "note": "নিজস্ব কারখানা (নাটোর); JSON-LD Product+Offer"
+    }
+  ],
+  "products": [
+    {
+      "brand": "Gawa",
+      "name": "Ghee (ঘি)",
+      "category": "ghee-oil",
+      "releaseYear": null,
+      "commodity": true,
+      "variants": [
+        {
+          "label": "250g",
+          "attributes": {
+            "capacity": "250g"
+          },
+          "officialPrice": 530
+        },
+        {
+          "label": "500g",
+          "attributes": {
+            "capacity": "500g"
+          },
+          "officialPrice": 1030
+        },
+        {
+          "label": "1kg",
+          "attributes": {
+            "capacity": "1kg"
+          },
+          "officialPrice": 2060
+        },
+        {
+          "label": "350g",
+          "attributes": {
+            "capacity": "350g"
+          },
+          "officialPrice": 800
+        },
+        {
+          "label": "200g",
+          "attributes": {
+            "capacity": "200g"
+          },
+          "officialPrice": 390
+        },
+        {
+          "label": "400g",
+          "attributes": {
+            "capacity": "400g"
+          },
+          "officialPrice": 705
+        },
+        {
+          "label": "900g",
+          "attributes": {
+            "capacity": "900g"
+          },
+          "officialPrice": 1450
+        }
+      ],
+      "colors": [],
+      "images": [
+        "https://cdn.khaasfood.com/products/products/2026/04/22/4b879543c98c4117b1615a41626a8da8-New-Project--75-.jpg",
+        "https://rootfoods.com.bd/assets/uploads/product-featured-153-1772098242-69a012c20e189.webp"
+      ],
+      "offers": [],
+      "slug": "gawa-ghee",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "গাওয়া ঘি (Cow ghee)"
+            },
+            {
+              "label": "Origin",
+              "value": "দেশি গাভীর দুধের সর (cow milk butter)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "১ বছর (ঘরের তাপমাত্রায়)"
+            },
+            {
+              "label": "Storage",
+              "value": "ঠান্ডা ও শুকনো জায়গায়, সিল বন্ধ রাখুন"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "brand": "Mustard",
+      "name": "Mustard Oil (সরিষার তেল)",
+      "category": "ghee-oil",
+      "releaseYear": null,
+      "commodity": true,
+      "variants": [
+        {
+          "label": "500ml",
+          "attributes": {
+            "capacity": "500ml"
+          },
+          "officialPrice": 200
+        },
+        {
+          "label": "1l",
+          "attributes": {
+            "capacity": "1l"
+          },
+          "officialPrice": 380
+        },
+        {
+          "label": "2l",
+          "attributes": {
+            "capacity": "2l"
+          },
+          "officialPrice": 760
+        },
+        {
+          "label": "5l",
+          "attributes": {
+            "capacity": "5l"
+          },
+          "officialPrice": 1700
+        },
+        {
+          "label": "250ml",
+          "attributes": {
+            "capacity": "250ml"
+          },
+          "officialPrice": 105
+        }
+      ],
+      "colors": [],
+      "images": [
+        "https://cdn.khaasfood.com/products/products/2026/07/23/fb58e1a09d9847beb055e06f12240f11-Mustard-Oil-5-Litre.png",
+        "https://rootfoods.com.bd/assets/uploads/product-featured-131-1784724166-6a60bac62e522.webp"
+      ],
+      "offers": [],
+      "slug": "mustard-oil",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Product type",
+              "value": "সরিষার তেল (Mustard oil)"
+            },
+            {
+              "label": "Origin",
+              "value": "ঘানিভাঙা সরিষা (wood-pressed mustard)"
+            },
+            {
+              "label": "Shelf life",
+              "value": "১ বছর (ঘরের তাপমাত্রায়)"
+            },
+            {
+              "label": "Storage",
+              "value": "রোদ থেকে দূরে, ঢাকনা বন্ধ রাখুন"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

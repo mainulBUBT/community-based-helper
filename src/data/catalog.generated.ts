@@ -13827,6 +13827,186 @@ export const catalogProducts: Product[] = [
   "specsSource": "https://www.startech.com.bd/wiwu-fs03-table-clip-fan"
  },
  {
+  "id": "gawa-ghee",
+  "slug": "gawa-ghee",
+  "name": "Ghee (ঘি)",
+  "brand": "Gawa",
+  "category": "ghee-oil",
+  "releaseYear": null,
+  "popularity": 50,
+  "commodity": true,
+  "variants": [
+   {
+    "id": "gawa-ghee~v1",
+    "label": "250g",
+    "attributes": {
+     "capacity": "250g"
+    },
+    "officialPrice": 530
+   },
+   {
+    "id": "gawa-ghee~v2",
+    "label": "500g",
+    "attributes": {
+     "capacity": "500g"
+    },
+    "officialPrice": 1030
+   },
+   {
+    "id": "gawa-ghee~v3",
+    "label": "1kg",
+    "attributes": {
+     "capacity": "1kg"
+    },
+    "officialPrice": 2060
+   },
+   {
+    "id": "gawa-ghee~v4",
+    "label": "350g",
+    "attributes": {
+     "capacity": "350g"
+    },
+    "officialPrice": 800
+   },
+   {
+    "id": "gawa-ghee~v5",
+    "label": "200g",
+    "attributes": {
+     "capacity": "200g"
+    },
+    "officialPrice": 390
+   },
+   {
+    "id": "gawa-ghee~v6",
+    "label": "400g",
+    "attributes": {
+     "capacity": "400g"
+    },
+    "officialPrice": 705
+   },
+   {
+    "id": "gawa-ghee~v7",
+    "label": "900g",
+    "attributes": {
+     "capacity": "900g"
+    },
+    "officialPrice": 1450
+   }
+  ],
+  "images": [
+   "https://cdn.khaasfood.com/products/products/2026/04/22/4b879543c98c4117b1615a41626a8da8-New-Project--75-.jpg",
+   "https://rootfoods.com.bd/assets/uploads/product-featured-153-1772098242-69a012c20e189.webp"
+  ],
+  "colors": [],
+  "regions": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "গাওয়া ঘি (Cow ghee)"
+     },
+     {
+      "label": "Origin",
+      "value": "দেশি গাভীর দুধের সর (cow milk butter)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "১ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায়, সিল বন্ধ রাখুন"
+     }
+    ]
+   }
+  ],
+  "specsSource": null
+ },
+ {
+  "id": "mustard-oil",
+  "slug": "mustard-oil",
+  "name": "Mustard Oil (সরিষার তেল)",
+  "brand": "Mustard",
+  "category": "ghee-oil",
+  "releaseYear": null,
+  "popularity": 50,
+  "commodity": true,
+  "variants": [
+   {
+    "id": "mustard-oil~v1",
+    "label": "500ml",
+    "attributes": {
+     "capacity": "500ml"
+    },
+    "officialPrice": 200
+   },
+   {
+    "id": "mustard-oil~v2",
+    "label": "1l",
+    "attributes": {
+     "capacity": "1l"
+    },
+    "officialPrice": 380
+   },
+   {
+    "id": "mustard-oil~v3",
+    "label": "2l",
+    "attributes": {
+     "capacity": "2l"
+    },
+    "officialPrice": 760
+   },
+   {
+    "id": "mustard-oil~v4",
+    "label": "5l",
+    "attributes": {
+     "capacity": "5l"
+    },
+    "officialPrice": 1700
+   },
+   {
+    "id": "mustard-oil~v5",
+    "label": "250ml",
+    "attributes": {
+     "capacity": "250ml"
+    },
+    "officialPrice": 105
+   }
+  ],
+  "images": [
+   "https://cdn.khaasfood.com/products/products/2026/07/23/fb58e1a09d9847beb055e06f12240f11-Mustard-Oil-5-Litre.png",
+   "https://rootfoods.com.bd/assets/uploads/product-featured-131-1784724166-6a60bac62e522.webp"
+  ],
+  "colors": [],
+  "regions": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "সরিষার তেল (Mustard oil)"
+     },
+     {
+      "label": "Origin",
+      "value": "ঘানিভাঙা সরিষা (wood-pressed mustard)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "১ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে, ঢাকনা বন্ধ রাখুন"
+     }
+    ]
+   }
+  ],
+  "specsSource": null
+ },
+ {
   "id": "modhu-black-seed-flower-honey",
   "slug": "modhu-black-seed-flower-honey",
   "name": "Honey (কালোজিরা ফুলের মধু)",

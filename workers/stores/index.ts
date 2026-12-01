@@ -276,6 +276,11 @@ const OTHOBA_CATEGORIES = [
   "honey-6",
   "honey-7",
   "nuts-dry-fruits-2",
+  "ghee-7",
+  "ghee-6",
+  "ghee-3",
+  "edible-oil-4",
+  "mustard-oil-3",
 ];
 
 interface OthobaTypesenseResponse {

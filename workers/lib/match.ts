@@ -241,7 +241,7 @@ const VARIETIES: string[][][] = [
 const SOFT_WORDS = new Set(["flower", "floral", "natural", "nature", "pure", "premium", "organic", "wild", "forest", "blossom", "raw", "desi", "gold"]);
 
 // লিস্টিংয়ে এই শব্দগুলো থাকলে সেটা আলাদা পণ্য — পণ্যের নামে না থাকলে মিলবে না (গুড়ের বার, পাউডার, আখের গুড়)
-const EXCLUSIVE_WORDS = new Set(["bar", "powder", "cube", "cubes", "semi", "liquid", "sugarcane", "akher", "akhi", "taler", "spread"]);
+const EXCLUSIVE_WORDS = new Set(["bar", "powder", "cube", "cubes", "semi", "liquid", "sugarcane", "akher", "akhi", "taler", "spread", "vegetable", "buffalo"]);
 
 // একই জিনিস বাজারভেদে ভিন্ন নামে লেখা হয় (গুড়/মধু)
 const WORD_ALIASES: Record<string, string[]> = {
