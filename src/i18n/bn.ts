@@ -47,6 +47,14 @@ export const bn = {
     foodOrigin: "উৎস",
     shelfLife: "মেয়াদ",
   },
+  // বিস্তারিত স্পেসিফিকেশন টেবিলের লেবেল — ডেটার ইংরেজি লেবেল মিলিয়ে বাংলা
+  specLabels: {
+    "Product type": "ধরন",
+    "Origin": "উৎস",
+    "Shelf life": "মেয়াদ",
+    "Storage": "সংরক্ষণ",
+    "General": "সাধারণ",
+  },
   condition: { official: "ব্র্যান্ড ওয়ারেন্টি", unofficial: "দোকানের ওয়ারেন্টি", used: "ব্যবহৃত", replica_premium: "প্রিমিয়াম কপি", replica: "কপি" },
   conditionOriginal: "আসল",
   sellerKind: { website: "অনলাইন দোকান", shop: "মার্কেটের দোকান", group: "ফেসবুক গ্রুপ" },

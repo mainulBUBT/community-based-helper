@@ -11596,7 +11596,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Patali (পাটালি)"
+      "value": "পাটালি (Patali)"
      },
      {
       "label": "Origin",
@@ -11656,7 +11656,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Jhola (ঝোলা)"
+      "value": "ঝোলা (Jhola)"
      },
      {
       "label": "Origin",
@@ -11703,7 +11703,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Nolen (নলেন)"
+      "value": "নলেন (Nolen)"
      },
      {
       "label": "Origin",
@@ -11753,7 +11753,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Cubes (কিউব)"
+      "value": "কিউব (Cube)"
      },
      {
       "label": "Origin",
@@ -11811,7 +11811,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Powder (পাউডার)"
+      "value": "পাউডার (Powder)"
      },
      {
       "label": "Origin",
@@ -13892,7 +13892,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Black seed (কালোজিরা)"
+      "value": "কালোজিরা (Black seed)"
      },
      {
       "label": "Origin",
@@ -13969,7 +13969,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Sundarban (সুন্দরবন)"
+      "value": "সুন্দরবন (Sundarban)"
      },
      {
       "label": "Origin",
@@ -14044,7 +14044,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Litchi (লিচু)"
+      "value": "লিচু (Litchi)"
      },
      {
       "label": "Origin",
@@ -14111,7 +14111,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Mustard (সরিষা)"
+      "value": "সরিষা (Mustard)"
      },
      {
       "label": "Origin",
@@ -14172,7 +14172,7 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Product type",
-      "value": "Mixed flower (মিশ্র ফুল)"
+      "value": "মিশ্র ফুল (Mixed flower)"
      },
      {
       "label": "Origin",

@@ -178,11 +178,11 @@ function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | n
           </summary>
           {specs.map((g) => (
             <section key={g.group}>
-              <h3 className="border-y border-line-soft bg-surface-2 px-5 py-2 text-xs font-semibold tracking-wide text-dim uppercase">{g.group}</h3>
+              <h3 className="border-y border-line-soft bg-surface-2 px-5 py-2 text-xs font-semibold tracking-wide text-dim uppercase">{(t.specLabels as Record<string, string>)[g.group] ?? g.group}</h3>
               <dl className="divide-y divide-line-soft">
                 {g.items.map((item, i) => (
                   <div key={`${item.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-2.5">
-                    <dt className="text-dim">{item.label}</dt>
+                    <dt className="text-dim">{(t.specLabels as Record<string, string>)[item.label] ?? item.label}</dt>
                     <dd className="break-words whitespace-pre-line text-ink">{item.value}</dd>
                   </div>
                 ))}

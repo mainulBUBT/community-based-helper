@@ -49,6 +49,13 @@ export const en: Messages = {
     foodOrigin: "Origin",
     shelfLife: "Shelf life",
   },
+  specLabels: {
+    "Product type": "Product type",
+    "Origin": "Origin",
+    "Shelf life": "Shelf life",
+    "Storage": "Storage",
+    "General": "General",
+  },
   condition: { official: "Brand warranty", unofficial: "Shop warranty", used: "Used", replica_premium: "Premium copy", replica: "Copy" },
   conditionOriginal: "Original",
   sellerKind: { website: "Online store", shop: "Market shop", group: "Facebook group" },
