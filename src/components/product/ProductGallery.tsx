@@ -55,7 +55,7 @@ function useSwipe(onSwipe: (direction: 1 | -1) => void, onTap?: () => void) {
   };
 }
 
-function Viewer({ images, index, alt, onClose, onStep }: { images: string[]; index: number; alt: string; onClose: () => void; onStep: (by: 1 | -1) => void }) {
+function Viewer({ images, index, alt, onClose, onStep, onBroken }: { images: string[]; index: number; alt: string; onClose: () => void; onStep: (by: 1 | -1) => void; onBroken: (src: string) => void }) {
   const { t, num } = useI18n();
   const [zoomed, setZoomed] = useState(false);
   const lastTap = useRef(0);
@@ -94,12 +94,12 @@ function Viewer({ images, index, alt, onClose, onStep }: { images: string[]; ind
       </div>
       <div className={`relative flex-1 ${zoomed ? "cursor-zoom-out overflow-auto" : "cursor-zoom-in overflow-hidden"}`} {...(zoomed ? {} : handlers)} onClick={toggleZoom}>
         {zoomed ? (
-          <img src={images[index]} alt={alt} referrerPolicy="no-referrer" className="max-w-none bg-white" style={{ width: "250%" }} />
+          <img src={images[index]} alt={alt} referrerPolicy="no-referrer" onError={() => onBroken(images[index])} className="max-w-none bg-white" style={{ width: "250%" }} />
         ) : (
           <div className="flex h-full transition-transform duration-200 ease-out" style={{ transform: `translateX(calc(${-index * 100}% + ${drag}px))`, transitionDuration: drag ? "0ms" : undefined }}>
             {images.map((src) => (
               <div key={src} className="flex h-full w-full shrink-0 items-center justify-center bg-white">
-                <img src={src} alt={alt} draggable={false} referrerPolicy="no-referrer" className="max-h-full w-full object-contain p-4" />
+                <img src={src} alt={alt} draggable={false} referrerPolicy="no-referrer" onError={() => onBroken(src)} className="max-h-full w-full object-contain p-4" />
               </div>
             ))}
           </div>
@@ -117,11 +117,21 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
   const [lens, setLens] = useState<{ x: number; y: number } | null>(null);
   const [viewer, setViewer] = useState(false);
   const images = product.images ?? [];
-  const current = images[active];
+  // ভাঙা ছবি (মরা হোস্ট/ফাইল) লুকিয়ে ফেলা হয় — সব ভাঙলে পণ্যের আইকন দেখায়
+  const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
+  const markBroken = (src: string) =>
+    setBroken((prev) => {
+      if (prev.has(src)) return prev;
+      const next = new Set(prev);
+      next.add(src);
+      return next;
+    });
+  const alive = images.filter((src) => !broken.has(src));
+  const current = alive[active];
   const alt = product.commodity ? product.name : `${product.brand} ${product.name}`;
-  const step = (by: number) => setActive((i) => (i + by + images.length) % images.length);
+  const step = (by: number) => setActive((i) => (i + by + alive.length) % alive.length);
   const { drag, handlers } = useSwipe(
-    (by) => images.length > 1 && step(by),
+    (by) => alive.length > 1 && step(by),
     () => current && setViewer(true),
   );
 
@@ -144,7 +154,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
             className="flex h-full transition-transform duration-300 ease-out"
             style={{ transform: `translateX(calc(${-active * 100}% + ${drag}px))`, transitionDuration: drag ? "0ms" : undefined }}
           >
-            {images.map((src, i) => (
+            {alive.map((src, i) => (
               <div key={src} className="flex h-full w-full shrink-0 items-center justify-center overflow-hidden">
                 <img
                   src={src}
@@ -154,6 +164,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                   decoding="async"
                   loading={i === active ? "eager" : "lazy"}
                   fetchPriority={i === start ? "high" : "auto"}
+                  onError={() => markBroken(src)}
                   style={i === active && lens ? { transform: `scale(${ZOOM})`, transformOrigin: `${lens.x}% ${lens.y}%` } : undefined}
                   className="size-full object-contain p-4 transition-transform duration-150 ease-out md:p-6"
                 />
@@ -173,7 +184,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
           </span>
         )}
 
-        {images.length > 1 && (
+        {alive.length > 1 && (
           <>
             {canHover && (
               <>
@@ -196,21 +207,21 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
               </>
             )}
             <span className="absolute right-3 bottom-3 rounded-md bg-surface/90 px-2 py-0.5 text-xs text-dim shadow-sm">
-              {num(active + 1)}/{num(images.length)}
+              {num(active + 1)}/{num(alive.length)}
             </span>
           </>
         )}
       </div>
 
-      {images.length > 1 && (
+      {alive.length > 1 && (
         <>
           <div className="flex justify-center gap-1.5 md:hidden" aria-hidden="true">
-            {images.map((src, i) => (
+            {alive.map((src, i) => (
               <span key={src} className={`h-1.5 rounded-full transition-all ${i === active ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />
             ))}
           </div>
           <div className="hidden flex-wrap gap-1.5 md:flex">
-            {images.map((src, i) => (
+            {alive.map((src, i) => (
               <button
                 key={src}
                 type="button"
@@ -222,14 +233,14 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                   i === active ? "ring-2 ring-brand" : "ring-line hover:ring-brand/60"
                 }`}
               >
-                <img src={src} alt={`${alt} ${num(i + 1)}`} loading="lazy" referrerPolicy="no-referrer" className="size-full object-contain p-1" />
+                <img src={src} alt={`${alt} ${num(i + 1)}`} loading="lazy" referrerPolicy="no-referrer" onError={() => markBroken(src)} className="size-full object-contain p-1" />
               </button>
             ))}
           </div>
         </>
       )}
 
-      {viewer && current && <Viewer images={images} index={active} alt={alt} onClose={() => setViewer(false)} onStep={step} />}
+      {viewer && current && <Viewer images={alive} index={active} alt={alt} onClose={() => setViewer(false)} onStep={step} onBroken={markBroken} />}
     </div>
   );
 }
