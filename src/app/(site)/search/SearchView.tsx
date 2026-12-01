@@ -85,7 +85,7 @@ function GridSkeleton() {
 }
 
 // ক্যাটাগরি পেজে সার্ভার ওই ভাগের পণ্য দিয়ে দেয়, তখন পুরো ক্যাটালগ আর নামাতে হয় না
-export function SearchView({ category, brand, initial, extra, heading, crumb }: { category?: string; brand?: string; initial?: ProductSummary[]; extra?: ReactNode; heading?: string; crumb?: string }) {
+export function SearchView({ category, brand, initial, extra, heading, crumb, curated = false }: { category?: string; brand?: string; initial?: ProductSummary[]; extra?: ReactNode; heading?: string; crumb?: string; curated?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -142,7 +142,8 @@ export function SearchView({ category, brand, initial, extra, heading, crumb }: 
   const results = ranked
     .map((r) => r.item)
     .filter((s) => belongs(s) && matches(s, filters))
-    .sort((a, b) => (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b));
+    // কালেকশনের পাতায় (শীত) এডমিনের সাজানো ক্রমই থাকে — "জনপ্রিয়" দিয়ে আবার এলোমেলো করা হয় না
+    .sort((a, b) => (curated && !query && sort === "popular" ? byStock(a, b) : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b)));
   const paged = paginate(results, Number(params.get("page")) || 1, PAGE_SIZE);
   const goTo = (page: number) => {
     update({ page: page > 1 ? String(page) : null });
