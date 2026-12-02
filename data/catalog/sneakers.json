@@ -95,6 +95,29 @@
      "checkedAt": "2026-10-24",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (basketball heritage)"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Air Force 1, first released 1982"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -157,6 +180,33 @@
      "checkedAt": "2026-10-24",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (skate-inspired)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "2022 chunky take on the 1970s Campus"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -208,6 +258,33 @@
      "checkedAt": "2026-10-24",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Originally an indoor football shoe (Samba since 1950)"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -238,6 +315,33 @@
      "region": null,
      "checkedAt": "2026-10-24",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Vegan version of the Samba"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -300,6 +404,33 @@
      "checkedAt": "2026-10-24",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Based on a 1966 Onitsuka design"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -350,6 +481,33 @@
      "region": null,
      "checkedAt": "2026-10-24",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Retro indoor-sport design"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -412,6 +570,33 @@
      "checkedAt": "2026-10-24",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "High-top"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Premium reissue of the 1970s Chuck Taylor"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -463,6 +648,33 @@
      "checkedAt": "2026-10-29",
      "variant": "Standard",
      "oldPrice": null
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "High-top"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Classic Converse All Star design"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -516,6 +728,33 @@
      "variant": "Standard",
      "oldPrice": null
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (basketball heritage)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Low version of the 1985 Air Jordan 1"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -566,6 +805,33 @@
      "region": null,
      "checkedAt": "2026-10-24",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (basketball heritage)"
+      },
+      {
+       "label": "Cut",
+       "value": "High-top"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Air Jordan 1, first released 1985"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -640,6 +906,33 @@
      "region": null,
      "checkedAt": "2026-11-12"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (basketball heritage)"
+      },
+      {
+       "label": "Cut",
+       "value": "Mid-top"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Air Jordan 4, first released 1989"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -700,6 +993,33 @@
      "region": null,
      "checkedAt": "2026-10-24",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Skateboarding / lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Nike SB Dunk line since 2002"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -763,6 +1083,33 @@
      "checkedAt": "2026-10-24",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Chunky design inspired by the 99X series"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -803,6 +1150,33 @@
      "region": null,
      "checkedAt": "2026-10-24",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (running heritage)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Retro running design"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -866,6 +1240,33 @@
      "variant": "Standard",
      "oldPrice": null
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (motorsport heritage)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Reissue of the Speedcat"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -916,6 +1317,33 @@
      "region": null,
      "checkedAt": "2026-10-24",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Indoor version of the Gazelle (Gazelle line since 1966)"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -968,6 +1396,33 @@
      "checkedAt": "2026-10-24",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Skate / lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Chunky 90s-style skate shoe"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1019,6 +1474,33 @@
      "checkedAt": "2026-10-24",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Running (daily training)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Released 2024"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1061,6 +1543,33 @@
      "variant": "Standard",
      "oldPrice": null
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Running (racing)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Released 2023"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1101,6 +1610,33 @@
      "region": null,
      "checkedAt": "2026-10-24",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Running (marathon racing)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Adizero Adios Pro line, 2025 model"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -1154,6 +1690,33 @@
      "checkedAt": "2026-11-08",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Released 2016"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1204,6 +1767,33 @@
      "region": null,
      "checkedAt": "2026-11-08",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (basketball heritage)"
+      },
+      {
+       "label": "Cut",
+       "value": "Mid-top"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Air Jordan 3, first released 1988"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   },
@@ -1256,6 +1846,33 @@
      "checkedAt": "2026-11-08",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle (running heritage)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "First released 1997"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1307,6 +1924,33 @@
      "checkedAt": "2026-11-08",
      "variant": "Standard"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Running (daily training)"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Released 2024"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1347,6 +1991,33 @@
      "region": null,
      "checkedAt": "2026-11-08",
      "variant": "Standard"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Lifestyle"
+      },
+      {
+       "label": "Cut",
+       "value": "Low"
+      },
+      {
+       "label": "Closure",
+       "value": "Lace-up"
+      },
+      {
+       "label": "Design",
+       "value": "Originally a handball shoe"
+      },
+      {
+       "label": "Note",
+       "value": "Copy (replica); materials and finish differ by shop"
+      }
+     ]
     }
    ]
   }

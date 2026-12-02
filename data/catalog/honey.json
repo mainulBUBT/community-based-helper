@@ -83,7 +83,7 @@
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC8zMDY1MFwvMzA2NTAtRGFidXItSG9uZXktNTBnbS1jb3B5LXdlYm9ndi5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvMzBcLzMwNjUxLURhYnVyLUhvbmV5LTQxbnYuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19"
    ],
-   "specsSource": null,
+   "specsSource": "https://www.bigbasket.com/pd/100016187/dabur-100-pure-honey-worlds-no1-honey-brand-with-no-sugar-adulteration-50-g-bottle",
    "offers": [
     {
      "variant": "50g",
@@ -261,6 +261,25 @@
      "region": null,
      "checkedAt": "2026-10-26"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Multifloral"
+      },
+      {
+       "label": "Origin",
+       "value": "India (Dabur India Ltd)"
+      },
+      {
+       "label": "Other",
+       "value": "No added sugar"
+      }
+     ]
+    }
    ]
   },
   {
@@ -297,7 +316,7 @@
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0VmFyaWFudC1wdl9pbWFnZXNcLzUxMTQ2XC81MTE0Ni0xLTlxamV4Ny5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJoZWlnaHQiOjEwMDAsImZpdCI6Im91dHNpZGUifSwib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoiYXJvZ2dhIiwia2V5IjoibWlzY1wvd20ucG5nIiwiYWxwaGEiOjkwfX19",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0VmFyaWFudC1wdl9pbWFnZXNcLzc1MDM1XC83NTAzNS0xLTFqd3Nrbi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0="
    ],
-   "specsSource": null,
+   "specsSource": "https://marico.com/bangladesh-brand-zone/?p=1361",
    "offers": [
     {
      "variant": "100g",
@@ -387,6 +406,25 @@
      "region": null,
      "checkedAt": "2026-10-26"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Multiflora"
+      },
+      {
+       "label": "Testing",
+       "value": "NMR tested (Germany)"
+      },
+      {
+       "label": "Other",
+       "value": "No added sugar or syrup"
+      }
+     ]
+    }
    ]
   },
   {
@@ -423,7 +461,7 @@
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNDBcLzQwMzYyLUhhbWRhcmQtSG9uZXktMjUwbWwtcXZiei5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0=",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC84Nzg2OFwvODc4NjgtSGFtZGFyZC1Ib25leS01MDBnbS0zdHF5eGcud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ=="
    ],
-   "specsSource": null,
+   "specsSource": "https://epharma.com.bd/en/vitamins-and-supplements/herbal/hamdard-honey-140976",
    "offers": [
     {
      "variant": "100ml",
@@ -491,6 +529,25 @@
      "region": null,
      "checkedAt": "2026-10-26"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Natural blossom (nectar) honey"
+      },
+      {
+       "label": "Storage",
+       "value": "Cool, dry place; do not refrigerate"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Hamdard)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -533,7 +590,7 @@
     "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Al_Shifa_Natural_Honey_250_Gm-ALSHIFA-5e9d9-319846.png",
     "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=123292"
    ],
-   "specsSource": null,
+   "specsSource": "https://www.rokomari.com/product/319846/al-shifa-natural-honey-250-gm-ashna0250g",
    "offers": [
     {
      "variant": "125g",
@@ -612,6 +669,25 @@
      "region": null,
      "checkedAt": "2026-10-28"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Natural honey"
+      },
+      {
+       "label": "Origin",
+       "value": "Saudi Arabia"
+      },
+      {
+       "label": "Certification",
+       "value": "SASO, ISO 22000, Halal"
+      }
+     ]
+    }
    ]
   },
   {
@@ -644,7 +720,7 @@
    ],
    "colors": [],
    "images": [],
-   "specsSource": null,
+   "specsSource": "https://othoba.com/al-shifa-acacia-honey-125gm-fair-food-lifestyle-ltd-1079634",
    "offers": [
     {
      "variant": "125g",
@@ -701,6 +777,25 @@
      "region": null,
      "checkedAt": "2026-10-26"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Acacia"
+      },
+      {
+       "label": "Origin",
+       "value": "Al Shifa (Saudi Arabia)"
+      },
+      {
+       "label": "Texture",
+       "value": "Light, clear and mild; stays liquid longer"
+      }
+     ]
+    }
    ]
   },
   {
@@ -740,7 +835,7 @@
    ],
    "colors": [],
    "images": [],
-   "specsSource": null,
+   "specsSource": "https://othoba.com/al-shifa-black-forest-honey-1-kg-fair-food-lifestyle-ltd-1079633",
    "offers": [
     {
      "variant": "125g",
@@ -808,6 +903,25 @@
      "region": null,
      "checkedAt": "2026-10-26"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Black Forest tree honey"
+      },
+      {
+       "label": "Origin",
+       "value": "European mountain forests (Al Shifa, Saudi Arabia)"
+      },
+      {
+       "label": "Texture",
+       "value": "Dark amber, thick, slow to crystallize"
+      }
+     ]
+    }
    ]
   },
   {
@@ -868,6 +982,25 @@
      "region": null,
      "checkedAt": "2026-10-26"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Pure natural honey"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh"
+      },
+      {
+       "label": "Storage",
+       "value": "Cool, dry place away from direct sunlight"
+      }
+     ]
+    }
    ]
   },
   {
@@ -897,7 +1030,7 @@
     "https://rokbucket.rokomari.io/ProductNew20190903/260X372/Karkuma_Organic_Honey_Organic_Modhu_400_-Karkuma-c8247-270266.png",
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtZWRpY2luZVwvNDBcLzQwOTIxLUthcmt1bWEtSG9uZXktMzAwLWdtLTluNnBxei5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0="
    ],
-   "specsSource": null,
+   "specsSource": "https://organicnutrition.com.bd/en/products/karkuma-organic-honey",
    "offers": [
     {
      "variant": "300g",
@@ -954,6 +1087,25 @@
      "region": null,
      "checkedAt": "2026-10-28"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Multi-flower wild black honey"
+      },
+      {
+       "label": "Certification",
+       "value": "USDA Organic"
+      },
+      {
+       "label": "Properties",
+       "value": "Raw, unrefined dark forest honey rich in polyphenols and enzymes"
+      }
+     ]
+    }
    ]
   },
   {
@@ -974,7 +1126,7 @@
    "images": [
     "https://eggyolk.chaldal.com/api/Picture/Raw?pictureId=81150"
    ],
-   "specsSource": null,
+   "specsSource": "https://othoba.com/shefaa-natural-honey-500gdubai-royal-mart-706893",
    "offers": [
     {
      "variant": "500g",
@@ -998,6 +1150,25 @@
      "region": null,
      "checkedAt": "2026-10-28"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Natural honey"
+      },
+      {
+       "label": "Origin",
+       "value": "Dubai, UAE"
+      },
+      {
+       "label": "Packaging",
+       "value": "Food-grade bottle / squeeze pack"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1018,7 +1189,7 @@
    "images": [
     "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC84OTE4OFwvODkxODgtQW1lcmljYW4tR291cm1ldC1Ib25leS01MDBnLTEwMC1QdXJlLU5hdHVyYWwtSG9uZXktTWFkZS1pbi1BdXN0cmFsaWEtajZudTAzLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0="
    ],
-   "specsSource": null,
+   "specsSource": "https://othoba.com/international-australian-product-american-gurmet-honey-500-gm-sr-international-605569",
    "offers": [
     {
      "variant": "500g",
@@ -1041,6 +1212,25 @@
      "condition": "official",
      "region": null,
      "checkedAt": "2026-10-28"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Honey Type",
+       "value": "Pure liquid honey"
+      },
+      {
+       "label": "Origin",
+       "value": "Australia"
+      },
+      {
+       "label": "Use",
+       "value": "Breakfast, baking, tea and dressings"
+      }
+     ]
     }
    ]
   }

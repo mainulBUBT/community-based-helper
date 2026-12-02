@@ -458,6 +458,29 @@
     "sorisha tel",
     "sorisa tel",
     "সরিষার তেল"
+   ],
+   "specs": [
+    {
+     "group": "General",
+     "items": [
+      {
+       "label": "Product type",
+       "value": "সরিষার তেল (Mustard oil)"
+      },
+      {
+       "label": "Source",
+       "value": "সরিষার বীজ (mustard seed)"
+      },
+      {
+       "label": "Use",
+       "value": "রান্না, ভাজা ও আচার"
+      },
+      {
+       "label": "Note",
+       "value": "ঝাঁঝালো গন্ধ ও স্বাদ; তেলে ভেজানোর আগে গরম করে  করা যায়"
+      }
+     ]
+    }
    ]
   },
   {
@@ -918,6 +941,29 @@
     "gawa ghi",
     "desi ghi",
     "গাওয়া ঘি"
+   ],
+   "specs": [
+    {
+     "group": "General",
+     "items": [
+      {
+       "label": "Product type",
+       "value": "গাওয়া ঘি (Desi ghee)"
+      },
+      {
+       "label": "Source",
+       "value": "গরুর দুধ (cow milk)"
+      },
+      {
+       "label": "Use",
+       "value": "রান্না, ভাজা, রুটি ও মিষ্টি"
+      },
+      {
+       "label": "Shelf life",
+       "value": "৬ মাস–১ বছর (ফ্রিজে রাখলে বেশি)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1079,6 +1125,29 @@
     "tel",
     "narkel tel",
     "নারকেল তেল"
+   ],
+   "specs": [
+    {
+     "group": "General",
+     "items": [
+      {
+       "label": "Product type",
+       "value": "ভার্জিন নারকেল তেল (Virgin coconut oil)"
+      },
+      {
+       "label": "Source",
+       "value": "নারকেল (coconut)"
+      },
+      {
+       "label": "Use",
+       "value": "রান্না, চুল ও ত্বকের যত্ন"
+      },
+      {
+       "label": "Note",
+       "value": "কেমিক্যাল প্রক্রিয়া ছাড়া ছাঁকা (virgin-pressed)"
+      }
+     ]
+    }
    ]
   }
  ]
