@@ -90,6 +90,7 @@ export interface Seller {
   whatsapp: string | null;
   facebook: string | null;
   area: string | null;
+  address?: string | null;
   verified: boolean;
   active: boolean;
   // build এ public/sellers এ ফাইল থাকলে তার পথ; অ্যাডমিনের লাইভ ডেটায় থাকে না

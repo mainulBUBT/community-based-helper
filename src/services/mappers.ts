@@ -64,6 +64,7 @@ export const toSeller = (row: Row): Seller => ({
   whatsapp: str(row.whatsapp),
   facebook: safeUrl(row.facebook),
   area: str(row.area),
+  address: str(row.address),
   verified: Boolean(row.verified),
   active: Boolean(row.active),
   delivery: (row.delivery as SellerDelivery | null | undefined) ?? null,
@@ -77,6 +78,7 @@ export const fromSeller = (seller: Omit<Seller, "id">) => ({
   whatsapp: seller.whatsapp,
   facebook: seller.facebook,
   area: seller.area,
+  address: seller.address ?? null,
   verified: seller.verified,
   active: seller.active,
 });
