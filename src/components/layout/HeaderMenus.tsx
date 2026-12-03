@@ -6,12 +6,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CategoryIcon } from "@/components/product/CategoryIcon";
 import { ProductIcon } from "@/components/product/ProductIcon";
+import { BRAND_MIN_PRODUCTS } from "@/config/brands";
 import { useCategories } from "@/hooks/useCategories";
 import { useI18n } from "@/hooks/useI18n";
 import { listSummaries } from "@/services/catalog";
 import type { ProductSummary } from "@/types/catalog";
+import { byBrandCount, groupBrands } from "@/utils/brands";
 import { formatTaka } from "@/utils/format";
-import { categoryPath } from "@/utils/url";
+import { brandPath, categoryPath } from "@/utils/url";
 
 // মেনু পুরো স্ক্রিন জুড়ে না বসে; ভেতরের তালিকা নিজে স্ক্রল করে
 const PANEL_HEIGHT = "max-h-[min(620px,calc(100dvh-7rem))]";
@@ -19,15 +21,8 @@ const PANEL_HEIGHT = "max-h-[min(620px,calc(100dvh-7rem))]";
 // তালিকার নিচে আরও থাকলে হালকা ছায়া; শেষে পৌঁছালে এটাই শেষ সারির নিচে ফাঁকা জায়গা
 const SCROLL_FADE = "pointer-events-none sticky bottom-0 h-6 shrink-0 bg-gradient-to-t from-surface";
 
-// ব্র্যান্ড আর তার পণ্যের সংখ্যা, বেশি পণ্য আগে; কমোডিটি পণ্যের ব্র্যান্ড নেই, তাই বাদ
-function byCount(summaries: ProductSummary[]) {
-  const counts = new Map<string, number>();
-  for (const s of summaries) {
-    if (s.product.commodity) continue;
-    counts.set(s.product.brand, (counts.get(s.product.brand) ?? 0) + 1);
-  }
-  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-}
+// ব্র্যান্ড আর তার পণ্যের সংখ্যা (স্লাগ ধরে এক করা), বেশি পণ্য আগে; কমোডিটি বাদ
+const byCount = (summaries: ProductSummary[]) => groupBrands(summaries).sort(byBrandCount);
 
 const initial = (brand: string) => {
   const letter = brand.charAt(0).toUpperCase();
@@ -104,7 +99,7 @@ export function CategoryMenu() {
   if (!current) return null;
 
   const inCategory = summaries.filter((s) => has(current.slug, s.product));
-  const brands = byCount(inCategory).slice(0, 16).map(([brand]) => brand);
+  const brands = byCount(inCategory).slice(0, 16).map((b) => b.name);
   const popular = [...inCategory].sort((a, b) => b.product.popularity - a.product.popularity).slice(0, 4);
   const children = childrenOf(current.slug);
   const label = (c: { name: string; nameEn: string }) => (lang === "en" ? c.nameEn : c.name);
@@ -199,10 +194,10 @@ export function BrandMenu() {
   const [query, setQuery] = useState("");
   const [letter, setLetter] = useState<string | null>(null);
   const summaries = useSummaries(opened);
-  const brands = byCount(summaries).sort((a, b) => a[0].localeCompare(b[0], "en", { sensitivity: "base" }));
-  const letters = [...new Set(brands.map(([brand]) => initial(brand)))];
+  const brands = byCount(summaries).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  const letters = [...new Set(brands.map((b) => initial(b.name)))];
   const needle = query.trim().toLowerCase();
-  const shown = brands.filter(([brand]) => (needle ? brand.toLowerCase().includes(needle) : !letter || initial(brand) === letter));
+  const shown = brands.filter((b) => (needle ? b.name.toLowerCase().includes(needle) : !letter || initial(b.name) === letter));
   const chip = (on: boolean) =>
     `flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 text-xs font-semibold ${on ? "bg-brand text-white" : "text-dim hover:bg-surface-2 hover:text-ink"}`;
 
@@ -237,14 +232,14 @@ export function BrandMenu() {
             <div className="max-h-[min(440px,calc(100dvh-15rem))] overflow-y-auto overscroll-contain pr-1">
               {shown.length ? (
                 <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
-                  {shown.map(([brand, count]) => (
+                  {shown.map(({ slug, name, count }) => (
                     <Link
-                      key={brand}
-                      href={`${prefix}/search/?brand=${encodeURIComponent(brand)}`}
+                      key={slug}
+                      href={count >= BRAND_MIN_PRODUCTS ? brandPath(prefix, name) : `${prefix}/search/?brand=${encodeURIComponent(name)}`}
                       onClick={close}
                       className="flex items-center gap-2 rounded-md border border-line-soft px-2.5 py-1.5 text-sm font-semibold hover:border-brand hover:text-brand"
                     >
-                      <span className="flex-1 truncate">{brand}</span>
+                      <span className="flex-1 truncate">{name}</span>
                       <span className="text-xs font-normal text-dim">{num(count)}</span>
                     </Link>
                   ))}

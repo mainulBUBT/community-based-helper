@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const product = variantProduct.get(offer.variantId);
     if (product) mark(`p:${product.slug}`, offer.checkedAt);
     if (product) mark(`c:${product.category}`, offer.checkedAt);
-    if (product) mark(`b:${brandSlug(product.brand)}`, offer.checkedAt);
+    if (product && !product.commodity) mark(`b:${brandSlug(product.brand)}`, offer.checkedAt);
     mark(`s:${offer.sellerId}`, offer.checkedAt);
   }
   const everything = latest(offers.map((o) => o.checkedAt));

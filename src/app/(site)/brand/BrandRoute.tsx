@@ -13,7 +13,7 @@ import { breadcrumbData, itemListData } from "@/utils/structured-data";
 import { brandPath } from "@/utils/url";
 
 export async function brandParams() {
-  return (await listBrands()).map((b) => ({ slug: b.slug }));
+  return (await listBrands()).filter((b) => b.count >= BRAND_MIN_PRODUCTS).map((b) => ({ slug: b.slug }));
 }
 
 export async function brandMetadata(slug: string, lang: Lang): Promise<Metadata> {

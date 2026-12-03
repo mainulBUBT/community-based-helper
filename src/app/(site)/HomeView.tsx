@@ -16,6 +16,7 @@ import { SellerCard } from "@/components/seller/SellerCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useI18n } from "@/hooks/useI18n";
 import type { HomeData } from "@/services/catalog-core";
+import { pickHomeBrands } from "@/utils/brands";
 
 export function HomeView({ initial }: { initial: HomeData }) {
   const { lang, t, prefix } = useI18n();
@@ -26,13 +27,7 @@ export function HomeView({ initial }: { initial: HomeData }) {
     const summary = byId.get(d.productId);
     return summary ? [{ ...d, summary }] : [];
   });
-  // সব ব্র্যান্ড নয়, যাদের পণ্য বেশি সেই ৩০টা — তালিকা বাড়লেও হোম পাতা ভারী হয় না
-  const brandCount = new Map<string, number>();
-  for (const s of summaries) {
-    if (s.product.commodity) continue;
-    brandCount.set(s.product.brand, (brandCount.get(s.product.brand) ?? 0) + 1);
-  }
-  const brands = [...brandCount].sort((a, b) => b[1] - a[1]).slice(0, 30).map(([brand]) => brand);
+  const brands = pickHomeBrands(summaries);
   const trusted = [...sellers]
     .sort((a, b) => Number(b.verified) - Number(a.verified))
     .slice(0, 5);

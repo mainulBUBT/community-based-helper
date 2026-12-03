@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { messages, pageMeta } from "@/lib/page-meta";
 import type { Lang } from "@/lib/preferences";
-import { getProductDetail, getSiteSettings, loadCatalog } from "@/services/catalog.server";
+import { BRAND_MIN_PRODUCTS, getProductDetail, getSiteSettings, listBrands, loadCatalog } from "@/services/catalog.server";
 import type { ProductDetail } from "@/types/catalog";
 import { banglaName } from "@/utils/bangla-name";
 import { categoryName } from "@/utils/categories";
 import { formatTaka, toBnDigits } from "@/utils/format";
 import { breadcrumbData, productData } from "@/utils/structured-data";
-import { categoryPath } from "@/utils/url";
+import { brandSlug, categoryPath } from "@/utils/url";
 import { ProductView } from "./ProductView";
 import { banglaVariant } from "@/utils/catalog";
 
@@ -61,8 +61,9 @@ export async function productMetadata(slug: string, lang: Lang): Promise<Metadat
 export async function ProductPage({ slug, lang }: { slug: string; lang: Lang }) {
   const detail = await getProductDetail(slug);
   if (!detail) notFound();
-  const { regionNotes } = await getSiteSettings();
+  const [{ regionNotes }, brands] = await Promise.all([getSiteSettings(), listBrands()]);
   const { product, offers, category } = detail;
+  const hasBrandPage = !product.commodity && (brands.find((b) => b.slug === brandSlug(product.brand))?.count ?? 0) >= BRAND_MIN_PRODUCTS;
   const about = (lang === "en" ? product.descriptionEn || product.description : product.description || product.descriptionEn) || describe(detail, lang);
   const prefix = lang === "en" ? "/en" : "";
   const path = `${prefix}/product/${product.slug}/`;
@@ -75,7 +76,7 @@ export async function ProductPage({ slug, lang }: { slug: string; lang: Lang }) 
     <>
       {/* দাম না থাকলে Product ডেটা Google এর নিয়মে অসম্পূর্ণ, তখন শুধু breadcrumb */}
       <JsonLd data={offers.length ? [productData(product, offers, path, about, bnName(product, lang) ?? (product.commodity ? banglaVariant(product.name) : null)), breadcrumbData(crumbs)] : breadcrumbData(crumbs)} />
-      <ProductView initial={detail} regionNotes={regionNotes} />
+      <ProductView initial={detail} regionNotes={regionNotes} hasBrandPage={hasBrandPage} />
     </>
   );
 }
