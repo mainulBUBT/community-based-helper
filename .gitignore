@@ -43,3 +43,8 @@ workers/.tmp/
 # Local design assets
 design/
 posters/
+
+# Babycare ভিডিও-প্রজেক্ট (Remotion) — মালিকের নির্দেশে repo-তে নয়
+/dordam_babycare_*.mp4
+/src/remotion/
+/public/remotion/
