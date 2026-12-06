@@ -95,7 +95,7 @@ export function SellerView({ initial }: { initial: Detail }) {
 
       {!seller.verified && <p className="rounded-md bg-gold-soft px-3 py-2 text-[13px] font-semibold text-gold-text">{t.seller.unverifiedWarning}</p>}
 
-      {seller.delivery && <SellerDeliveryInfo delivery={seller.delivery} />}
+      {seller.kind === "website" && <SellerDeliveryInfo delivery={seller.delivery} />}
 
       {promos.length > 0 && (
         <Panel title={t.seller.promos}>
