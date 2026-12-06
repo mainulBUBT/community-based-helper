@@ -348,6 +348,29 @@
      "region": null,
      "checkedAt": "2026-10-27"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Key Ingredients",
+       "value": "Aloe Vera, Chamomile Extract"
+      },
+      {
+       "label": "Use",
+       "value": "Soft, mild wet wipes for diaper changes, hands and face"
+      },
+      {
+       "label": "Free From",
+       "value": "Alcohol, parabens, silicones"
+      },
+      {
+       "label": "Safety",
+       "value": "pH balanced, hypoallergenic, dermatologically tested"
+      }
+     ]
+    }
    ]
   },
   {
@@ -494,6 +517,29 @@
      "region": null,
      "checkedAt": "2026-10-27"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Active Ingredients",
+       "value": "Zinc Oxide (15.25%), Hypoallergenic Anhydrous Lanolin (4%), Benzyl Alcohol (0.39%)"
+      },
+      {
+       "label": "Use",
+       "value": "Soothes sore skin and treats nappy rash; also for cuts, grazes and minor burns"
+      },
+      {
+       "label": "Form",
+       "value": "Water-repellent protective barrier cream"
+      },
+      {
+       "label": "Suitable For",
+       "value": "Babies and adults (sensitive skin)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -591,6 +637,29 @@
      "condition": "official",
      "region": null,
      "checkedAt": "2026-10-27"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Key Ingredients",
+       "value": "Olive Oil (Vitamin E), Almond Oil, Licorice"
+      },
+      {
+       "label": "Use",
+       "value": "Moisturizes, protects and softens skin; prevents chafing"
+      },
+      {
+       "label": "Free From",
+       "value": "Parabens, mineral oil, synthetic colors"
+      },
+      {
+       "label": "Safety",
+       "value": "Clinically tested, hypoallergenic"
+      }
+     ]
     }
    ]
   },
@@ -1491,6 +1560,29 @@
      "region": null,
      "checkedAt": "2026-10-27"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Use",
+       "value": "No-tears head-to-toe body and hair wash"
+      },
+      {
+       "label": "Safety",
+       "value": "Allergy tested, pH balanced"
+      },
+      {
+       "label": "Free From",
+       "value": "Parabens, sulfates, synthetic dyes"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Marico)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1691,6 +1783,29 @@
      "region": null,
      "checkedAt": "2026-10-27"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Key Ingredients",
+       "value": "Sterilized Talc, Almond Oil, Neem Extract, Vitamin E"
+      },
+      {
+       "label": "Use",
+       "value": "Protects from excess moisture and keeps skin dry"
+      },
+      {
+       "label": "Safety",
+       "value": "Allergy tested; free from parabens and dyes"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Marico)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1821,6 +1936,29 @@
      "condition": "official",
      "region": null,
      "checkedAt": "2026-10-27"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Key Ingredients",
+       "value": "Olive Oil, Almond Oil, Vitamin E"
+      },
+      {
+       "label": "Use",
+       "value": "Everyday baby massage oil that locks in moisture"
+      },
+      {
+       "label": "Free From",
+       "value": "Parabens, mineral oil, synthetic dyes"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Marico)"
+      }
+     ]
     }
    ]
   },
@@ -2011,6 +2149,25 @@
      "region": null,
      "checkedAt": "2026-10-27"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Use",
+       "value": "Triple-action powder against rash, irritation and prickly heat"
+      },
+      {
+       "label": "Benefit",
+       "value": "Absorbs excess moisture and prevents chafing"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Square Toiletries)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -2189,6 +2346,25 @@
      "region": null,
      "checkedAt": "2026-10-27"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Use",
+       "value": "Light, low-alkali shampoo for baby hair and scalp"
+      },
+      {
+       "label": "Formula",
+       "value": "Mild, no-tears gentle cleansing"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Square Toiletries)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -2258,6 +2434,25 @@
      "region": null,
      "checkedAt": "2026-10-27"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Use",
+       "value": "Lightweight daily lotion that moisturizes and softens baby skin"
+      },
+      {
+       "label": "Texture",
+       "value": "Quick-absorbing, non-greasy"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Square Toiletries)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -2315,6 +2510,25 @@
      "condition": "official",
      "region": null,
      "checkedAt": "2026-10-27"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Key Ingredients",
+       "value": "Milk Lotion, Honey, Probiotics"
+      },
+      {
+       "label": "Use",
+       "value": "Gentle daily bath soap bar, 5 times milder than regular soap"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Square Toiletries)"
+      }
+     ]
     }
    ]
   },
@@ -2708,6 +2922,29 @@
      "condition": "official",
      "region": null,
      "checkedAt": "2026-11-12"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Use",
+       "value": "Anti-rash moisturizing baby lotion"
+      },
+      {
+       "label": "Key Ingredients",
+       "value": "Allantoin, Vitamin E"
+      },
+      {
+       "label": "Suitable For",
+       "value": "Baby skin prone to rash and irritation"
+      },
+      {
+       "label": "Safety",
+       "value": "pH balanced, dermatologically tested"
+      }
+     ]
     }
    ]
   },
@@ -3180,6 +3417,29 @@
      "region": null,
      "checkedAt": "2026-10-27"
     }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Pant-style"
+      },
+      {
+       "label": "Core Features",
+       "value": "Super Absorbent Polymer (SAP), Wetness Indicator, Cottony Soft Topsheet"
+      },
+      {
+       "label": "Use",
+       "value": "Pull-up diaper with elastic waistband and leak-proof cuffs"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (ACI Limited)"
+      }
+     ]
+    }
    ]
   },
   {
@@ -3317,6 +3577,29 @@
      "condition": "official",
      "region": null,
      "checkedAt": "2026-10-27"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Type",
+       "value": "Belt / Tape-style (Hook & Loop Velcro)"
+      },
+      {
+       "label": "Core Features",
+       "value": "Super Absorbent Polymer (SAP), Acquisition Distribution Layer (ADL), Hydrophobic Leg Cuffs, Wetness Indicator"
+      },
+      {
+       "label": "Use",
+       "value": "Adjustable belt diaper with breathable textile backsheet"
+      },
+      {
+       "label": "Origin",
+       "value": "Bangladesh (Incepta)"
+      }
+     ]
     }
    ]
   },
@@ -4177,6 +4460,29 @@
      "condition": "official",
      "region": null,
      "checkedAt": "2026-11-08"
+    }
+   ],
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Key Ingredients",
+       "value": "Glycerin, Coconut Oil"
+      },
+      {
+       "label": "Use",
+       "value": "24-hour moisture lock cream for delicate baby skin"
+      },
+      {
+       "label": "Free From",
+       "value": "Parabens, phthalates, dyes"
+      },
+      {
+       "label": "Safety",
+       "value": "Pediatrician and dermatologist tested; pH balanced"
+      }
+     ]
     }
    ]
   }

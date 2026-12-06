@@ -9659,8 +9659,20 @@ export const catalogProducts: Product[] = [
     "group": "Details",
     "items": [
      {
+      "label": "Key Ingredients",
+      "value": "Aloe Vera, Chamomile Extract"
+     },
+     {
       "label": "Use",
-      "value": "Soft, mild wipes for diaper changes, hands and face"
+      "value": "Soft, mild wet wipes for diaper changes, hands and face"
+     },
+     {
+      "label": "Free From",
+      "value": "Alcohol, parabens, silicones"
+     },
+     {
+      "label": "Safety",
+      "value": "pH balanced, hypoallergenic, dermatologically tested"
      }
     ]
    }
@@ -9699,8 +9711,20 @@ export const catalogProducts: Product[] = [
     "group": "Details",
     "items": [
      {
+      "label": "Active Ingredients",
+      "value": "Zinc Oxide (15.25%), Hypoallergenic Anhydrous Lanolin (4%), Benzyl Alcohol (0.39%)"
+     },
+     {
       "label": "Use",
-      "value": "Soothes sore skin and treats nappy rash; also for cuts and grazes"
+      "value": "Soothes sore skin and treats nappy rash; also for cuts, grazes and minor burns"
+     },
+     {
+      "label": "Form",
+      "value": "Water-repellent protective barrier cream"
+     },
+     {
+      "label": "Suitable For",
+      "value": "Babies and adults (sensitive skin)"
      }
     ]
    }
@@ -9748,11 +9772,19 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Key Ingredients",
-      "value": "Olive Oil (Vitamin E)"
+      "value": "Olive Oil (Vitamin E), Almond Oil, Licorice"
      },
      {
       "label": "Use",
       "value": "Moisturizes, protects and softens skin; prevents chafing"
+     },
+     {
+      "label": "Free From",
+      "value": "Parabens, mineral oil, synthetic colors"
+     },
+     {
+      "label": "Safety",
+      "value": "Clinically tested, hypoallergenic"
      }
     ]
    }
@@ -10136,7 +10168,19 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Use",
-      "value": "No-tears body and hair wash; allergy tested, pH balanced"
+      "value": "No-tears head-to-toe body and hair wash"
+     },
+     {
+      "label": "Safety",
+      "value": "Allergy tested, pH balanced"
+     },
+     {
+      "label": "Free From",
+      "value": "Parabens, sulfates, synthetic dyes"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (Marico)"
      }
     ]
    }
@@ -10237,11 +10281,19 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Key Ingredients",
-      "value": "Sterilized Talc, Almond Oil, Neem extract, Vitamin E"
+      "value": "Sterilized Talc, Almond Oil, Neem Extract, Vitamin E"
      },
      {
       "label": "Use",
-      "value": "Protects from excess moisture; allergy tested"
+      "value": "Protects from excess moisture and keeps skin dry"
+     },
+     {
+      "label": "Safety",
+      "value": "Allergy tested; free from parabens and dyes"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (Marico)"
      }
     ]
    }
@@ -10293,7 +10345,15 @@ export const catalogProducts: Product[] = [
      },
      {
       "label": "Use",
-      "value": "Everyday massage oil that locks in moisture"
+      "value": "Everyday baby massage oil that locks in moisture"
+     },
+     {
+      "label": "Free From",
+      "value": "Parabens, mineral oil, synthetic dyes"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (Marico)"
      }
     ]
    }
@@ -10395,6 +10455,14 @@ export const catalogProducts: Product[] = [
      {
       "label": "Use",
       "value": "Triple-action powder against rash, irritation and prickly heat"
+     },
+     {
+      "label": "Benefit",
+      "value": "Absorbs excess moisture and prevents chafing"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (Square Toiletries)"
      }
     ]
    }
@@ -10491,6 +10559,14 @@ export const catalogProducts: Product[] = [
      {
       "label": "Use",
       "value": "Light, low-alkali shampoo for baby hair and scalp"
+     },
+     {
+      "label": "Formula",
+      "value": "Mild, no-tears gentle cleansing"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (Square Toiletries)"
      }
     ]
    }
@@ -10530,11 +10606,15 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Use",
-      "value": "Mild baby lotion with a sweet fragrance"
+      "value": "Lightweight daily lotion that moisturizes and softens baby skin"
+     },
+     {
+      "label": "Texture",
+      "value": "Quick-absorbing, non-greasy"
      },
      {
       "label": "Origin",
-      "value": "Bangladesh (Square)"
+      "value": "Bangladesh (Square Toiletries)"
      }
     ]
    }
@@ -10574,11 +10654,15 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Key Ingredients",
-      "value": "Lotion, Honey"
+      "value": "Milk Lotion, Honey, Probiotics"
      },
      {
       "label": "Use",
-      "value": "Baby soap, 5 times milder than regular soap"
+      "value": "Gentle daily bath soap bar, 5 times milder than regular soap"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (Square Toiletries)"
      }
     ]
    }
@@ -10732,7 +10816,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Use",
+      "value": "Anti-rash moisturizing baby lotion"
+     },
+     {
+      "label": "Key Ingredients",
+      "value": "Allantoin, Vitamin E"
+     },
+     {
+      "label": "Suitable For",
+      "value": "Baby skin prone to rash and irritation"
+     },
+     {
+      "label": "Safety",
+      "value": "pH balanced, dermatologically tested"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -10910,11 +11016,19 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Type",
-      "value": "Pant"
+      "value": "Pant-style"
+     },
+     {
+      "label": "Core Features",
+      "value": "Super Absorbent Polymer (SAP), Wetness Indicator, Cottony Soft Topsheet"
      },
      {
       "label": "Use",
-      "value": "Pant-style diaper with absorbent core, elastic waist and soft leg cuffs"
+      "value": "Pull-up diaper with elastic waistband and leak-proof cuffs"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (ACI Limited)"
      }
     ]
    }
@@ -10982,11 +11096,19 @@ export const catalogProducts: Product[] = [
     "items": [
      {
       "label": "Type",
-      "value": "Belt"
+      "value": "Belt / Tape-style (Hook & Loop Velcro)"
+     },
+     {
+      "label": "Core Features",
+      "value": "Super Absorbent Polymer (SAP), Acquisition Distribution Layer (ADL), Hydrophobic Leg Cuffs, Wetness Indicator"
      },
      {
       "label": "Use",
-      "value": "Belt system diaper with breathable back sheet"
+      "value": "Adjustable belt diaper with breathable textile backsheet"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (Incepta)"
      }
     ]
    }
@@ -11291,12 +11413,20 @@ export const catalogProducts: Product[] = [
     "group": "Details",
     "items": [
      {
+      "label": "Key Ingredients",
+      "value": "Glycerin, Coconut Oil"
+     },
+     {
       "label": "Use",
-      "value": "Baby cream with 24-hour moisture lock"
+      "value": "24-hour moisture lock cream for delicate baby skin"
      },
      {
       "label": "Free From",
       "value": "Parabens, phthalates, dyes"
+     },
+     {
+      "label": "Safety",
+      "value": "Pediatrician and dermatologist tested; pH balanced"
      }
     ]
    }
@@ -11717,7 +11847,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "পাটালি (Patali)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "৬ মাস–১ বছর"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11756,7 +11908,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "ঝোলা (Jhola)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "৩–৬ মাস"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11782,7 +11956,29 @@ export const catalogProducts: Product[] = [
   "images": [],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "নলেন (Nolen)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২–৩ মাস (ফ্রিজে)"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11811,7 +12007,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "কিউব (Cube)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "১ বছরের বেশি"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11848,7 +12066,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "পাউডার (Powder)"
+     },
+     {
+      "label": "Origin",
+      "value": "খেজুরের রস (date palm sap)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "১ বছরের বেশি"
+     },
+     {
+      "label": "Storage",
+      "value": "ঠান্ডা ও শুকনো জায়গায় রাখুন"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -11894,8 +12134,30 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Variety",
+      "value": "Ajwa"
+     },
+     {
+      "label": "Origin",
+      "value": "Al-Madinah, Saudi Arabia"
+     },
+     {
+      "label": "Texture",
+      "value": "Soft, tender and slightly chewy with fine wrinkles"
+     },
+     {
+      "label": "Taste",
+      "value": "Mildly sweet with fig and caramel notes"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://www.rokomari.com/product/290845/deshanol-ajwa-premium-dates-ajwa-khejur-1-kg"
  },
  {
   "id": "maryam-mabroom-dates",
@@ -11940,8 +12202,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Variety",
+      "value": "Mabroom (Maryam)"
+     },
+     {
+      "label": "Form",
+      "value": "Dry"
+     },
+     {
+      "label": "Origin",
+      "value": "Saudi Arabia"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://www.rokomari.com/product/450499/saad-maryam-premium-al-madinah-dates-1kg"
  },
  {
   "id": "safawi-kalmi-dates",
@@ -11976,8 +12256,30 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Variety",
+      "value": "Safawi (Kalmi)"
+     },
+     {
+      "label": "Origin",
+      "value": "Al-Madinah, Saudi Arabia"
+     },
+     {
+      "label": "Texture",
+      "value": "Soft, moist, fleshy and chewy (dark brown-black)"
+     },
+     {
+      "label": "Taste",
+      "value": "Richly sweet with a clean fruity finish"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://www.rokomari.com/product/271035/ashol-premium-safawi-dates-500gm"
  },
  {
   "id": "sukkari-dates",
@@ -12014,8 +12316,30 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Variety",
+      "value": "Sukkari"
+     },
+     {
+      "label": "Origin",
+      "value": "Al-Qassim, Saudi Arabia"
+     },
+     {
+      "label": "Texture",
+      "value": "Exceptionally soft and melt-in-the-mouth (golden brown)"
+     },
+     {
+      "label": "Taste",
+      "value": "Richly sweet with natural caramel notes"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://www.rokomari.com/product/535900/saad-sukkari-premium-dates-500gm"
  },
  {
   "id": "medjool-dates",
@@ -12060,8 +12384,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Variety",
+      "value": "Medjool"
+     },
+     {
+      "label": "Texture",
+      "value": "Large, chewy, honey-like taste"
+     },
+     {
+      "label": "Note",
+      "value": "Origin differs by shop (e.g. Egypt)"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://www.rokomari.com/product/539385/haramain-store-medjool-large-egyptian-dates-1-kg"
  },
  {
   "id": "rongdhonu-premium-dry-dates-khurma",
@@ -12106,8 +12448,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Dry dates (Khurma / Chuara)"
+     },
+     {
+      "label": "Texture",
+      "value": "Firm, sun-dried"
+     },
+     {
+      "label": "Use",
+      "value": "Direct snacking, soaking in milk, desserts and payesh"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://www.rokomari.com/product/390205/rongdhonu-premium-dry-dates-khurma-khejur-1kg"
  },
  {
   "id": "amber-dates",
@@ -12135,8 +12495,30 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Variety",
+      "value": "Amber (Anbarah)"
+     },
+     {
+      "label": "Origin",
+      "value": "Al-Madinah, Saudi Arabia"
+     },
+     {
+      "label": "Texture",
+      "value": "Large, elongated, thick and fleshy"
+     },
+     {
+      "label": "Taste",
+      "value": "Deep, rich traditional date sweetness"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://othoba.com/premium-quality-saudi-amber-dateskhejur-1kg-goalok-online-shopping-462742"
  },
  {
   "id": "mashrook-dates",
@@ -12164,8 +12546,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Variety",
+      "value": "Mashrook"
+     },
+     {
+      "label": "Origin",
+      "value": "Saudi Arabia"
+     },
+     {
+      "label": "Other",
+      "value": "No additives"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://haramainstore.com/products/mashrook-premium-dates"
  },
  {
   "id": "dabbas-dates",
@@ -12210,7 +12610,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Variety",
+      "value": "Dabbas"
+     },
+     {
+      "label": "Origin",
+      "value": "Al Dhafra, UAE"
+     },
+     {
+      "label": "Texture",
+      "value": "Small, smooth and slightly dry"
+     },
+     {
+      "label": "Taste",
+      "value": "Mildly sweet with subtle caramel notes"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -13933,7 +14355,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "কালোজিরা (Black seed)"
+     },
+     {
+      "label": "Origin",
+      "value": "কালোজিরা ক্ষেত (black cumin field)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -13989,7 +14433,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "সুন্দরবন (Sundarban)"
+     },
+     {
+      "label": "Origin",
+      "value": "সুন্দরবন সীমান্তের মৌখোলা"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -14043,7 +14509,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "লিচু (Litchi)"
+     },
+     {
+      "label": "Origin",
+      "value": "লিচু বাগান, রাজশাহী-দিনাজপুর অঞ্চল"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -14089,7 +14577,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "সরিষা (Mustard)"
+     },
+     {
+      "label": "Origin",
+      "value": "সরিষা ক্ষেত (mustard field)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -14129,7 +14639,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "মিশ্র ফুল (Mixed flower)"
+     },
+     {
+      "label": "Origin",
+      "value": "নানা ফুলের এলাকা (mixed floral)"
+     },
+     {
+      "label": "Shelf life",
+      "value": "২ বছর (ঘরের তাপমাত্রায়)"
+     },
+     {
+      "label": "Storage",
+      "value": "রোদ থেকে দূরে রাখুন, বয়ামের ঢাকনা বন্ধ"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -14199,8 +14731,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Multifloral"
+     },
+     {
+      "label": "Origin",
+      "value": "India (Dabur India Ltd)"
+     },
+     {
+      "label": "Other",
+      "value": "No added sugar"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://www.bigbasket.com/pd/100016187/dabur-100-pure-honey-worlds-no1-honey-brand-with-no-sugar-adulteration-50-g-bottle"
  },
  {
   "id": "saffola-honey",
@@ -14245,8 +14795,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Multiflora"
+     },
+     {
+      "label": "Testing",
+      "value": "NMR tested (Germany)"
+     },
+     {
+      "label": "Other",
+      "value": "No added sugar or syrup"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://marico.com/bangladesh-brand-zone/?p=1361"
  },
  {
   "id": "hamdard-honey",
@@ -14291,8 +14859,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Natural blossom (nectar) honey"
+     },
+     {
+      "label": "Storage",
+      "value": "Cool, dry place; do not refrigerate"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh (Hamdard)"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://epharma.com.bd/en/vitamins-and-supplements/herbal/hamdard-honey-140976"
  },
  {
   "id": "al-shifa-natural-honey",
@@ -14344,8 +14930,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Natural honey"
+     },
+     {
+      "label": "Origin",
+      "value": "Saudi Arabia"
+     },
+     {
+      "label": "Certification",
+      "value": "SASO, ISO 22000, Halal"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://www.rokomari.com/product/319846/al-shifa-natural-honey-250-gm-ashna0250g"
  },
  {
   "id": "al-shifa-acacia-honey",
@@ -14386,8 +14990,26 @@ export const catalogProducts: Product[] = [
   "images": [],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Acacia"
+     },
+     {
+      "label": "Origin",
+      "value": "Al Shifa (Saudi Arabia)"
+     },
+     {
+      "label": "Texture",
+      "value": "Light, clear and mild; stays liquid longer"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://othoba.com/al-shifa-acacia-honey-125gm-fair-food-lifestyle-ltd-1079634"
  },
  {
   "id": "al-shifa-black-forest-honey",
@@ -14436,8 +15058,26 @@ export const catalogProducts: Product[] = [
   "images": [],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Black Forest tree honey"
+     },
+     {
+      "label": "Origin",
+      "value": "European mountain forests (Al Shifa, Saudi Arabia)"
+     },
+     {
+      "label": "Texture",
+      "value": "Dark amber, thick, slow to crystallize"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://othoba.com/al-shifa-black-forest-honey-1-kg-fair-food-lifestyle-ltd-1079633"
  },
  {
   "id": "hosen-pure-honey",
@@ -14470,7 +15110,25 @@ export const catalogProducts: Product[] = [
   "images": [],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Pure natural honey"
+     },
+     {
+      "label": "Origin",
+      "value": "Bangladesh"
+     },
+     {
+      "label": "Storage",
+      "value": "Cool, dry place away from direct sunlight"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -14508,8 +15166,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Multi-flower wild black honey"
+     },
+     {
+      "label": "Certification",
+      "value": "USDA Organic"
+     },
+     {
+      "label": "Properties",
+      "value": "Raw, unrefined dark forest honey rich in polyphenols and enzymes"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://organicnutrition.com.bd/en/products/karkuma-organic-honey"
  },
  {
   "id": "shefaa-natural-honey",
@@ -14536,8 +15212,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Natural honey"
+     },
+     {
+      "label": "Origin",
+      "value": "Dubai, UAE"
+     },
+     {
+      "label": "Packaging",
+      "value": "Food-grade bottle / squeeze pack"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://othoba.com/shefaa-natural-honey-500gdubai-royal-mart-706893"
  },
  {
   "id": "american-gourmet-honey",
@@ -14564,8 +15258,26 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
-  "specsSource": null
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Honey Type",
+      "value": "Pure liquid honey"
+     },
+     {
+      "label": "Origin",
+      "value": "Australia"
+     },
+     {
+      "label": "Use",
+      "value": "Breakfast, baking, tea and dressings"
+     }
+    ]
+   }
+  ],
+  "specsSource": "https://othoba.com/international-australian-product-american-gurmet-honey-500-gm-sr-international-605569"
  },
  {
   "id": "apple-iphone-16-plus",
@@ -93593,7 +94305,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "সরিষার তেল (Mustard oil)"
+     },
+     {
+      "label": "Source",
+      "value": "সরিষার বীজ (mustard seed)"
+     },
+     {
+      "label": "Use",
+      "value": "রান্না, ভাজা ও আচার"
+     },
+     {
+      "label": "Note",
+      "value": "ঝাঁঝালো গন্ধ ও স্বাদ; তেলে ভেজানোর আগে গরম করে  করা যায়"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -93692,7 +94426,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "গাওয়া ঘি (Desi ghee)"
+     },
+     {
+      "label": "Source",
+      "value": "গরুর দুধ (cow milk)"
+     },
+     {
+      "label": "Use",
+      "value": "রান্না, ভাজা, রুটি ও মিষ্টি"
+     },
+     {
+      "label": "Shelf life",
+      "value": "৬ মাস–১ বছর (ফ্রিজে রাখলে বেশি)"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -93751,7 +94507,29 @@ export const catalogProducts: Product[] = [
   ],
   "colors": [],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "General",
+    "items": [
+     {
+      "label": "Product type",
+      "value": "ভার্জিন নারকেল তেল (Virgin coconut oil)"
+     },
+     {
+      "label": "Source",
+      "value": "নারকেল (coconut)"
+     },
+     {
+      "label": "Use",
+      "value": "রান্না, চুল ও ত্বকের যত্ন"
+     },
+     {
+      "label": "Note",
+      "value": "কেমিক্যাল প্রক্রিয়া ছাড়া ছাঁকা (virgin-pressed)"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108570,7 +109348,29 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (basketball heritage)"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Air Force 1, first released 1982"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108599,7 +109399,33 @@ export const catalogProducts: Product[] = [
    "White"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (skate-inspired)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "2022 chunky take on the 1970s Campus"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108628,7 +109454,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Originally an indoor football shoe (Samba since 1950)"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108657,7 +109509,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Vegan version of the Samba"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108686,7 +109564,33 @@ export const catalogProducts: Product[] = [
    "White"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Based on a 1966 Onitsuka design"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108715,7 +109619,33 @@ export const catalogProducts: Product[] = [
    "Brown"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Retro indoor-sport design"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108744,7 +109674,33 @@ export const catalogProducts: Product[] = [
    "White"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "High-top"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Premium reissue of the 1970s Chuck Taylor"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108773,7 +109729,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "High-top"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Classic Converse All Star design"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108802,7 +109784,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (basketball heritage)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Low version of the 1985 Air Jordan 1"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108831,7 +109839,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (basketball heritage)"
+     },
+     {
+      "label": "Cut",
+      "value": "High-top"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Air Jordan 1, first released 1985"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108860,7 +109894,33 @@ export const catalogProducts: Product[] = [
    "Grey"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (basketball heritage)"
+     },
+     {
+      "label": "Cut",
+      "value": "Mid-top"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Air Jordan 4, first released 1989"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108889,7 +109949,33 @@ export const catalogProducts: Product[] = [
    "Green"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Skateboarding / lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Nike SB Dunk line since 2002"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108918,7 +110004,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Chunky design inspired by the 99X series"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108947,7 +110059,33 @@ export const catalogProducts: Product[] = [
    "White"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (running heritage)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Retro running design"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -108976,7 +110114,33 @@ export const catalogProducts: Product[] = [
    "Red"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (motorsport heritage)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Reissue of the Speedcat"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109005,7 +110169,33 @@ export const catalogProducts: Product[] = [
    "Ink"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Indoor version of the Gazelle (Gazelle line since 1966)"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109034,7 +110224,33 @@ export const catalogProducts: Product[] = [
    "White"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Skate / lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Chunky 90s-style skate shoe"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109063,7 +110279,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Running (daily training)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Released 2024"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109092,7 +110334,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Running (racing)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Released 2023"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109121,7 +110389,33 @@ export const catalogProducts: Product[] = [
    "White"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Running (marathon racing)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Adizero Adios Pro line, 2025 model"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109150,7 +110444,33 @@ export const catalogProducts: Product[] = [
    "White"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Released 2016"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109179,7 +110499,33 @@ export const catalogProducts: Product[] = [
    "Cream"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (basketball heritage)"
+     },
+     {
+      "label": "Cut",
+      "value": "Mid-top"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Air Jordan 3, first released 1988"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109208,7 +110554,33 @@ export const catalogProducts: Product[] = [
    "Red"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle (running heritage)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "First released 1997"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109237,7 +110609,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Running (daily training)"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Released 2024"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
@@ -109266,7 +110664,33 @@ export const catalogProducts: Product[] = [
    "Black"
   ],
   "regions": [],
-  "specs": [],
+  "specs": [
+   {
+    "group": "Details",
+    "items": [
+     {
+      "label": "Type",
+      "value": "Lifestyle"
+     },
+     {
+      "label": "Cut",
+      "value": "Low"
+     },
+     {
+      "label": "Closure",
+      "value": "Lace-up"
+     },
+     {
+      "label": "Design",
+      "value": "Originally a handball shoe"
+     },
+     {
+      "label": "Note",
+      "value": "Copy (replica); materials and finish differ by shop"
+     }
+    ]
+   }
+  ],
   "specsSource": null
  },
  {
