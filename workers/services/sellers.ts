@@ -73,7 +73,9 @@ const EMPTY: SellerDelivery = { dhaka: null, outside: null, minDays: null, maxDa
 const savedDelivery = new Set<string>();
 const values = (d: FoundDelivery | null | undefined): FoundDelivery =>
   Object.fromEntries(Object.keys(EMPTY).flatMap((key) => (d?.[key as keyof SellerDelivery] != null ? [[key, d[key as keyof SellerDelivery]]] : [])));
-const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const stable = (value: unknown): unknown =>
+  Array.isArray(value) ? value.map(stable) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b)).map(([key, item]) => [key, stable(item)])) : value;
+const same = (a: unknown, b: unknown) => JSON.stringify(stable(a ?? null)) === JSON.stringify(stable(b ?? null));
 
 export async function storedDelivery(sellerId: string): Promise<StoredDelivery | null> {
   const row = await must(db().from("sellers").select("delivery").eq("id", sellerId).maybeSingle<{ delivery: StoredDelivery | null }>());
@@ -91,7 +93,7 @@ export async function saveDelivery(sellerId: string, found: FoundDelivery, sourc
   const shown = values(current);
   const next = { ...EMPTY, ...shown, ...fresh };
   const checkedAt = new Date().toISOString();
-  if (source === "ai" && !same(values(next), shown) && !same(current?.draft, fresh)) {
+  if (source === "ai" && !same(values(next), shown) && !same(values(current?.draft), fresh)) {
     await must(db().from("sellers").update({ delivery: { ...EMPTY, ...shown, source: current?.source, checkedAt, draft: fresh } }).eq("id", sellerId));
     return;
   }
