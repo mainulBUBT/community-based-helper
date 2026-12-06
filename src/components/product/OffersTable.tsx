@@ -6,7 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { SellerLogo } from "@/components/seller/SellerLogo";
 import { VerifiedBadge } from "@/components/seller/VerifiedBadge";
 import { Badge } from "@/components/ui/Badge";
+import { withAffiliate } from "@/config/affiliate";
 import { useI18n } from "@/hooks/useI18n";
+import { trackEvent } from "@/services/analytics";
 import type { Condition, OfferView, PricePoint, Promo } from "@/types/catalog";
 import { conditionLabel } from "@/utils/categories";
 import { neverCharged, realOldPrice } from "@/utils/catalog";
@@ -85,7 +87,7 @@ function PromoSheet({ promos, offer, link }: { promos: Promo[]; offer: OfferView
             })}
           </ul>
           {link && (
-            <a href={link} target="_blank" rel="noopener nofollow" className="mt-3 flex h-11 items-center justify-center gap-2 rounded-md bg-cta text-[15px] font-semibold text-cta-ink hover:bg-cta-hover">
+            <a href={link} target="_blank" rel="noopener nofollow" onClick={() => trackEvent("store-click", `/seller/${seller.id}/`)} className="mt-3 flex h-11 items-center justify-center gap-2 rounded-md bg-cta text-[15px] font-semibold text-cta-ink hover:bg-cta-hover">
               {t.product.promoGo(seller.name)}
               <ExternalLink size={16} aria-hidden="true" />
             </a>
@@ -115,7 +117,7 @@ function InfoLine({ icon: Icon, parts }: { icon: LucideIcon; parts: string[] }) 
 function OfferRow({ offer, official, best, warranty, showCondition, inflated, sharedLink, variantHint }: { offer: OfferView; official: number | null; best: boolean; warranty: boolean; showCondition: boolean; inflated: boolean; sharedLink: boolean; variantHint: string | null }) {
   const { t, ago, lang, prefix } = useI18n();
   const { seller } = offer;
-  const link = offer.url ?? seller.website;
+  const link = withAffiliate(offer.url ?? seller.website, seller.affiliateCode);
   const oldPrice = inflated ? null : realOldPrice(offer.oldPrice, official);
   const delivery = seller.delivery;
   const fee = (amount: number) => (amount ? `+${formatTaka(amount, lang)}` : t.product.deliveryFree);
@@ -194,7 +196,7 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
 
       <div className="col-start-2 row-start-2 justify-self-end md:col-start-3 md:row-span-2 md:row-start-1 md:self-center">
         {link ? (
-          <a href={link} target="_blank" rel="noopener nofollow" className={action}>
+          <a href={link} target="_blank" rel="noopener nofollow" onClick={() => trackEvent("store-click", `/seller/${seller.id}/`)} className={action}>
             {t.product.goToStore}
             <ExternalLink size={14} aria-hidden="true" />
           </a>

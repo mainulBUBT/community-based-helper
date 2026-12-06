@@ -72,6 +72,7 @@ export default function VisitorsPage() {
     const popupClicks = banner("popup-click");
     const tileClicks = banner("seasonal-tile");
     const inlineClicks = banner("banner-click");
+    const storeClick = insights.events.find((e) => e.key === "store-click");
     const bannerPanel = (popupViews > 0 || popupClicks > 0 || tileClicks > 0 || inlineClicks > 0) && (
       <Panel title={t.admin.visitors.bannerTitle}>
         <p className="border-b border-line-soft px-5 py-3 text-xs text-dim">{t.admin.visitors.bannerHint}</p>
@@ -157,10 +158,19 @@ export default function VisitorsPage() {
         );
       case "sources":
         return (
-          <Panel title={t.admin.visitors.referrers}>
-            <p className="border-b border-line-soft px-5 py-3 text-xs text-dim">{t.admin.visitors.referrersHint}</p>
-            <RankTable rows={rows(insights.referrers, (r) => r ?? "")} share />
-          </Panel>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <Panel title={t.admin.visitors.referrers}>
+              <p className="border-b border-line-soft px-5 py-3 text-xs text-dim">{t.admin.visitors.referrersHint}</p>
+              <RankTable rows={rows(insights.referrers, (r) => r ?? "")} share />
+            </Panel>
+            <Panel title={t.admin.visitors.storesTitle}>
+              <p className="border-b border-line-soft px-5 py-3 text-xs text-dim">{t.admin.visitors.storesHint}</p>
+              <div className="grid grid-cols-2 gap-3 p-5">
+                <StatCard label={t.admin.visitors.storeClicks} value={num((storeClick?.views ?? 0).toLocaleString("en-IN"))} tone="brand" />
+                <StatCard label={t.admin.visitors.storeVisitors} value={num((storeClick?.visitors ?? 0).toLocaleString("en-IN"))} />
+              </div>
+            </Panel>
+          </div>
         );
     }
   };

@@ -65,6 +65,7 @@ export const toSeller = (row: Row): Seller => ({
   facebook: safeUrl(row.facebook),
   area: str(row.area),
   address: str(row.address),
+  affiliateCode: str(row.affiliate_code),
   verified: Boolean(row.verified),
   active: Boolean(row.active),
   delivery: (row.delivery as SellerDelivery | null | undefined) ?? null,
@@ -79,6 +80,7 @@ export const fromSeller = (seller: Omit<Seller, "id">) => ({
   facebook: seller.facebook,
   area: seller.area,
   address: seller.address ?? null,
+  affiliate_code: seller.affiliateCode?.trim() || null,
   verified: seller.verified,
   active: seller.active,
 });

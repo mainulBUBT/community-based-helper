@@ -91,6 +91,8 @@ export interface Seller {
   facebook: string | null;
   area: string | null;
   address?: string | null;
+  // affiliate/রেফারেল কোড: শুধু কোড বা `ref=abc123`। খালি থাকলে লিংকে কিছু যোগ হয় না
+  affiliateCode?: string | null;
   verified: boolean;
   active: boolean;
   // build এ public/sellers এ ফাইল থাকলে তার পথ; অ্যাডমিনের লাইভ ডেটায় থাকে না

@@ -15,7 +15,7 @@ import { showToast } from "@/lib/toast";
 import { deleteSeller, listAllSellers, saveSeller } from "@/services/admin/sellers";
 import type { Seller, SellerDelivery, SellerKind } from "@/types/catalog";
 
-const EMPTY: Seller = { id: "", name: "", kind: "shop", website: null, phone: null, whatsapp: null, facebook: null, area: null, address: null, verified: false, active: true };
+const EMPTY: Seller = { id: "", name: "", kind: "shop", website: null, phone: null, whatsapp: null, facebook: null, area: null, address: null, affiliateCode: null, verified: false, active: true };
 
 const orNull = (value: FormDataEntryValue | null) => String(value ?? "").trim() || null;
 const amount = (value: FormDataEntryValue | null) => {
@@ -56,6 +56,7 @@ function SellerForm({ seller, onClose }: { seller: Seller; onClose: (saved: bool
       facebook: orNull(form.get("facebook")),
       area: orNull(form.get("area")),
       address: orNull(form.get("address")),
+      affiliateCode: orNull(form.get("affiliateCode")),
       verified: form.get("verified") === "on",
     };
     const delivery = readDelivery(form);
@@ -98,6 +99,7 @@ function SellerForm({ seller, onClose }: { seller: Seller; onClose: (saved: bool
       <Field label={t.admin.sellers.facebook} name="facebook" type="url" defaultValue={seller.facebook ?? ""} />
       <Field label={t.admin.sellers.area} name="area" defaultValue={seller.area ?? ""} placeholder={t.admin.sellers.areaPlaceholder} />
       <Field label={t.admin.sellers.address} name="address" defaultValue={seller.address ?? ""} placeholder={t.admin.sellers.addressPlaceholder} />
+      <Field label={t.admin.sellers.affiliateCode} name="affiliateCode" defaultValue={seller.affiliateCode ?? ""} hint={t.admin.sellers.affiliateCodeHint} />
       <label className="flex items-center gap-3 self-end pb-2 text-sm font-semibold">
         <input type="checkbox" name="verified" defaultChecked={seller.verified} className="size-5 accent-[var(--color-brand)]" />
         {t.admin.sellers.verified}
