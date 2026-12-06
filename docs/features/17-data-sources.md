@@ -58,6 +58,7 @@
 | Goriber Gadget, Gadget Monkey, Tech Den, Tech Valley | sitemap/Woo খোলা | | ⛔ ১১ নভেম্বর বাদ: আমাদের পণ্যে দাম বেশিরভাগ বেশি |
 | SMS Gadget, Ryans, Techland | | | ⛔ Cloudflare challenge / 403 |
 | Gadget Bodda | sitemap নেই, পণ্য JS দিয়ে আসে | | ⛔ সাধারণ worker-এ পড়া যায় না |
+| iNext (Friend's Telecom) | product sitemap (`product-sitemap.xml`, `/product/`) | `inextProduct`: ওদের নিজের পণ্য-API (`my-site-be-production.up.railway.app/api/products-new/<slug>`) — region (Japan, Global…) × স্টোরেজ প্রতি দাম-স্টক; পাতার JSON-LD-এর দাম পুরনো থাকে বলে ওটা পড়া হয় না | ✅ ৭ ডিসেম্বর যোগ (region সেটের দোকান, unofficial) |
 
 | Telegram এর দোকান | দোকান নিজে পাঠায় | ⬜ [telegram](15-telegram-bot.md) |
 | ক্রেতা | "দাম জানান" | 🟡 [price reports](05-price-reports.md) |

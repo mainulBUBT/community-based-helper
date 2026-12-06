@@ -612,3 +612,61 @@ export function rootfoodsVariants(html: string): ShopVariant[] {
   }
   return out;
 }
+
+// iNext (Friend's Telecom): পাতার JSON-LD-এর দাম পুরনো থাকে; আসল ভার্সন-দাম ওদের নিজের পণ্য-API-তে —
+// region (E-Sim JP, International) × স্টোরেজ প্রতি দাম-স্টক। region-এর চেনা দেশের শব্দটাই পাঠানো হয় ("E-Sim JP" → "JP" → Japan)
+const INEXT_API = "https://my-site-be-production.up.railway.app/api/products-new";
+const INEXT_REGION = /\b(jp|jpn|japan|usa|us|uk|hk|hongkong|cn|china|in|india|uae|dubai|me|sg|singapore|au|aus|australia|ca|canada|kr|korea|global|int|intl|international|eu|europe|vn|my|th)\b/i;
+
+const inextSize = (raw: string) =>
+  raw
+    .split("/")
+    .map((part) => part.trim().replace(/^(\d+)$/i, "$1GB"))
+    .join("/");
+
+export async function inextProduct(url: string): Promise<ShopProduct | null> {
+  const slug = new URL(url).pathname.split("/").filter(Boolean).pop();
+  if (!slug) return null;
+  const data = await getJson(`${INEXT_API}/${encodeURIComponent(slug)}`).catch((error) => {
+    if (error instanceof StoreBlocked) throw error;
+    return null;
+  });
+  const product = isObject(data) ? data : null;
+  if (!product) return null;
+  const regionOf = (raw: unknown) => {
+    const name = String(raw ?? "").trim();
+    return name.match(INEXT_REGION)?.[1] ?? (name || null);
+  };
+  const out: ShopVariant[] = [];
+  const add = (region: unknown, size: Json) => {
+    const price = isObject(size.price) ? size.price : {};
+    // ছাড় না থাকলে discountPrice 0 আসে — তখন regularPrice-ই দাম
+    const disc = toTaka(price.discountPrice);
+    const final = disc && disc > 0 ? disc : toTaka(price.regularPrice);
+    const regular = toTaka(price.regularPrice);
+    out.push(
+      ...variant(
+        [["Storage", inextSize(String(size.storageSize ?? ""))], ["Region", regionOf(region)]],
+        final,
+        regular,
+        typeof price.stockQuantity === "number" ? price.stockQuantity > 0 : null,
+      ),
+    );
+  };
+  for (const region of (Array.isArray(product.regions) ? product.regions : []) as unknown[]) {
+    if (!isObject(region)) continue;
+    for (const size of (Array.isArray(region.defaultStorages) ? region.defaultStorages : []) as unknown[]) {
+      if (isObject(size)) add(region.regionName, size);
+    }
+    for (const color of (Array.isArray(region.colors) ? region.colors : []) as unknown[]) {
+      if (!isObject(color)) continue;
+      for (const size of (Array.isArray(color.storages) ? color.storages : []) as unknown[]) {
+        if (isObject(size)) add(region.regionName, size);
+      }
+    }
+  }
+  if (!out.length) return null;
+  const images = (Array.isArray(product.images) ? product.images : []) as unknown[];
+  const image = images.map((entry) => (isObject(entry) ? entry.imageUrl : null)).find((src): src is string => typeof src === "string" && src.startsWith("https://")) ?? null;
+  return { rows: out, title: typeof product.name === "string" ? product.name : null, image };
+}
