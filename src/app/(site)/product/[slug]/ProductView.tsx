@@ -202,7 +202,7 @@ function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | n
   );
 }
 
-export function ProductView({ initial, regionNotes }: { initial: ProductDetail; regionNotes: RegionNote[] }) {
+export function ProductView({ initial, regionNotes, hasBrandPage = false }: { initial: ProductDetail; regionNotes: RegionNote[]; hasBrandPage?: boolean }) {
   const { lang, t, num, ago, prefix } = useI18n();
   const { product, offers, history, category, alternatives, startVariant } = initial;
   const { slugs, isSaved } = useSaved();
@@ -302,9 +302,13 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
         <ChevronRight size={13} aria-hidden="true" />
         {!product.commodity && (
           <>
-            <Link href={brandPath(prefix, product.brand)} className="hover:text-brand">
-              {product.brand}
-            </Link>
+            {hasBrandPage ? (
+              <Link href={brandPath(prefix, product.brand)} className="hover:text-brand">
+                {product.brand}
+              </Link>
+            ) : (
+              <span>{product.brand}</span>
+            )}
             <ChevronRight size={13} aria-hidden="true" />
           </>
         )}
@@ -319,12 +323,12 @@ export function ProductView({ initial, regionNotes }: { initial: ProductDetail; 
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
-              {product.commodity ? (
-                <span className="text-xs font-semibold tracking-wider text-brand uppercase">{product.brand}</span>
-              ) : (
+              {hasBrandPage ? (
                 <Link href={brandPath(prefix, product.brand)} className="text-xs font-semibold tracking-wider text-brand uppercase hover:underline">
                   {product.brand}
                 </Link>
+              ) : (
+                <span className="text-xs font-semibold tracking-wider text-brand uppercase">{product.brand}</span>
               )}
               <h1 className="text-[20px] leading-tight font-semibold tracking-tight text-ink md:text-[24px]">{product.name}</h1>
             </div>

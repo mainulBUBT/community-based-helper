@@ -1,12 +1,13 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { BRAND_MIN_PRODUCTS } from "@/config/brands";
 import { BUDGET_MIN_PRODUCTS, BUDGETS } from "@/config/budgets";
 import { DEFAULT_SETTINGS } from "@/config/site";
 import type { SiteSettings } from "@/types/admin";
+import { groupBrands, groupProductBrands, type BrandGroup } from "@/utils/brands";
 import { byStock, recentDrops, toCard } from "@/utils/catalog";
 import { belongsToCategory } from "@/utils/categories";
-import { brandSlug } from "@/utils/url";
-import { safeUrl } from "@/utils/url";
+import { brandSlug, safeUrl } from "@/utils/url";
 import { makeService, type Catalog, type HomeData } from "./catalog-core";
 import type { BakedChunk, BakedManifest } from "./catalog";
 
@@ -17,6 +18,7 @@ const read = async <T>(name: string): Promise<T> => JSON.parse(await readFile(pa
 
 let manifestP: Promise<BakedManifest> | null = null;
 let chunksP: Promise<BakedChunk[]> | null = null;
+let brandsP: Promise<BrandGroup[]> | null = null;
 
 const manifest = () => (manifestP ??= read<BakedManifest>("manifest.json"));
 
@@ -118,25 +120,23 @@ export async function listBudgets(slug?: string) {
   return pages.filter((p) => p !== null).map((p) => ({ slug: p.category.slug, budget: p.budget, count: p.summaries.length }));
 }
 
-// ব্র্যান্ড পেজ: সব ব্র্যান্ডের পেজ হয়, তবে ২টার কম পণ্য হলে Google এ তোলা হয় না (পাতলা পেজ)
-export const BRAND_MIN_PRODUCTS = 2;
+// ব্র্যান্ড পেজ: শুধু ২+ পণ্য থাকা নন-কমোডিটি ব্র্যান্ডের পেজ হয় (১ পণ্যের পাতলা পেজ আর কমোডিটি বাদ)
+export { BRAND_MIN_PRODUCTS };
 
-export async function listBrands() {
-  const summaries = await listSummaries();
-  const brands = new Map<string, { slug: string; name: string; count: number }>();
-  for (const { product } of summaries) {
-    const slug = brandSlug(product.brand);
-    const entry = brands.get(slug) ?? { slug, name: product.brand, count: 0 };
-    entry.count++;
-    brands.set(slug, entry);
-  }
-  return [...brands.values()];
+export function listBrands() {
+  return (brandsP ??= loadCatalog().then(({ categories, products }) => {
+    const visible = new Set(categories.map((c) => c.slug));
+    return groupProductBrands(products.filter((p) => visible.has(p.category)));
+  }));
 }
 
 export async function getBrandPage(slug: string) {
   const [summaries, categories] = await Promise.all([listSummaries(), listCategories()]);
-  const items = summaries.filter((s) => brandSlug(s.product.brand) === slug).sort((a, b) => byStock(a, b) || b.product.popularity - a.product.popularity);
-  if (!items.length) return null;
+  const items = summaries
+    .filter((s) => !s.product.commodity && brandSlug(s.product.brand) === slug)
+    .sort((a, b) => byStock(a, b) || b.product.popularity - a.product.popularity);
+  if (items.length < BRAND_MIN_PRODUCTS) return null;
+  const brand = groupBrands(items)[0]?.name ?? items[0].product.brand;
   const used = new Set(items.map((s) => s.product.category));
-  return { brand: items[0].product.brand, summaries: items.map(toCard), categories: categories.filter((c) => used.has(c.slug)) };
+  return { brand, summaries: items.map(toCard), categories: categories.filter((c) => used.has(c.slug)) };
 }

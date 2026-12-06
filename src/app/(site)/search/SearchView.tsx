@@ -22,10 +22,11 @@ import { useI18n } from "@/hooks/useI18n";
 import { trackView } from "@/services/analytics";
 import { listSummaries } from "@/services/catalog";
 import { AXES, type Axis, type ProductSummary } from "@/types/catalog";
+import { byBrandCount, groupBrands } from "@/utils/brands";
 import { byStock } from "@/utils/catalog";
 import { hasTypo, rankProducts, suggestQueries } from "@/utils/search";
 import { formatTaka } from "@/utils/format";
-import { categoryPath } from "@/utils/url";
+import { brandSlug, categoryPath } from "@/utils/url";
 import { sortAxisValues } from "@/utils/variants";
 
 const SORTS = ["popular", "cheap", "expensive", "drop"] as const;
@@ -45,13 +46,6 @@ const COMPARE: Record<Sort, (a: ProductSummary, b: ProductSummary) => number> = 
 const axisValues = (summaries: ProductSummary[], axis: Axis) =>
   sortAxisValues(axis, [...new Set(summaries.flatMap((s) => s.product.variants.map((v) => v.attributes[axis]).filter((v): v is string => Boolean(v))))]);
 
-// বেশি পণ্য যে ব্র্যান্ডের সে আগে, যাতে ছোট করে দেখালেও দরকারিগুলো চোখে পড়ে
-function byCount(brands: string[]) {
-  const counts = new Map<string, number>();
-  for (const b of brands) counts.set(b, (counts.get(b) ?? 0) + 1);
-  return [...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)! || a.localeCompare(b));
-}
-
 function readFilters(params: URLSearchParams, category?: string, brand?: string): Filters {
   return {
     category: category ?? params.get("category"),
@@ -63,10 +57,10 @@ function readFilters(params: URLSearchParams, category?: string, brand?: string)
   };
 }
 
-function matches(s: ProductSummary, f: Filters) {
+function matches(s: ProductSummary, f: Filters, brandSlugs: Set<string>) {
   const price = s.lowest;
   return (
-    (!f.brands.length || f.brands.includes(s.product.brand)) &&
+    (!brandSlugs.size || brandSlugs.has(brandSlug(s.product.brand))) &&
     (!f.inStock || s.inStock) &&
     (f.min === null || (price !== null && price >= f.min)) &&
     (f.max === null || (price !== null && price <= f.max)) &&
@@ -128,9 +122,16 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   const belongs = (s: ProductSummary) => !filters.category || has(filters.category, s.product);
   const inCategory = summaries.filter(belongs);
   const prices = inCategory.map((s) => s.lowest).filter((p): p is number => p !== null);
+  const brandGroups = groupBrands(inCategory).sort(byBrandCount);
+  const canonicalBrand = new Map(brandGroups.map((b) => [b.slug, b.name]));
+  const normalizedFilters: Filters = {
+    ...filters,
+    brands: [...new Set(filters.brands.map((b) => canonicalBrand.get(brandSlug(b)) ?? b))],
+  };
+  const brandSlugs = new Set(normalizedFilters.brands.map(brandSlug));
   const facets: Facets = {
-    brands: byCount(inCategory.filter((s) => !s.product.commodity).map((s) => s.product.brand)),
-    axes: (find(filters.category)?.axes ?? AXES).map((axis) => ({ axis, values: axisValues(inCategory, axis) })).filter((f) => f.values.length > 1),
+    brands: brandGroups.map((b) => b.name),
+    axes: (find(normalizedFilters.category)?.axes ?? AXES).map((axis) => ({ axis, values: axisValues(inCategory, axis) })).filter((f) => f.values.length > 1),
     priceFloor: prices.length ? Math.floor(Math.min(...prices) / 1000) * 1000 : 0,
     priceCeil: prices.length ? Math.ceil(Math.max(...prices) / 1000) * 1000 : 0,
   };
@@ -142,7 +143,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   // কালেকশনের পাতায় (শীত) এডমিনের সাজানো ক্রমই থাকে — রেলেভ্যান্স/জনপ্রিয়তা দিয়ে আবার এলোমেলো করা হয় না
   const curatedOrder = curated && !query && sort === "popular";
   const results = (curatedOrder ? inCategory : ranked.map((r) => r.item))
-    .filter((s) => belongs(s) && matches(s, filters))
+    .filter((s) => belongs(s) && matches(s, normalizedFilters, brandSlugs))
     .sort((a, b) => (curatedOrder ? byStock(a, b) : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b)));
   const paged = paginate(results, Number(params.get("page")) || 1, PAGE_SIZE);
   const goTo = (page: number) => {
@@ -151,7 +152,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   };
 
   const active: { label: string; patch: Record<string, string | null> }[] = [
-    ...(brand ? [] : filters.brands.map((b) => ({ label: b, patch: { brand: filters.brands.filter((x) => x !== b).join(",") || null } }))),
+    ...(brand ? [] : normalizedFilters.brands.map((b) => ({ label: b, patch: { brand: normalizedFilters.brands.filter((x) => x !== b).join(",") || null } }))),
     ...(filters.min !== null || filters.max !== null
       ? [{ label: `${formatTaka(filters.min ?? facets.priceFloor, lang)} – ${formatTaka(filters.max ?? facets.priceCeil, lang)}`, patch: { min: null, max: null } }]
       : []),
@@ -207,12 +208,12 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
         <SearchBox key={query} defaultValue={query} onSearch={(q) => update({ q: q || null })} />
       </div>
 
-      {!brand && facets.brands.length > 0 && <BrandRow brands={facets.brands} selected={filters.brands} onSelect={(b) => update({ brand: b })} />}
+      {!brand && facets.brands.length > 0 && <BrandRow brands={facets.brands} selected={normalizedFilters.brands} onSelect={(b) => update({ brand: b })} />}
       {extra}
 
       <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="hidden self-start overflow-y-auto overscroll-contain rounded-lg bg-surface ring-1 ring-line lg:sticky lg:top-32 lg:block lg:max-h-[calc(100dvh-9rem)]">
-          <FilterPanel filters={filters} facets={facets} update={update} />
+          <FilterPanel filters={normalizedFilters} facets={facets} update={update} />
         </aside>
 
         <section className="flex min-w-0 flex-col gap-4">
@@ -337,7 +338,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
               </button>
             </div>
             <div className="flex-1 overflow-y-auto">
-              <FilterPanel filters={filters} facets={facets} update={update} />
+              <FilterPanel filters={normalizedFilters} facets={facets} update={update} />
             </div>
             <div className="flex gap-2 border-t border-line p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
               <button type="button" onClick={() => update(clearAll)} className="h-11 flex-1 rounded-md border border-line font-semibold">
