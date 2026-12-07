@@ -42,5 +42,7 @@ export interface Store {
   product?: (url: string) => Promise<ShopProduct | null>;
   // listing ব্র্যান্ডের ক্যাটাগরি থেকে এলে "brand"; না দিলে পুরো sitemap
   listsBy?: "brand";
+  // true হলে parser আর JSON-LD দাম না দিলে AI ডাকা হয় না — পাতা পড়া গেল না মানেই স্কিপ, পরের run এ আবার
+  noLlm?: boolean;
   discover: (products: Pick<CatalogProduct, "name" | "brand">[]) => Promise<Listing[]>;
 }

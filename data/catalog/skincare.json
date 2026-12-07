@@ -6165,6 +6165,183 @@
    ]
   },
   {
+    "brand": "Vaseline",
+    "name": "Intensive Care Deep Restore Lotion",
+    "popular": false,
+    "releaseYear": null,
+    "variants": [
+      {
+        "label": "100ml",
+        "attributes": {
+          "capacity": "100ml"
+        },
+        "officialPrice": 190
+      },
+      {
+        "label": "200ml",
+        "attributes": {
+          "capacity": "200ml"
+        },
+        "officialPrice": 320
+      },
+      {
+        "label": "300ml",
+        "attributes": {
+          "capacity": "300ml"
+        },
+        "officialPrice": 430
+      },
+      {
+        "label": "400ml",
+        "attributes": {
+          "capacity": "400ml"
+        },
+        "officialPrice": 600
+      }
+    ],
+    "colors": [],
+    "images": [
+      "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/vaseline-lotion-deep-restore-100ml.webp",
+      "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/VaselineLotionDeepRestore200mlf4b980.webp",
+      "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/imgi_52_3247216ad3f466b47666aa7ddd36febajnnnnnnnnfbvshgbrshgiribvjk.webp"
+    ],
+    "specsSource": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-400ml",
+    "offers": [
+      {
+        "variant": "100ml",
+        "site": "Shajgoj",
+        "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-100ml",
+        "price": 185,
+        "oldPrice": 190,
+        "inStock": true,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "100ml",
+        "site": "Chardike",
+        "url": "https://chardike.com/product/vaseline-deep-restore-body-lotion-100ml",
+        "price": 183,
+        "oldPrice": 190,
+        "inStock": true,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "200ml",
+        "site": "Shajgoj",
+        "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-200ml",
+        "price": 310,
+        "oldPrice": 320,
+        "inStock": true,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "200ml",
+        "site": "Chardike",
+        "url": "https://chardike.com/product/vaseline-lotion-deep-restore-200ml",
+        "price": 307,
+        "oldPrice": 320,
+        "inStock": true,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "200ml",
+        "site": "Arogga",
+        "url": "https://www.arogga.com/product/60085/vaseline-lotion-deep-restore-200ml",
+        "price": 307,
+        "oldPrice": null,
+        "inStock": false,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "300ml",
+        "site": "Chardike",
+        "url": "https://chardike.com/product/vaseline-deep-restore-lotion-300ml",
+        "price": 367,
+        "oldPrice": 430,
+        "inStock": true,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "300ml",
+        "site": "Emartway",
+        "url": "https://www.emartwayskincare.com.bd/vaseline-intensive-care-deep-restore-body-lotion-300ml-yellow",
+        "price": 1071,
+        "oldPrice": null,
+        "inStock": false,
+        "condition": "unofficial",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "400ml",
+        "site": "Arogga",
+        "url": "https://www.arogga.com/product/50201/vaseline-lotion-deep-restore-400ml",
+        "price": 444,
+        "oldPrice": null,
+        "inStock": true,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "400ml",
+        "site": "Shajgoj",
+        "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-400ml",
+        "price": 555,
+        "oldPrice": 600,
+        "inStock": false,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "400ml",
+        "site": "Chardike",
+        "url": "https://chardike.com/product/vaseline-lotion-deep-restore-400ml",
+        "price": 444,
+        "oldPrice": 600,
+        "inStock": false,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "400ml",
+        "site": "Smartdeal",
+        "url": "https://smartdeal.com.bd/product/vaseline-intensive-care-deep-restore-body-lotion-400ml",
+        "price": 1015,
+        "oldPrice": 1250,
+        "inStock": false,
+        "condition": "unofficial",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      },
+      {
+        "variant": "400ml",
+        "site": "Skincare Shop",
+        "url": "https://skincareshop.com.bd/product/vaseline-lotion-deep-restore-400ml/",
+        "price": 990,
+        "oldPrice": 1300,
+        "inStock": false,
+        "condition": "official",
+        "region": null,
+        "checkedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
    "brand": "Vaseline",
    "name": "Intensive Care Cocoa Radiant Lotion",
    "popular": true,

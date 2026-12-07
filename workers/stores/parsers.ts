@@ -624,6 +624,22 @@ const inextSize = (raw: string) =>
     .map((part) => part.trim().replace(/^(\d+)$/i, "$1GB"))
     .join("/");
 
+// Culture Circle: বহুদেশী sneaker resell marketplace; পাতার ভেতরের JSON-এ সাইজ-ভ্যারিয়েন্ট —
+// "title":"UK9",...,"lowestPrice":13294,...,"marketPrice":13294,...,"isPurchasable":true (বিক্রিতে না থাকলে lowestPrice 0)।
+// রং প্রতি আলাদা পাতা, আর সাইজ আমাদের ভ্যারিয়েন্ট নয় — তাই স্টকে থাকা সাইজগুলোর সবচেয়ে কম দামই পাতার দাম
+export function cultureCircleVariants(html: string): ShopVariant[] {
+  const sizes = [...unescaped(html).matchAll(
+    /"title":"UK[\d.]+","id":"[^"]*","lowestPrice":(\d+),"instantLowestPrice":\d+,"recommendedPrice":\d+,"marketPrice":(null|\d+)[\s\S]{0,700}?"isPurchasable":(true|false)/g,
+  )];
+  const live = sizes
+    .map(([, price, mrp, ok]) => ({ price: Number(price), mrp: mrp === "null" ? null : Number(mrp), ok: ok === "true" }))
+    .filter((row) => row.ok && row.price > 0)
+    .sort((a, b) => a.price - b.price);
+  const cheapest = live[0];
+  if (!cheapest) return [];
+  return [{ options: [], region: null, price: cheapest.price, oldPrice: cheapest.mrp && cheapest.mrp > cheapest.price ? cheapest.mrp : null, inStock: true }];
+}
+
 export async function inextProduct(url: string): Promise<ShopProduct | null> {
   const slug = new URL(url).pathname.split("/").filter(Boolean).pop();
   if (!slug) return null;

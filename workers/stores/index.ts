@@ -4,7 +4,7 @@ import { getJson, getText } from "../lib/http";
 import { pace } from "../lib/limiter";
 import { toTaka } from "../lib/price";
 import { findSitemap, productPaths, sitemapUrls } from "../lib/sitemap";
-import { appleGadgetsVariants, aurevaVariants, bartonProduct, chardikeVariants, dazzleVariants, embeddedVariants, gadgetAndGearVariants, hhsVariants, hnstechProduct, hnstechVariants, inextProduct, kryVariants, hkLifestyleVariants, maczenVariants, othobaVariants, pchouseVariants, perfectoVariants, rioVariants, shajgojVariants, shopifyProduct, startechVariants, sumashVariants, themallVariants, wooVariants, rootfoodsVariants, kamranVariants } from "./parsers";
+import { appleGadgetsVariants, aurevaVariants, bartonProduct, chardikeVariants, cultureCircleVariants, dazzleVariants, embeddedVariants, gadgetAndGearVariants, hhsVariants, hnstechProduct, hnstechVariants, inextProduct, kryVariants, hkLifestyleVariants, maczenVariants, othobaVariants, pchouseVariants, perfectoVariants, rioVariants, shajgojVariants, shopifyProduct, startechVariants, sumashVariants, themallVariants, wooVariants, rootfoodsVariants, kamranVariants } from "./parsers";
 import { isReplica } from "../../src/utils/categories";
 import type { Condition, Listing, Store } from "./types";
 export type { Condition, Listing, Store };
@@ -112,6 +112,54 @@ function parseStartechListings(html: string): Listing[] {
     return [{ title: stripTags(link[2]), url: decode(link[1]), price, oldPrice }];
   });
 }
+
+// Culture Circle: বহুদেশী authentic sneaker resell marketplace (Next.js, পাতার ভেতরের JSON-এ সাইজ-দাম)।
+// মূল sitemap index-এ সব রিজিয়নের (in/ae/sa/bd/…) children মেশানো — bd-র children নামেই চেনা যায়
+// (sitemap-products-bd-…), তাই index থেকে শুধু ওগুলোই নামাই; সব রিজিয়ন নামলে এক run এ অনেক GB যেত।
+// অনেক slug-এ ব্র্যান্ডের নাম থাকে না ("yeezy-boost-350-v2-bone", "dawntown-vans-knu-skool") —
+// ম্যাচারের ব্র্যান্ড-শর্তে না পড়তে চেনা মডেল-শব্দ থেকে ব্র্যান্ড জোড়া হয় (ccBrandTitle)
+const CULTURE_CIRCLE = "https://www.culture-circle.com";
+const CC_BRANDS: [RegExp, string][] = [
+  [/adidas|yeezy|adizero|samba|gazelle|spezial|campus/, "Adidas"],
+  [/jordan/, "Jordan"],
+  [/nike|dunk|pegasus|air force|air max/, "Nike"],
+  [/converse|chuck/, "Converse"],
+  [/puma/, "Puma"],
+  [/vans/, "Vans"],
+];
+
+const ccBrandTitle = (title: string) => {
+  const lower = title.toLowerCase();
+  const brand = CC_BRANDS.find(([pattern]) => pattern.test(lower))?.[1];
+  return !brand || lower.includes(brand.toLowerCase()) ? title : `${brand} ${title}`;
+};
+
+const cultureCircle: Store = {
+  id: "culture-circle",
+  name: "Culture Circle",
+  origin: CULTURE_CIRCLE,
+  rendered: false,
+  sample: `${CULTURE_CIRCLE}/bd/products/adidas-calicoz-sneakers-light-bone-warm-sandstone-collegiate-green-bright-orange-wmns`,
+  promoUrl: null,
+  condition: "unofficial",
+  variants: cultureCircleVariants,
+  // দাম শুধু ওনাদের পাতার JSON থেকেই — parser না পড়লে AI অনুমান নয়, পরের run এ আবার পড়া হবে
+  noLlm: true,
+  async discover() {
+    const index = await getText(`${CULTURE_CIRCLE}/sitemap.xml`);
+    const children = [...index.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)]
+      .map(([, loc]) => decode(loc))
+      .filter((loc) => /sitemap-products-bd-/.test(loc));
+    const lists = await Promise.all(children.map((loc) => sitemapUrls(loc).catch(() => [])));
+    return lists.flat().flatMap((url) => {
+      const { pathname } = new URL(url);
+      if (!pathname.startsWith("/bd/products/")) return [];
+      const listing = slugListing(url);
+      listing.title = ccBrandTitle(listing.title);
+      return [listing];
+    });
+  },
+};
 
 const startech: Store = {
   id: "startech",
@@ -1160,6 +1208,7 @@ export const stores: Store[] = [
     condition: "replica",
     product: shopifyProduct,
   }),
+  cultureCircle,
   babycare,
   sitemapStore({
     id: "dolbear",
@@ -1239,6 +1288,15 @@ export const stores: Store[] = [
     variants: pchouseVariants,
   }),
   sitemapStore({
+    id: "cameraworldbd",
+    name: "Camera World BD",
+    origin: "https://cameraworldbd.com",
+    sample: "https://cameraworldbd.com/product/dji-osmo-action-5-pro-standard-combo",
+    sitemap: "https://cameraworldbd.com/sitemap.xml",
+    path: "/product/",
+    condition: "unofficial",
+  }),
+  sitemapStore({
     id: "umrelo",
     name: "Umrelo",
     origin: "https://umrelo.com.bd",
@@ -1291,6 +1349,9 @@ for (const host of ["ohsogo.com", "istockbd.com", "custommacbd.com", "sneakerzon
 
 // Computer Village: Cloudflare 503 চ্যালেঞ্জ এড়াতে ৪ সেকেন্ড বিরতি
 pace("computervillage.com.bd", 4000);
+
+// Camera World BD terms prohibit scraping at a volume that affects service.
+pace("cameraworldbd.com", 4000);
 
 // তালিকায় না থাকা দোকান (অ্যাডমিনে শুধু ওয়েবসাইট দিয়ে যোগ করা): দাম Shopify/Woo/JSON-LD দিয়ে, পণ্যের তালিকা নিজে খোঁজা sitemap থেকে
 export function genericStore(url: string, name = site(url)): Store {

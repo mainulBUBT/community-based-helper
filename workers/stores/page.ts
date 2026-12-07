@@ -32,7 +32,7 @@ export async function readPage(store: Store, url: string, useLlm = true, fetched
   // নিজের parser বা JSON-LD না থাকলে পাতার ভেতরের JSON (Next.js ইত্যাদি), AI-এর আগে
   const rows = store.variants ? await store.variants(html, url) : store.parse || structuredQuote(html) ? [] : embeddedVariants(html, url);
   if (rows.length) return { offers: pageOffers(rows), title: title(html), image, delivery };
-  const quote = await quoteFrom(html, store.parse, useLlm);
+  const quote = await quoteFrom(html, store.parse, useLlm && !store.noLlm);
   if (!quote) return null;
   const row = { options: [], region: null, price: quote.price, oldPrice: quote.oldPrice, inStock: quote.inStock };
   // AI এর দেওয়া নাম পাতার আসল শিরোনামের চেয়ে কম ভরসার, কারণ পাতার লেখা দিয়ে তাকে ভোলানো যায়

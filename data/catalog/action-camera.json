@@ -1,0 +1,12 @@
+{
+  "category": "action-camera",
+  "sites": [
+    {
+      "name": "Camera World BD",
+      "website": "https://cameraworldbd.com",
+      "note": "Action-camera listings use readable JSON-LD. DJI 1-year international warranty is claimed by the seller, but distributor status is not independently verified. Terms prohibit scraping at a volume that affects service; crawler is paced at 4 seconds per request.",
+      "verified": false
+    }
+  ],
+  "products": []
+}

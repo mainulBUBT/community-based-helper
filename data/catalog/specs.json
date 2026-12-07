@@ -94404,6 +94404,29 @@
    ]
   }
  ],
+ "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-400ml": [
+  {
+   "group": "Details",
+   "items": [
+    {
+     "label": "Skin Type",
+     "value": "Very dry"
+    },
+    {
+     "label": "Key Ingredients",
+     "value": "Vaseline Jelly (healing micro-droplets)"
+    },
+    {
+     "label": "Texture",
+     "value": "Fast-absorbing, non-greasy lotion"
+    },
+    {
+     "label": "Use",
+     "value": "Deep-restoring moisture for very dry skin"
+    }
+   ]
+  }
+ ],
  "https://shop.shajgoj.com/product/vaseline-intensive-care-cocoa-radiant-48h-moisture-body-lotion": [
   {
    "group": "Details",

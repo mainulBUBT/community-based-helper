@@ -46,6 +46,7 @@
 | UCC | পণ্য sitemap (`sitemaps/product-sitemap.xml`) | JSON-LD | ✅ ১ নভেম্বর যোগ (স্পিকার/SSD ব্যাচে) |
 | Skyland | ফ্ল্যাট sitemap (`sitemap.xml`) | JSON-LD | ✅ ১ নভেম্বর যোগ (স্পিকার/SSD ব্যাচে) |
 | PC House | ফ্ল্যাট sitemap | `pchouseVariants`: og দাম কাটা দাম, ক্যাশ দাম `final_price` এ (৯ নভেম্বরের আগে কাটা দাম পড়া হতো) | ✅ |
+| Camera World BD | `sitemap.xml` (`/product/`) | JSON-LD | ✅ ৮ ডিসেম্বর যোগ; terms অনুযায়ী service-এ প্রভাব ফেলে এমন scraping নয়, তাই প্রতি অনুরোধে ৪ সেকেন্ড বিরতি; seller এখনো যাচাইহীন |
 | iStockBD, CustomMacBD | Shopify sitemap | `shopifyProduct` | 🟡 ৯ নভেম্বর: `DordamBot` পরিচয়ে প্রথম অনুরোধেই 429 (সাধারণ অনুরোধে 200), তাই এদের দাম হালনাগাদ আটকে আছে; allowlist চাওয়া বাকি |
 | Computer Village | product sitemap | OpenCart (product page, `price-normal` span + `"price":N` ইকোমার্স ডেটা) | ✅ ৯ নভেম্বর: GitHub Actions-এ 503 (cloudflare ভ্যারিয়েন্স), ঘরের IP থেকে 200 — local runner দিয়ে পড়া হয়; ম্যাক-প্রো পাতায় ৩টা অফার যোগ |
 | PQS | ক্যাটাগরি পাতা (`PQS_CATEGORIES`, `?page=`), কারণ ~৬ MB sitemap ৬০ সেকেন্ডে নামে না; ফোন বাদ ("Call for price") | `itemprop="price"` + availability | ✅ ১১ নভেম্বর যোগ |
@@ -59,6 +60,7 @@
 | SMS Gadget, Ryans, Techland | | | ⛔ Cloudflare challenge / 403 |
 | Gadget Bodda | sitemap নেই, পণ্য JS দিয়ে আসে | | ⛔ সাধারণ worker-এ পড়া যায় না |
 | iNext (Friend's Telecom) | product sitemap (`product-sitemap.xml`, `/product/`) | `inextProduct`: ওদের নিজের পণ্য-API (`my-site-be-production.up.railway.app/api/products-new/<slug>`) — region (Japan, Global…) × স্টোরেজ প্রতি দাম-স্টক; পাতার JSON-LD-এর দাম পুরনো থাকে বলে ওটা পড়া হয় না | ✅ ৭ ডিসেম্বর যোগ (region সেটের দোকান, unofficial) |
+| Culture Circle | মূল sitemap index-এ সব রিজিয়ন (in/ae/sa/bd/…) মেশানো, bd-র আলাদা children (`sitemap-products-bd-…`) — তাই নিজের `discover` শুধু bd children নামায়; পাতা `/bd/products/` | `cultureCircleVariants`: পাতার ভেতরের JSON-এ সাইজ-প্রতি দাম (`"title":"UK9",…,"lowestPrice":…,"isPurchasable":true`), স্টকে থাকা সাইজের সবচেয়ে কম দাম; রং-প্রতি আলাদা পাতা বলে slug থেকে `ccBrandTitle` ব্র্যান্ড জোড়া | ✅ ৮ ডিসেম্বর যোগ (authentic sneaker resell, unofficial; আমাদের ২৩ স্নিকার পণ্যের সবগুলোই আছে) |
 
 | Telegram এর দোকান | দোকান নিজে পাঠায় | ⬜ [telegram](15-telegram-bot.md) |
 | ক্রেতা | "দাম জানান" | 🟡 [price reports](05-price-reports.md) |
@@ -166,6 +168,7 @@
 | Sneaker Zone | sneakerzonebd.com | স্নিকার্স | Shopify; DOB-র সহ-প্রতিষ্ঠান (একই মালিকানা) |
 | Trek N Tread | trekntread.com | স্নিকার্স | ২৯ অক্টোবর সাইট নতুন: sitemap আর JSON-LD, সাধারণ `sitemapStore` |
 | SneakersBD Official | sneakersbdofficial.com | স্নিকার্স | `product:price:amount` মেটা থেকে দাম পার্স হয় |
+| Culture Circle | culture-circle.com | স্নিকার্স | বহুদেশী resell marketplace (Next.js); authentic ইম্পোর্ট, তাই replica দোকানদের চেয়ে দাম বেশি; robots খোলা, পাতার ভেতরের JSON-এ সাইজ-দাম |
 | Global Brand | globalbrand.com.bd | চার্জার, মনিটর, ডেস্কটপ | LG/Asus/Lenovo-র ডিস্ট্রিবিউটর (OpenCart); পাতার JSON-LD-তে দাম |
 | MC Solution | mcsolution.com.bd | ল্যাপটপ, মনিটর | WooCommerce; অফিসিয়াল ওয়ারেন্টির দোকান |
 | PCB Store | pcbstore.com.bd | মনিটর, ডেস্কটপ | গেমিং/PC দোকান (Next.js); পাতার JSON ডেটায় দাম, প্রায়ই Stock out |
