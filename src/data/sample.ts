@@ -1,4 +1,5 @@
 import { DEFAULT_CATEGORIES, DEFAULT_SETTINGS } from "@/config/site";
+import type { SearchHit, StoreHit } from "@/services/admin/track";
 import type { AuditEntry, DayStat, Job, JobRun, ManagerStatus, PageStat, ReviewItem, SiteSettings } from "@/types/admin";
 import type { CategoryInfo, Promo } from "@/types/catalog";
 
@@ -57,5 +58,36 @@ export const sampleDayStats: DayStat[] = Array.from({ length: 14 }, (_, i) => ({
 }));
 
 export const samplePageStats: PageStat[] = [];
+
+const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+
+// ট্র্যাকিং পেজের নমুনা: সার্চের শব্দ (একই শব্দ একাধিকবার) আর দোকানে ক্লিক
+const searches: [string, string, number][] = [
+  ["redmi note 15", "6f3a91c2-…", 12],
+  ["iPhone 17", "9c8e2d41-…", 24],
+  ["redmi note 15", "6f3a91c2-…", 38],
+  ["smart watch under 3000", "0b7d54ae-…", 51],
+  ["iphone 17", "9c8e2d41-…", 63],
+  ["samsung galaxy s25 fe", "ad3f6c07-…", 90],
+  ["redmi note 15", "0b7d54ae-…", 140],
+  ["শাওমি পাওয়ার ব্যাংক", "e5a1b8f3-…", 210],
+  ["  Redmi Note 15 ", "ad3f6c07-…", 300],
+  ["samsung galaxy s25 fe", "e5a1b8f3-…", 430],
+];
+
+export const sampleSearches: SearchHit[] = searches.map(([query, visitor, minutes]) => ({ query, visitor, at: minutesAgo(minutes) }));
+
+const clicks: [string, string, number][] = [
+  ["startech.com.bd", "6f3a91c2-…", 9],
+  ["startech.com.bd", "9c8e2d41-…", 31],
+  ["gadgetandgear.com", "0b7d54ae-…", 46],
+  ["startech.com.bd", "0b7d54ae-…", 72],
+  ["sumashtech.com", "ad3f6c07-…", 95],
+  ["gadgetandgear.com", "6f3a91c2-…", 150],
+  ["applegadgetsbd.com", "e5a1b8f3-…", 240],
+  ["sumashtech.com", "e5a1b8f3-…", 390],
+];
+
+export const sampleStoreClicks: StoreHit[] = clicks.map(([id, visitor, minutes]) => ({ path: `/seller/${id}/`, visitor, at: minutesAgo(minutes) }));
 
 export const sampleSettings: SiteSettings = { ...DEFAULT_SETTINGS };

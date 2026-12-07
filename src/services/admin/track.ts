@@ -1,3 +1,4 @@
+import { sampleSearches, sampleStoreClicks } from "@/data/sample";
 import { supabase } from "@/lib/supabase";
 
 export interface SearchHit {
@@ -28,7 +29,7 @@ const decode = (value: string) => {
 const since = () => new Date(Date.now() - TRACK_DAYS * 86_400_000).toISOString();
 
 export async function loadSearches(limit = 500): Promise<SearchHit[]> {
-  if (!supabase) return [];
+  if (!supabase) return sampleSearches.slice(0, limit);
   const { data, error } = await supabase
     .from("page_views")
     .select("visitor, path, created_at")
@@ -44,7 +45,7 @@ export async function loadSearches(limit = 500): Promise<SearchHit[]> {
 }
 
 export async function loadStoreClicks(limit = 1000): Promise<StoreHit[]> {
-  if (!supabase) return [];
+  if (!supabase) return sampleStoreClicks.slice(0, limit);
   const { data, error } = await supabase
     .from("page_views")
     .select("visitor, path, created_at")

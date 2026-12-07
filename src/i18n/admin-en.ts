@@ -605,7 +605,7 @@ export const adminEn: AdminMessages = {
     title: "Tracking",
     subtitle: "The last 30 days in detail — who searched for what and which store links got clicks.",
     searches: "Search log",
-    searchesHint: "Every search on its own line, newest first, with the start of the visitor id and how long ago. Searches older than 30 days are deleted automatically.",
+    searchesHint: "Each keyword once, with how many times it was searched (×3 means three times). Most searched first. Searches older than 30 days are deleted automatically.",
     stores: "Store clicks",
     storesHint: "Clicks from product pages to the store site, counted per store. A visitor is a different browser.",
     store: "Store",
