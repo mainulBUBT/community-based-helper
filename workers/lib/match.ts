@@ -20,6 +20,9 @@ export type Match =
 
 // "Nord CE5" ≠ Nord 5, "Reno15 F" ≠ Reno15, "Redmi Note 15" ≠ Redmi 15
 const MODIFIERS = new Set(["pro", "max", "plus", "ultra", "mini", "lite", "fe", "fold", "flip", "edge", "air", "neo", "se", "prime", "power", "turbo", "4g", "5g", "ce", "f", "fs", "note"]);
+// নেটওয়ার্ক-শব্দ নামে না থাকলেও চলে, যদি ওই নামের পরিবারের কারও নামেই ওই শব্দ না থাকে:
+// "Redmi 15 4G" পাতা "Redmi 15" এ বসে; "Note 14 5G" পাতা "Note 14 4G" এ বসে না (পরিবারে দুটোই আছে)
+const NETWORK = new Set(["4g", "5g"]);
 // পণ্যের ধরন বোঝানো শব্দ: লিস্টিংয়ে থাকলে পণ্যটা এই ক্যাটাগরির হতে হবে ("Nord Buds 4" ইয়ারবাড, Nord 4 ফোন নয়)।
 // "monitor", "speaker" নেই: ঘড়ির "Heart Rate Monitor", পিসির "with Monitor", ফোনের "Dual Speaker" এ সঠিক পণ্য বাদ পড়ত
 const AUDIO = ["audio", "earbuds", "headphones"];
@@ -286,7 +289,7 @@ function commodityFits(title: string, ordered: string[], product: CatalogProduct
   return sameSpec(title, product.name);
 }
 
-function productFits(title: string, ordered: string[], product: CatalogProduct, rivals: Set<string>): boolean {
+function productFits(title: string, ordered: string[], product: CatalogProduct, rivals: Set<string>, networks: Map<string, Set<string>>): boolean {
   const listing = new Set(ordered);
   const { required, glued: gluedParts } = nameKey(product);
   // কমোডিটি পণ্যে প্রতিটা দোকান নিজের ব্র্যান্ডে বিক্রি করে, তাই ব্র্যান্ডের শর্ত খাটে না — ধরন আর সাইজ মিললেই হয়
@@ -305,7 +308,8 @@ function productFits(title: string, ordered: string[], product: CatalogProduct, 
   // খাবার-প্রসাধনীতে নামের প্রথম শব্দ সাধারণত ব্র্যান্ড; ক্যাটালগের নামে না থাকলে অন্য ব্র্যান্ডের একই ধরনের পণ্য ("Lavino Neem Face Wash" ≠ Himalaya)
   if (!hasBrand && own.length > 0 && NON_GADGET_CATEGORIES.has(product.category ?? "") && !tokens(product.name).includes(ordered[0]) && !ordered.join("").includes(tokens(product.brand).join(""))) return false;
   const labels = new Set([product.name, product.brand, ...product.variants.map((v) => v.label)].flatMap(tokens));
-  if ([...listing].some((t) => MODIFIERS.has(t) && !labels.has(t))) return false;
+  const family = networks.get(nameKey(product).required.filter((t) => !NETWORK.has(t)).join("|"));
+  if ([...listing].some((t) => MODIFIERS.has(t) && !labels.has(t) && (!NETWORK.has(t) || family?.has(t)))) return false;
   // RAM-এ RGB আর সাধারণ মডেল আলাদা পণ্য, দামও আলাদা ("Fury Beast RGB" ≠ Fury Beast)
   if (product.category === "ram" && listing.has("rgb") !== labels.has("rgb")) return false;
   const head = FOR_DEVICE.has(product.category ?? "") ? [] : tokens(title.split(BUNDLE)[0]);
@@ -324,7 +328,7 @@ const NON_GADGET_CATEGORIES = new Set(["skincare", "makeup", "baby-care", "diape
 // প্রতিদ্বন্দ্বীর শব্দ নামের আসল অংশ হতে হবে: "Shefa'a" ভেঙে আসা "a" বা "Huawei Nova 15 Max"-এর "15" ব্র্যান্ড-ছাড়া "galaxy a15 5g" লিস্টিং বাদ করত
 const RIVAL_WORD = /^(?=.*[a-z])[a-z0-9]{2,}$/;
 
-const rivalCache = new WeakMap<object, { size: number; own: Map<string, string[]>; rivals: Map<string, Set<string>> }>();
+const rivalCache = new WeakMap<object, { size: number; own: Map<string, string[]>; rivals: Map<string, Set<string>>; networks: Map<string, Set<string>> }>();
 
 function rivalsOf<T extends CatalogProduct>(catalog: T[]) {
   let cached = rivalCache.get(catalog);
@@ -337,7 +341,15 @@ function rivalsOf<T extends CatalogProduct>(catalog: T[]) {
     );
     const all = [...own.values()].flat();
     const rivals = new Map([...own].map(([brand, tokensOfBrand]) => [brand, new Set(all.filter((t) => !tokensOfBrand.includes(t) && RIVAL_WORD.test(t)))]));
-    cached = { size: catalog.length, own, rivals };
+    const networks = new Map<string, Set<string>>();
+    for (const p of catalog) {
+      const key = nameKey(p).required.filter((t) => !NETWORK.has(t)).join("|");
+      if (!key) continue;
+      const nets = networks.get(key) ?? new Set<string>();
+      for (const t of tokens(p.name)) if (NETWORK.has(t)) nets.add(t);
+      networks.set(key, nets);
+    }
+    cached = { size: catalog.length, own, rivals, networks };
     rivalCache.set(catalog, cached);
   }
   return cached;
@@ -354,10 +366,10 @@ export function findProducts<T extends CatalogProduct>(title: string, catalog: T
   const accessory = isAccessory(title);
   const listing = tokens(title);
   const listingSet = new Set(listing);
-  const { rivals } = rivalsOf(catalog);
+  const { rivals, networks } = rivalsOf(catalog);
   const fit = catalog.filter((p) => {
     if (accessory && !GADGET_CATEGORIES.has(p.category ?? "") && !NON_GADGET_CATEGORIES.has(p.category ?? "")) return false;
-    return productFits(title, listing, p, rivals.get(p.brand) ?? new Set());
+    return productFits(title, listing, p, rivals.get(p.brand) ?? new Set(), networks);
   });
   const coded = catalog.filter((p) => p.variants.some((v) => hasCode(title, v.sku)));
   if (coded.length) return fit.filter((p) => coded.includes(p));

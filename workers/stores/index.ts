@@ -4,7 +4,7 @@ import { getJson, getText } from "../lib/http";
 import { pace } from "../lib/limiter";
 import { toTaka } from "../lib/price";
 import { findSitemap, productPaths, sitemapUrls } from "../lib/sitemap";
-import { appleGadgetsVariants, aurevaVariants, bartonProduct, chardikeVariants, dazzleVariants, embeddedVariants, gadgetAndGearVariants, hhsVariants, hnstechProduct, hnstechVariants, kryVariants, hkLifestyleVariants, maczenVariants, othobaVariants, pchouseVariants, perfectoVariants, rioVariants, shajgojVariants, shopifyProduct, startechVariants, sumashVariants, themallVariants, wooVariants, rootfoodsVariants, kamranVariants } from "./parsers";
+import { appleGadgetsVariants, aurevaVariants, bartonProduct, chardikeVariants, dazzleVariants, embeddedVariants, gadgetAndGearVariants, hhsVariants, hnstechProduct, hnstechVariants, inextProduct, kryVariants, hkLifestyleVariants, maczenVariants, othobaVariants, pchouseVariants, perfectoVariants, rioVariants, shajgojVariants, shopifyProduct, startechVariants, sumashVariants, themallVariants, wooVariants, rootfoodsVariants, kamranVariants } from "./parsers";
 import { isReplica } from "../../src/utils/categories";
 import type { Condition, Listing, Store } from "./types";
 export type { Condition, Listing, Store };
@@ -54,6 +54,7 @@ function sitemapStore(config: {
   rendered?: boolean;
   variants?: Store["variants"];
   product?: Store["product"];
+  title?: (title: string) => string; // slug-এর নাম ম্যাচারের ব্র্যান্ড-শর্ত পার হয় না হলে ধাঁধার শব্দ জোড়ার নিয়ম
 }): Store {
   const rendered = config.rendered ?? false;
   return {
@@ -65,7 +66,10 @@ function sitemapStore(config: {
       return urls.flatMap((url) => {
         const { pathname } = new URL(url);
         const product = pathname.startsWith(config.path) && (!config.match || config.match.test(pathname));
-        return site(url) === site(config.origin) && product ? [slugListing(`${config.origin}${pathname}`)] : [];
+        if (site(url) !== site(config.origin) || !product) return [];
+        const listing = slugListing(`${config.origin}${pathname}`);
+        listing.title = config.title?.(listing.title) ?? listing.title;
+        return [listing];
       });
     },
   };
@@ -417,6 +421,26 @@ const hnstech: Store = {
 
 export const stores: Store[] = [
   startech,
+  // iNext (Friend's Telecom, Bashundhara City): region সেটের দোকান; পাতার JSON-LD পুরনো দাম দেয় বলে
+  // ভার্সন-দাম ওদের নিজের পণ্য-API থেকে (inextProduct)। slug-এ ব্র্যান্ডের নাম থাকে না
+  // ("iphone-17-pro-max") — ম্যাচারের ব্র্যান্ড-শর্ত আর rival-word ফাঁদে না পড়তে slug থেকে ব্র্যান্ড জোড়া হয়
+  sitemapStore({
+    id: "inext",
+    name: "iNext",
+    origin: "https://www.inext.com.bd",
+    sample: "https://www.inext.com.bd/product/iphone-17-pro-max",
+    sitemap: "https://www.inext.com.bd/product-sitemap.xml",
+    path: "/product/",
+    condition: "unofficial",
+    product: inextProduct,
+    title: (title) => {
+      const brand: Record<string, string> = { apple: "Apple", iphone: "Apple", ipad: "Apple", macbook: "Apple", mac: "Apple", airpod: "Apple", airpods: "Apple", redmi: "Xiaomi", xiaomi: "Xiaomi", poco: "Xiaomi", samsung: "Samsung", galaxy: "Samsung", honor: "Honor", moto: "Motorola", motorola: "Motorola", iqoo: "iQOO", meizu: "Meizu" };
+      const parts = title.toLowerCase().split(/[\s-]+/);
+      const word = parts.find((part) => part in brand);
+      if (!word || parts.includes(brand[word]!.toLowerCase())) return title;
+      return `${brand[word]} ${title}`;
+    },
+  }),
   sitemapStore({
     id: "shajgoj",
     name: "Shajgoj",
