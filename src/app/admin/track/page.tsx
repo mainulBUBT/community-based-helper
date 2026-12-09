@@ -24,7 +24,7 @@ export default function TrackPage() {
       if (hit.at > group.last) group.last = hit.at;
       groups.set(key, group);
     }
-    return [...groups.entries()].sort((a, b) => b[1].count - a[1].count);
+    return [...groups.entries()].sort((a, b) => b[1].last.localeCompare(a[1].last));
   };
 
   const stores = () => {

@@ -2,6 +2,14 @@
 
 **অবস্থা:** ✅ সিদ্ধান্ত নেওয়া (২০ অক্টোবর ২০২৬)
 
+### ইলেকট্রিক কেটলি (৯ ডিসেম্বর ২০২৬)
+
+৩টি চলতি মডেল যোগ: Panasonic NC-K301 (MK Electronics-এর Electric Kettles তালিকায় #7 trending, ৫টি রিভিউ), Sharp EX-JX17-W3 এবং Philips HD9303। সাম্প্রতিক বাংলাদেশি ক্রেতা-গাইডেও Sharp ও Philips-এর মডেলগুলো ২০২৬-এর বাছাইয়ে আছে। প্রতিটি মডেলে ২টি configured shop-এর দাম, live product page থেকে মিলানো; stock-out listing-এ দাম প্রকাশিত থাকলে সেটিও রাখা হয়েছে।
+
+- দোকান: MK Electronics, Smart Deal, Electronics Bangladesh; Star Tech-এর `/electric-kettle` আর Othoba-র `electric-kettles-3` category-ও discover-এ যুক্ত, যাতে পরের run-এ আরও kettle খুঁজে পায়।
+- উৎস: [MK Electronics Panasonic NC-K301](https://mke.com.bd/panasonic-nc-k301stb-1-70ltr-electric-kettle), [MK Electronics kettle list](https://mke.com.bd/electric-kettles), [Ryans 2026 kettle guide](https://www.ryans.com/magazine/best-electric-kettle-in-bangladesh)।
+- যাচাই: `worker:check -- "Electric Kettle"` — ৬টি offer-ই মেলেছে, ০টি sync error; প্রতিটি মডেলে ২টি দোকান।
+
 ## যে দোকান থেকে দাম আসবে
 
 | দোকান | listing কোথা থেকে | ভার্সনের দাম কোথা থেকে | অবস্থা |

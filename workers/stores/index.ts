@@ -97,9 +97,11 @@ const STARTECH_CATEGORIES = [
   "/charger-fan",
   "/networking/router",
   "/water-purifier",
+  "/electric-kettle",
   "/trimmer",
   "/component/ram",
   "/component/laptop-ram",
+  "/component/graphics-card",
 ];
 
 function parseStartechListings(html: string): Listing[] {
@@ -151,7 +153,9 @@ const cultureCircle: Store = {
       .map(([, loc]) => decode(loc))
       .filter((loc) => /sitemap-products-bd-/.test(loc));
     const lists = await Promise.all(children.map((loc) => sitemapUrls(loc).catch(() => [])));
-    return lists.flat().flatMap((url) => {
+    // CalicoZ ওদের bd sitemap-এ আসেনি (২০২৬-১২-০৯), পাতা আছে — তাই হাতে বসানো
+    const manual = [`${CULTURE_CIRCLE}/bd/products/adidas-calicoz-sneakers-light-bone-warm-sandstone-collegiate-green-bright-orange-wmns`];
+    return [...lists.flat(), ...manual].flatMap((url) => {
       const { pathname } = new URL(url);
       if (!pathname.startsWith("/bd/products/")) return [];
       const listing = slugListing(url);
@@ -325,6 +329,7 @@ const OTHOBA_API_KEY = "ekdHAQFqamb1XVMxKGLouPGTcwT9Wzgz";
 const OTHOBA_CATEGORIES = [
   "water-dispensers-purifiers-2",
   "water-purifiers-filters-accessories-5",
+  "electric-kettles-3",
   "honey-6",
   "honey-7",
   "nuts-dry-fruits-2",

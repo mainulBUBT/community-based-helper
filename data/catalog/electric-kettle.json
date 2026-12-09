@@ -1,0 +1,232 @@
+{
+  "category": "electric-kettle",
+  "sites": [
+    {
+      "name": "MK Electronics",
+      "website": "https://mke.com.bd"
+    },
+    {
+      "name": "Smart Deal",
+      "website": "https://smartdeal.com.bd"
+    },
+    {
+      "name": "Electronics Bangladesh",
+      "website": "https://electronicsbangladesh.com"
+    }
+  ],
+  "products": [
+    {
+      "brand": "Panasonic",
+      "name": "NC-K301 1.7L Electric Kettle",
+      "releaseYear": null,
+      "popular": true,
+      "variants": [
+        {
+          "label": "Standard",
+          "attributes": {},
+          "officialPrice": 6150
+        }
+      ],
+      "colors": [
+        "Stainless"
+      ],
+      "images": [
+        "https://www.startech.com.bd/image/cache/catalog/appliance/electric-kettle/panasonic/nc-k301/nc-k301-0-500x500.webp"
+      ],
+      "specsSource": "https://www.startech.com.bd/panasonic-nc-k301-electric-kettle",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Model",
+              "value": "NC-K301"
+            },
+            {
+              "label": "Capacity",
+              "value": "1.7 L"
+            },
+            {
+              "label": "Power",
+              "value": "1850–2200 W"
+            },
+            {
+              "label": "Body",
+              "value": "Stainless steel"
+            },
+            {
+              "label": "Safety",
+              "value": "Auto shut-off, boil-dry protection"
+            }
+          ]
+        }
+      ],
+      "offers": [
+        {
+          "variant": "Standard",
+          "site": "MK Electronics",
+          "url": "https://mke.com.bd/panasonic-nc-k301stb-1-70ltr-electric-kettle",
+          "price": 5950,
+          "oldPrice": 6700,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "variant": "Standard",
+          "site": "Smart Deal",
+          "url": "https://smartdeal.com.bd/product/panasonic-nc-k301-electric-kettle",
+          "price": 5050,
+          "oldPrice": 5600,
+          "inStock": false,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "EX-JX17-W3 1.7L Electric Kettle",
+      "releaseYear": null,
+      "popular": true,
+      "variants": [
+        {
+          "label": "Standard",
+          "attributes": {},
+          "officialPrice": 4000
+        }
+      ],
+      "colors": [
+        "White"
+      ],
+      "images": [
+        "https://adminapi.electronicsbangladesh.com/storage/media/large/EX-JX17-W3-9634.png"
+      ],
+      "specsSource": "https://electronicsbangladesh.com/product/sharp-1-7-liters-electric-kettle-ex-jx17-w3",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Model",
+              "value": "EX-JX17-W3"
+            },
+            {
+              "label": "Capacity",
+              "value": "1.7 L"
+            },
+            {
+              "label": "Power",
+              "value": "2200 W"
+            },
+            {
+              "label": "Body",
+              "value": "Plastic"
+            },
+            {
+              "label": "Safety",
+              "value": "Auto shut-off, boil-dry protection"
+            }
+          ]
+        }
+      ],
+      "offers": [
+        {
+          "variant": "Standard",
+          "site": "MK Electronics",
+          "url": "https://mke.com.bd/sharp-ex-jx17-w3-1-7l-electric-kettle",
+          "price": 3600,
+          "oldPrice": 4000,
+          "inStock": true,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "variant": "Standard",
+          "site": "Electronics Bangladesh",
+          "url": "https://electronicsbangladesh.com/product/sharp-1-7-liters-electric-kettle-ex-jx17-w3",
+          "price": 2690,
+          "oldPrice": 4000,
+          "inStock": false,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "brand": "Philips",
+      "name": "HD9303 1.2L Electric Kettle",
+      "releaseYear": null,
+      "popular": true,
+      "variants": [
+        {
+          "label": "Standard",
+          "attributes": {},
+          "officialPrice": 4875
+        }
+      ],
+      "colors": [
+        "Metallic Silver"
+      ],
+      "images": [
+        "https://smartdeal.com.bd/public/uploads/all/PxRN7RYyYtUSOyywC5xoN1ayCnOfj0ZSBcWaQMS5.webp"
+      ],
+      "specsSource": "https://electronicsbangladesh.com/product/philips-electric-jug-kettle-hd9303",
+      "specs": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Model",
+              "value": "HD9303/03"
+            },
+            {
+              "label": "Capacity",
+              "value": "1.2 L"
+            },
+            {
+              "label": "Power",
+              "value": "1800 W"
+            },
+            {
+              "label": "Body",
+              "value": "Stainless steel"
+            },
+            {
+              "label": "Safety",
+              "value": "Auto shut-off, boil-dry protection"
+            }
+          ]
+        }
+      ],
+      "offers": [
+        {
+          "variant": "Standard",
+          "site": "Smart Deal",
+          "url": "https://smartdeal.com.bd/product/philips-hd9303-12l-metallic-silver-electric-kettle",
+          "price": 3830,
+          "oldPrice": 4850,
+          "inStock": false,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "variant": "Standard",
+          "site": "Electronics Bangladesh",
+          "url": "https://electronicsbangladesh.com/product/philips-electric-jug-kettle-hd9303",
+          "price": 4290,
+          "oldPrice": 4900,
+          "inStock": null,
+          "condition": "official",
+          "region": null,
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    }
+  ]
+}
