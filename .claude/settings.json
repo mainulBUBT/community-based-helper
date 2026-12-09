@@ -1,5 +1,9 @@
 {
   "permissions": {
-    "allow": []
+    "allow": [
+      "Bash(gh workflow *)",
+      "Bash(gh run *)",
+      "Bash(sh scripts/local-worker.sh discover store culture-circle)"
+    ]
   }
 }
