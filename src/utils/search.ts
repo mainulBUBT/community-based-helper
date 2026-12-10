@@ -138,6 +138,9 @@ const ALIASES: Record<string, string> = {
   smartwatch: "smart watch",
   macbookpro: "macbook pro",
   macbookair: "macbook air",
+  gpu: "graphics card",
+  graphicscards: "graphics card",
+  rxt: "rtx",
 };
 
 // খোঁজার সাথে সম্পর্কহীন শব্দ, বাদ যায়
