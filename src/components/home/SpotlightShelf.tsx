@@ -32,8 +32,9 @@ const noSubscribe = () => () => {};
 
 export function SpotlightShelf({ summaries }: { summaries: ProductSummary[] }) {
   const { t, num, lang, prefix } = useI18n();
-  const { top, has } = useCategories();
-  const withProducts = top.filter(
+  // বিশেষ সংগ্রহ (শীতের পণ্য) বাদে সব ক্যাটাগরি — ভেতরের ভাগ (ইয়ারবাড, গুড়, তেল-ঘি...) পর্যন্ত ঘোরে
+  const { categories, has } = useCategories();
+  const withProducts = categories.filter(
     (c) => !c.collection && summaries.some((s) => has(c.slug, s.product)),
   );
   const visit = useSyncExternalStore(noSubscribe, visitTurn, () => 0);
