@@ -195,8 +195,8 @@ export function queryWords(query: string) {
     .filter((word) => word && !STOP.has(word));
 }
 
-// বানান ভুল কতটা মানা হবে: ছোট শব্দে একদম না, মাঝারিতে ১ অক্ষর, বড়তে ২
-const tolerance = (word: string) => (word.length < 5 ? 0 : word.length < 8 ? 1 : 2);
+// বানান ভুল কতটা মানা হবে: ৩ অক্ষরে একদম না ("jel"→"gel" এলিয়াসের কাজ), ৪–৭ অক্ষরে ১, বড়তে ২, খুব লম্বাতে ৩
+const tolerance = (word: string) => (word.length < 4 ? 0 : word.length < 8 ? 1 : word.length < 11 ? 2 : 3);
 
 // Damerau-Levenshtein (পাশাপাশি দুই অক্ষর উল্টে গেলে ১ গোনা হয়), সীমা ছাড়ালে থামে
 function editDistance(a: string, b: string, limit: number) {
@@ -314,7 +314,22 @@ export function rankItems<T>(entries: Indexed<T>[], query: string): Ranked<T>[] 
       .filter((r) => r.score > 0)
       .sort((a, b) => b.score - a.score);
   const exact = rank(0);
-  return exact.length || words.length < 2 ? exact : rank(1);
+  if (exact.length || words.length < 2) return exact;
+  // একটা বাদ দিয়েও না মিললে, ৩+ শব্দের খোঁজায় শেষ ভরসা: দুটো শব্দ বাদ দিয়ে কাছাকাছি যা আছে —
+  // তবে কমপক্ষে ২টা খোঁজার শব্দ মিলতেই হবে, নইলে এক-শব্দের কাকতালীয় মিলে ভুল পণ্য ঢুকে যায়
+  // ("red bean jel" লিখলে Redmi ফোন না)
+  const one = rank(1);
+  if (one.length || words.length < 3) return one;
+  return entries
+    .map((entry) => {
+      const matched = words.filter((query) =>
+        entry.fields.some(({ words: list }) => list.some((word) => wordScore(query, word) > 0)),
+      ).length;
+      const score = matched >= 2 ? scoreIndexed(entry, words, words.length) : 0;
+      return { item: entry.item, score, partial: true };
+    })
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score);
 }
 
 export function rankProducts<T>(items: T[], getProduct: (item: T) => Product, query: string, categories?: CategoryInfo[]) {
