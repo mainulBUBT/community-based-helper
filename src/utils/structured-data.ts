@@ -114,8 +114,9 @@ export function itemListData(products: Product[], prefix: string) {
   };
 }
 
-// হোমে: সাইটের নাম আর Google এর সাইট-সার্চ বক্সের জন্য খোঁজার ঠিকানা
-export function websiteData(name: string, prefix: string) {
+// হোমে: সাইটের নাম আর Google এর সাইট-সার্চ বক্সের জন্য খোঁজার ঠিকানা; অন্য ভাষার নাম আর সোশ্যাল পাতা দিয়ে ব্র্যান্ড চেনানো
+export function websiteData(name: string, prefix: string, brand: { alternateName: string; sameAs: (string | null)[] }) {
+  const sameAs = brand.sameAs.filter((link): link is string => Boolean(link));
   return [
     {
       "@context": "https://schema.org",
@@ -124,7 +125,15 @@ export function websiteData(name: string, prefix: string) {
       url: absolute(`${prefix}/`),
       potentialAction: { "@type": "SearchAction", target: `${absolute(`${prefix}/search/`)}?q={search_term_string}`, "query-input": "required name=search_term_string" },
     },
-    { "@context": "https://schema.org", "@type": "Organization", name, url: absolute("/"), logo: absolute("/icons/icon-512.png") },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name,
+      ...(brand.alternateName && { alternateName: brand.alternateName }),
+      url: absolute("/"),
+      logo: absolute("/icons/icon-512.png"),
+      ...(sameAs.length && { sameAs }),
+    },
   ];
 }
 
