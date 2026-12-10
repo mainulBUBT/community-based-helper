@@ -1,9 +1,8 @@
 "use client";
 
-import { CalendarClock, Gem, Globe, Landmark, ReceiptText, Recycle, Scale, ShieldCheck, TrendingDown, type LucideIcon } from "lucide-react";
+import { CalendarClock, ExternalLink, Gem, Globe, Landmark, ReceiptText, Recycle, Scale, ShieldCheck, TrendingDown, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
-import { OffersTable } from "@/components/product/OffersTable";
 import { PriceChart } from "@/components/product/PriceChart";
 import { Panel } from "@/components/ui/Panel";
 import { SellerLogo } from "@/components/seller/SellerLogo";
@@ -149,9 +148,39 @@ export function TypeView({ id }: { id: string }) {
         </div>
       )}
 
-      <Panel title="দোকান-তালিকা">
-        <OffersTable offers={offers} official={null} warranty={false} showCondition={false} history={history} sharedLinks={new Set()} variantHint={null} />
-      </Panel>
+      <div className="rounded-lg border border-line-soft bg-surface p-4 md:p-5">
+        <h2 className="flex items-center gap-2 text-[15px] font-bold text-ink">
+          <span className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-brand-text">
+            <Landmark size={16} aria-hidden="true" />
+          </span>
+          রেটের উৎস
+        </h2>
+        <div className="mt-3 flex flex-wrap items-center gap-3 rounded-md border border-line-soft bg-surface-2/40 px-3 py-2.5">
+          <SellerLogo seller={BAJUS} size={36} />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[14px] font-bold text-ink">বাজুস — বাংলাদেশ জুয়েলার্স সমিতি</span>
+              <VerifiedBadge verified />
+              <span className="rounded-xs bg-ok-soft px-1.5 py-0.5 text-[11px] font-bold text-ok">অফিসিয়াল ঘোষণা</span>
+            </div>
+            <span className="text-[12px] leading-snug text-dim">
+              জাতীয় সমিতি — ঘোষিত সর্বোচ্চ খুচরা মূল্য · হালনামা {UPDATED_LABEL}
+            </span>
+          </div>
+          <a
+            href={BAJUS.website ?? "https://bajus.org"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-[13px] font-semibold text-brand-text hover:border-dim"
+          >
+            ঘোষণা দেখুন
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </div>
+        <p className="mt-3 text-[12.5px] leading-relaxed text-dim">
+          দোকানের গাজ খরচ আর আসল গহনা পরে যোগ হবে — তখন এখানেই দোকান-তুলনা বসবে।
+        </p>
+      </div>
 
       <Panel title="গত ৭ দিনের রেট">
         <div className="px-5 py-4">
