@@ -32,10 +32,10 @@ const noSubscribe = () => () => {};
 
 export function SpotlightShelf({ summaries }: { summaries: ProductSummary[] }) {
   const { t, num, lang, prefix } = useI18n();
-  // বিশেষ সংগ্রহ (শীতের পণ্য) বাদে সব ক্যাটাগরি — ভেতরের ভাগ (ইয়ারবাড, গুড়, তেল-ঘি...) পর্যন্ত ঘোরে
+  // বিশেষ সংগ্রহ (শীতের পণ্য) বাদে সব ক্যাটাগরি — তবে কমপক্ষে ৩ দোকানের পণ্য থাকলেই; কম হলে প্রাইস-কার্ড এলোমেলো হয়
   const { categories, has } = useCategories();
   const withProducts = categories.filter(
-    (c) => !c.collection && summaries.some((s) => has(c.slug, s.product)),
+    (c) => !c.collection && summaries.some((s) => has(c.slug, s.product) && (s.sellerCount ?? 0) >= 3),
   );
   const visit = useSyncExternalStore(noSubscribe, visitTurn, () => 0);
   const [picked, setActive] = useState<string | null>(null);
