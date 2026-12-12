@@ -13,8 +13,7 @@ GitHub Actions এর সার্ভারের IP কিছু দোকা�
 - **কাজ:** `prices` এর একই কোড, শুধু ওই হোস্টের অফার (`LOCAL_JOB` env)। কোনো stealth নেই, নিজের পরিচয়, robots.txt মানা, আগের গতিসীমা। AI যাচাইও এখানে চলে, কারণ যাচাইয়ের সময় দোকানের পাতা খুলতে হয়, আর এই দোকানগুলোর পাতা GitHub থেকে খোলে না।
 - **AI:** যাচাইয়ের ছোট প্রশ্ন মেশিনে লগইন করা নিজের AI CLI থেকে: `worker.env`-এ `LOCAL_AI_COMMAND`-এ command দিন; প্রশ্ন stdin-এ যায়, উত্তর stdout-এ আসে (`workers/lib/local-ai.ts`, একবারে একটা ডাক, run-এ সর্বোচ্চ ২০০টা)। পাতা পড়ার শেষ ফলব্যাক (Gemini `url_context`) অ্যাডমিনের AI সেটআপ থেকে — GitHub-এর run-এর মতোই (১৬ নভেম্বর থেকে লোকালেও চালু)। কোনোটাই না থাকলে বাকি run AI ছাড়াই চলে।
   - **নিরাপত্তা:** দোকানের লেখা এতে ঢোকে। Command repo-র বাইরে চলে আর service key পায় না, কিন্তু টুল বন্ধ রাখা command-এর দায়িত্ব। টুল খোলা থাকলে দোকানের পাতার লেখা AI-কে দিয়ে মেশিনে কিছু করাতে পারে, `worker.env`-ও পড়াতে পারে।
-  - **Claude:** `LOCAL_AI_COMMAND='claude -p --model haiku --tools "" --no-session-persistence --strict-mcp-config --setting-sources "" --system-prompt "Follow the task in the input. Reply with JSON only."'` (`claude` PATH-এ না থাকলে পুরো পথ)
-  - **অন্য CLI:** আগে দেখে নিন stdin থেকে পড়ে কি না আর টুল বন্ধ করা যায় কি না।
+  - **CLI বাছাই:** আগে দেখে নিন stdin থেকে পড়ে কি না আর টুল বন্ধ করা যায় কি না।
 
 ## চালানোর ধরন
 1. **একবার:** `sh scripts/local-worker.sh local_prices` বা `local_discover`
