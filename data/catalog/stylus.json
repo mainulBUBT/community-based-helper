@@ -1,0 +1,97 @@
+{
+ "category": "stylus",
+ "sites": [
+  {
+   "name": "Star Tech",
+   "website": "https://www.startech.com.bd",
+   "note": "Apple authorised reseller; product pages carry the regular price and a campaign price."
+  }
+ ],
+ "products": [
+  {
+   "brand": "Apple",
+   "name": "Pencil Pro",
+   "category": "stylus",
+   "releaseYear": 2024,
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 15500
+    }
+   ],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Apple-Pencil-Pro-3858.png",
+    "https://www.startech.com.bd/image/cache/catalog/stylus/apple/apple-pencil-pro-2024/pencil-pro-2024-02-1200x630.webp",
+    "https://sumashtech.sgp1.cdn.digitaloceanspaces.com/product-image/1190/Apple_Pencil_Pro.webp",
+    "https://assets.gadgetandgear.com/upload/media/1719549493076618.jpeg"
+   ],
+   "specsSource": "https://www.startech.com.bd/apple-pencil-pro",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/apple-pencil-pro",
+     "price": 14000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 15500
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/apple-pencil-pro",
+     "price": 14000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 15000
+    },
+    {
+     "variant": "Standard",
+     "site": "Sumash Tech",
+     "url": "https://www.sumashtech.com/product/apple-pencil-pro",
+     "price": 13999,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Gadget & Gear",
+     "url": "https://gadgetandgear.com/product/apple-pencil-pro",
+     "price": 16499,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/apple-pencil-pro",
+     "price": 13499,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/apple-pencil-pro/",
+     "price": 13500,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 16100
+    }
+   ]
+  }
+ ]
+}

@@ -854,3 +854,33 @@ mobile, tablet, earbuds, speaker, ssd, desktop-এর ৮০টা স্পে�
 অ্যাডমিন ড্যাশবোর্ডে `no_specs` ৪৮ দেখাচ্ছিল। কারণ: `seed.sql`-এর `on conflict (slug) do update set specs = excluded.specs` — ক্যাটালগ JSON-এ `specs`/`specsSource` নেই এমন পণ্যে seed `[]` লেখে, তাই ব্যাচ SQL-এ বসানো স্পেক (স্নিকার্স ২৫টা `2026-11-11-specs-sneakers.sql`, খেজুর/মধু `2026-11-11-specs-food.sql`, বেবি `2026-11-27-enrich-sparse-specs.sql`) পরের seed-এ মুছে গিয়েছিল। ঠিক: ৪৫টা পুরনো ব্যাচের স্পেক (enrich batch-ই শেষ কথা, ওটাই নেওয়া) আর ৩টা তেল-ঘি কমোডিটি পণ্যে (সরিষার তেল, গাওয়া ঘি, ভার্জিন নারকেল তেল — নতুন লেখা, General গ্রুপে বাংলা-আগে) `data/catalog/*.json`-এ inline `specs` হিসেবে বসানো, `specsSource`-ও যায়গায়; তারপর `npm run catalog:build` + `npm run db:seed`। বোনাস: ১৪টা পণ্য (enrich ব্যাচে ছিল কিন্তু DB-তে ১–২ আইটেমের sparse স্পেক ছিল, আর `adidas-samba-vegan` inactive ছিল বলে তালিকায় পড়েনি)ও এখন সমৃদ্ধ স্পেক পেল। এখন `products`-এ `no_specs = 0` (৭৬৫টা পণ্য)।
 
 পাঠ: নতুন পণ্যের স্পেক ব্যাচ SQL-এ না দিয়ে ক্যাটালগ JSON-এ `specs` ফিল্ডে লিখুন — নইলে পরের seed-এ আবার মুছে যাবে।
+
+### Anua-র জনপ্রিয় ৩টা serum আর OnePlus 13s ফেরত (১৩ ডিসেম্বর ২০২৬)
+
+অনলাইন জরিপে Anua-র সবচেয়ে বেশি কেনা serum তিনটা ক্যাটালগে যোগ হলো (`data/catalog/skincare.json`) — আগে শুধু toner আর clay pack ছিল:
+
+- **Niacinamide 10% + TXA 4% Dark Spot Correcting Serum 30ml** — Amazon/Ulta bestseller, ৪ দোকান: Korean Mart BD ৳1,899 (পুরনো ৳2,400), Aromyeo ৳1,950, Arogga ৳2,150, Shajgoj ৳2,399 (পুরনো ৳3,500)। `officialPrice` 2400 = Korean Mart-এর compare-at।
+- **7 Rice Ceramide Hydrating Barrier Serum 50ml** — ৩ দোকান: Aromyeo ৳2,100, Arogga ৳2,299, Shajgoj ৳2,855 (পুরনো ৳3,800 = officialPrice)।
+- **10+ Azelaic Acid Hyaluron Redness Soothing Serum 30ml** — ২ দোকান: Arogga ৳2,057, Aromyeo ৳2,100। কোনো দোকানেই পুরনো দাম নেই, তাই `officialPrice` খালি (strict-rules ধাপ ৪)।
+- সব দাম ১৩ ডিসেম্বর দোকানের পাতা খুলে (JSON-LD) যাচাই; KDH (KPop Demon Hunters) কলাব-এর 50ml সংস্করণ ভিন্ন SKU — বাদ। KCare/Glowella/Skincare Shop-এ শুধু mini (10ml) বা mask, তাই ওরা এই পণ্যে নেই।
+- `worker:check anua`: ২২ দামের মধ্যে ০ মেলেনি; নতুন ৯টার ৮টা ঠিক, Aromyeo-র rice ceramide পাতা check-এ timeout দিলেও হাতে যাচাই করা (৳2,100, স্টকে)। পাশে পুরনো ২ দামের অমিল ঠিক: toner Aromyeo 1890→1900, clay pack Korean Mart 1564→1499।
+
+### ইয়ারবাড, wired হেডফোন, ঘড়ি, ট্যাব, স্পিকার আর স্টাইলাস — ১৪টা নতুন পণ্য (১৪ ডিসেম্বর ২০২৬)
+
+মালিকের চাওয়া তালিকা থেকে ১৪ পণ্য, ৫০ অফার; সব দাম দোকানের পাতা খুলে যাচাই (JSON-LD/পাতার লেখা), ছবি সব 200:
+
+- **Soundcore Liberty 5 Earbuds** — ৮ দোকান: AG ৳6,899 (check-এ পাতার দাম বদলেছে ধরা পড়ে ঠিক করা), ST ৳7,129, Sumash ৳6,999, Diamu ৳7,440, Mobile Buzz ৳7,500, Smart Deal ৳7,595, KRY ৳7,999, G&G ৳8,649। **Liberty 5 Pro** ৪ দোকান (ST ৳18,699, Mobile Buzz ৳18,999, Sumash ৳19,499, KRY ৳20,999; AG-র পাতা PreOrder বলে বাদ)। **Liberty 5 Pro Max** ৩ দোকান (ST ৳23,249, AG ৳23,999, Mobile Buzz ৳24,999)।
+- **Wired হেডফোন ৫টা** (আগে ক্যাটালগে কোনোটাই ছিল না): HyperX Cloud III (G&G ৳12,149, AG ৳15,300, PC House ৳8,950 স্টকআউট), Cloud II (Diamu ৳9,900, AG ৳11,700, PC House ৳9,299 স্টকআউট), Cloud Alpha (AG ৳10,700, PC House ৳8,150 স্টকআউট), JBL Tune 500 (Mobile Buzz ৳2,700, AG ৳2,700 স্টকআউট, Motion View ৳3,199), Logitech G335 (Mobile Buzz ৳6,800, AG ৳6,900, Smart Deal ৳6,910, Diamu ৳7,290)। Sumash-এর HyperX পাতায় দাম ৳0 (JS), তাই ওরা নেই।
+- **Hoco মধ্যরেঞ্জ ৩টা**: M105 Sharp wired (Gadget Breeze ৳500, Smart Deal ৳950), W35 (AG ৳1,200, KRY ৳1,749), W35 Max ANC (AG ৳1,600, KRY ৳2,499)।
+- **KOSPET PULSE 2** — ৪ দোকান: Mobile Buzz ৳7,200, G&G ৳8,299, PC House ৳8,490 (পুরনো ৳9,300), KRY ৳8,499।
+- **DigitalX Pulse Pro** — স্পিকার (স্মার্টওয়াচ নয়!), `speaker` ক্যাটাগরি: Star Tech ৳3,850 (পুরনো ৳4,150)। **১ দোকান** — বাকি কোথাও নেই; মালিকের সরাসরি চাওয়ায় রাখা হলো, `discover` পরে দোকান জুড়বে।
+- **Apple Pencil Pro** — নতুন **`stylus` ক্যাটাগরি** (migration `20261214090000_stylus-category.sql`, accessories-এর ভেতরে, `pen-tool` icon; `data/catalog/stylus.json` নতুন ফাইল, পণ্যে সরাসরি `category` ফিল্ড — import-এর DEFAULT_CATEGORY লাগেনি): ৬ দোকান — Sumash ৳13,999, KRY ৳13,499, Mobile Buzz ৳13,500, ST ৳14,000, AG ৳14,000, G&G ৳16,499।
+- **Infinix XPad 20** (releaseYear 2025, mobiledokan 14 August 2025): শুধু **6GB/128GB** ভার্সন — Mobile Buzz ৳18,999, G&G ৳19,999, Sumash ৳19,999। 8/256 ভার্সন শুধু G&G-তে (৳22,999 স্টকআউট) — ১ দোকানের ভার্সন বাদ (strict-rules ১৩), পরে দোকান পেলে যোগ হবে।
+
+**বাদ — Xiaomi Civi 5 Pro:** কোনো দোকানেই যাচাইযোগ্য দাম নেই — Mobile Buzz-এর পাতা "Out of stock" (JSON-LD-র ৳10,000 placeholder), বাকি দোকানের sitemap-এ নেই; mobiledokan.co রিভিউ-সাইট (দোকান নয়), ওদের সম্পাদিত দাম (৳45,000) নেওয়া যায় না। দোকানে দাম বসলে যোগ হবে।
+
+**যাচাই:** `worker:check` (১০টা ফিল্টার দিয়ে) — ৪৮ দামের মধ্যে ০ মেলেনি, ০ ব্যর্থ; একটাই বদল (AG Liberty 5 6599→6899, ঠিক করা)। specs ৯ উৎসে এসেছে (`catalog:specs`); Apple Pencil ST পাতায় টেবিল নেই বলে স্পেক খালি। typecheck/lint/build পাস।
+
+**স্পেক-ছবি পূর্ণ আর লাইভে নেওয়া (১৪ ডিসেম্বর):** খালি-স্পেক ৬ পণ্যে (Cloud Alpha, Tune 500, M105, W35, W35 Max ANC, Pencil Pro) `specs.json`-এ হাতে স্পেক বসানো — প্রতিটা ঘর ওই পণ্যের অফার-পাতা থেকে পড়ে (GB M105-এর টেবিল, AG-র W35 দুটোর ফিচার-তালিকা, PCHouse-র Cloud Alpha, Mobile Buzz-র Tune 500, ST-র Pencil ফিচার-লেখা); G335-এর পাতলা diamu টেবিল Mobile Buzz-এর ড্রাইভার/মাইক ঘরে ধনী করা, মাপগুলো diamu পাতার আসল মানে (189/180/79 mm, 240 g — ভুলে মনে-মনে লেখা মান পাতা পড়ে ঠিক করা হয়েছে)। ছবি প্রতি পণ্যে ১–৪টা (অন্য দোকানের og:image, সব 200; AG-র Cloud III og ছবিটা Wireless-এর বলে বাদ)। তারপর `catalog:build`, `npx supabase db push` (stylus migration), `npm run db:seed` (১০ টুকরা) — ১৫ পণ্যই ডিবিতে স্পেক+ছবিসহ যাচাই করা; Cloud Alpha-তে worker-এর discover নিজেই ১ দোকানের দাম জুড়েছে। **বাকি:** git push → `rebuild` deploy।
+
+**পাশে পাওয়া drift:** `catalog.generated.ts` rebuild করতেই `oneplus-13s` পণ্যটা হারাতে যাচ্ছিল — HEAD-এর generated ফাইলে ছিল, কিন্তু কোনো ব্যাচ JSON-এ নামটা ছিল না ("13s", grep-এ ধরা পড়ত না)। HEAD থেকে ভার্সন-অফার (৫ দোকান, ২৮ অক্টোবরের দাম) ফেরত এনে `data/catalog/mobile-more.json`-এ "13" আর "13R"-এর মাঝে বসানো হয়েছে। specs.json-এর mobiledokan টেবিল আগে থেকেই ছিল।

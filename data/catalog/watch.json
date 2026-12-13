@@ -1647,6 +1647,66 @@
    "specsSource": "https://www.startech.com.bd/kospet-tank-t3-ultra-bluetooth-calling-smartwatch"
   },
   {
+   "brand": "KOSPET",
+   "name": "PULSE 2 Smart Watch",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 8299
+    }
+   ],
+   "images": [
+    "https://assets.gadgetandgear.com/upload/media/kospet/kospet-pulse-2-smart-watch-black.jpeg",
+    "https://mobilebuzzbd.com/wp-content/uploads/2026/08/KOSPET-Pulse-2-Black.webp",
+    "https://www.pchouse.com.bd/image/cache/catalog/KOSPET%20PULSE%202/KOSPET%20PULSE%202%201-600x315.webp"
+   ],
+   "specsSource": "https://www.startech.com.bd/kospet-pulse-2",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/kospet-pulse-2/",
+     "price": 7200,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Gadget & Gear",
+     "url": "https://gadgetandgear.com/product/kospet-pulse-2-smart-watch",
+     "price": 8299,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "PC House",
+     "url": "https://www.pchouse.com.bd/kospet-pulse-2",
+     "price": 8490,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 9300
+    },
+    {
+     "variant": "Standard",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/kospet-pulse-2-smart-watch",
+     "price": 8499,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
    "brand": "Kieslect",
    "name": "Actor BT Calling Smart Watch",
    "releaseYear": 2024,
