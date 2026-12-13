@@ -1308,11 +1308,11 @@
      "variant": "250ml",
      "site": "Aromyeo",
      "url": "https://aromyeo.com/products/anua-heartleaf-77-soothing-toner-250ml",
-     "price": 1890,
+     "price": 1900,
      "oldPrice": 2260,
      "inStock": true,
      "condition": "official",
-     "checkedAt": "2026-10-24"
+     "checkedAt": "2026-12-13"
     },
     {
      "variant": "250ml",
@@ -3832,10 +3832,10 @@
      "variant": "100ml",
      "site": "Korean Mart BD",
      "url": "https://koreanmartbd.com/product/anua-heartleaf-pore-clay-pack-100ml",
-     "price": 1564,
+     "price": 1499,
      "inStock": true,
      "condition": "official",
-     "checkedAt": "2026-10-25"
+     "checkedAt": "2026-12-13"
     },
     {
      "variant": "100ml",
@@ -3885,6 +3885,153 @@
      "condition": "official",
      "region": null,
      "checkedAt": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "brand": "Anua",
+   "name": "Niacinamide 10% + TXA 4% Dark Spot Correcting Serum 30ml",
+   "popular": true,
+   "variants": [
+    {
+     "label": "30ml",
+     "attributes": {
+      "capacity": "30ml"
+     },
+     "officialPrice": 2400
+    }
+   ],
+   "images": [
+    "https://cdn.aromyeo.com/Products/anua-niacinamide-10-txa-4-serum-30ml-720.avif",
+    "https://koreanmartbd.com/storage/uploads/2026/11/Anua%20Niacinamide%2010%20Serum%20-%2030ml%20(1).webp",
+    "https://bk.shajgoj.com/storage/2026/10/anua-niacinamide-serum-glow.png"
+   ],
+   "specsSource": "https://shop.shajgoj.com/product/anua-niacinamide-10-txa-4-dark-spot-correcting-serum-2",
+   "offers": [
+    {
+     "variant": "30ml",
+     "site": "Korean Mart BD",
+     "url": "https://koreanmartbd.com/product/anua-niacinamide-10-txa-4-serum-30ml",
+     "price": 1899,
+     "oldPrice": 2400,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
+    },
+    {
+     "variant": "30ml",
+     "site": "Aromyeo",
+     "url": "https://aromyeo.com/products/anua-niacinamide-10-txa-4-serum-30ml",
+     "price": 1950,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
+    },
+    {
+     "variant": "30ml",
+     "site": "Arogga",
+     "url": "https://www.arogga.com/product/65616/anua-niacinamide-10-txa-4-serum-30ml",
+     "price": 2150,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
+    },
+    {
+     "variant": "30ml",
+     "site": "Shajgoj",
+     "url": "https://shop.shajgoj.com/product/anua-niacinamide-10-txa-4-dark-spot-correcting-serum-2",
+     "price": 2399,
+     "oldPrice": 3500,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "brand": "Anua",
+   "name": "10+ Azelaic Acid Hyaluron Redness Soothing Serum 30ml",
+   "popular": true,
+   "variants": [
+    {
+     "label": "30ml",
+     "attributes": {
+      "capacity": "30ml"
+     }
+    }
+   ],
+   "images": [
+    "https://cdn.aromyeo.com/Products/anua-azelaic-acid-10-hyaluron-redness-soothing-serum-30ml-720.avif",
+    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83NDk0M1wvNzQ5NDMtNTFuUjduZGlUWkwtN3E5aDNmLmpwZWciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0="
+   ],
+   "specsSource": "https://www.arogga.com/product/74943/anua-10-azelaic-acid-hyaluron-soothing-serum-30ml",
+   "offers": [
+    {
+     "variant": "30ml",
+     "site": "Arogga",
+     "url": "https://www.arogga.com/product/74943/anua-10-azelaic-acid-hyaluron-soothing-serum-30ml",
+     "price": 2057,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
+    },
+    {
+     "variant": "30ml",
+     "site": "Aromyeo",
+     "url": "https://aromyeo.com/products/anua-azelaic-acid-10-hyaluron-redness-soothing-serum-30ml",
+     "price": 2100,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "brand": "Anua",
+   "name": "7 Rice Ceramide Hydrating Barrier Serum 50ml",
+   "popular": true,
+   "variants": [
+    {
+     "label": "50ml",
+     "attributes": {
+      "capacity": "50ml"
+     },
+     "officialPrice": 3800
+    }
+   ],
+   "images": [
+    "https://cdn.aromyeo.com/Products/anua-rice-ceramide-7-hydrating-barrier-serum-50ml-720.avif",
+    "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC83MTc1NFwvNzE3NTQtNDFiM1hhbUZmb0wtcXY0ZzBrLmpwZWciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEwMDAsImhlaWdodCI6MTAwMCwiZml0Ijoib3V0c2lkZSJ9LCJvdmVybGF5V2l0aCI6eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJtaXNjXC93bS5wbmciLCJhbHBoYSI6OTB9fX0="
+   ],
+   "specsSource": "https://shop.shajgoj.com/product/anua-7-rice-ceramide-hydrating-barrier-serum-50ml",
+   "offers": [
+    {
+     "variant": "50ml",
+     "site": "Aromyeo",
+     "url": "https://aromyeo.com/products/anua-rice-ceramide-7-hydrating-barrier-serum-50ml",
+     "price": 2100,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
+    },
+    {
+     "variant": "50ml",
+     "site": "Arogga",
+     "url": "https://www.arogga.com/product/71754/anua-7-rice-ceramide-hydrating-barrier-serum",
+     "price": 2299,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
+    },
+    {
+     "variant": "50ml",
+     "site": "Shajgoj",
+     "url": "https://shop.shajgoj.com/product/anua-7-rice-ceramide-hydrating-barrier-serum-50ml",
+     "price": 2855,
+     "oldPrice": 3800,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-13"
     }
    ]
   },
@@ -6165,181 +6312,181 @@
    ]
   },
   {
-    "brand": "Vaseline",
-    "name": "Intensive Care Deep Restore Lotion",
-    "popular": false,
-    "releaseYear": null,
-    "variants": [
-      {
-        "label": "100ml",
-        "attributes": {
-          "capacity": "100ml"
-        },
-        "officialPrice": 190
-      },
-      {
-        "label": "200ml",
-        "attributes": {
-          "capacity": "200ml"
-        },
-        "officialPrice": 320
-      },
-      {
-        "label": "300ml",
-        "attributes": {
-          "capacity": "300ml"
-        },
-        "officialPrice": 430
-      },
-      {
-        "label": "400ml",
-        "attributes": {
-          "capacity": "400ml"
-        },
-        "officialPrice": 600
-      }
-    ],
-    "colors": [],
-    "images": [
-      "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/vaseline-lotion-deep-restore-100ml.webp",
-      "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/VaselineLotionDeepRestore200mlf4b980.webp",
-      "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/imgi_52_3247216ad3f466b47666aa7ddd36febajnnnnnnnnfbvshgbrshgiribvjk.webp"
-    ],
-    "specsSource": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-400ml",
-    "offers": [
-      {
-        "variant": "100ml",
-        "site": "Shajgoj",
-        "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-100ml",
-        "price": 185,
-        "oldPrice": 190,
-        "inStock": true,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "100ml",
-        "site": "Chardike",
-        "url": "https://chardike.com/product/vaseline-deep-restore-body-lotion-100ml",
-        "price": 183,
-        "oldPrice": 190,
-        "inStock": true,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "200ml",
-        "site": "Shajgoj",
-        "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-200ml",
-        "price": 310,
-        "oldPrice": 320,
-        "inStock": true,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "200ml",
-        "site": "Chardike",
-        "url": "https://chardike.com/product/vaseline-lotion-deep-restore-200ml",
-        "price": 307,
-        "oldPrice": 320,
-        "inStock": true,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "200ml",
-        "site": "Arogga",
-        "url": "https://www.arogga.com/product/60085/vaseline-lotion-deep-restore-200ml",
-        "price": 307,
-        "oldPrice": null,
-        "inStock": false,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "300ml",
-        "site": "Chardike",
-        "url": "https://chardike.com/product/vaseline-deep-restore-lotion-300ml",
-        "price": 367,
-        "oldPrice": 430,
-        "inStock": true,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "300ml",
-        "site": "Emartway",
-        "url": "https://www.emartwayskincare.com.bd/vaseline-intensive-care-deep-restore-body-lotion-300ml-yellow",
-        "price": 1071,
-        "oldPrice": null,
-        "inStock": false,
-        "condition": "unofficial",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "400ml",
-        "site": "Arogga",
-        "url": "https://www.arogga.com/product/50201/vaseline-lotion-deep-restore-400ml",
-        "price": 444,
-        "oldPrice": null,
-        "inStock": true,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "400ml",
-        "site": "Shajgoj",
-        "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-400ml",
-        "price": 555,
-        "oldPrice": 600,
-        "inStock": false,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "400ml",
-        "site": "Chardike",
-        "url": "https://chardike.com/product/vaseline-lotion-deep-restore-400ml",
-        "price": 444,
-        "oldPrice": 600,
-        "inStock": false,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "400ml",
-        "site": "Smartdeal",
-        "url": "https://smartdeal.com.bd/product/vaseline-intensive-care-deep-restore-body-lotion-400ml",
-        "price": 1015,
-        "oldPrice": 1250,
-        "inStock": false,
-        "condition": "unofficial",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      },
-      {
-        "variant": "400ml",
-        "site": "Skincare Shop",
-        "url": "https://skincareshop.com.bd/product/vaseline-lotion-deep-restore-400ml/",
-        "price": 990,
-        "oldPrice": 1300,
-        "inStock": false,
-        "condition": "official",
-        "region": null,
-        "checkedAt": "2026-12-08"
-      }
-    ]
+   "brand": "Vaseline",
+   "name": "Intensive Care Deep Restore Lotion",
+   "popular": false,
+   "releaseYear": null,
+   "variants": [
+    {
+     "label": "100ml",
+     "attributes": {
+      "capacity": "100ml"
+     },
+     "officialPrice": 190
+    },
+    {
+     "label": "200ml",
+     "attributes": {
+      "capacity": "200ml"
+     },
+     "officialPrice": 320
+    },
+    {
+     "label": "300ml",
+     "attributes": {
+      "capacity": "300ml"
+     },
+     "officialPrice": 430
+    },
+    {
+     "label": "400ml",
+     "attributes": {
+      "capacity": "400ml"
+     },
+     "officialPrice": 600
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/vaseline-lotion-deep-restore-100ml.webp",
+    "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/VaselineLotionDeepRestore200mlf4b980.webp",
+    "https://chardike-bucket.s3.amazonaws.com/media/product/main_image/imgi_52_3247216ad3f466b47666aa7ddd36febajnnnnnnnnfbvshgbrshgiribvjk.webp"
+   ],
+   "specsSource": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-400ml",
+   "offers": [
+    {
+     "variant": "100ml",
+     "site": "Shajgoj",
+     "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-100ml",
+     "price": 185,
+     "oldPrice": 190,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "100ml",
+     "site": "Chardike",
+     "url": "https://chardike.com/product/vaseline-deep-restore-body-lotion-100ml",
+     "price": 183,
+     "oldPrice": 190,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "200ml",
+     "site": "Shajgoj",
+     "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-200ml",
+     "price": 310,
+     "oldPrice": 320,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "200ml",
+     "site": "Chardike",
+     "url": "https://chardike.com/product/vaseline-lotion-deep-restore-200ml",
+     "price": 307,
+     "oldPrice": 320,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "200ml",
+     "site": "Arogga",
+     "url": "https://www.arogga.com/product/60085/vaseline-lotion-deep-restore-200ml",
+     "price": 307,
+     "oldPrice": null,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "300ml",
+     "site": "Chardike",
+     "url": "https://chardike.com/product/vaseline-deep-restore-lotion-300ml",
+     "price": 367,
+     "oldPrice": 430,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "300ml",
+     "site": "Emartway",
+     "url": "https://www.emartwayskincare.com.bd/vaseline-intensive-care-deep-restore-body-lotion-300ml-yellow",
+     "price": 1071,
+     "oldPrice": null,
+     "inStock": false,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "400ml",
+     "site": "Arogga",
+     "url": "https://www.arogga.com/product/50201/vaseline-lotion-deep-restore-400ml",
+     "price": 444,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "400ml",
+     "site": "Shajgoj",
+     "url": "https://shop.shajgoj.com/product/vaseline-lotion-deep-restore-400ml",
+     "price": 555,
+     "oldPrice": 600,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "400ml",
+     "site": "Chardike",
+     "url": "https://chardike.com/product/vaseline-lotion-deep-restore-400ml",
+     "price": 444,
+     "oldPrice": 600,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "400ml",
+     "site": "Smartdeal",
+     "url": "https://smartdeal.com.bd/product/vaseline-intensive-care-deep-restore-body-lotion-400ml",
+     "price": 1015,
+     "oldPrice": 1250,
+     "inStock": false,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    },
+    {
+     "variant": "400ml",
+     "site": "Skincare Shop",
+     "url": "https://skincareshop.com.bd/product/vaseline-lotion-deep-restore-400ml/",
+     "price": 990,
+     "oldPrice": 1300,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-08"
+    }
+   ]
   },
   {
    "brand": "Vaseline",

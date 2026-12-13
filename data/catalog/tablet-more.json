@@ -6139,6 +6139,61 @@
      "checkedAt": "2026-10-28"
     }
    ]
+  },
+  {
+   "brand": "Infinix",
+   "name": "Xpad 20",
+   "category": "tablet",
+   "releaseYear": 2025,
+   "variants": [
+    {
+     "label": "6GB / 128GB",
+     "attributes": {
+      "ram": "6GB",
+      "storage": "128GB"
+     },
+     "officialPrice": 19999
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://assets.gadgetandgear.com/upload/media/infinix-xpad-20-1804.jpeg",
+    "https://mobilebuzzbd.com/wp-content/uploads/2025/10/infinix-xpad-20.webp",
+    "https://sumashtech.sgp1.cdn.digitaloceanspaces.com/color/3415/Infinix_XPAD_20_-_Stellar_Grey.webp"
+   ],
+   "specsSource": "https://www.mobiledokan.com/tablet/infinix-xpad-20",
+   "offers": [
+    {
+     "variant": "6GB / 128GB",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/infinix-xpad-20/",
+     "price": 18999,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "6GB / 128GB",
+     "site": "Gadget & Gear",
+     "url": "https://gadgetandgear.com/product/infinix-xpad-20",
+     "price": 19999,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "6GB / 128GB",
+     "site": "Sumash Tech",
+     "url": "https://www.sumashtech.com/product/infinix-xpad-20-official",
+     "price": 19999,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
   }
  ]
 }

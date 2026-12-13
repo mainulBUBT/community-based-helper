@@ -2368,6 +2368,57 @@
    ]
   },
   {
+   "brand": "JBL",
+   "name": "Tune 500 Wired On-Ear Headphone",
+   "category": "headphones",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 3200
+    }
+   ],
+   "images": [
+    "https://mobilebuzzbd.com/wp-content/uploads/2026/06/JBL-TUNE-500-Wired-On-Ear-Headphone-Blue-.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/5077-59832.jpg",
+    "https://motionview.s3.amazonaws.com/images/products/profile/171091394376.JBL%20tune%20500%20-%20blue%202.webp"
+   ],
+   "specsSource": "https://mobilebuzzbd.com/product/jbl-tune-500-wired-on-ear-headphone/",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/jbl-tune-500-wired-on-ear-headphone/",
+     "price": 2700,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/jbl-tune-500-wired-over-ear-headphone",
+     "price": 2700,
+     "inStock": false,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 3200
+    },
+    {
+     "variant": "Standard",
+     "site": "Motion View",
+     "url": "https://motionview.com.bd/product/jbl-tune-500-wired-on-ear-headphones",
+     "price": 3199,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
    "brand": "Anker",
    "name": "Soundcore R500",
    "category": "earbuds",
@@ -2988,6 +3039,125 @@
      "condition": "unofficial",
      "region": null,
      "checkedAt": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "brand": "Hoco",
+   "name": "M105 Sharp Wired Gaming Earphones",
+   "category": "earbuds",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 725
+    }
+   ],
+   "images": [
+    "https://gadgetbreeze.com.bd/wp-content/uploads/2025/10/Hoco-M105-Sharp-Wired-Gaming-Earphones.jpg"
+   ],
+   "specsSource": "https://gadgetbreeze.com.bd/product/hoco-m105-sharp-wired-gaming-earphones/",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Gadget Breeze",
+     "url": "https://gadgetbreeze.com.bd/product/hoco-m105-sharp-wired-gaming-earphones/",
+     "price": 500,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Smart Deal",
+     "url": "https://smartdeal.com.bd/product/hoco-m105-sharp-wired-gaming-earphones-with-mic-original-base",
+     "price": 950,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 1400
+    }
+   ]
+  },
+  {
+   "brand": "Hoco",
+   "name": "W35 Wireless Headphone",
+   "category": "headphones",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 1500
+    }
+   ],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/hoco-W35-HiFi-Audio-Wireless-Headphone-9904.png",
+    "https://images.kryinternational.com/uploads/hoco-w35-wireless-headphone.jpg"
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/hoco-w35-hifi-audio-wireless-headphone",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/hoco-w35-hifi-audio-wireless-headphone",
+     "price": 1200,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 1500
+    },
+    {
+     "variant": "Standard",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/hoco-w35-wireless-headphone",
+     "price": 1749,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "brand": "Hoco",
+   "name": "W35 Max ANC Wireless Headphone",
+   "category": "headphones",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 1900
+    }
+   ],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Hoco-W35-Max-ANC-Wireless-Headphone-4343.png",
+    "https://images.kryinternational.com/uploads/hoco-w35-max-anc-bluetooth-headphones.jpg"
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/hoco-w35-max-anc-wireless-headphone",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/hoco-w35-max-anc-wireless-headphone",
+     "price": 1600,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 1900
+    },
+    {
+     "variant": "Standard",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/hoco-w35-max-anc-wireless-headphone",
+     "price": 2499,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
     }
    ]
   },
@@ -5530,6 +5700,218 @@
    ]
   },
   {
+   "brand": "Anker",
+   "name": "Soundcore Liberty 5 Earbuds",
+   "category": "earbuds",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 8000
+    }
+   ],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Anker-Soundcore-Liberty-5-ANC-TWS-EarbudsaSD-7057.png",
+    "https://www.startech.com.bd/image/cache/catalog/earbuds/anker/soundcore-liberty-5/liberty-5-black-1200x630.webp",
+    "https://mobilebuzzbd.com/wp-content/uploads/2025/06/Anker-SoundCore-Liberty-5-White.webp"
+   ],
+   "specsSource": "https://www.startech.com.bd/anker-soundcore-liberty-5-earbuds",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/anker-soundcore-liberty-5-nc-tws-earbuds",
+     "price": 6899,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/anker-soundcore-liberty-5-earbuds",
+     "price": 7129,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 7740
+    },
+    {
+     "variant": "Standard",
+     "site": "Sumash Tech",
+     "url": "https://www.sumashtech.com/product/anker-soundcore-liberty-5",
+     "price": 6999,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Diamu",
+     "url": "https://diamu.com.bd/product/anker-soundcore-liberty-5/",
+     "price": 7440,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/anker-soundcore-liberty-5/",
+     "price": 7500,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/anker-soundcore-liberty-5-earbuds",
+     "price": 7999,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Gadget & Gear",
+     "url": "https://gadgetandgear.com/product/anker-liberty-5-noise-cancelling-earbuds",
+     "price": 8649,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Smart Deal",
+     "url": "https://smartdeal.com.bd/product/anker-soundcore-liberty-5-anc-black-bluetooth-earbuds",
+     "price": 7595,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "brand": "Anker",
+   "name": "Soundcore Liberty 5 Pro Earbuds",
+   "category": "earbuds",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 19999
+    }
+   ],
+   "images": [
+    "https://mobilebuzzbd.com/wp-content/uploads/2026/09/Anker-Soundcore-Liberty-5-Pro-Black.webp",
+    "https://www.startech.com.bd/image/cache/catalog/earbuds/anker/soundcore-liberty-5-pro/soundcore-liberty-5-pro-04-1200x630.webp",
+    "https://sumashtech.sgp1.cdn.digitaloceanspaces.com/color/4680/Anker_Soundcore_Liberty_5_Pro_-_Midnight_Black.webp"
+   ],
+   "specsSource": "https://www.startech.com.bd/anker-soundcore-liberty-5-pro-earbuds",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/anker-soundcore-liberty-5-pro-earbuds",
+     "price": 18699,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 19999
+    },
+    {
+     "variant": "Standard",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/anker-soundcore-liberty-5-pro/",
+     "price": 18999,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Sumash Tech",
+     "url": "https://www.sumashtech.com/product/anker-soundcore-liberty-5-pro-anc-earbuds",
+     "price": 19499,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/anker-soundcore-liberty-5-pro-anc-earbuds",
+     "price": 20999,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "brand": "Anker",
+   "name": "Soundcore Liberty 5 Pro Max Earbuds",
+   "category": "earbuds",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 24999
+    }
+   ],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Anker-Soundcore-Liberty-5-Pro-Max-Earbuds-2041.png",
+    "https://mobilebuzzbd.com/wp-content/uploads/2026/10/Anker-Soundcore-Liberty-5-Pro-Max-Titanium-Gold.webp"
+   ],
+   "specsSource": "https://www.startech.com.bd/anker-soundcore-liberty-5-pro-max-earbuds",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/anker-soundcore-liberty-5-pro-max-earbuds",
+     "price": 23249,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 24999
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/anker-soundcore-liberty-5-pro-max-earbuds",
+     "price": 23999,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/anker-soundcore-liberty-5-pro-max/",
+     "price": 24999,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
    "brand": "QCY",
    "name": "MeloBuds N20 Pro",
    "category": "earbuds",
@@ -5617,6 +5999,236 @@
      "condition": "unofficial",
      "region": null,
      "checkedAt": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "brand": "HyperX",
+   "name": "Cloud III Wired Gaming Headset",
+   "category": "headphones",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 15300
+    }
+   ],
+   "images": [
+    "https://assets.gadgetandgear.com/upload/media/hyperx/hyperx-cloud-iii-wired-gaming-headphones.jpeg",
+    "https://www.pchouse.com.bd/image/cache/catalog/HyperX/hyperx-cloud-iii-wired-black-gaming-headset-600x315.webp"
+   ],
+   "specsSource": "https://gadgetandgear.com/product/hyperx-cloud-iii-wired-gaming-headphones",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Gadget & Gear",
+     "url": "https://gadgetandgear.com/product/hyperx-cloud-iii-wired-gaming-headphones",
+     "price": 12149,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/hyperx-cloud-iii-gaming-headphone",
+     "price": 15300,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "PC House",
+     "url": "https://www.pchouse.com.bd/hyperx-cloud-iii-wired-black-gaming-headset",
+     "price": 8950,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "brand": "HyperX",
+   "name": "Cloud II Gaming Headset",
+   "category": "headphones",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 11700
+    }
+   ],
+   "images": [
+    "https://diamu.com.bd/wp-content/uploads/2021/12/HYPERX-CLOUD-II-SURROUND-SOUND-GAMING-HEADSET.jpg",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/hyperx-cloud-ii-gaming-headphone-5159.png",
+    "https://www.pchouse.com.bd/image/cache/catalog/a%20new%20product/142/hyperx-cloud-ii-gaming-headset-500x500-600x315.webp"
+   ],
+   "specsSource": "https://diamu.com.bd/product/hyperx-cloud-ii-surround-sound-gaming-headset/",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Diamu",
+     "url": "https://diamu.com.bd/product/hyperx-cloud-ii-surround-sound-gaming-headset/",
+     "price": 9900,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 10450
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/hyperx-cloud-ii-gaming-headphone",
+     "price": 11700,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "PC House",
+     "url": "https://www.pchouse.com.bd/hyperx-cloud-ii-gaming-headset",
+     "price": 9299,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "brand": "HyperX",
+   "name": "Cloud Alpha Gaming Headset",
+   "category": "headphones",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 10700
+    }
+   ],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/hyperx-cloud-alpha-gaming-headphone-wirless-7264.png",
+    "https://www.pchouse.com.bd/image/cache/catalog/AAA%20new%20product/110/208/hyperx-cloud-alpha-gaming-headset-500x500-600x315.webp"
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/hyperx-cloud-alpha-gaming-headphone",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/hyperx-cloud-alpha-gaming-headphone",
+     "price": 10700,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "PC House",
+     "url": "https://www.pchouse.com.bd/hyperx-cloud-alpha-gaming-headset",
+     "price": 8150,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "brand": "Logitech",
+   "name": "G335 Wired Gaming Headset",
+   "category": "headphones",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 7500
+    }
+   ],
+   "images": [
+    "https://mobilebuzzbd.com/wp-content/uploads/2026/10/Logitech-G335-Wired-Gaming-Headset.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Logitech-G335-Wired-Gaming-Headset3-7993.jpg",
+    "https://diamu.com.bd/wp-content/uploads/2022/08/Logitech-G335-Wired-Gaming-Headset.jpg"
+   ],
+   "specsSource": "https://diamu.com.bd/product/logitech-g335-wired-gaming-headset/",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/logitech-g335-wired-gaming-headset/",
+     "price": 6800,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 7500
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/logitech-g335-gaming-headset",
+     "price": 6900,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    },
+    {
+     "variant": "Standard",
+     "site": "Diamu",
+     "url": "https://diamu.com.bd/product/logitech-g335-wired-gaming-headset/",
+     "price": 7290,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 8000
+    },
+    {
+     "variant": "Standard",
+     "site": "Smart Deal",
+     "url": "https://smartdeal.com.bd/product/logitech-g335-wired-white-gaming-headphone",
+     "price": 6910,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "brand": "DigitalX",
+   "name": "Pulse Pro Bluetooth Speaker",
+   "category": "speaker",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 4150
+    }
+   ],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/speaker/digital-x/pulse-pro/pulse-pro-01-1200x630.webp"
+   ],
+   "specsSource": "https://www.startech.com.bd/digitalx-pulse-pro-bluetooth-speaker",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/digitalx-pulse-pro-bluetooth-speaker",
+     "price": 3850,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-14",
+     "oldPrice": 4150
     }
    ]
   }
