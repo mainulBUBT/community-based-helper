@@ -26,6 +26,13 @@ export function ProductCard({ summary, deal, badge, category, compact, loading =
   const [failed, setFailed] = useState(false);
   const images = product.images ?? [];
   const photo = !failed && images[imgIndex];
+  const failPhoto = () => {
+    if (imgIndex + 1 < images.length) {
+      setImgIndex((prev) => prev + 1);
+    } else {
+      setFailed(true);
+    }
+  };
   const off = lowest && compareAt ? Math.round(((compareAt - lowest) / compareAt) * 100) : 0;
 
   return (
@@ -51,18 +58,16 @@ export function ProductCard({ summary, deal, badge, category, compact, loading =
         {badge && <span className="absolute bottom-2.5 left-2.5 z-10 max-w-[calc(100%-1.25rem)] overflow-hidden">{badge}</span>}
         {photo ? (
           <img
+            ref={(el) => {
+              // hydration-এর আগে ভাঙলে onError মিস হয় — mount-এই ধরে ফেলা
+              if (el?.complete && el.naturalWidth === 0) failPhoto();
+            }}
             src={photo}
             alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
             loading={loading}
             decoding="async"
             referrerPolicy="no-referrer"
-            onError={() => {
-              if (imgIndex + 1 < images.length) {
-                setImgIndex((prev) => prev + 1);
-              } else {
-                setFailed(true);
-              }
-            }}
+            onError={failPhoto}
             className="absolute inset-0 size-full object-contain p-4 transition-transform duration-300 group-hover:scale-[1.04]"
           />
         ) : (

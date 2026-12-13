@@ -45,6 +45,7 @@ function DetailsForm({ product, onSaved }: { product: Product; onSaved: () => vo
   const { categories } = useAdminCategories();
   const { busy, run } = useAdminAction();
   const [images, setImages] = useState((product.images ?? []).join("\n"));
+  const [brokenImages, setBrokenImages] = useState<ReadonlySet<string>>(new Set());
   const previews = images.split("\n").map((line) => line.trim()).filter(Boolean);
   const makeMain = (i: number) => setImages([previews[i], ...previews.filter((_, j) => j !== i)].join("\n"));
 
@@ -124,10 +125,23 @@ function DetailsForm({ product, onSaved }: { product: Product; onSaved: () => vo
                   onClick={() => makeMain(i)}
                   title={i === 0 ? t.admin.editor.mainImage : t.admin.editor.makeMain}
                   aria-label={i === 0 ? t.admin.editor.mainImage : t.admin.editor.makeMain}
-                  className={`relative flex size-20 items-center justify-center overflow-hidden rounded-lg border bg-white p-1.5 ${i === 0 ? "border-2 border-brand" : "border-line hover:border-brand"}`}
+                  className={`relative flex size-20 items-center justify-center overflow-hidden rounded-lg border bg-white p-1.5 ${i === 0 ? "border-2 border-brand" : "border-line hover:border-brand"} ${brokenImages.has(src) ? "border-danger opacity-40" : ""}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src} alt="" referrerPolicy="no-referrer" className="size-full object-contain" />
+                  <img
+                    src={src}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    className="size-full object-contain"
+                    onError={() =>
+                      setBrokenImages((prev) => {
+                        if (prev.has(src)) return prev;
+                        const next = new Set(prev);
+                        next.add(src);
+                        return next;
+                      })
+                    }
+                  />
                   {i === 0 && <span className="absolute inset-x-0 bottom-0 bg-brand py-0.5 text-center text-[10px] font-bold text-brand-ink">{t.admin.editor.mainImage}</span>}
                 </button>
               ))}

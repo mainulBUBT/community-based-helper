@@ -57,6 +57,10 @@ export function CompareCard({ picks }: { picks: ComparePick[] }) {
           {photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
+              ref={(el) => {
+                // hydration-এর আগে ভাঙলে onError মিস হয় — mount-এই ধরে ফেলা
+                if (el?.complete && el.naturalWidth === 0) setFailed(true);
+              }}
               src={photo}
               alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
               loading="lazy"

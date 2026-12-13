@@ -44,9 +44,10 @@ export function banglaVariant(name: string) {
 // স্টকে আছে বা জানা নেই আগে, "আপাতত নেই" শেষে; বাকি ক্রম আগের মতোই থাকে
 export const byStock = (a: { inStock: boolean | null }, b: { inStock: boolean | null }) => Number(b.inStock !== false) - Number(a.inStock !== false);
 
+// কার্ডে প্রথম ছবি ভাঙলে পরেরটা দেখাতে তিনটা ছবি রাখা (স্পেক/বিবরণ বাদ, ফাইল হালকা)
 export function toCard(summary: ProductSummary): ProductSummary {
   const { id, slug, name, brand, category, releaseYear, popularity, variants, images, tags, commodity } = summary.product;
-  return { ...summary, product: { id, slug, name, brand, category, releaseYear, popularity, variants, images: images?.slice(0, 1), ...(tags?.length ? { tags } : {}), ...(commodity ? { commodity: true } : {}), ...(isComparable(summary.product) ? { comparable: true } : {}) } };
+  return { ...summary, product: { id, slug, name, brand, category, releaseYear, popularity, variants, images: images?.slice(0, 3), ...(tags?.length ? { tags } : {}), ...(commodity ? { commodity: true } : {}), ...(isComparable(summary.product) ? { comparable: true } : {}) } };
 }
 
 export function lowestOffer(offers: OfferView[]) {

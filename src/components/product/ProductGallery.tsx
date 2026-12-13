@@ -157,6 +157,10 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
             {alive.map((src, i) => (
               <div key={src} className="flex h-full w-full shrink-0 items-center justify-center overflow-hidden">
                 <img
+                  ref={(el) => {
+                    // hydration-এর আগে ভাঙলে onError মিস হয় — mount-এই ধরে ফেলা
+                    if (el?.complete && el.naturalWidth === 0) markBroken(src);
+                  }}
                   src={src}
                   alt={i ? `${alt} ${num(i + 1)}` : alt}
                   draggable={false}
@@ -233,7 +237,17 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                   i === active ? "ring-2 ring-brand" : "ring-line hover:ring-brand/60"
                 }`}
               >
-                <img src={src} alt={`${alt} ${num(i + 1)}`} loading="lazy" referrerPolicy="no-referrer" onError={() => markBroken(src)} className="size-full object-contain p-1" />
+                <img
+                  ref={(el) => {
+                    if (el?.complete && el.naturalWidth === 0) markBroken(src);
+                  }}
+                  src={src}
+                  alt={`${alt} ${num(i + 1)}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  onError={() => markBroken(src)}
+                  className="size-full object-contain p-1"
+                />
               </button>
             ))}
           </div>
