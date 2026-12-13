@@ -1,5 +1,8 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import { Laptop, Smartphone, Sparkles, Tablet, Watch } from "lucide-react";
+import { useState } from "react";
 import type { Product } from "@/types/catalog";
 
 const ICONS = { mobile: Smartphone, laptop: Laptop, tablet: Tablet, watch: Watch, skincare: Sparkles };
@@ -25,9 +28,31 @@ const PADS = {
 const ICON_SIZE = { xs: 18, sm: 22, md: 28, lg: 40, fill: 48 };
 
 export function ProductIcon({ product, size = "md", plain = false }: { product: Product; size?: keyof typeof BOXES; plain?: boolean }) {
-  const src = product.images?.[0];
+  // ভাঙা ছবি (মরা হোস্ট, 403) বাদ দিয়ে পরেরটা; সব ভাঙলে নিচে ক্যাটাগরির আইকন
+  const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
+  const src = (product.images ?? []).find((image) => !broken.has(image));
+  const markBroken = (image: string) =>
+    setBroken((prev) => {
+      if (prev.has(image)) return prev;
+      const next = new Set(prev);
+      next.add(image);
+      return next;
+    });
   if (src) {
-    return <img src={src} alt={product.commodity ? product.name : `${product.brand} ${product.name}`} loading="lazy" referrerPolicy="no-referrer" className={`shrink-0 object-contain ${plain ? "" : "rounded-sm bg-surface ring-1 ring-line"} ${BOXES[size]} ${PADS[size]}`} />;
+    return (
+      <img
+        ref={(el) => {
+          // hydration-এর আগে ভাঙলে onError মিস হয় — mount-এই ধরে ফেলা
+          if (el?.complete && el.naturalWidth === 0) markBroken(src);
+        }}
+        src={src}
+        alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => markBroken(src)}
+        className={`shrink-0 object-contain ${plain ? "" : "rounded-sm bg-surface ring-1 ring-line"} ${BOXES[size]} ${PADS[size]}`}
+      />
+    );
   }
   const Icon = ICONS[iconKind(product)];
   return (
