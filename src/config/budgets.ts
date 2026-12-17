@@ -9,6 +9,7 @@ export const BUDGETS: Record<string, number[]> = {
   router: [3000, 5000],
   monitor: [10000, 15000],
   powerbank: [2000, 3000],
+  "washing-machine": [30000, 40000, 50000, 60000],
 };
 
 // এর কম পণ্য হলে পাতাটা বানানো হয় না (পাতলা পাতা Google পছন্দ করে না)
