@@ -1,232 +1,669 @@
 {
-  "category": "electric-kettle",
-  "sites": [
+ "category": "electric-kettle",
+ "sites": [
+  {
+   "name": "MK Electronics",
+   "website": "https://mke.com.bd"
+  },
+  {
+   "name": "Smart Deal",
+   "website": "https://smartdeal.com.bd"
+  },
+  {
+   "name": "Electronics Bangladesh",
+   "website": "https://electronicsbangladesh.com"
+  },
+  {
+   "name": "Othoba",
+   "website": "https://othoba.com",
+   "note": "Marketplace with BD brands (Vision/Walton/Miyako); product data from their Typesense search API, price verified on product pages."
+  }
+ ],
+ "products": [
+  {
+   "brand": "Panasonic",
+   "name": "NC-K301 1.7L Electric Kettle",
+   "releaseYear": null,
+   "popular": true,
+   "variants": [
     {
-      "name": "MK Electronics",
-      "website": "https://mke.com.bd"
-    },
-    {
-      "name": "Smart Deal",
-      "website": "https://smartdeal.com.bd"
-    },
-    {
-      "name": "Electronics Bangladesh",
-      "website": "https://electronicsbangladesh.com"
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 6150
     }
-  ],
-  "products": [
+   ],
+   "colors": [
+    "Stainless"
+   ],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/appliance/electric-kettle/panasonic/nc-k301/nc-k301-0-500x500.webp"
+   ],
+   "specsSource": "https://www.startech.com.bd/panasonic-nc-k301-electric-kettle",
+   "specs": [
     {
-      "brand": "Panasonic",
-      "name": "NC-K301 1.7L Electric Kettle",
-      "releaseYear": null,
-      "popular": true,
-      "variants": [
-        {
-          "label": "Standard",
-          "attributes": {},
-          "officialPrice": 6150
-        }
-      ],
-      "colors": [
-        "Stainless"
-      ],
-      "images": [
-        "https://www.startech.com.bd/image/cache/catalog/appliance/electric-kettle/panasonic/nc-k301/nc-k301-0-500x500.webp"
-      ],
-      "specsSource": "https://www.startech.com.bd/panasonic-nc-k301-electric-kettle",
-      "specs": [
-        {
-          "group": "General",
-          "items": [
-            {
-              "label": "Model",
-              "value": "NC-K301"
-            },
-            {
-              "label": "Capacity",
-              "value": "1.7 L"
-            },
-            {
-              "label": "Power",
-              "value": "1850–2200 W"
-            },
-            {
-              "label": "Body",
-              "value": "Stainless steel"
-            },
-            {
-              "label": "Safety",
-              "value": "Auto shut-off, boil-dry protection"
-            }
-          ]
-        }
-      ],
-      "offers": [
-        {
-          "variant": "Standard",
-          "site": "MK Electronics",
-          "url": "https://mke.com.bd/panasonic-nc-k301stb-1-70ltr-electric-kettle",
-          "price": 5950,
-          "oldPrice": 6700,
-          "inStock": true,
-          "condition": "official",
-          "region": null,
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "variant": "Standard",
-          "site": "Smart Deal",
-          "url": "https://smartdeal.com.bd/product/panasonic-nc-k301-electric-kettle",
-          "price": 5050,
-          "oldPrice": 5600,
-          "inStock": false,
-          "condition": "official",
-          "region": null,
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "brand": "Sharp",
-      "name": "EX-JX17-W3 1.7L Electric Kettle",
-      "releaseYear": null,
-      "popular": true,
-      "variants": [
-        {
-          "label": "Standard",
-          "attributes": {},
-          "officialPrice": 4000
-        }
-      ],
-      "colors": [
-        "White"
-      ],
-      "images": [
-        "https://adminapi.electronicsbangladesh.com/storage/media/large/EX-JX17-W3-9634.png"
-      ],
-      "specsSource": "https://electronicsbangladesh.com/product/sharp-1-7-liters-electric-kettle-ex-jx17-w3",
-      "specs": [
-        {
-          "group": "General",
-          "items": [
-            {
-              "label": "Model",
-              "value": "EX-JX17-W3"
-            },
-            {
-              "label": "Capacity",
-              "value": "1.7 L"
-            },
-            {
-              "label": "Power",
-              "value": "2200 W"
-            },
-            {
-              "label": "Body",
-              "value": "Plastic"
-            },
-            {
-              "label": "Safety",
-              "value": "Auto shut-off, boil-dry protection"
-            }
-          ]
-        }
-      ],
-      "offers": [
-        {
-          "variant": "Standard",
-          "site": "MK Electronics",
-          "url": "https://mke.com.bd/sharp-ex-jx17-w3-1-7l-electric-kettle",
-          "price": 3600,
-          "oldPrice": 4000,
-          "inStock": true,
-          "condition": "official",
-          "region": null,
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "variant": "Standard",
-          "site": "Electronics Bangladesh",
-          "url": "https://electronicsbangladesh.com/product/sharp-1-7-liters-electric-kettle-ex-jx17-w3",
-          "price": 2690,
-          "oldPrice": 4000,
-          "inStock": false,
-          "condition": "official",
-          "region": null,
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "brand": "Philips",
-      "name": "HD9303 1.2L Electric Kettle",
-      "releaseYear": null,
-      "popular": true,
-      "variants": [
-        {
-          "label": "Standard",
-          "attributes": {},
-          "officialPrice": 4875
-        }
-      ],
-      "colors": [
-        "Metallic Silver"
-      ],
-      "images": [
-        "https://smartdeal.com.bd/public/uploads/all/PxRN7RYyYtUSOyywC5xoN1ayCnOfj0ZSBcWaQMS5.webp"
-      ],
-      "specsSource": "https://electronicsbangladesh.com/product/philips-electric-jug-kettle-hd9303",
-      "specs": [
-        {
-          "group": "General",
-          "items": [
-            {
-              "label": "Model",
-              "value": "HD9303/03"
-            },
-            {
-              "label": "Capacity",
-              "value": "1.2 L"
-            },
-            {
-              "label": "Power",
-              "value": "1800 W"
-            },
-            {
-              "label": "Body",
-              "value": "Stainless steel"
-            },
-            {
-              "label": "Safety",
-              "value": "Auto shut-off, boil-dry protection"
-            }
-          ]
-        }
-      ],
-      "offers": [
-        {
-          "variant": "Standard",
-          "site": "Smart Deal",
-          "url": "https://smartdeal.com.bd/product/philips-hd9303-12l-metallic-silver-electric-kettle",
-          "price": 3830,
-          "oldPrice": 4850,
-          "inStock": false,
-          "condition": "official",
-          "region": null,
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "variant": "Standard",
-          "site": "Electronics Bangladesh",
-          "url": "https://electronicsbangladesh.com/product/philips-electric-jug-kettle-hd9303",
-          "price": 4290,
-          "oldPrice": 4900,
-          "inStock": null,
-          "condition": "official",
-          "region": null,
-          "checkedAt": "2026-12-09"
-        }
-      ]
+     "group": "General",
+     "items": [
+      {
+       "label": "Model",
+       "value": "NC-K301"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.7 L"
+      },
+      {
+       "label": "Power",
+       "value": "1850–2200 W"
+      },
+      {
+       "label": "Body",
+       "value": "Stainless steel"
+      },
+      {
+       "label": "Safety",
+       "value": "Auto shut-off, boil-dry protection"
+      }
+     ]
     }
-  ]
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "MK Electronics",
+     "url": "https://mke.com.bd/panasonic-nc-k301stb-1-70ltr-electric-kettle",
+     "price": 5950,
+     "oldPrice": 6700,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-09"
+    },
+    {
+     "variant": "Standard",
+     "site": "Smart Deal",
+     "url": "https://smartdeal.com.bd/product/panasonic-nc-k301-electric-kettle",
+     "price": 5050,
+     "oldPrice": 5600,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "brand": "Sharp",
+   "name": "EX-JX17-W3 1.7L Electric Kettle",
+   "releaseYear": null,
+   "popular": true,
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 4000
+    }
+   ],
+   "colors": [
+    "White"
+   ],
+   "images": [
+    "https://adminapi.electronicsbangladesh.com/storage/media/large/EX-JX17-W3-9634.png"
+   ],
+   "specsSource": "https://electronicsbangladesh.com/product/sharp-1-7-liters-electric-kettle-ex-jx17-w3",
+   "specs": [
+    {
+     "group": "General",
+     "items": [
+      {
+       "label": "Model",
+       "value": "EX-JX17-W3"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.7 L"
+      },
+      {
+       "label": "Power",
+       "value": "2200 W"
+      },
+      {
+       "label": "Body",
+       "value": "Plastic"
+      },
+      {
+       "label": "Safety",
+       "value": "Auto shut-off, boil-dry protection"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "MK Electronics",
+     "url": "https://mke.com.bd/sharp-ex-jx17-w3-1-7l-electric-kettle",
+     "price": 3600,
+     "oldPrice": 4000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-09"
+    },
+    {
+     "variant": "Standard",
+     "site": "Electronics Bangladesh",
+     "url": "https://electronicsbangladesh.com/product/sharp-1-7-liters-electric-kettle-ex-jx17-w3",
+     "price": 2690,
+     "oldPrice": 4000,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "brand": "Philips",
+   "name": "HD9303 1.2L Electric Kettle",
+   "releaseYear": null,
+   "popular": true,
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 4875
+    }
+   ],
+   "colors": [
+    "Metallic Silver"
+   ],
+   "images": [
+    "https://smartdeal.com.bd/public/uploads/all/PxRN7RYyYtUSOyywC5xoN1ayCnOfj0ZSBcWaQMS5.webp"
+   ],
+   "specsSource": "https://electronicsbangladesh.com/product/philips-electric-jug-kettle-hd9303",
+   "specs": [
+    {
+     "group": "General",
+     "items": [
+      {
+       "label": "Model",
+       "value": "HD9303/03"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.2 L"
+      },
+      {
+       "label": "Power",
+       "value": "1800 W"
+      },
+      {
+       "label": "Body",
+       "value": "Stainless steel"
+      },
+      {
+       "label": "Safety",
+       "value": "Auto shut-off, boil-dry protection"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Smart Deal",
+     "url": "https://smartdeal.com.bd/product/philips-hd9303-12l-metallic-silver-electric-kettle",
+     "price": 3830,
+     "oldPrice": 4850,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-09"
+    },
+    {
+     "variant": "Standard",
+     "site": "Electronics Bangladesh",
+     "url": "https://electronicsbangladesh.com/product/philips-electric-jug-kettle-hd9303",
+     "price": 4290,
+     "oldPrice": 4900,
+     "inStock": null,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "brand": "Vision",
+   "name": "VIS-EK-008 1.5L Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 970
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/1257792_vision-electric-kettle-15-liter-vis-ek-008_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/vision-electric-kettle-15-liter-vis-ek-008-276793",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Vision"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.5 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/vision-electric-kettle-15-liter-vis-ek-008-276793",
+     "price": 737,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Vision",
+   "name": "VSN-2017 2L Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 1400
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/0716957_vision-electric-kettle-2-liter-vsn-2017_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/vision-electric-kettle-2-liter-vsn-2017-276794",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Vision"
+      },
+      {
+       "label": "Capacity",
+       "value": "2 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/vision-electric-kettle-2-liter-vsn-2017-276794",
+     "price": 1064,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Vision",
+   "name": "VIS-EK-020 1L Smart Glass Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 1850
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/2899559_vision-e-kettle-10l-vis-ek-020smart-glass_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/vision-e-kettle-10l-vis-ek-020smart-glass-3",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Vision"
+      },
+      {
+       "label": "Capacity",
+       "value": "1 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/vision-e-kettle-10l-vis-ek-020smart-glass-3",
+     "price": 1443,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Walton",
+   "name": "WK-LJSS120N Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 999
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/2760311_walton-electric-kettle-wk-ljss120n-stylish-and-efficient-electric-kettle-for-quick-and-convenient-bo_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/walton-electric-kettle-wk-ljss120n-stylish-and-efficient-electric-kettle-for-quick-and-convenient-boiling-with-6-months-warranty-multicolor-talukder-electronics-1100814",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Walton"
+      },
+      {
+       "label": "Capacity",
+       "value": "1 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/walton-electric-kettle-wk-ljss120n-stylish-and-efficient-electric-kettle-for-quick-and-convenient-boiling-with-6-months-warranty-multicolor-talukder-electronics-1100814",
+     "price": 939,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Walton",
+   "name": "WK-LJSS150N Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 1050
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/2760312_walton-electric-kettle-wk-ljss150n-stylish-and-efficient-electric-kettle-for-quick-and-convenient-bo_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/walton-electric-kettle-wk-ljss150n-stylish-and-efficient-electric-kettle-for-quick-and-convenient-boiling-with-6-months-warranty-multicolor-talukder-electronics-1100816",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Walton"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.5 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/walton-electric-kettle-wk-ljss150n-stylish-and-efficient-electric-kettle-for-quick-and-convenient-boiling-with-6-months-warranty-multicolor-talukder-electronics-1100816",
+     "price": 989,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Walton",
+   "name": "WK-JUMBO 5L Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 2580
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/2841681_walton-electric-kettle-5l-wk-jumbo-50-liter_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/walton-electric-kettle-5l-wk-jumbo-50-liter-ayra-electronics-1138756",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Walton"
+      },
+      {
+       "label": "Capacity",
+       "value": "5 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/walton-electric-kettle-5l-wk-jumbo-50-liter-ayra-electronics-1138756",
+     "price": 2219,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Miyako",
+   "name": "MK-47NC 4.7L Automatic Electric Jug Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 6500
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/2823541_miyako-mk-47nc-automatic-electric-jug-kettle-47-liter_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/miyako-mk-47nc-automatic-electric-jug-kettle-47-liter-miyako-1130792",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Miyako"
+      },
+      {
+       "label": "Capacity",
+       "value": "4.7 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/miyako-mk-47nc-automatic-electric-jug-kettle-47-liter-miyako-1130792",
+     "price": 3763,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Miyako",
+   "name": "MJK-180 SSB 1.8L Electric Jug Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 2500
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/2823785_miyako-mjk-180-ssb-electric-jug-kettle-18-liter_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/miyako-mjk-180-ssb-electric-jug-kettle-18-liter-miyako-1130848",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Miyako"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.8 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/miyako-mjk-180-ssb-electric-jug-kettle-18-liter-miyako-1130848",
+     "price": 1290,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Miyako",
+   "name": "MJK-BST 15 1.5L Automatic Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 2500
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://images.othoba.com/images/thumbs/2823912_miyako-mjk-bst-15-automatic-electric-kettle-15-liter_400.jpeg"
+   ],
+   "specsSource": "https://othoba.com/miyako-mjk-bst-15-automatic-electric-kettle-15-liter-miyako-1130882",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Miyako"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.5 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/miyako-mjk-bst-15-automatic-electric-kettle-15-liter-miyako-1130882",
+     "price": 1398,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  }
+ ]
 }
