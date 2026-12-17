@@ -9988,7 +9988,6 @@ export const catalogProducts: Product[] = [
    }
   ],
   "images": [
-   "https://www.startech.com.bd/image/cache/catalog/earbuds/qcy/melobuds-n20/melobuds-n20-white-02-1200x630.webp",
    "https://adminapi.applegadgetsbd.com/storage/media/large/QCY-MeloBuds-N20-Pro-Earbuds-9271.png"
   ],
   "colors": [
@@ -12907,7 +12906,9 @@ export const catalogProducts: Product[] = [
     "officialPrice": 345
    }
   ],
-  "images": [],
+  "images": [
+   "https://cdn2.arogga.com/eyJidWNrZXQiOiJhcm9nZ2EiLCJrZXkiOiJQcm9kdWN0LXBfaW1hZ2VzXC81Nzc0NVwvNTc3NDUtUm9vdF9QcmVtaXVtX0RhdGVfUGFsbV9KYWdnZXJ5X1NlbWlfTGlxdS1Sb290LWY0YzY5LTM1OTE0Ni1sNXBsMnAuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJmaXQiOiJvdXRzaWRlIn0sIm92ZXJsYXlXaXRoIjp7ImJ1Y2tldCI6ImFyb2dnYSIsImtleSI6Im1pc2NcL3dtLnBuZyIsImFscGhhIjo5MH19fQ=="
+  ],
   "colors": [],
   "regions": [],
   "specs": [
@@ -16499,7 +16500,9 @@ export const catalogProducts: Product[] = [
     "officialPrice": 2032
    }
   ],
-  "images": [],
+  "images": [
+   "https://images.othoba.com/images/thumbs/2691378_al-shifa-acacia-honey-125gm_400.jpeg"
+  ],
   "colors": [],
   "regions": [],
   "specs": [
@@ -16567,7 +16570,9 @@ export const catalogProducts: Product[] = [
     "officialPrice": 2726
    }
   ],
-  "images": [],
+  "images": [
+   "https://images.othoba.com/images/thumbs/2691392_al-shifa-black-forest-honey-125gm_400.jpeg"
+  ],
   "colors": [],
   "regions": [],
   "specs": [
@@ -16619,7 +16624,9 @@ export const catalogProducts: Product[] = [
     "officialPrice": 742
    }
   ],
-  "images": [],
+  "images": [
+   "https://images.othoba.com/images/thumbs/0350175_hosen-pure-honey-400gm_400.jpeg"
+  ],
   "colors": [],
   "regions": [],
   "specs": [
@@ -31583,7 +31590,6 @@ export const catalogProducts: Product[] = [
    }
   ],
   "images": [
-   "https://assets.gadgetandgear.com/upload/media/macbook-pro-16inch-m4-max-chip-36-1tb-silver.jpeg",
    "https://images.kryinternational.com/uploads/macbook-pro-m4-pro-16-inch-black.webp",
    "https://mobilebuzzbd.com/wp-content/uploads/2025/08/MacBook-Pro-M4-Pro-16-inch-Space-Black.webp"
   ],
@@ -115264,7 +115270,6 @@ export const catalogProducts: Product[] = [
   ],
   "images": [
    "https://images.kryinternational.com/uploads/redmi-pad-se-8-7-inch.jpg",
-   "https://adminapi.applegadgetsbd.com/storage/media/large/Redmi-Pad-SE1-1001.png",
    "https://mobilebuzzbd.com/wp-content/uploads/2024/10/Redmi-Pad-SE-8.7-1.jpg"
   ],
   "colors": [],
