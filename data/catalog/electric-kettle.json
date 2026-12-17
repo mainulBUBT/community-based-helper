@@ -664,6 +664,266 @@
      "checkedAt": "2026-12-18"
     }
    ]
+  },
+  {
+   "brand": "Gazi",
+   "name": "Gazi GB-P-1821P 1.8L Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 2000
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Gazi-GB-P-1821P-Smiss-Electric-Kettle---1.8L-3137.png",
+    "https://images.othoba.com/images/thumbs/0727631_gazi-smiss-double-layer-electric-kettle-gb-p-1821p-18-litre_400.webp"
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/gazi-gb-p-1821p-smiss-electric-kettle",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Gazi (Smiss)"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.8 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/gazi-gb-p-1821p-smiss-electric-kettle",
+     "price": 1870,
+     "oldPrice": 2000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Othoba",
+     "url": "https://othoba.com/gazi-smiss-double-layer-electric-kettle-gb-p-1821p-18-litre-2",
+     "price": 1685,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Gazi",
+   "name": "Gazi GB-P0822 0.8L Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 1800
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Gazi-GB-P0822-Smiss-Electric-Kettle---0.8L-1114.png",
+    "https://images.othoba.com/images/thumbs/2868240_gazi-smiss-electric-kettle-18l-rapid-boil-with-overheat-protection-gb-p0822-_400.jpeg"
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/gazi-gb-p0822-smiss-electric-kettle",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Gazi (Smiss)"
+      },
+      {
+       "label": "Capacity",
+       "value": "0.8 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/gazi-gb-p0822-smiss-electric-kettle",
+     "price": 1759,
+     "oldPrice": 1800,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Gazi",
+   "name": "Gazi GB-SW-1813 1.8L Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 2040
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Gazi-GB-SW-1813-Smiss-Electric-Kettle---1.8L-4447.png",
+    "https://images.othoba.com/images/thumbs/2868241_gazi-smiss-electric-kettle-18l-stainless-steel-body-with-indicator-light-gb-sw1813-_400.jpeg"
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/gazi-gb-sw-1813-smiss-electric-kettle",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Gazi (Smiss)"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.8 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/gazi-gb-sw-1813-smiss-electric-kettle",
+     "price": 1700,
+     "oldPrice": 2040,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Gazi",
+   "name": "Gazi GB-PW-1826-G 1.8L Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 2100
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Gazi-GB-PW-1826-G-Smiss-Electric-Kettle---1.8L-8445.png",
+    "https://images.othoba.com/images/thumbs/2868237_gazi-smiss-electric-kettle-18l-double-wall-cool-touch-body-g-gb-pw-1826g-_400.jpeg"
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/gazi-gb-pw-1826-g-smiss-electric-kettle",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Gazi (Smiss)"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.8 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/gazi-gb-pw-1826-g-smiss-electric-kettle",
+     "price": 1959,
+     "oldPrice": 2100,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Gazi",
+   "name": "Gazi GB-PW-1826-O 1.8L Electric Kettle",
+   "category": "electric-kettle",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 2100
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Gazi-GB-PW-1826-O-Smiss-Electric-Kettle---1.8L-1273.png",
+    "https://images.othoba.com/images/thumbs/2868238_gazi-smiss-electric-kettle-18l-double-wall-cool-touch-body-o-gb-pw-1826o-_400.jpeg"
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/gazi-gb-pw-1826-o-smiss-electric-kettle",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Gazi (Smiss)"
+      },
+      {
+       "label": "Capacity",
+       "value": "1.8 Liter"
+      },
+      {
+       "label": "Type",
+       "value": "Electric Kettle"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/gazi-gb-pw-1826-o-smiss-electric-kettle",
+     "price": 1800,
+     "oldPrice": 2100,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
   }
  ]
 }
