@@ -490,6 +490,97 @@
    ]
   },
   {
+   "brand": "Dell",
+   "name": "Alienware 15 DA15265 Ryzen 5 RTX 4050",
+   "releaseYear": 2026,
+   "variants": [
+    {
+     "label": "Ryzen 5 220 16GB / 512GB",
+     "attributes": {
+      "chip": "Ryzen 5 220",
+      "ram": "16GB",
+      "storage": "512GB",
+      "gpu": "RTX 4050"
+     },
+     "officialPrice": 152500
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://sumashtech.sgp1.cdn.digitaloceanspaces.com/product-image/4889/Dell_Alienware_DA15265.webp",
+    "https://techmarvels.com.bd/wp-content/uploads/2026/11/Dell_Alienware_DA15265-1.webp"
+   ],
+   "specsSource": "https://techmarvels.com.bd/product/dell-alienware-15-ryzen-5-220-rtx4050-16gb-512gb/",
+   "specs": [
+    {
+     "group": "Details",
+     "items": [
+      {
+       "label": "Processor",
+       "value": "AMD Ryzen 5 220 (6 cores, 12 threads, 22MB cache, up to 4.9 GHz)"
+      },
+      {
+       "label": "RAM",
+       "value": "16GB (1x16GB) DDR5-5600, two SODIMM slots, up to 32GB"
+      },
+      {
+       "label": "Storage",
+       "value": "512GB PCIe Gen4 NVMe SSD, one M.2 2230/2280 slot (up to 1TB)"
+      },
+      {
+       "label": "Graphics",
+       "value": "NVIDIA GeForce RTX 4050 6GB GDDR6, HDMI 2.1 wired to dGPU"
+      },
+      {
+       "label": "Display",
+       "value": "15.3\" WUXGA 1920x1200 IPS 165Hz, 300 nits, anti-glare"
+      },
+      {
+       "label": "Battery",
+       "value": "4-cell 54Wh, 130W/180W adapter; USB-C PD up to 100W"
+      },
+      {
+       "label": "Weight",
+       "value": "2.20 kg"
+      },
+      {
+       "label": "Connectivity",
+       "value": "Wi-Fi 6, Bluetooth 5.2, Gigabit Ethernet, USB-C with DP 1.4a"
+      },
+      {
+       "label": "Other Features",
+       "value": "White backlit keyboard, Windows 11"
+      }
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "variant": "Ryzen 5 220 16GB / 512GB",
+     "site": "Sumash Tech",
+     "url": "https://www.sumashtech.com/product/dell-alienware-15-ryzen-5-220-rtx-4050-153-165hz-gaming-laptop",
+     "price": 139999,
+     "oldPrice": 159999,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-17"
+    },
+    {
+     "variant": "Ryzen 5 220 16GB / 512GB",
+     "site": "Tech Marvels",
+     "url": "https://techmarvels.com.bd/product/dell-alienware-15-ryzen-5-220-rtx4050-16gb-512gb/",
+     "price": 142990,
+     "oldPrice": 152500,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-17"
+    }
+   ],
+   "category": "laptop"
+  },
+  {
    "brand": "HP",
    "name": "250R G10",
    "category": "laptop",
