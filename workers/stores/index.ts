@@ -97,7 +97,7 @@ const STARTECH_CATEGORIES = [
   "/charger-fan",
   "/networking/router",
   "/water-purifier",
-  "/electric-kettle",
+  "/electric-kettle", "/washing-machine",
   "/trimmer",
   "/component/ram",
   "/component/laptop-ram",

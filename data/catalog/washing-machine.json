@@ -1,0 +1,395 @@
+{
+ "category": "washing-machine",
+ "sites": [
+  {
+   "name": "Star Tech",
+   "website": "https://www.startech.com.bd",
+   "note": "Official Haier distributor listing; product pages carry the regular price and a campaign price with JSON-LD."
+  },
+  {
+   "name": "Apple Gadgets",
+   "website": "https://www.applegadgetsbd.com",
+   "note": "Authorised Haier retail partner; product pages have JSON-LD price and stock."
+  }
+ ],
+ "products": [
+  {
+   "brand": "Haier",
+   "name": "HWM80-1269S6 8kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 29900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hwm80-1269s6/hwm80-1269s6-01-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/haier-hwm80-1269s6-top-load-automatic-washing-machine-01-8750.png"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hwm80-1269s6-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hwm80-1269s6-washing-machine",
+     "price": 23472,
+     "oldPrice": 29900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hwm80-1269s6-top-load-automatic-washing-machine",
+     "price": 22490,
+     "oldPrice": 29900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Haier",
+   "name": "HWM80-316S6 8kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 34900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hwm80-316s6/hwm80-316s6-04-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Haier-HWM80-316S6-Top-Load-Automatic-Washing-Machine---8KG-3880.png"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hwm80-316s6-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hwm80-316s6-washing-machine",
+     "price": 28897,
+     "oldPrice": 34900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hwm80-316s6-top-load-automatic-washing-machine",
+     "price": 27269,
+     "oldPrice": 34400,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Haier",
+   "name": "HWM90-316S6 9kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 40400
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hwm90-316s6/hwm90-316s6-official-01-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Haier-HWM90-316S6-Top-Load-Automatic-Washing-Machine---9KGdfg-9455.png"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hwm90-316s6-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hwm90-316s6-washing-machine",
+     "price": 32724,
+     "oldPrice": 40400,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hwm90-316s6-top-load-automatic-washing-machine",
+     "price": 30944,
+     "oldPrice": 38900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Haier",
+   "name": "HWM100-316S6 10kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 48900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hwm100-316s6/hwm100-316s6-official-01-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Haier-HWM100-316S6-Top-Load-Automatic-Washing-Machine---10KG-7828.png"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hwm100-316s6-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hwm100-316s6-washing-machine",
+     "price": 39120,
+     "oldPrice": 48900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hwm100-316s6-top-load-automatic-washing-machine",
+     "price": 39900,
+     "oldPrice": 46900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Haier",
+   "name": "HWM120-316S6 12kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 55900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hwm120-316s6/hwm120-316s6-official-01-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Haier-HWM120-316S6-Top-Load-Automatic-Washing-Machine---12KG-1510.png"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hwm120-316s6-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hwm120-316s6-washing-machine",
+     "price": 44049,
+     "oldPrice": 55900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hwm120-316s6-top-load-automatic-washing-machine",
+     "price": 41900,
+     "oldPrice": 52900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Haier",
+   "name": "HWM130-B1678ES8 13kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 56900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hwm130-b1678es8/hwm130-b1678es8-01-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Haier-HWM130-B1678ES8-Top-Load-Automatic-Washing-Machine---13KG-4799.png"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hwm130-b1678es8-13-kg-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hwm130-b1678es8-13-kg-washing-machine",
+     "price": 47512,
+     "oldPrice": 56900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hwm130-b1678es8-top-load-automatic-washing-machine",
+     "price": 45980,
+     "oldPrice": 56900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Haier",
+   "name": "HW90-BP12357S8 9kg Front Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 68900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hw90-bp12357s8/hw90-bp12357s8-01-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/haier-hw90-bp12357s8-washing-machine-5816.png"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hw90-bp12357s8-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hw90-bp12357s8-washing-machine",
+     "price": 58500,
+     "oldPrice": 68900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hw90-bp12357s8-washing-machine",
+     "price": 55440,
+     "oldPrice": 68900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Haier",
+   "name": "HW100-BP12357S8 10kg Front Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 74900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hw100-bp12357s8/hw100-bp12357s8-01-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/haier-hw100-bp12357s8-washing-machine-front-8217.jpg"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hw100-bp12357s8-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hw100-bp12357s8-washing-machine",
+     "price": 63500,
+     "oldPrice": 74900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hw100-bp12357s8-washing-machine",
+     "price": 61845,
+     "oldPrice": 76900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "brand": "Haier",
+   "name": "HW120-BP12357S8 12kg Front Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 81900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/haier/hw120-bp12357s8/hw120-bp12357s8-01-1200x630.webp",
+    "https://adminapi.applegadgetsbd.com/storage/media/large/Haier-HW120-BP12357S8-12KG-Front-Load-Washing-Machine---12KG-9233.png"
+   ],
+   "specsSource": "https://www.startech.com.bd/haier-hw120-bp12357s8-washing-machine",
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/haier-hw120-bp12357s8-washing-machine",
+     "price": 68005,
+     "oldPrice": 81900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/haier-hw120-bp12357s8-washing-machine",
+     "price": 65930,
+     "oldPrice": 81900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  }
+ ]
+}

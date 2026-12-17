@@ -98919,5 +98919,637 @@
     }
    ]
   }
+ ],
+ "https://www.startech.com.bd/haier-hwm80-1269s6-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "8 KG"
+    },
+    {
+     "label": "Drying Capacity",
+     "value": "Yes"
+    },
+    {
+     "label": "Modes",
+     "value": "Function: Air Dry, Auto Restart, Delay, Child Lock, Start/Pause（one touch) Washing Programs: Quick、Rinse, Soak, Delicate, Normal Drying Programs: Spin"
+    },
+    {
+     "label": "Motor Type",
+     "value": "High Energy Efficiency AC Motor"
+    },
+    {
+     "label": "Spin Speed",
+     "value": "850 RPM"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Drum Design: Oceanus Wave Drum Drum Material: Anti-bacteria Stainless Steel Drum Tech: Seamless Welding Tech"
+    },
+    {
+     "label": "Door Type",
+     "value": "Door: Flip Plastic Design: Air Vent"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Control Method: Push Button"
+    },
+    {
+     "label": "Display",
+     "value": "LED Screen"
+    },
+    {
+     "label": "Others",
+     "value": "Anti-Bacterial Drum Anti-Bacterial Pulsator Anti-Bacterial Dispenser Tub Clean Program Wide Voltage Operation Near Zero Water Pressure Operation(NZP)"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "Net Dimension (W*D*H): 520*540*918 Package Dimension (W*D*H): 580*595*1017"
+    },
+    {
+     "label": "Weight",
+     "value": "Net Weight: 30.5 KG Gross Weight: 34.5 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Starry Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/haier-hwm80-316s6-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "8 KG"
+    },
+    {
+     "label": "Drying Capacity",
+     "value": "Yes"
+    },
+    {
+     "label": "Modes",
+     "value": "Function: Tub Clean、Auto Restart、Delay、Start/Pause、Child Lock Washing Programs: Hijab Care、Delicate、Quick、Jeans、Blanket、Soak、Rinse、Normal Drying Programs: Air Dry、Spin"
+    },
+    {
+     "label": "Motor Type",
+     "value": "High Energy Efficiency AC Motor"
+    },
+    {
+     "label": "Spin Speed",
+     "value": "800 RPM"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Oceanus Wave Drum Drum Material: Anti-bacteria Stainless Steel Drum Tech: Seamless Welding Tech"
+    },
+    {
+     "label": "Door Type",
+     "value": "Integrated Tempered Glass Door Soft Closing Tech"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Push Button"
+    },
+    {
+     "label": "Display",
+     "value": "LED Screen"
+    },
+    {
+     "label": "Others",
+     "value": "Anti-Bacterial Drum Anti-Bacterial Pulsator Anti-Bacterial Dispenser Tub Clean Program Wide Voltage Operation Near Zero Water Pressure Operation(NZP)"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "520*540*922mm"
+    },
+    {
+     "label": "Weight",
+     "value": "32.5 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Starry Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/haier-hwm90-316s6-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "9 KG"
+    },
+    {
+     "label": "Drying Capacity",
+     "value": "Yes"
+    },
+    {
+     "label": "Modes",
+     "value": "Function: Tub Clean、Auto Restart、Delay、Start/Pause、Child Lock Washing Programs: Hijab Care、Delicate、Quick、Jeans、Blanket、Soak、Rinse、Normal Drying Programs: Air Dry、Spin"
+    },
+    {
+     "label": "Motor Type",
+     "value": "High Energy Efficiency AC Motor"
+    },
+    {
+     "label": "Spin Speed",
+     "value": "800 RPM"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Oceanus Wave Drum Drum Material: Anti-bacteria Stainless Steel Drum Tech: Seamless Welding Tech"
+    },
+    {
+     "label": "Door Type",
+     "value": "Integrated Tempered Glass Door Soft Closing Tech"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Push Button"
+    },
+    {
+     "label": "Display",
+     "value": "LED Screen"
+    },
+    {
+     "label": "Others",
+     "value": "Anti-Bacterial Drum Anti-Bacterial Pulsator Anti-Bacterial Dispenser Tub Clean Program Wide Voltage Operation Near Zero Water Pressure Operation(NZP)"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "520*540*918mm"
+    },
+    {
+     "label": "Weight",
+     "value": "32.5 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Starry Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/haier-hwm100-316s6-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "10 KG"
+    },
+    {
+     "label": "Drying Capacity",
+     "value": "Yes"
+    },
+    {
+     "label": "Modes",
+     "value": "Function: Tub Clean、Auto Restart、Delay、Start/Pause、Child Lock Washing Programs: Hijab Care、Delicate、Quick、Jeans、Blanket、Soak、Rinse、Normal Drying Programs: Air Dry、Spin"
+    },
+    {
+     "label": "Motor Type",
+     "value": "High Energy Efficiency AC Motor"
+    },
+    {
+     "label": "Spin Speed",
+     "value": "800 RPM"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Oceanus Wave Drum Drum Material: Anti-bacteria Stainless Steel Drum Tech: Seamless Welding Tech"
+    },
+    {
+     "label": "Door Type",
+     "value": "Integrated Tempered Glass Door Soft Closing Tech"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Push Button"
+    },
+    {
+     "label": "Display",
+     "value": "LED Screen"
+    },
+    {
+     "label": "Others",
+     "value": "Anti-Bacterial Drum Anti-Bacterial Pulsator Anti-Bacterial Dispenser Tub Clean Program Wide Voltage Operation Near Zero Water Pressure Operation(NZP)"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "550*570*945"
+    },
+    {
+     "label": "Weight",
+     "value": "37 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Starry Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/haier-hwm120-316s6-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "12 KG"
+    },
+    {
+     "label": "Drying Capacity",
+     "value": "Yes"
+    },
+    {
+     "label": "Modes",
+     "value": "Function: Tub Clean、Auto Restart、Delay、Start/Pause、Child Lock Washing Programs: Hijab Care、Delicate、Quick、Jeans、Blanket、Soak、Rinse、Normal Drying Programs: Air Dry、Spin"
+    },
+    {
+     "label": "Motor Type",
+     "value": "High Energy Efficiency AC Motor"
+    },
+    {
+     "label": "Spin Speed",
+     "value": "800 RPM"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Oceanus Wave Drum Drum Material: Anti-bacteria Stainless Steel Drum Tech: Seamless Welding Tech"
+    },
+    {
+     "label": "Door Type",
+     "value": "Integrated Tempered Glass Door Soft Closing Tech"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Push Button"
+    },
+    {
+     "label": "Display",
+     "value": "LED Screen"
+    },
+    {
+     "label": "Others",
+     "value": "Anti-Bacterial Drum Anti-Bacterial Pulsator Anti-Bacterial Dispenser Tub Clean Program Wide Voltage Operation Near Zero Water Pressure Operation(NZP)"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "580*590*974"
+    },
+    {
+     "label": "Weight",
+     "value": "41 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Starry Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/haier-hwm130-b1678es8-13-kg-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "13 KG"
+    },
+    {
+     "label": "Drying Capacity",
+     "value": "Spin & Air Dry"
+    },
+    {
+     "label": "Modes",
+     "value": "Function: Tub Clean, Auto Restart, Reserve Water, Delay, Start/Pause, Child Lock Washing Programs: Silk, Delicate, Quick, Bedding, Softner Soak, Heavy, Rinse, Normal"
+    },
+    {
+     "label": "Motor Type",
+     "value": "Direct Motion Inverter Motor"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Drum Design: Oceanus Wave Drum Drum Material: Anti-bacteria Stainless Steel Drum Tech: Seamless Welding Tech"
+    },
+    {
+     "label": "Door Type",
+     "value": "Integrated Tempered Glass Door Soft Closing Tech"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Push Button"
+    },
+    {
+     "label": "Display",
+     "value": "LED Screen"
+    },
+    {
+     "label": "Noise level",
+     "value": "Low"
+    },
+    {
+     "label": "Others",
+     "value": "Invisible Water Inlet Dispenser Anti-Bacterial Technology Anti-Bacterial Drum Anti-Bacterial Pulsator Anti-Bacterial Dispenser Tub Clean Program"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "580*590*1026mm (W*D*H)"
+    },
+    {
+     "label": "Weight",
+     "value": "42 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Dark Jade Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/haier-hw90-bp12357s8-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Front Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "9 KG"
+    },
+    {
+     "label": "Modes",
+     "value": "Drum Clean、Spin、Rinse +Spin、Bulky、Cotton、Delicate、Scent +、Eco、Quick、Smart Wash、 Automatic Regulation of Water Consuption"
+    },
+    {
+     "label": "Motor Type",
+     "value": "BLDC Inverter Motor"
+    },
+    {
+     "label": "Drum Type",
+     "value": "525mm Super Drum"
+    },
+    {
+     "label": "Door Type",
+     "value": "Glass Door"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Touch & Knob Control"
+    },
+    {
+     "label": "Display",
+     "value": "Color Touch Screen"
+    },
+    {
+     "label": "Energy Efficiency Class",
+     "value": "5 Star Energy Efficiency Class"
+    },
+    {
+     "label": "Others",
+     "value": "Electronic Washing Management Auto weight (automatic weighing) ABT Smart Dual Spray Auto Lock Door Automatic Water Consumption Regulation Removable Work Top Adjustable feet"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "595*480*850mm"
+    },
+    {
+     "label": "Weight",
+     "value": "56 KG"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/haier-hw100-bp12357s8-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Front Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "10 KG"
+    },
+    {
+     "label": "Modes",
+     "value": "Function: Stain, Temp, Speed, Extra Rinse, i-Time, Child Lock, Steam, Delay Washing Programs: Mix, Cotton, Hygiene, Baby Care, Jeans, Synthetic, Delicate, Quick, Scent+, ECO, Hijab, Sportswear, Spin, Rinise+Spin, Drum Clean"
+    },
+    {
+     "label": "Motor Type",
+     "value": "BLDC Inverter Motor"
+    },
+    {
+     "label": "Spin Speed",
+     "value": "1200 RPM"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Pillow Shape Drum Anti-bacteria Stainless Steel Seamless Welding Tech"
+    },
+    {
+     "label": "Drum Volume",
+     "value": "525mm Double Layer Door"
+    },
+    {
+     "label": "Door Type",
+     "value": "Double Layer Door Anti-bacteria Gasket Electromagnetic Lock"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Touch Screen + Knob"
+    },
+    {
+     "label": "Display",
+     "value": "Color Touch Screen"
+    },
+    {
+     "label": "Others",
+     "value": "Shock Absorption Foot AI Dynamic Balance Tech (AI DBT) Sealed Cabinet"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "595*513*850 (W*D*H) MM"
+    },
+    {
+     "label": "Weight",
+     "value": "62 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Dark Jade Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/haier-hw120-bp12357s8-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Front Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "12 KG"
+    },
+    {
+     "label": "Modes",
+     "value": "Drum Clean、Spin、Rinse +Spin、Bulky、Cotton、Delicate、Scent +、Eco、Quick、Smart Wash、 Automatic Regulation of Water Consuption"
+    },
+    {
+     "label": "Motor Type",
+     "value": "BLDC Inverter Motor"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Stainless Steel Drum"
+    },
+    {
+     "label": "Door Type",
+     "value": "Glass Door"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Touch & Knob Control"
+    },
+    {
+     "label": "Display",
+     "value": "Color Touch Screen"
+    },
+    {
+     "label": "Energy Efficiency Class",
+     "value": "5 Star Energy Efficiency Class"
+    },
+    {
+     "label": "Others",
+     "value": "Electronic Washing Management Auto weight (automatic weighing) ABT Smart Dual Spray Auto Lock Door Automatic Water Consumption Regulation Removable Work Top Adjustable feet"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "942*667*595mm (HxWxD)"
+    },
+    {
+     "label": "Weight",
+     "value": "66 KG"
+    }
+   ]
+  }
  ]
 }
