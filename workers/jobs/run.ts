@@ -3,7 +3,7 @@ import { message } from "../lib/errors";
 import { privateSettings } from "../lib/settings";
 import { alert } from "../lib/telegram";
 
-export type JobId = "prices" | "local_prices" | "local_discover" | "discover" | "promos" | "rebuild";
+export type JobId = "prices" | "local_prices" | "local_discover" | "discover" | "promos" | "rebuild" | "sona_rupa";
 
 interface JobRow {
   name: string;

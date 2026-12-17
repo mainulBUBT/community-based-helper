@@ -8,6 +8,7 @@ import { readPromos } from "./jobs/promos";
 import { deadline } from "./jobs/budget";
 import { rebuild } from "./jobs/rebuild";
 import { runJob, type JobId, type JobRun } from "./jobs/run";
+import { updateSonaRupa } from "./jobs/sona-rupa";
 import { autoReview, compareWithHumans } from "./services/auto-review";
 import { autoVersions } from "./services/auto-version";
 
@@ -30,6 +31,7 @@ const jobs: Record<JobId, (run: JobRun) => Promise<string>> = {
     return [await readPromos(outOfTime), await readDeliveryPolicies(outOfTime)].filter(Boolean).join(" · ");
   },
   rebuild,
+  sona_rupa: () => updateSonaRupa(),
 };
 
 async function main() {

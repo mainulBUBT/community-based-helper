@@ -17,6 +17,8 @@ interface PageMeta {
   description?: string;
   image?: string | null;
   index?: boolean;
+  // শুধু-বাংলা পাতা (/en/ যুমজ নেই) — ইংরেজি hreflang-এর মিথ্যে দাবি এড়াতে
+  twin?: boolean;
 }
 
 // প্রতিটা পেজের canonical, দুই ভাষার hreflang (x-default বাংলা), Open Graph আর Twitter card এক জায়গা থেকে
@@ -25,7 +27,7 @@ const MAX_TITLE = 65;
 const graphemes = new Intl.Segmenter("bn", { granularity: "grapheme" });
 const visibleLength = (text: string) => [...graphemes.segment(text)].length;
 
-export async function pageMeta({ lang, path, title: fullTitle, shortTitle, description, image, index = true }: PageMeta): Promise<Metadata> {
+export async function pageMeta({ lang, path, title: fullTitle, shortTitle, description, image, index = true, twin = true }: PageMeta): Promise<Metadata> {
   const settings = await getSiteSettings();
   const isEn = lang === "en";
   const url = isEn ? toEnPath(path) : path;
@@ -44,7 +46,7 @@ export async function pageMeta({ lang, path, title: fullTitle, shortTitle, descr
     ...(title && !dropSiteName ? { title } : { title: { absolute: shownTitle } }),
     description: shownDescription,
     ...(!index && { robots: { index: false, follow: true } }),
-    alternates: { canonical: url, languages: { bn: path, en: toEnPath(path), "x-default": path } },
+    alternates: { canonical: url, languages: twin ? { bn: path, en: toEnPath(path), "x-default": path } : { bn: path, "x-default": path } },
     openGraph: {
       type: "website",
       title: shareTitle,

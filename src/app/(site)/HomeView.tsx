@@ -7,6 +7,7 @@ import { BrandMarquee } from "@/components/home/BrandMarquee";
 import { CategoryRows } from "@/components/home/CategoryRows";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
 import { DealsShelf } from "@/components/home/DealsShelf";
+import { GoldRateBoard } from "@/components/home/GoldRateBoard";
 import { RecentShelf } from "@/components/home/RecentShelf";
 import { Shelf } from "@/components/home/Shelf";
 import { SpotlightShelf } from "@/components/home/SpotlightShelf";
@@ -90,6 +91,9 @@ export function HomeView({ initial }: { initial: HomeData }) {
         </section>
         <CompareCard picks={comparisons} />
       </div>
+
+      {/* সোনা-রূপা রেট-বোর্ড — বাজুসের ঘোষণা থেকে দিনে দুইবার হালনাগাদ হয় (workers/jobs/sona-rupa.ts) */}
+      <GoldRateBoard />
 
       <PageBanner page="home" />
 
