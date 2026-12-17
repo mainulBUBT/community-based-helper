@@ -99551,5 +99551,530 @@
     }
    ]
   }
+ ],
+ "https://www.applegadgetsbd.com/product/whirlpool-whitemagic-royal-plus-washing-machine": [
+  {
+   "group": "Details",
+   "items": [
+    {
+     "label": "Capacity",
+     "value": "7.5 KG"
+    },
+    {
+     "label": "Type",
+     "value": "Fully Automatic Top Load"
+    }
+   ]
+  }
+ ],
+ "https://www.applegadgetsbd.com/product/whirlpool-whitemagic-elite-7-5-grey-bd-washing-machine": [
+  {
+   "group": "Details",
+   "items": [
+    {
+     "label": "Capacity",
+     "value": "7.5 KG"
+    },
+    {
+     "label": "Type",
+     "value": "Fully Automatic Top Load"
+    }
+   ]
+  }
+ ],
+ "https://www.sumashtech.com/product/sharp-es-x858-full-auto-washing-machine": [
+  {
+   "group": "Details",
+   "items": [
+    {
+     "label": "Capacity",
+     "value": "8.0 KG"
+    },
+    {
+     "label": "Type",
+     "value": "Full Auto Top Load"
+    },
+    {
+     "label": "Net Weight",
+     "value": "8.0 KG"
+    },
+    {
+     "label": "Other Features",
+     "value": "Auto Start After Blackout"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/tcl-f710tlg-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Front Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "10 KG"
+    },
+    {
+     "label": "Motor Type",
+     "value": "Non-inverter"
+    },
+    {
+     "label": "Drum Type",
+     "value": "TCL Honeycomb Drum"
+    },
+    {
+     "label": "Door Type",
+     "value": "Glass Door"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Button Control"
+    },
+    {
+     "label": "Display",
+     "value": "LED Display"
+    },
+    {
+     "label": "Others",
+     "value": "PDS Softly-close Lid​ Drum Clean 24 hours delay Safety Lock​ One-click Spining​ Fuzzy Control​ Magic Filter​"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "967 × 616 × 636 (H × W × D) mm"
+    },
+    {
+     "label": "Weight",
+     "value": "40.5 KG"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/tcl-p608flg-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Front Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "8 KG"
+    },
+    {
+     "label": "Motor Type",
+     "value": "BLDC Inverter Motor"
+    },
+    {
+     "label": "Drum Type",
+     "value": "TCL Honeycomb Drum 2.3mm drying holes"
+    },
+    {
+     "label": "Door Type",
+     "value": "Glass Door"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Knob Control"
+    },
+    {
+     "label": "Display",
+     "value": "LED Display"
+    },
+    {
+     "label": "Others",
+     "value": "Add Garment Drum Clean Safety Lock Sound off function 24 hour delay Memory Backup Heat Sterilization"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "850 × 652 × 566 (H × W × D) mm"
+    },
+    {
+     "label": "Weight",
+     "value": "58 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/tcl-p1109flg-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Front Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "9 KG"
+    },
+    {
+     "label": "Modes",
+     "value": "Quick wash, Intensive, spin, Rinse+spin, Drum clean, Allergy care, Bedding, Sports fitness, cotton, prewash, Dark color, Mix, Wool, Shirt, Synthetics, Silk/delicate"
+    },
+    {
+     "label": "Motor Type",
+     "value": "DD Inverter Motor"
+    },
+    {
+     "label": "Drum Type",
+     "value": "TCL Honeycomb Drum"
+    },
+    {
+     "label": "Door Type",
+     "value": "Glass Door"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Knob Control"
+    },
+    {
+     "label": "Display",
+     "value": "LED Display"
+    },
+    {
+     "label": "Others",
+     "value": "Spray wash Drum clean Sound off function 24 hour delay Child lock"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "850 × 652 × 566 (H × W × D) mm"
+    },
+    {
+     "label": "Weight",
+     "value": "58 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Silver"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/singer-s300atl100ismjg1-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "10 KG"
+    },
+    {
+     "label": "Motor Type",
+     "value": "Induction"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Electronics"
+    },
+    {
+     "label": "Display",
+     "value": "LED"
+    },
+    {
+     "label": "Noise level",
+     "value": "Low"
+    },
+    {
+     "label": "Energy Efficiency Class",
+     "value": "A+++"
+    },
+    {
+     "label": "Others",
+     "value": "Number of Washing Programs: 12 Preset Wash programs: 12 (Normal/Aqua Wash/Wool wash/Standard/Quick/Hand Care/Blanket/Rinse+Spin/Tub Clean/Jeans/Spin/Air Dry) RPM (Rotation Per Minute): 790 Wash Rated Power: 450W Spin Rated Power: 450W Time Delay Function: 3-6-12 hrs Operations: Fully Automatic Water Overflow Lock: Yes Number Water Levels: 10"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "973 x 600 x 625 mm"
+    },
+    {
+     "label": "Color",
+     "value": "Dark Grey"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/singer-s300atl100dsmjg1-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "10 KG"
+    },
+    {
+     "label": "Motor Type",
+     "value": "Inverter"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Electronics"
+    },
+    {
+     "label": "Display",
+     "value": "LED"
+    },
+    {
+     "label": "Noise level",
+     "value": "Low"
+    },
+    {
+     "label": "Energy Efficiency Class",
+     "value": "A+++"
+    },
+    {
+     "label": "Others",
+     "value": "Aqua Smart Technology RPM-800 Triple Waterfall Technology Auto Resume Time Delay Function Water Overflow Lock Number Of Washing Programs-12 Preset Wash Programs-12 Child Lock"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "970 x 620 x 600 mm"
+    },
+    {
+     "label": "Color",
+     "value": "Dark Grey"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/hitachi-ltl-10mv00-gg-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "10 KG"
+    },
+    {
+     "label": "Drying Capacity",
+     "value": "Yes"
+    },
+    {
+     "label": "Modes",
+     "value": "Gentle / Normal / Heavy"
+    },
+    {
+     "label": "Motor Type",
+     "value": "Direct Drive Inverter"
+    },
+    {
+     "label": "Spin Speed",
+     "value": "800 RPM"
+    },
+    {
+     "label": "Drum Type",
+     "value": "Stainless Steel Spirally type impeller & water cube drum surface"
+    },
+    {
+     "label": "Door Type",
+     "value": "Durable tempered glass lid Soft Closing Top Lid"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Front Control Panel"
+    },
+    {
+     "label": "Display",
+     "value": "LED Display"
+    },
+    {
+     "label": "Others",
+     "value": "Water Levels 10 Water Inlets Single Tub Clean Detergent Drawer: Powder / Liquid Detergent Additional Soak Time: 4 levels Air Jet Dry Time Delay Child Lock"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "Width 565 mm Depth 586 mm Height 962 mm"
+    },
+    {
+     "label": "Weight",
+     "value": "Net: 34.5kg Gross: 39.5kg"
+    },
+    {
+     "label": "Color",
+     "value": "Graphite Gray"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/beko-bowm-btl12dt1cod-washing-machine": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Loading"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "12 KG"
+    },
+    {
+     "label": "Motor Type",
+     "value": "Inverter"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Electronics"
+    },
+    {
+     "label": "Display",
+     "value": "LED"
+    },
+    {
+     "label": "Energy Efficiency Class",
+     "value": "Class A+++"
+    },
+    {
+     "label": "Others",
+     "value": "Number of Washing Programs: 12 Preset Wash programs: 10 RPM (Rotation Per Minute): 700 Number Of Water Levels: 10 Time Delay Function Auto Resume Child Lock Touch Panel Curved glass top lid Renise time adjustment Soaking time adjustment Spin time adjustment Delay Wash Magic Filter Buzzer Overflow Safety Water Overflow Lock"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "1044x560x670cm"
+    },
+    {
+     "label": "Color",
+     "value": "Dark Grey"
+    }
+   ]
+  }
+ ],
+ "https://www.startech.com.bd/sharp-16-kg-top-loading-washing-machine-es-f160g2": [
+  {
+   "group": "General Information",
+   "items": [
+    {
+     "label": "Machine Type",
+     "value": "Fully Automatic Top Loading Washing Machine"
+    },
+    {
+     "label": "Loading Type",
+     "value": "Top Load"
+    },
+    {
+     "label": "Washing Capacity",
+     "value": "16Kg"
+    },
+    {
+     "label": "Modes",
+     "value": "10 Wash Programs"
+    },
+    {
+     "label": "Motor Type",
+     "value": "Direct Drive Inverter"
+    },
+    {
+     "label": "Door Type",
+     "value": "Soft-Close Tempered Glass Top Lid"
+    },
+    {
+     "label": "Control Panel",
+     "value": "Touch Control"
+    },
+    {
+     "label": "Display",
+     "value": "LED Display"
+    },
+    {
+     "label": "Others",
+     "value": "Child Lock Auto Restart Power Off Memory 2-24 Hours Preset Time No-holes Tub"
+    }
+   ]
+  },
+  {
+   "group": "Physical Information",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "660 x 675 x 1060 mm"
+    },
+    {
+     "label": "Weight",
+     "value": "53/60 KG"
+    },
+    {
+     "label": "Color",
+     "value": "Titanium"
+    }
+   ]
+  }
  ]
 }

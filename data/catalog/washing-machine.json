@@ -390,6 +390,366 @@
      "checkedAt": "2026-12-18"
     }
    ]
+  },
+  {
+   "brand": "TCL",
+   "name": "F710TLG 10kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 50000
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/tcl/f710tlg/f710tlg-01-1200x630.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/tcl-f710tlg-washing-machine",
+     "price": 42444,
+     "oldPrice": 50000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/tcl-f710tlg-washing-machine"
+  },
+  {
+   "brand": "TCL",
+   "name": "P608FLG 8kg Front Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 70000
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/tcl/p608flg/p608flg-01-1200x630.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/tcl-p608flg-washing-machine",
+     "price": 58500,
+     "oldPrice": 70000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/tcl-p608flg-washing-machine"
+  },
+  {
+   "brand": "TCL",
+   "name": "P1109FLG 9kg Front Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 75000
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/tcl/p1109flg/p1109flg-01-1200x630.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/tcl-p1109flg-washing-machine",
+     "price": 65600,
+     "oldPrice": 75000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/tcl-p1109flg-washing-machine"
+  },
+  {
+   "brand": "Singer",
+   "name": "S300ATL100ISMJG1 10kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 49000
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/singer/s300atl100ismjg1/s300atl100ismjg1-official-01-1200x630.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/singer-s300atl100ismjg1-washing-machine",
+     "price": 41000,
+     "oldPrice": 49000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/singer-s300atl100ismjg1-washing-machine"
+  },
+  {
+   "brand": "Singer",
+   "name": "S300ATL100DSMJG1 10kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 52000
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/singer/s300atl100dsmjg1/s300atl100dsmjg1-official-01-1200x630.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/singer-s300atl100dsmjg1-washing-machine",
+     "price": 45900,
+     "oldPrice": 52000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/singer-s300atl100dsmjg1-washing-machine"
+  },
+  {
+   "brand": "Whirlpool",
+   "name": "Whitemagic Elite 7.5 Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 36990
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/whirlpool-whitemagic-elite-7-5-grey-bd-washing-machine-9545.png"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/whirlpool-whitemagic-elite-7-5-grey-bd-washing-machine",
+     "price": 29650,
+     "oldPrice": 36990,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/whirlpool-whitemagic-elite-7-5-grey-bd-washing-machine"
+  },
+  {
+   "brand": "Whirlpool",
+   "name": "Whitemagic Royal Plus Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 42790
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/whirlpool-whitemagic-royal-plus-washing-machine-01-7846.png"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/whirlpool-whitemagic-royal-plus-washing-machine",
+     "price": 30490,
+     "oldPrice": 42790,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/whirlpool-whitemagic-royal-plus-washing-machine"
+  },
+  {
+   "brand": "Whirlpool",
+   "name": "Stainwash Pro Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 55990
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://adminapi.applegadgetsbd.com/storage/media/large/whirlpool-stain-wash-pro-washing-machine-2182.png"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Apple Gadgets",
+     "url": "https://www.applegadgetsbd.com/product/whirlpool-stain-wash-pro-washing-machine",
+     "price": 41298,
+     "oldPrice": 55990,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.applegadgetsbd.com/product/whirlpool-stain-wash-pro-washing-machine"
+  },
+  {
+   "brand": "Hitachi",
+   "name": "LTL 10MV00 GG 10kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 60000
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/hitachi/ltl-10mv00-gg/ltl-10mv00-gg-02-1200x630.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/hitachi-ltl-10mv00-gg-washing-machine",
+     "price": 52000,
+     "oldPrice": 60000,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/hitachi-ltl-10mv00-gg-washing-machine"
+  },
+  {
+   "brand": "Beko",
+   "name": "BOWM-BTL12DT1COD 12kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 58490
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/beko/bowm-btl12dt1cod/bowm-btl12dt1cod-official-01-1200x630.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/beko-bowm-btl12dt1cod-washing-machine",
+     "price": 50000,
+     "oldPrice": 58490,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/beko-bowm-btl12dt1cod-washing-machine"
+  },
+  {
+   "brand": "Sharp",
+   "name": "ES-X858 Full Auto Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 58500
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://sumashtech.sgp1.cdn.digitaloceanspaces.com/product-image/4001/ES-X858.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Sumash Tech",
+     "url": "https://www.sumashtech.com/product/sharp-es-x858-full-auto-washing-machine",
+     "price": 47900,
+     "oldPrice": 58500,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.sumashtech.com/product/sharp-es-x858-full-auto-washing-machine"
+  },
+  {
+   "brand": "Sharp",
+   "name": "ES-F160G2 16kg Top Load Washing Machine",
+   "category": "washing-machine",
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 76900
+    }
+   ],
+   "colors": [],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/washing-machine/sharp/es-f160g2/es-f160g2-07-1200x630.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/sharp-16-kg-top-loading-washing-machine-es-f160g2",
+     "price": 66900,
+     "oldPrice": 76900,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-18"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/sharp-16-kg-top-loading-washing-machine-es-f160g2"
   }
  ]
 }
