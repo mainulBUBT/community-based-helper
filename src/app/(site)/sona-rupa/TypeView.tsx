@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, ExternalLink, Gem, Globe, Landmark, ReceiptText, Recycle, Scale, ShieldCheck, TrendingDown, type LucideIcon } from "lucide-react";
+import { CalendarClock, ExternalLink, Gem, Globe, Landmark, ReceiptText, Recycle, Scale, ShieldCheck, TrendingDown, TrendingUp, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { PriceChart } from "@/components/product/PriceChart";
@@ -8,7 +8,8 @@ import { Panel } from "@/components/ui/Panel";
 import { SellerLogo } from "@/components/seller/SellerLogo";
 import { VerifiedBadge } from "@/components/seller/VerifiedBadge";
 import { useI18n } from "@/hooks/useI18n";
-import { BAJUS, OLD_GOLD_CUT, RATES, UPDATED_LABEL, historyFor, offerFor, oldGoldValue, perAna, perGram, perRati, premiumOverWorld, rateById, worldPerGramPure, worldVoriEquivalent, WORLD } from "../rates";
+import { BAJUS, NOTICE_SOURCE, OLD_GOLD_CUT, RATES, UPDATED_LABEL, VORI_GRAMS, historyFor, offerFor, oldGoldValue, perAna, perRati, premiumOverWorld, rateById, worldPerGramPure, worldVoriEquivalent, WORLD } from "./rates";
+import { FreshnessChip } from "./Freshness";
 import { formatTaka } from "@/utils/format";
 
 const usd = (n: number, lang: "bn" | "en") => `$${n.toLocaleString(lang === "bn" ? "bn-BD" : "en-US")}`;
@@ -24,7 +25,7 @@ export function TypeView({ id }: { id: string }) {
     [Landmark, "কারা ঠিক করে", "বাংলাদেশ জুয়েলার্স সমিতি (বাজুস) — দেশের সব দোকান এই রেটই মানে"],
     [ReceiptText, "রেটটায় কী ধরা", "ধাতুর সর্বোচ্চ খুচরা মূল্য; গহনার নকশা বা গাজ খরচ এর সাথে আলাদা যোগ হয়"],
     [Scale, "একক", "১ ভরি = ১৬ আনা = ১১.৬৬৪ গ্রাম"],
-    [CalendarClock, "কবে বদলায়", "বাজুস ঘোষণা করলে — আমরা প্রতিদিন যাচাই করি, হালনামার তারিখ সবসময় দেখানো হয়"],
+    [CalendarClock, "কবে বদলায়", "বাজুস নতুন দাম ঘোষণা করলে — আমরা দিনে দুবার দেখে বসিয়ে দিই"],
     [ShieldCheck, "দোকানে কেনার সময়", "রসিদ নিন আর হলমার্ক যাচাই করুন; ভাঙার দাম দোকানভেদে আলাদা হয়"],
   ];
 
@@ -40,7 +41,7 @@ export function TypeView({ id }: { id: string }) {
         {RATES.map((r) => (
           <Link
             key={r.id}
-            href={`/sona-rupa/${r.id}/`}
+            href={`/sona-rupa/?type=${r.id}`}
             className={`flex h-9 items-center rounded px-3.5 text-sm font-medium transition-colors ${r.id === rate.id ? "bg-surface text-ink shadow-sm" : "text-dim hover:text-ink"}`}
           >
             {r.short}
@@ -63,10 +64,10 @@ export function TypeView({ id }: { id: string }) {
           <span className="text-[13px] font-medium text-dim">আজকের রেট (প্রতি ভরি)</span>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="text-[24px] leading-none font-bold tracking-tight text-ink md:text-[28px]">{formatTaka(rate.vori, lang)}</span>
-            {rate.drop != null && (
-              <span className="flex items-center gap-1 rounded bg-sale-soft px-1.5 py-0.5 text-xs font-semibold text-sale">
-                <TrendingDown size={13} aria-hidden="true" />
-                {formatTaka(rate.drop, lang)} কম
+            {rate.change != null && rate.change !== 0 && (
+              <span className={`flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-semibold ${rate.change > 0 ? "bg-sale-soft text-sale" : "bg-accent-soft text-accent"}`}>
+                {rate.change > 0 ? <TrendingDown size={13} aria-hidden="true" /> : <TrendingUp size={13} aria-hidden="true" />}
+                {formatTaka(Math.abs(rate.change), lang)} {rate.change > 0 ? "কম" : "বেশি"}
               </span>
             )}
           </div>
@@ -75,11 +76,12 @@ export function TypeView({ id }: { id: string }) {
             <span className="font-medium text-ink">বাজুস — জাতীয় ঘোষিত রেট</span>
             <VerifiedBadge verified />
             <span className="rounded-xs bg-ok-soft px-1.5 py-0.5 text-[11px] font-bold text-ok">অফিসিয়াল</span>
-            <span className="text-dim">· হালনামা {UPDATED_LABEL}</span>
+            <span className="text-dim">· বাজুস ঘোষিত</span>
+            <FreshnessChip compact />
           </div>
           <div className="grid grid-cols-3 gap-2.5">
             {[
-              { label: "প্রতি গ্রাম", value: perGram(rate.vori) },
+              { label: "প্রতি গ্রাম", value: rate.gram },
               { label: "প্রতি আনা", value: perAna(rate.vori) },
               { label: "প্রতি রতি", value: perRati(rate.vori) },
             ].map(({ label, value }) => (
@@ -95,7 +97,7 @@ export function TypeView({ id }: { id: string }) {
         </div>
       </div>
 
-      {rate.kind === "gold" && (
+      {rate.kind === "gold" && rate.karat != null && (
         <div className="rounded-lg border border-line-soft bg-surface p-4 md:p-5">
           <h2 className="flex items-center gap-2 text-[15px] font-bold text-ink">
             <span className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-brand-text">
@@ -107,7 +109,7 @@ export function TypeView({ id }: { id: string }) {
             <div className="flex flex-col gap-0.5 rounded-md border border-line-soft bg-surface-2/40 px-3 py-2.5">
               <span className="text-xs text-dim">আন্তর্জাতিক দর ({num(rate.karat ?? 0)}ক সমতুল্য)</span>
               <span className="text-base leading-tight font-bold tracking-tight text-ink tabular-nums md:text-lg">{formatTaka(worldVoriEquivalent(rate) ?? 0, lang)}</span>
-              <span className="text-xs text-dim">প্রতি ভরি · গ্রামে {formatTaka(perGram(worldVoriEquivalent(rate) ?? 0), lang)}</span>
+              <span className="text-xs text-dim">প্রতি ভরি · গ্রামে {formatTaka(Math.round((worldVoriEquivalent(rate) ?? 0) / VORI_GRAMS), lang)}</span>
             </div>
             <div className="flex flex-col gap-0.5 rounded-md border border-line-soft bg-surface-2/40 px-3 py-2.5">
               <span className="text-xs text-dim">বাজুস রেট, উপরে বেশি</span>
@@ -164,11 +166,12 @@ export function TypeView({ id }: { id: string }) {
               <span className="rounded-xs bg-ok-soft px-1.5 py-0.5 text-[11px] font-bold text-ok">অফিসিয়াল ঘোষণা</span>
             </div>
             <span className="text-[12px] leading-snug text-dim">
-              জাতীয় সমিতি — ঘোষিত সর্বোচ্চ খুচরা মূল্য · হালনামা {UPDATED_LABEL}
+              জাতীয় সমিতি — ঘোষিত সর্বোচ্চ খুচরা মূল্য · শেষ ঘোষণা {UPDATED_LABEL}
             </span>
+            <FreshnessChip compact />
           </div>
           <a
-            href={BAJUS.website ?? "https://bajus.org"}
+            href={NOTICE_SOURCE ?? BAJUS.website ?? "https://bajus.org"}
             target="_blank"
             rel="noopener noreferrer"
             className="flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-[13px] font-semibold text-brand-text hover:border-dim"

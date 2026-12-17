@@ -92,7 +92,7 @@ export function HomeView({ initial }: { initial: HomeData }) {
         <CompareCard picks={comparisons} />
       </div>
 
-      {/* ডেমো (temp): সোনা-রূপা রেট-বোর্ড — অনুমোদন পেলে কম্পোনেন্টটা থাকবে, নইলে মুছে যাবে */}
+      {/* সোনা-রূপা রেট-বোর্ড — বাজুসের ঘোষণা থেকে দিনে দুইবার হালনাগাদ হয় (workers/jobs/sona-rupa.ts) */}
       <GoldRateBoard />
 
       <PageBanner page="home" />

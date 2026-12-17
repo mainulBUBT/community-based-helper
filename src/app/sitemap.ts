@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
 import { budgetSlug } from "@/config/budgets";
+import ratesData from "../../data/rates/sona-rupa.json";
 import { BRAND_MIN_PRODUCTS, listBrands, listBudgets, loadCatalog } from "@/services/catalog.server";
 import { brandSlug } from "@/utils/url";
 import { categoryFamily } from "@/utils/categories";
@@ -54,12 +55,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((p): [string, Frequency, number, string | undefined] => [`/product/${p.slug}/`, "daily", 0.9, latest(checked.get(`p:${p.slug}`) ?? [])]),
     ...sellers.map((s): [string, Frequency, number, string | undefined] => [`/seller/${s.id}/`, "weekly", 0.5, latest(checked.get(`s:${s.id}`) ?? [])]),
   ];
-  return pages.flatMap(([path, changeFrequency, priority, lastModified]) => {
-    const languages = { bn: `${SITE_URL}${path}`, en: `${SITE_URL}${toEnPath(path)}`, "x-default": `${SITE_URL}${path}` };
-    const shared = { changeFrequency, alternates: { languages }, ...(lastModified && { lastModified }) };
-    return [
-      { url: languages.bn, priority, ...shared },
-      { url: languages.en, priority: Math.round(priority * 8) / 10, ...shared },
-    ];
-  });
+  return [
+    ...pages.flatMap(([path, changeFrequency, priority, lastModified]) => {
+      const languages = { bn: `${SITE_URL}${path}`, en: `${SITE_URL}${toEnPath(path)}`, "x-default": `${SITE_URL}${path}` };
+      const shared = { changeFrequency, alternates: { languages }, ...(lastModified && { lastModified }) };
+      return [
+        { url: languages.bn, priority, ...shared },
+        { url: languages.en, priority: Math.round(priority * 8) / 10, ...shared },
+      ];
+    }),
+    // সোনা-রূপা এক পাতার (?type= কোয়েরি-প্যারামে ধরন বদলায়) শুধু-বাংলা পাতা — /en/ যুমজ নেই, তাই ইংরেজি সারি নেই
+    ...[{ path: "/sona-rupa/", priority: 0.9 }].map(({ path, priority }) => ({
+      url: `${SITE_URL}${path}`,
+      changeFrequency: "daily" as Frequency,
+      priority,
+      lastModified: ratesData.checkedAt,
+      alternates: { languages: { bn: `${SITE_URL}${path}`, "x-default": `${SITE_URL}${path}` } },
+    })),
+  ];
 }

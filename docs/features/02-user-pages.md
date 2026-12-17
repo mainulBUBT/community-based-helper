@@ -131,3 +131,4 @@ Live database-এ `20261209210000_winter-electric-kettles.sql` চালান�
 
 - [ ] ইউজার লগইন করে সেভ সিঙ্ক (দরকার হলে)।
 - [x] ডেলিভারির ডেটা worker-এ (১০ নভেম্বর): migration `20261110111121_seller-delivery.sql` (push বাকি), পণ্যের পাতার `shippingDetails`, AI-এ পড়া পণ্যের পাতা, সাপ্তাহিক পলিসি পাতা আর অ্যাডমিনের ঘর। বিস্তারিত [12-workers-cron](12-workers-cron.md)।
+- [x] সোনা-রূপা রেট-পাতা (১৮ ডিসেম্বর): এক পাতাই সব — `/sona-rupa/?type=sonar-22-karet` কোয়েরি-প্যারামে ৮ ধরনের বিস্তারিত, প্যারাম ছাড়া পুরো তালিকা (স্ট্যাটিক export-এ ব্রাউজারেই পড়ে); বাজুস ঘোষিত আসল দাম `data/rates/sona-rupa.json` থেকে, দিনে দুইবার হালনাগাদ (worker `sona_rupa`); হোমের রেট-বোর্ডও একই ডেটায়। দেখুন [data-sources](features/17-data-sources.md)।
