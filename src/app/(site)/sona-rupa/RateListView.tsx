@@ -10,7 +10,7 @@ import { formatTaka } from "@/utils/format";
 export function RateListView() {
   const { lang, num } = useI18n();
   return (
-    <main className="page-container flex flex-1 flex-col gap-4 pt-5 pb-20">
+    <div className="flex flex-1 flex-col gap-4 pb-20">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-gold text-gold-ink shadow-sm">
           <Gem size={19} aria-hidden="true" />
@@ -65,6 +65,6 @@ export function RateListView() {
       <span className="text-[11.5px] text-faint">
         {num(RATES.length)}টা ধরন · উৎস bajus.org
       </span>
-    </main>
+    </div>
   );
 }

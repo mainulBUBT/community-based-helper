@@ -30,7 +30,7 @@ export function TypeView({ id }: { id: string }) {
   ];
 
   return (
-    <main className="page-container flex flex-1 flex-col gap-4 pt-5 pb-20">
+    <div className="flex flex-1 flex-col gap-4 pb-20">
       <nav className="flex items-center gap-1.5 text-[12.5px] text-dim">
         <Link href="/sona-rupa/" className="font-semibold text-brand-text hover:underline">সোনা-রূপা</Link>
         <span aria-hidden="true">/</span>
@@ -206,6 +206,6 @@ export function TypeView({ id }: { id: string }) {
           ))}
         </dl>
       </Panel>
-    </main>
+    </div>
   );
 }
