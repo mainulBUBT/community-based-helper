@@ -3,6 +3,8 @@ export type SellerKind = "website" | "shop" | "group";
 export const CONDITIONS = ["official", "unofficial", "used", "replica_premium", "replica"] as const;
 export type Condition = (typeof CONDITIONS)[number];
 export type OfferSource = "site" | "seller" | "user" | "admin";
+// দোকানের পণ্য-পাতায় ঘোষিত আসল warranty; না জানা হলে unknown — তখন condition থেকে fallback লেবেল
+export type WarrantyKind = "brand" | "service" | "shop" | "no_warranty" | "unknown";
 
 export const AXES = ["chip", "ram", "storage", "size", "connectivity", "edition", "color", "gpu", "cpu", "resolution", "battery", "capacity", "wattage"] as const;
 export type Axis = (typeof AXES)[number];
@@ -29,6 +31,8 @@ export interface CategoryInfo {
   showOnHome?: boolean;
   // মৌসুমি/উৎসবের ক্যাটাগরি: অন্য ক্যাটাগরির পণ্যের slug হাতে বাছা; না থাকলে সাধারণ ক্যাটাগরি
   collection?: string[];
+  // দোকানের delivery rule মেলানোর শ্রেণি (device/accessory); null হলে base চার্জ
+  deliveryClass?: "device" | "accessory" | null;
 }
 
 export interface SpecItem {
@@ -72,6 +76,23 @@ export interface Product {
   active?: boolean;
 }
 
+// দোকানের নীতি-লিংক/নোট — টাইপ-সহ dynamic; url থাকলে লিংক, text থাকলে নোট
+export interface SellerDeliveryLink {
+  type: string;
+  label?: string | null;
+  url?: string | null;
+  text?: string | null;
+}
+
+// base চার্জের ওপর শর্তভিত্তিক ব্যতিক্রম (যেমন Vertech: accessory ৳60/130, device ৳220)
+export interface SellerDeliveryRule {
+  // ভবিষ্যতে আরও শর্ত যোগ হতে পারে (minAmount ইত্যাদি); অচেনা শর্তের rule উপেক্ষা করা হয়
+  if?: { deliveryClass?: string };
+  dhaka?: number | null;
+  outside?: number | null;
+  free?: boolean;
+}
+
 export interface SellerDelivery {
   dhaka: number | null;
   outside: number | null;
@@ -79,6 +100,10 @@ export interface SellerDelivery {
   maxDays: number | null;
   cod: boolean | null;
   returnDays: number | null;
+  // দোকান থেকে পিকআপ: চার্জ (০ = ফ্রি) | false = নেই | null = জানা নেই
+  pickup?: number | false | null;
+  rules?: SellerDeliveryRule[] | null;
+  links?: SellerDeliveryLink[] | null;
 }
 
 export interface Seller {
@@ -114,6 +139,13 @@ export interface Offer {
   title?: string | null;
   // কোন ব্র্যান্ডের প্যাকেট (কমোডিটি পণ্যের দোকান-তালিকায় লেবেল)
   brand?: string | null;
+  // দোকানের পণ্য-পাতায় ঘোষিত warranty; না থাকলে condition থেকে fallback লেবেল
+  warrantyKind?: WarrantyKind | null;
+  warrantyMonths?: number | null;
+  // "৭ দিনের রিপ্লেসমেন্ট" — দোকানের warranty-লাইন থেকে
+  replacementDays?: number | null;
+  // দোকানের মূল লেখাটাই (যেমন "1 Year Parts + 2 Years Service")
+  warrantyNote?: string | null;
   source: OfferSource;
   published: boolean;
   checkedAt: string;

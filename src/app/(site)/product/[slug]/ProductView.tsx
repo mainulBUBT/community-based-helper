@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Check, ChevronDown, ChevronRight, Clock, GitCompareArrows, ExternalLink, Globe, Megaphone, Phone, Store, TrendingDown } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, ChevronRight, Clock, GitCompareArrows, ExternalLink, Globe, Megaphone, Phone, ShieldCheck, Store, TrendingDown, Truck } from "lucide-react";
 import Link from "next/link";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { SubmitPriceDialog } from "@/components/forms/SubmitPriceDialog";
@@ -24,8 +24,9 @@ import { useSaved } from "@/hooks/useSaved";
 import type { RegionNote } from "@/types/admin";
 import { AXES, type Axis, type Condition, type OfferView, type ProductDetail, type SpecGroup, type Variant } from "@/types/catalog";
 import { byStock, neverCharged, realOldPrice } from "@/utils/catalog";
-import { categoryConditions, conditionLabel, isReplica } from "@/utils/categories";
+import { categoryConditions, conditionLabel, isReplica, warrantyLabel } from "@/utils/categories";
 import { isComparable } from "@/utils/compare";
+import { deliveryChargeFor, deliveryChargeRange } from "@/utils/delivery";
 import { formatTaka, telLink } from "@/utils/format";
 import { primaryRegion } from "@/utils/region";
 import { brandPath, categoryPath, hostOf } from "@/utils/url";
@@ -382,6 +383,43 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
             <EmptyState icon={Store} title={t.product.noOffers} />
           )}
 
+          {/* কেনার আগের সংক্ষিপ্ত চিপ: এই পণ্যের ডেলিভারি আর ওয়ারেন্টি — সব দোকান এক হলে মান, নাহলে "দোকানভেদে" */}
+          {(() => {
+            const deliveryClass = info?.deliveryClass ?? null;
+            const charges = variantOffers.map((o) => deliveryChargeFor(o.seller.delivery, deliveryClass)).filter((c): c is number => c != null);
+            const range = deliveryChargeRange(charges);
+            const hasOwnWarranty = variantOffers.some((o) => o.warrantyKind && o.warrantyKind !== "unknown");
+            const showWarrantyChip = warranty || hasOwnWarranty;
+            const labels = [...new Set(variantOffers.map((o) => warrantyLabel(t, o, warranty, num)))];
+            const varies = showWarrantyChip && variantOffers.length > 1 && labels.length > 1;
+            const single = showWarrantyChip && !varies && labels[0];
+            const advance = variantOffers.some((o) => o.seller.delivery?.links?.some((l) => l.type === "payment" && (l.text || l.url)));
+            const chip = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-dim";
+            if (!range && !single && !varies && !advance) return null;
+            return (
+              <div className="flex flex-wrap gap-1.5">
+                {range && (
+                  <span className={chip}>
+                    <Truck size={13} className="text-faint" aria-hidden="true" />
+                    {range.min === range.max ? t.product.deliveryOne(formatTaka(range.min, lang)) : t.product.deliveryRange(formatTaka(range.min, lang), formatTaka(range.max, lang))}
+                  </span>
+                )}
+                {(varies || single) && (
+                  <span className={chip}>
+                    <ShieldCheck size={13} className="text-faint" aria-hidden="true" />
+                    {varies ? t.product.warrantyVaries : single}
+                  </span>
+                )}
+                {advance && (
+                  <span className={`${chip} border-gold/30 bg-gold-soft text-gold-text`}>
+                    <AlertTriangle size={13} aria-hidden="true" />
+                    {t.product.advanceSome}
+                  </span>
+                )}
+              </div>
+            );
+          })()}
+
           {comparable && (
             <div className="flex flex-wrap gap-2">
               {compareWith.map((v) => (
@@ -466,6 +504,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
             <p className="rounded-md border border-gold/30 bg-gold-soft px-3.5 py-2.5 text-[13px] leading-relaxed text-gold-text">{needsNeir ? t.product.unofficialNeir : t.product.unofficialWarning}</p>
           )}
 
+
           {info?.verifyNote && <p className="rounded-md border border-gold/30 bg-gold-soft px-3.5 py-2.5 text-[13px] leading-relaxed text-gold-text">{t.product.verifyNote}</p>}
           {info?.qualityNote && <p className="rounded-md border border-gold/30 bg-gold-soft px-3.5 py-2.5 text-[13px] leading-relaxed text-gold-text">{t.product.qualityNote}</p>}
 
@@ -503,7 +542,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
 
       {shown.length > 0 && (
         <Panel title={t.product.allPrices} subtitle={product.variants.length > 1 ? variantName : undefined} id="stores">
-          <OffersTable offers={shown} official={official} warranty={warranty} showCondition={kinds.length > 1} history={history} sharedLinks={sharedLinks} variantHint={variantHint} />
+          <OffersTable offers={shown} official={official} warranty={warranty} showCondition={kinds.length > 1} history={history} sharedLinks={sharedLinks} variantHint={variantHint} deliveryClass={info?.deliveryClass} />
         </Panel>
       )}
 

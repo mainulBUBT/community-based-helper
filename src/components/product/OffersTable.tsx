@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Banknote, CalendarClock, ChevronRight, CreditCard, ExternalLink, Gift, Package, Percent, Phone, Tag, Truck, Wallet, X, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Banknote, CalendarClock, ChevronRight, CreditCard, ExternalLink, Gift, Package, Percent, Phone, ShieldCheck, Tag, Truck, Wallet, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SellerLogo } from "@/components/seller/SellerLogo";
@@ -10,8 +10,9 @@ import { withAffiliate } from "@/config/affiliate";
 import { useI18n } from "@/hooks/useI18n";
 import { trackEvent } from "@/services/analytics";
 import type { Condition, OfferView, PricePoint, Promo } from "@/types/catalog";
-import { conditionLabel } from "@/utils/categories";
+import { warrantyLabel, warrantyTone } from "@/utils/categories";
 import { neverCharged, realOldPrice } from "@/utils/catalog";
+import { deliveryChargesFor } from "@/utils/delivery";
 import { formatTaka, telLink } from "@/utils/format";
 
 const TONE: Partial<Record<Condition, "ok" | "gold" | "brand">> = { official: "ok", unofficial: "gold", replica_premium: "brand" };
@@ -114,17 +115,18 @@ function InfoLine({ icon: Icon, parts }: { icon: LucideIcon; parts: string[] }) 
   );
 }
 
-function OfferRow({ offer, official, best, warranty, showCondition, inflated, sharedLink, variantHint }: { offer: OfferView; official: number | null; best: boolean; warranty: boolean; showCondition: boolean; inflated: boolean; sharedLink: boolean; variantHint: string | null }) {
-  const { t, ago, lang, prefix } = useI18n();
+function OfferRow({ offer, official, best, warranty, showCondition, inflated, sharedLink, variantHint, deliveryClass }: { offer: OfferView; official: number | null; best: boolean; warranty: boolean; showCondition: boolean; inflated: boolean; sharedLink: boolean; variantHint: string | null; deliveryClass: string | null | undefined }) {
+  const { t, ago, lang, prefix, num } = useI18n();
   const { seller } = offer;
   const link = withAffiliate(offer.url ?? seller.website, seller.affiliateCode);
   const oldPrice = inflated ? null : realOldPrice(offer.oldPrice, official);
-  const delivery = seller.delivery;
   const fee = (amount: number) => (amount ? `+${formatTaka(amount, lang)}` : t.product.deliveryFree);
+  // এই পণ্যের শ্রেণি ধরে দোকানের rule মিলিয়ে চার্জ — দোকানে accessory/device আলাদা হলেও ঠিক সংখ্যা আসে
+  const charges = deliveryChargesFor(seller.delivery, deliveryClass);
   const deliveryParts = (
-    delivery?.dhaka != null && delivery.dhaka === delivery.outside
-      ? [t.product.deliveryEverywhere(fee(delivery.dhaka))]
-      : [delivery?.dhaka != null && t.product.deliveryDhaka(fee(delivery.dhaka)), delivery?.outside != null && t.product.deliveryOutside(fee(delivery.outside))]
+    charges?.dhaka != null && charges.dhaka === charges.outside
+      ? [t.product.deliveryEverywhere(fee(charges.dhaka))]
+      : [charges?.dhaka != null && t.product.deliveryDhaka(fee(charges.dhaka)), charges?.outside != null && t.product.deliveryOutside(fee(charges.outside))]
   ).filter((part): part is string => Boolean(part));
 
   const stock = offer.inStock === null ? t.stock.unknown : offer.inStock ? t.stock.yes : t.stock.no;
@@ -149,8 +151,8 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
             )}
           </span>
           {showCondition ? (
-            <Badge tone={TONE[offer.condition] ?? "neutral"}>
-              {conditionLabel(t, offer.condition, warranty)}
+            <Badge tone={warrantyTone(offer) ?? TONE[offer.condition] ?? "neutral"}>
+              {warrantyLabel(t, offer, warranty, num)}
               {offer.region ? ` (${offer.region})` : ""}
             </Badge>
           ) : (
@@ -171,7 +173,9 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
           </span>
         </span>
         <InfoLine icon={Truck} parts={deliveryParts} />
-        {delivery?.cod && <InfoLine icon={Banknote} parts={[t.product.cod]} />}
+        {seller.delivery?.cod && <InfoLine icon={Banknote} parts={[t.product.cod]} />}
+        {/* দোকানের মূল warranty-লেখা (badge সংক্ষেপ হলেও পুরো শর্ত এখানে) */}
+        {offer.warrantyNote && <InfoLine icon={ShieldCheck} parts={[offer.warrantyNote]} />}
         {sharedLink && variantHint && (
           <span className="flex items-start gap-1.5 text-xs font-medium text-gold-text">
             <AlertTriangle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -223,9 +227,11 @@ interface OffersTableProps {
   sharedLinks: Set<string>;
   // শপে যে ভার্সন বাছতে হবে (বেস ভার্সনে null — ওই লিংক ঠিক খোলে)
   variantHint: string | null;
+  // দোকানের delivery rule মেলানোর শ্রেণি (ক্যাটাগরি থেকে); না থাকলে base চার্জ
+  deliveryClass?: string | null;
 }
 
-export function OffersTable({ offers, official, warranty, showCondition, history, sharedLinks, variantHint }: OffersTableProps) {
+export function OffersTable({ offers, official, warranty, showCondition, history, sharedLinks, variantHint, deliveryClass }: OffersTableProps) {
   // "সবচেয়ে কম" শুধু স্টকে থাকা দোকানের মধ্যে
   const available = offers.filter((offer) => offer.inStock !== false);
   const lowest = available.length ? Math.min(...available.map((offer) => offer.price)) : null;
@@ -242,6 +248,7 @@ export function OffersTable({ offers, official, warranty, showCondition, history
           inflated={neverCharged(offer, history)}
           sharedLink={sharedLinks.has(offer.url ?? offer.seller.website ?? "")}
           variantHint={variantHint}
+          deliveryClass={deliveryClass}
         />
       ))}
     </ul>

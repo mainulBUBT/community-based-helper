@@ -30,6 +30,7 @@ export const toCategory = (row: Row): CategoryInfo => ({
   qualityNote: row.quality_note === true,
   showOnHome: row.show_on_home !== false,
   collection: (row.collection_products as string[] | null | undefined) ?? undefined,
+  deliveryClass: str(row.delivery_class) as CategoryInfo["deliveryClass"],
 });
 
 export const toProduct = (row: Row): Product => ({
@@ -97,6 +98,10 @@ export const toOffer = (row: Row): Offer => ({
   url: safeUrl(row.url),
   title: str(row.title),
   brand: str(row.brand),
+  warrantyKind: str(row.warranty_kind) as Offer["warrantyKind"],
+  warrantyMonths: (row.warranty_months as number | null) ?? null,
+  replacementDays: (row.replacement_days as number | null) ?? null,
+  warrantyNote: str(row.warranty_note),
   source: row.source as Offer["source"],
   published: Boolean(row.published),
   checkedAt: String(row.checked_at),

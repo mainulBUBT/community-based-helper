@@ -110,7 +110,7 @@
 
   <!-- ─── catalog ─── -->
   <article class="tbl cat" id="t-categories" style="left:60px;top:80px">
-    <header><b>categories</b><span>14 cols</span></header>
+    <header><b>categories</b><span>15 cols</span></header>
     <ul>
       <li data-n="slug" class="pk"><code>slug</code><small>text</small><em>PK</em></li>
       <li data-n="name"><code>name</code><small>text</small></li>
@@ -126,6 +126,7 @@
       <li data-n="quality_note"><code>quality_note</code><small>boolean</small></li>
       <li data-n="collection_products"><code>collection_products</code><small>text[]</small></li>
       <li data-n="show_on_home"><code>show_on_home</code><small>boolean</small></li>
+      <li data-n="delivery_class"><code>delivery_class</code><small>device | accessory</small></li>
     </ul>
   </article>
 
@@ -169,7 +170,7 @@
   </article>
 
   <article class="tbl cat" id="t-offers" style="left:1080px;top:80px">
-    <header><b>offers</b><span>16 cols</span></header>
+    <header><b>offers</b><span>20 cols</span></header>
     <ul>
       <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
       <li data-n="variant_id" class="fk"><code>variant_id</code><small>→ variants.id</small><em>FK</em></li>
@@ -187,6 +188,10 @@
       <li data-n="variant_key"><code>variant_key</code><small>text — sync key</small></li>
       <li data-n="title"><code>title</code><small>text — commodity</small></li>
       <li data-n="brand"><code>brand</code><small>text — commodity</small></li>
+      <li data-n="warranty_kind"><code>warranty_kind</code><small>enum warranty_kind</small></li>
+      <li data-n="warranty_months"><code>warranty_months</code><small>int</small></li>
+      <li data-n="replacement_days"><code>replacement_days</code><small>int</small></li>
+      <li data-n="warranty_note"><code>warranty_note</code><small>text — দোকানের মূল লেখা</small></li>
     </ul>
     <div class="note">unique (variant_id, seller_id, condition)<br>trigger: insert / দাম বদলালে → price_history</div>
   </article>
@@ -201,8 +206,8 @@
   </article>
 
   <div class="callout" style="left:1420px;top:250px">
-    <b>⚠ Schema-র ফাঁক</b>
-    প্রতি-offer-এর warranty/return রাখার কোনো field নেই — <code style="font-size:11px">categories.warranty</code> শুধু ক্যাটাগরি-level flag, <code style="font-size:11px">offers</code>-এ warranty_text/source নেই, <code style="font-size:11px">sellers.delivery</code> JSON-এ returnDays রাখা গেলেও আলাদা return-policy URL নেই।
+    <b>✅ Warranty/Return — ২০ ডিসেম্বর যোগ হলো</b>
+    এখন প্রতি-offer-এ <code style="font-size:11px">warranty_kind/months</code>, <code style="font-size:11px">replacement_days</code>, <code style="font-size:11px">warranty_note</code> আছে (দোকানের পাতার ঘোষণা); sellers.delivery JSON-এ <code style="font-size:11px">rules[]/links[]/pickup</code>; ক্যাটাগরিতে <code style="font-size:11px">delivery_class</code> দোকানের rule মেলায়।
   </div>
 
   <article class="tbl cat" id="t-sellers" style="left:1080px;top:590px">
@@ -218,7 +223,7 @@
       <li data-n="area"><code>area</code><small>text</small></li>
       <li data-n="verified"><code>verified</code><small>boolean</small></li>
       <li data-n="active"><code>active</code><small>boolean</small></li>
-      <li data-n="delivery"><code>delivery</code><small>jsonb — returnDays এখানে</small></li>
+      <li data-n="delivery"><code>delivery</code><small>jsonb — rules/links/pickup</small></li>
       <li data-n="discovered_at"><code>discovered_at</code><small>timestamptz</small></li>
       <li data-n="affiliate_code"><code>affiliate_code</code><small>text</small></li>
       <li data-n="address"><code>address</code><small>text — short</small></li>

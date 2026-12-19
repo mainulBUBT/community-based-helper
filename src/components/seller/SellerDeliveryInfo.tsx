@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalLink } from "lucide-react";
 import { Panel } from "@/components/ui/Panel";
 import { useI18n } from "@/hooks/useI18n";
 import type { SellerDelivery } from "@/types/catalog";
@@ -14,10 +15,20 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
     info.dhaka != null && { label: t.seller.deliveryDhaka, value: [fee(info.dhaka), days && t.product.deliveryDays(num(days))].filter(Boolean).join(" · ") },
     info.outside != null && { label: t.seller.deliveryOutside, value: fee(info.outside) },
     info.cod != null && { label: t.seller.cod, value: info.cod ? t.seller.yes : t.seller.no },
+    info.pickup != null && info.pickup !== false && { label: t.seller.pickup, value: fee(info.pickup) },
+    info.pickup === false && { label: t.seller.pickup, value: t.seller.pickupUnavailable },
     info.returnDays != null && { label: t.seller.returns, value: t.seller.returnDays(num(info.returnDays)) },
   ].filter((row): row is { label: string; value: string } => Boolean(row));
   const hasUnknown = info.dhaka == null || info.outside == null || info.cod == null;
-  if (!rows.length && !hasUnknown) return null;
+  // base থেকে আলাদা হওয়া শ্রেণি-চার্জই আলাদা করে দেখানো দরকার (একই হলে base-ই বোঝায়)
+  const rules = (info.rules ?? []).filter(
+    (rule) => rule.if?.deliveryClass && (rule.free || (rule.dhaka != null && rule.dhaka !== info.dhaka) || (rule.outside != null && rule.outside !== info.outside)),
+  );
+  const links = (info.links ?? []).filter((link) => link.url || link.text);
+  if (!rows.length && !hasUnknown && !rules.length && !links.length) return null;
+
+  const tierName = (rule: NonNullable<SellerDelivery["rules"]>[number]) =>
+    rule.if?.deliveryClass === "device" ? t.seller.tierDevice : rule.if?.deliveryClass === "accessory" ? t.seller.tierAccessory : rule.if?.deliveryClass ?? "";
 
   return (
     <Panel title={t.seller.deliveryTitle}>
@@ -30,6 +41,33 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
             </div>
           ))}
         </dl>
+      )}
+      {rules.length > 0 && (
+        <p className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line-soft px-4 py-3 text-xs text-dim md:px-5">
+          {rules.map((rule) => (
+            <span key={tierName(rule)}>
+              {tierName(rule)}: {fee(rule.free ? 0 : rule.dhaka ?? 0)}
+              {rule.outside != null && rule.outside !== info.outside && ` · ${t.seller.deliveryOutside} ${fee(rule.outside)}`}
+            </span>
+          ))}
+        </p>
+      )}
+      {links.length > 0 && (
+        <ul className="flex flex-col gap-1.5 border-t border-line-soft px-4 py-3 text-xs md:px-5">
+          {links.map((link, i) => (
+            <li key={`${link.type}-${i}`} className="flex min-w-0 flex-wrap items-center gap-1.5 text-dim">
+              <span className="shrink-0 font-semibold text-ink">{link.label ?? t.seller.policiesTitle}:</span>
+              {link.url ? (
+                <a href={link.url} target="_blank" rel="noopener nofollow" className="inline-flex min-w-0 items-center gap-1 text-brand hover:underline">
+                  <span className="truncate">{link.text ?? link.url}</span>
+                  <ExternalLink size={12} className="shrink-0" aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="min-w-0">{link.text}</span>
+              )}
+            </li>
+          ))}
+        </ul>
       )}
       {hasUnknown && <p className="border-t border-line-soft px-4 py-3 text-xs text-dim md:px-5">{t.seller.deliveryInfoUnknown}</p>}
     </Panel>
