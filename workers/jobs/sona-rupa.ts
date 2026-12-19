@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { getText } from "../lib/http";
+import { CHALLENGE, getText } from "../lib/http";
+import { jinaHtml } from "../lib/jina";
 
 // বাজুসের ঘোষণা পাতা থেকে সোনা-রূপার প্রতি-গ্রাম দাম, ঘোষণার তারিখ (PDF-এর নামে) পড়ে
 // data/rates/sona-rupa.json হালনাগাদ করে; বদল থাকলে ইতিহাসে নতুন পয়েন্ট বসে। ওয়ার্কফো বদলানো ফাইল commit করে push —
@@ -80,28 +81,40 @@ const parseRates = (html: string): Record<string, number> => {
 
 const bnNumber = (value: number) => value.toLocaleString("bn-BD");
 
+// বাজুস GitHub-এর datacenter IP-কে Cloudflare-চ্যালেঞ্জ দেয় (ক্রন ৩ রান এভাবেই ব্যর্থ হয়েছিল) —
+// চ্যালেঞ্জ বা খালি পাতা পেলে Jina Reader নিজেদের সার্ভার দিয়ে কাঁচা HTML এনে দেয় (workers/lib/jina.ts)
+const fetchRatesHtml = async (): Promise<string> => {
+  const plain = await getText(PAGE).catch(() => null);
+  if (plain && !CHALLENGE.test(plain.slice(0, 5000)) && Object.keys(parseRates(plain)).length) return plain;
+  const viaJina = await jinaHtml(PAGE);
+  if (viaJina && Object.keys(parseRates(viaJina)).length) {
+    console.log("sona_rupa: সাধারণ ডাকে পাতা আসেনি, Jina দিয়ে এসেছে");
+    return viaJina;
+  }
+  throw new Error("বাজুসের পাতায় রেট-সারি পাওয়া যায়নি — চ্যালেঞ্জ বা পাতার গঠন বদলেছে হয়তো");
+};
+
 export async function updateSonaRupa(): Promise<string> {
   const old: RatesFile = JSON.parse(readFileSync(FILE, "utf8"));
-  const html = await getText(PAGE);
+  const html = await fetchRatesHtml();
   const parsed = parseRates(html);
   const missing = Object.values(ID_BY_ROW).filter((id) => parsed[id] == null);
-  if (!Object.keys(parsed).length) throw new Error("বাজুসের পাতায় কোনো রেট-সারিই পাওয়া যায়নি — পাতার গঠন বদলেছে হয়তো");
   if (missing.length) console.log(`sona_rupa: পাওয়া যায়নি, পুরনো দাম রাখা হলো — ${missing.join(", ")}`);
 
   const notice = noticeOf(html);
   const rates: Record<string, number> = { ...old.rates, ...parsed };
   const changed = Object.values(ID_BY_ROW).filter((id) => rates[id] != null && old.rates[id] !== rates[id]);
+  const noticeChanged = old.noticeDate !== notice.date || old.noticeSource !== notice.source;
 
-  if (!changed.length && old.noticeDate === notice.date && old.noticeSource === notice.source) {
-    return `রেট অপরিবর্তিত — ঘোষণা ${notice.date} (${notice.source})`;
-  }
-
+  // প্রতি সফল যাচাইয়েই checkedAt বসে — দাম না বদলালেও পাতার "আজ যাচাই করা" চিপ সত্যি থাকে
   const history = changed.length ? [...old.history.filter((entry) => entry.date !== notice.date), { date: notice.date, rates }] : old.history;
   const next: RatesFile = { ...old, noticeDate: notice.date, noticeSource: notice.source, checkedAt: new Date().toISOString(), rates, history: history.slice(-HISTORY_MAX) };
   writeFileSync(FILE, `${JSON.stringify(next, null, 2)}\n`);
 
   const moves = changed.map((id) => `${LABEL[id]} ${bnNumber(old.rates[id] ?? 0)} → ${bnNumber(rates[id])}`).join(" · ");
   return changed.length
-    ? `${moves} (গ্রামে) — ঘোষণা ${notice.date}, ${next.history.length} দিনের ইতিহাস`
-    : `ঘোষণার তারিখ/সংস্করণ বদলেছে (${notice.date}) — দাম একই`;
+    ? `${moves} (গ্রামে) — ঘোষণা ${notice.date}, ${next.history.length} পয়েন্ট ইতিহাস`
+    : noticeChanged
+      ? `ঘোষণার তারিখ/সংস্করণ বদলেছে (${notice.date}) — দাম একই`
+      : `রেট অপরিবর্তিত, যাচাই-সময় হালনাগাদ — ঘোষণা ${notice.date} (${notice.source})`;
 }

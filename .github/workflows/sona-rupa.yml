@@ -24,19 +24,23 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run worker -- sona_rupa
+      - name: বাজুসের ঘোষণা পড়া
+        shell: bash
+        run: set -o pipefail; npm run worker -- sona_rupa 2>&1 | tee /tmp/sona-rupa.log
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-      # রেট বদলালেই commit+push — main-এ push হলে rebuild workflow চালু হয়ে সাইট deploy করে
-      - name: বদল থাকলে রেট commit করা
+          # বাজুস GitHub-এর IP-কে চ্যালেঞ্জ দিলে Jina Reader দিয়ে পাতা আনা হয়
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+      # প্রতি যাচাইয়ে checkedAt বদলায়, তাই সফল রানেই commit+push — main-এ push হলে rebuild deploy চালু হয়
+      - name: হালনাগাদ রেট commit করা
         run: |
           if git diff --quiet data/rates/sona-rupa.json; then
-            echo "রেট বদলায়নি, commit লাগল না"
+            echo "পাতায় বদল নেই, commit লাগল না"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/rates/sona-rupa.json
-            git commit -m "data: সোনা-রূপার রেট হালনাগাদ (বাজুস ঘোষণা)"
+            git commit -m "data: সোনা-রূপা — $(tail -1 /tmp/sona-rupa.log)"
             git push
           fi

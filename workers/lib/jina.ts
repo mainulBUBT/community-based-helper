@@ -43,6 +43,17 @@ export async function jinaText(url: string): Promise<string | null> {
   }
 }
 
+// নিজস্ব parser কাঁচা HTML চায় (যেমন বাজুসের রেট-টেবিল) — markdown মোড নয়
+export async function jinaHtml(url: string): Promise<string | null> {
+  if (quotaOut) return null;
+  try {
+    const body = await jinaGet(url, true);
+    return body && !isChallenge(body) ? body : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function jinaRead(store: Store, url: string): Promise<Page | null> {
   if (quotaOut) return null;
   const site = new URL(url).host.replace(/^www\./, "");
