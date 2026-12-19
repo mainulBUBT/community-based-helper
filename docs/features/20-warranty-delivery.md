@@ -59,6 +59,8 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 - [x] OffersTable: tier-aware delivery + warranty badge + note
 - [x] ProductView: কেনার বক্সের নিচে চিপ
 - [x] `docs/schema-diagram.html` আপডেট (নতুন কলামসহ)
-- [ ] **লাইভে নেওয়া**: `npm run db:push` → `rebuild` (push আগে, deploy পরে; উল্টো হলে সাইটে নতুন কলাম পড়েই না)
+- [x] **লাইভে নেওয়া (২০ ডিসেম্বর)**: `npm run db:push` → git push → rebuild deploy — লাইভ যাচাই করা। শিক্ষা: প্রোডাকশনে `sellers.id` uuid ("vertech.com.bd" সাইটের alias শুধু), migration-এ website দিয়ে খুঁজতে হয়; লাইভে দোকানের URL-ও uuid (`/seller/<uuid>/`, sitemap দেখে) — `catalog.generated.ts`-এর slug id শুধু dev-pipeline-এর।
+- [x] লাইভ যাচাই (dordam.app): HP 255R 16GB-তে Vertech row — "সার্ভিস ১ বছর" সবুজ badge, CT9L8AT ৳৭৭,৫০০ স্টকে নেই, "সারা দেশে ডেলিভারি +৳২২০" (laptop=device tier ✓), "ক্যাশ অন ডেলিভারি", warranty note; Vertech দোকানের পাতায় পিকআপ ফ্রি, এক্সেসরি ৳৬০/১৩০ rule, Return & Refund + অগ্রিম লিংক
+- [ ] **AD1U9ET পিকারে দৃশ্যমান করা**: v2 (CT9L8AT) আর v3 (AD1U9ET)-এর RAM/স্টোরেজ/CPU attribute একই — ভ্যারিয়েন্ট পিকার একটাই দেখায়, তাই AD1U9ET-এর ৳৭৯,৯৯৯ অফার (আর Dazzle-এর ৳৮৬,৯৯৯ — discover নিজেই v3-তে বসিয়েছে) টেবিলে আসে না। সমাধানের রাস্তা: পিকারে একই-attribute ভ্যারিয়েন্টের অফার union করা, বা পিকারে label-ভিত্তিক আলাদা এন্ট্রি
 - [ ] পরের দোকানের warranty সংগ্রহ: scrape/agent-এ দোকানের পণ্য-পাতার warranty-লাইন পার্স করে `warranty_*` ভরানো; প্রথম পাইলট Vertech (চলেছে)
 - [ ] P2 (স্থগিত): "সম্ভাব্য মোট" (দাম+ডেলিভারি) sort, structured advance ফিল্ড
