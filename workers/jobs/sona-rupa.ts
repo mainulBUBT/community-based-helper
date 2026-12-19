@@ -50,7 +50,7 @@ const cellText = (html: string) =>
 
 // ঘোষণার তারিখ পাতার PDF লিঙ্কের নামে লুকানো — "11-Dec-2026 v2.pdf"
 const noticeOf = (html: string): { date: string; source: string } => {
-  const match = /href="([^"]*?([0-9]{2})-([A-Za-z]{3})-([0-9]{4})(?:%20|\s)?v([0-9]+))?\.pdf"/i.exec(html);
+  const match = /href="([^"]*?([0-9]{2})-([A-Za-z]{3})-([0-9]{4})(?:%20|\s)?(?:v([0-9]+))?)\.pdf"/i.exec(html);
   if (!match) {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
     return { date: today, source: PAGE };

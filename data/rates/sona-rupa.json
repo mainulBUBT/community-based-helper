@@ -1,16 +1,16 @@
 {
-  "noticeDate": "2026-12-11",
-  "noticeSource": "https://www.bajus.org/storage/files/shares/Gold Price/11-Dec-2026 v2.pdf",
-  "checkedAt": "2026-12-18T09:10:00+06:00",
+  "noticeDate": "2026-12-19",
+  "noticeSource": "https://www.bajus.org/storage/files/shares/Gold Price/19-Dec-2026.pdf",
+  "checkedAt": "2026-12-19T17:59:11.447Z",
   "world": {
     "usdPerOz": 2640,
     "bdtPerUsd": 122
   },
   "rates": {
-    "sonar-22-karet": 17730,
-    "sonar-21-karet": 16930,
-    "sonar-18-karet": 14545,
-    "sonar-procholito": 11850,
+    "sonar-22-karet": 17460,
+    "sonar-21-karet": 16675,
+    "sonar-18-karet": 14325,
+    "sonar-procholito": 11675,
     "rupa-22-karet": 275,
     "rupa-21-karet": 265,
     "rupa-18-karet": 225,
@@ -24,6 +24,19 @@
         "sonar-21-karet": 16930,
         "sonar-18-karet": 14545,
         "sonar-procholito": 11850,
+        "rupa-22-karet": 275,
+        "rupa-21-karet": 265,
+        "rupa-18-karet": 225,
+        "rupa-procholito": 170
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "rates": {
+        "sonar-22-karet": 17460,
+        "sonar-21-karet": 16675,
+        "sonar-18-karet": 14325,
+        "sonar-procholito": 11675,
         "rupa-22-karet": 275,
         "rupa-21-karet": 265,
         "rupa-18-karet": 225,
