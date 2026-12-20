@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { render } from "../lib/browser";
 import { CHALLENGE, getText } from "../lib/http";
 import { jinaHtml } from "../lib/jina";
 
@@ -81,15 +82,23 @@ const parseRates = (html: string): Record<string, number> => {
 
 const bnNumber = (value: number) => value.toLocaleString("bn-BD");
 
-// বাজুস GitHub-এর datacenter IP-কে Cloudflare-চ্যালেঞ্জ দেয় (ক্রন ৩ রান এভাবেই ব্যর্থ হয়েছিল) —
-// চ্যালেঞ্জ বা খালি পাতা পেলে Jina Reader নিজেদের সার্ভার দিয়ে কাঁচা HTML এনে দেয় (workers/lib/jina.ts)
+// বাজুস GitHub-এর datacenter IP-কে Cloudflare-চ্যালেঞ্জ দেয় (ক্রন ৩ রান এভাবেই ব্যর্থ হয়েছিল)।
+// চ্যালেঞ্জ বা খালি পাতা পেলে Jina Reader নিজেদের সার্ভার দিয়ে কাঁচা HTML এনে দেয় (workers/lib/jina.ts);
+// Jina-ও এখন চ্যালেঞ্জ খায়, তাই শেষ চেষ্টা আসল chromium — চ্যালেঞ্জটা নিজেই পাস করে (workers/lib/browser.ts)
+const usable = (html: string | null): html is string => Boolean(html && !CHALLENGE.test(html.slice(0, 5000)) && Object.keys(parseRates(html)).length);
+
 const fetchRatesHtml = async (): Promise<string> => {
   const plain = await getText(PAGE).catch(() => null);
-  if (plain && !CHALLENGE.test(plain.slice(0, 5000)) && Object.keys(parseRates(plain)).length) return plain;
+  if (usable(plain)) return plain;
   const viaJina = await jinaHtml(PAGE);
-  if (viaJina && Object.keys(parseRates(viaJina)).length) {
+  if (usable(viaJina)) {
     console.log("sona_rupa: সাধারণ ডাকে পাতা আসেনি, Jina দিয়ে এসেছে");
     return viaJina;
+  }
+  const viaBrowser = await render(PAGE).catch(() => null);
+  if (usable(viaBrowser)) {
+    console.log("sona_rupa: Jina-ও চ্যালেঞ্জ খেয়েছে, ব্রাউজার দিয়ে এসেছে");
+    return viaBrowser;
   }
   throw new Error("বাজুসের পাতায় রেট-সারি পাওয়া যায়নি — চ্যালেঞ্জ বা পাতার গঠন বদলেছে হয়তো");
 };

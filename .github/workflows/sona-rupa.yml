@@ -24,6 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # শেষ চেষ্টা আসল chromium — Cloudflare চ্যালেঞ্জ নিজেই পাস করে
+      - run: npx playwright install --with-deps chromium
       - name: বাজুসের ঘোষণা পড়া
         shell: bash
         run: set -o pipefail; npm run worker -- sona_rupa 2>&1 | tee /tmp/sona-rupa.log
