@@ -2,13 +2,15 @@ import { ArrowRight, Megaphone } from "lucide-react";
 import Link from "next/link";
 import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
-import { CategoryRows } from "@/components/home/CategoryRows";
+import { CategoryDiscountShelf } from "@/components/home/CategoryDiscountShelf";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
 import { DealsShelf } from "@/components/home/DealsShelf";
+import { DiscountJumpBar } from "@/components/home/DiscountJumpBar";
+import { DiscountTierShelf } from "@/components/home/DiscountTierShelf";
+import { FeaturedDealsShelf } from "@/components/home/FeaturedDealsShelf";
 import { GoldRateBoard } from "@/components/home/GoldRateBoard";
 import { RecentShelf } from "@/components/home/RecentShelf";
 import { Shelf } from "@/components/home/Shelf";
-import { SpotlightShelf } from "@/components/home/SpotlightShelf";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { CompareCard } from "@/components/product/CompareCard";
 import { SellerCard } from "@/components/seller/SellerCard";
@@ -20,7 +22,7 @@ import type { HomeData } from "@/types/home";
 export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
   const i18n = i18nFor(lang);
   const { t, prefix } = i18n;
-  const { settings, comparisons, tiles, totalModels, rows, deals, spotlight, brands, sellers } = initial;
+  const { settings, comparisons, tiles, totalModels, deals, discountTiers, brands, sellers } = initial;
 
   const heroTitle =
     (lang === "en" ? settings.heroTitleEn : settings.heroTitle) ||
@@ -33,7 +35,7 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
     t.home.heroEyebrow;
 
   return (
-    <div className="flex flex-col gap-6 md:gap-8">
+    <div className="flex flex-col gap-5 md:gap-6">
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <section className="relative flex flex-col justify-between gap-5 overflow-hidden rounded-xl bg-hero p-5 text-white shadow-hero md:p-8">
           <span
@@ -91,15 +93,41 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
 
       <RecentShelf />
 
+      <DiscountJumpBar tiers={discountTiers} i18n={i18n} />
+
+      <DiscountTierShelf
+        id="deals-10"
+        bucket={discountTiers.tier10}
+        badge={t.home.discountTiers.tier10Badge}
+        title={t.home.discountTiers.tier10Title}
+        subtitle={t.home.discountTiers.tier10Sub}
+        href={`${prefix}/search/?sort=drop`}
+        tone="brand"
+        i18n={i18n}
+      />
+
+      <CategoryDiscountShelf categories={discountTiers.tier20Categories} />
+
+      <DiscountTierShelf
+        id="deals-30"
+        bucket={discountTiers.tier30}
+        badge={t.home.discountTiers.tier30Badge}
+        title={t.home.discountTiers.tier30Title}
+        subtitle={t.home.discountTiers.tier30Sub}
+        href={`${prefix}/search/?sort=drop`}
+        tone="accent"
+        i18n={i18n}
+      />
+
+      <FeaturedDealsShelf
+        bucket={discountTiers.tier40}
+        href={`${prefix}/search/?sort=drop`}
+        i18n={i18n}
+      />
+
       {(settings.showDrops ?? true) && (
         <DealsShelf deals={deals} interval={settings.dropsInterval ?? 4} i18n={i18n} />
       )}
-
-      {(settings.showSpotlight ?? true) && spotlight.categories.length > 0 && (
-        <SpotlightShelf categories={spotlight.categories} initial={spotlight.initial} />
-      )}
-
-      {(settings.showCategoryRows ?? true) && <CategoryRows rows={rows} i18n={i18n} />}
 
       {(settings.showBrands ?? true) && (
         <Shelf className="content-auto">

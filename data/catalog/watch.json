@@ -2173,6 +2173,77 @@
      "checkedAt": "2026-10-24"
     }
    ]
+  },
+  {
+   "brand": "Amazfit",
+   "name": "Bip Max",
+   "releaseYear": 2026,
+   "popular": true,
+   "variants": [
+    {
+     "label": "Standard",
+     "attributes": {},
+     "officialPrice": 11499
+    }
+   ],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/smart-watch/amazfit/bip-max/bip-max-silver-500x500.webp",
+    "https://www.startech.com.bd/image/cache/catalog/smart-watch/amazfit/bip-max/bip-max-01-500x500.webp",
+    "https://sumashtech.sgp1.cdn.digitaloceanspaces.com/color/4327/bipmax_silver.webp"
+   ],
+   "offers": [
+    {
+     "variant": "Standard",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/amazfit-bip-max",
+     "price": 10595,
+     "oldPrice": 11499,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-20"
+    },
+    {
+     "variant": "Standard",
+     "site": "Sumash Tech",
+     "url": "https://www.sumashtech.com/product/amazfit-bip-max-smart-watch",
+     "price": 10999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-20"
+    },
+    {
+     "variant": "Standard",
+     "site": "Gadget & Gear",
+     "url": "https://gadgetandgear.com/product/amazfit-bip-max-smart-watch",
+     "price": 12999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-20"
+    },
+    {
+     "variant": "Standard",
+     "site": "Motion View",
+     "url": "https://motionview.com.bd/product/amazfit-bip-max-smart-watch",
+     "price": 12999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-20"
+    },
+    {
+     "variant": "Standard",
+     "site": "Smart Deal",
+     "url": "https://smartdeal.com.bd/product/amazfit-bip-max-silver-amoled-gps-bluetooth-smart-watch",
+     "price": 11270,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "checkedAt": "2026-12-20"
+    }
+   ],
+   "specsSource": "https://www.startech.com.bd/amazfit-bip-max"
   }
  ]
 }

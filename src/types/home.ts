@@ -23,6 +23,9 @@ export interface HomeDealData {
   from: number;
   amount: number;
   daysAgo: number;
+  discountPct: number;
+  variantId: string;
+  cheapestOffer: DiscountTierOffer | null;
 }
 
 export interface SpotlightCategory {
@@ -59,6 +62,46 @@ export interface ComparePickData {
   variantLabel: string;
 }
 
+export interface DiscountTierOffer {
+  price: number;
+  inStock: boolean | null;
+  seller: {
+    id: string;
+    name: string;
+    website: string | null;
+    logo?: string | null;
+  };
+}
+
+export interface DiscountTierItem {
+  card: CardSummary;
+  discountPct: number;
+  saveAmount: number;
+  highest: number | null;
+  variantId: string;
+  variantLabel: string;
+  topOffers: DiscountTierOffer[];
+}
+
+export interface DiscountTierBucket {
+  total: number;
+  items: DiscountTierItem[];
+}
+
+export interface DiscountTierCategoryData extends DiscountTierBucket {
+  slug: string;
+  name: string;
+  nameEn: string;
+  icon: string;
+}
+
+export interface DiscountTiersData {
+  tier10: DiscountTierBucket;
+  tier20Categories: DiscountTierCategoryData[];
+  tier30: DiscountTierBucket;
+  tier40: DiscountTierBucket;
+}
+
 export interface HomeData {
   settings: SiteSettings;
   comparisons: ComparePickData[];
@@ -66,6 +109,7 @@ export interface HomeData {
   totalModels: number;
   rows: HomeRowData[];
   deals: HomeDealData[];
+  discountTiers: DiscountTiersData;
   spotlight: {
     categories: SpotlightCategory[];
     initial: SpotlightData | null;
