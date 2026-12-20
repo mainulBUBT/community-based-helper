@@ -59,6 +59,8 @@ export interface Product {
   name: string;
   brand: string;
   category: Category;
+  // ক্যাটাগরির শ্রেণি না মিললে এই পণ্যের নিজের শ্রেণি (device/accessory); না থাকলে ক্যাটাগরি
+  deliveryClass?: "device" | "accessory" | null;
   releaseYear: number | null;
   popularity: number;
   variants: Variant[];
@@ -92,6 +94,9 @@ export interface SellerDeliveryRule {
   label?: string | null;
   dhaka?: number | null;
   outside?: number | null;
+  // রেঞ্জ দিলে (Kry: gadget ঢাকা ৮০–১০০) উপরের মান; dhaka/outside হলো নিচের মান
+  dhakaMax?: number | null;
+  outsideMax?: number | null;
   // এই শ্রেণির জন্য আলাদা দিন; না থাকলে দোকানের সাধারণ দিন
   dhakaDays?: { min: number; max: number } | null;
   outsideDays?: { min: number; max: number } | null;
@@ -101,6 +106,9 @@ export interface SellerDeliveryRule {
 export interface SellerDelivery {
   dhaka: number | null;
   outside: number | null;
+  // দোকান রেঞ্জ দিলে উপরের মান (Mobile Buzz: ঢাকা ১০০–১১০); না থাকলে একটাই চার্জ
+  dhakaMax?: number | null;
+  outsideMax?: number | null;
   minDays: number | null;
   maxDays: number | null;
   // ঢাকা আর বাইরে আলাদা দিন; না থাকলে minDays/maxDays দুই জায়গায়

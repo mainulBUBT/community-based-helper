@@ -214,6 +214,8 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
     .slice(0, 1);
   const { name: categoryName, find } = useCategories();
   const info = category ?? find(product.category);
+  // পণ্যের নিজের শ্রেণি থাকলে সেটাই আগে, না থাকলে ক্যাটাগরির শ্রেণি
+  const deliveryClass = product.deliveryClass ?? info?.deliveryClass ?? null;
   const warranty = info?.warranty !== false;
   const kinds = categoryConditions(info);
   const categoryLabel = category ? (lang === "en" ? category.nameEn : category.name) : categoryName(product.category);
@@ -385,8 +387,10 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
 
           {/* কেনার আগের সংক্ষিপ্ত চিপ: এই পণ্যের ডেলিভারি আর ওয়ারেন্টি — সব দোকান এক হলে মান, নাহলে "দোকানভেদে" */}
           {(() => {
-            const deliveryClass = info?.deliveryClass ?? null;
-            const charges = variantOffers.map((o) => offerDeliveryCharges(o, o.seller.delivery, deliveryClass)?.dhaka ?? null).filter((c): c is number => c != null);
+            const charges = variantOffers.flatMap((o) => {
+              const c = offerDeliveryCharges(o, o.seller.delivery, deliveryClass);
+              return c ? [c.dhaka, c.dhakaMax] : [];
+            }).filter((c): c is number => c != null);
             const range = deliveryChargeRange(charges);
             const hasOwnWarranty = variantOffers.some((o) => o.warrantyKind && o.warrantyKind !== "unknown");
             const showWarrantyChip = warranty || hasOwnWarranty;
@@ -542,7 +546,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
 
       {shown.length > 0 && (
         <Panel title={t.product.allPrices} subtitle={product.variants.length > 1 ? variantName : undefined} id="stores">
-          <OffersTable offers={shown} official={official} warranty={warranty} showCondition={kinds.length > 1} history={history} sharedLinks={sharedLinks} variantHint={variantHint} deliveryClass={info?.deliveryClass} />
+          <OffersTable offers={shown} official={official} warranty={warranty} showCondition={kinds.length > 1} history={history} sharedLinks={sharedLinks} variantHint={variantHint} deliveryClass={deliveryClass} />
         </Panel>
       )}
 

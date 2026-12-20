@@ -122,7 +122,8 @@ const words = (value: unknown): string => (Array.isArray(value) ? value.map(word
 function fee(rate: unknown): number | null {
   const money = rate as Record<string, unknown> | null;
   if (!money || !inTaka(money.currency)) return null;
-  const n = Number(money.value);
+  // কিছু দোকান একটাই rate দেয় maxValue-তে (Vertech: 220 বা accessory 130) — value না থাকলে সেটাই
+  const n = Number(money.value ?? money.maxValue);
   return Number.isFinite(n) && n >= 0 && n <= MAX_FEE ? Math.round(n) : null;
 }
 
@@ -142,6 +143,10 @@ export function structuredDelivery(html: string): Delivery | null {
   const offers = ([] as unknown[]).concat(mainProduct(html)?.offers ?? []) as Record<string, unknown>[];
   const details = offers.flatMap((offer) => ([] as unknown[]).concat(offer.shippingDetails ?? [])) as Record<string, unknown>[];
   const found: Delivery = { dhaka: null, outside: null, minDays: null, maxDays: null };
+  // অঞ্চল না লেখা সাধারণ rate-এর মান একটাই — maxValue, অর্থাৎ সর্বোচ্চ (বাইরের) চার্জ।
+  // ঢাকার কম চার্জ এখানে থাকে না (Vertech: accessory পাতায় ১৩০, অথচ ঢাকা ৬০), তাই সেটা
+  // dhaka হিসেবে লেখা হয় না — দোকানের শ্রেণি-rule থেকে ঢাকার মান আসবে।
+  let generic: number | null = null;
   for (const detail of details) {
     const amount = fee(detail.shippingRate);
     if (amount == null) continue;
@@ -150,13 +155,11 @@ export function structuredDelivery(html: string): Delivery | null {
     const transit = (detail.deliveryTime as Record<string, Record<string, unknown>> | undefined)?.transitTime;
     if (/outside|বাইরে/i.test(area)) found.outside = amount;
     else if (/dhaka|ঢাকা/i.test(area) && !DIVISIONS.test(area)) found.dhaka = amount;
-    else {
-      found.dhaka ??= amount;
-      found.outside ??= amount;
-    }
+    else generic ??= amount;
     found.minDays ??= Number.isInteger(transit?.minValue) ? Number(transit?.minValue) : null;
     found.maxDays ??= Number.isInteger(transit?.maxValue) ? Number(transit?.maxValue) : null;
   }
+  found.outside ??= generic;
   if (found.dhaka == null && found.outside == null) return null;
   const split = found.dhaka != null && found.outside != null && found.dhaka !== found.outside;
   if (!split && !found.dhaka && !found.outside) return null;

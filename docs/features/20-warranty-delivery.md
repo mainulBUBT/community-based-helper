@@ -1,6 +1,6 @@
 # ২০ Warranty আর Delivery — প্রতি-অফারের ঘোষণা
 
-**অবস্থা:** 🟡 কোড আর migration তৈরি (২০–২১ ডিসেম্বর ২০২৬) · ⬜ `npm run db:push` আর লাইভে নেওয়া বাকি
+**অবস্থা:** 🟡 কোড, migration ও ডেটা (২১ ডিসেম্বর ২০২৬) · ✅ db push হয়েছে · ⬜ commit/push হলে `rebuild` দিয়ে লাইভ
 
 Vertech-এর data correction request থেকে শুরু: তাদের seller profile-এ blanket warranty/return দেখানো হচ্ছিল, অথচ warranty দোকান+পণ্যের জোড়ার (offer) বৈশিষ্ট্য। প্রমাণ: একই Kemei KM-234 Startech-এ "01 Month Warranty", Vertech-এ "No warranty"। Delivery উল্টো — দোকানে একটাই নীতি, শুধু পণ্যের শ্রেণি বদলালে চার্জ বদলায় (Vertech: accessories ৳৬০/১৩০, device ৳২২০, পিকআপ ফ্রি)। ২১ ডিসেম্বর থেকে প্রতি-অফারে পাতা থেকে যাচাই করা delivery আর warranty-ও বসে (offer-level override), তাই ক্যামেরা/মোবাইল/দামি পণ্যভেদে আলাদা চার্জও ধরা পড়ে।
 
@@ -10,7 +10,7 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 |---|---|---|
 | দোকানের Delivery নীতি (শ্রেণি tier, পিকআপ, policy link, অগ্রিম নোট) | `sellers.delivery` (jsonb) | দোকানের সাধারণ নীতি |
 | পণ্যে যাচাই করা Delivery চার্জ | `offers.delivery_dhaka / delivery_outside / delivery_source / delivery_checked_at` | দোকান+পণ্যের জোড়ায় চার্জ বদলায় (ক্যামেরা ≠ মোবাইল, ভারী/দামি পণ্য) |
-| দোকানের rule-এ কোন শ্রেণি খাপ খায় | `categories.delivery_class` (`device`/`accessory`) | rule না মিললে পণ্যের ক্যাটাগরি × দোকানের rule |
+| দোকানের rule-এ কোন শ্রেণি খাপ খায় | `products.delivery_class` → না থাকলে `categories.delivery_class` (`device`/`accessory`) | rule না মিললে পণ্যের শ্রেণি × দোকানের rule |
 | Warranty ধরন, মেয়াদ, রিপ্লেসমেন্ট, মূল লেখা | `offers.warranty_kind / warranty_months / replacement_days / warranty_note` + `warranty_source / warranty_checked_at` | একই পণ্য দোকানভেদে ভিন্ন warranty; পাতা থেকে যাচাইয়ের সময় |
 
 ## sellers.delivery-র কাঠামো (convention)
@@ -55,10 +55,25 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 - **Offers টেবিলের row-এ**: warranty badge (kind + মেয়াদ + রিপ্লেসমেন্ট, নিজস্ব টোন), `warranty_note` ShieldCheck লাইনে, আর delivery — অফারে যাচাই করা চার্জ → শ্রেণি rule → base (`offerDeliveryCharges`)।
 - **দোকানের পাতায়** (SellerDeliveryInfo, ২১ ডিসেম্বর রিডিজাইন): একটাই রেট-তালিকা — প্রতিটা শ্রেণি আলাদা সারি (লেবেলসহ), ঢাকা/বাইরে চার্জ+দিন এক লাইনে; চার্জ **ও দিন দুটোই** সমান হলেই "সারা দেশে" এক লাইনে merge, নইলে দুই লাইন। base আলাদা দেখায় শুধু শ্রেণি rule সব শ্রেণি না ঢাকলে ("অন্যান্য পণ্য")। নিচে একবার মেটা (COD, পিকআপ, ফেরত), তারপর গোল্ড নোট আর নীতি-লিংক পিল।
 
+## শ্রেণি কীভাবে ঠিক হয় (২১ ডিসেম্বর, নির্দিষ্ট করা)
+
+- **ক্রম:** `products.delivery_class` (মিশ্র ক্যাটাগরির একক পণ্যের override) → `categories.delivery_class` → কিছু না জানা থাকলে দোকানের base চার্জ।
+- **কারণ:** speaker/wearable-এর মতো পণ্য একই ক্যাটাগরিতেও আলাদা ধরনের; Vertech-এর নীতিতে accessory আর trimmer ৳৬০/১৩০, devices ৳২২০।
+- **নীতি পাঠ থেকেই প্রমাণ (২১ ডিসেম্বর):** প্রতিটি পণ্যের নীতিতে Vertech-এর নিজের base লেখা (`shippingDetails`, `shippingRate.maxValue`) — ২৮টি পণ্য পড়ে দেখা: desktop/laptop/tablet/speaker ২২০; **earbuds ১৩০, trimmer ১৩০, smartwatch ১৩০**। আগের ভুল: `watch` device ধরা ছিল, তাই Vertech-এ ৳২২০ দেখাচ্ছিল (speaker আসলে ২২০-ই নেয়, ১১টা speaker পাতাই তা বলে)।
+- **JSON-LD-র একটাই rate:** ওটা `maxValue`, অর্থাৎ সর্বোচ্চ (বাইরের) চার্জ — ঢাকার কম চার্জ ওখানে থাকে না (accessory পাতায় ১৩০, অথচ ঢাকা ৬০)। তাই worker শুধু `outside` লেখে, `dhaka` নয়; UI-তে ঢাকার মান দোকানের শ্রেণি-rule থেকে আসে।
+- **দিন:** JSON-LD transitTime (২–৩ দিন) — শ্রেণি-rule-এর আলাদা দিন না থাকলে দোকানের সাধারণ দিন।
+
+- **শ্রেণি rule মিললে সেটাই পূর্ণ উত্তর:** rule-এ না লেখা মান অজানা ধরা হয়, base থেকে ধরিয়ে দেওয়া হয় না (Apple Gadgets: device-এ শুধু বাইরে ২২০ জানা; ঢাকার base ৬০ accessory-এর)। অফার-লেভেলের যাচাই করা মান ঘর ধরে merge হয়।
+- **দোকান পড়া (২১ ডিসেম্বর):** Apple Gadgets নীতিতে accessory ঢাকা ৬০ / বাইরে ১৩০, device বাইরে ২২০ পর্যন্ত — তাই device rule যোগ (`20261221120000_apple-gadgets-device-rule.sql`)। Sumash Tech-এর delivery policy পাতা আছে কিন্তু চার্জটা client-side/checkout-এ লোড হয়, static HTML-এ নেই — তাই তাদের delivery খালি রাখা হলো, অনুমান নয়।
+- **১০২ দোকানের সার্ভে (২১ ডিসেম্বর):** প্রতিটা দোকানের প্রথম পণ্যের পাতা → নীতির লিংক পড়ে চার্জ মেলানো। নীতি পাওয়া গেছে ৫৩টায়, ব্যবহারযোগ্য চার্জের লাইন ২৩টায়; ১১টা দোকান block (429/403/404)। ১৪টা মিলেছে (Kry ১২০/১২০, Mobile Buzz ১১০/১২০, Holy Basket ৭৫/৭৫, Klassy Missy ৬০/১২০, PQS ৬০/১৫০, Cosmetics Corner ৬০/১২০, MedEasy ৪৯/৪৯, BabyCare ৭০/১৬০, Emart ১০০/১০০, Genten ৭০/১৩০, Apple Gadgets ৬০/১৩০…)। ৫টা ঠিক: BanglaShoppers ৬০/৬০→৬০/১২০, Barton ৭০/১৩০→৬০/১২০, Dhaka Step ৭০/৭০→৭০/১২০, The Mall BD ৭০/৭০→৬০/৯৯, Aromyeo (নতুন) ৭০/১৩০ (`20261221140000_store-policy-fixes.sql`)। সাধারণ ধরন: বেশিরভাগে ঢাকা < বাইরে; কিছু ফ্ল্যাট (১২০/১২০, ৭৫/৭৫); ২০০০–৪৫০০+ অর্ডারে ফ্রি।
+- **রেঞ্জ আর ওজনভিত্তিক নোট (২১ ডিসেম্বর):** `dhakaMax`/`outsideMax` যোগ (দোকান আর rule-এ), UI-তে `৳১০০–১১০` দেখায়; Mobile Buzz ঢাকা ১০০–১১০, Kry-এর গ্যাজেট ৮০–১০০ (`20261221150000_delivery-ranges.sql`)। ১ কেজির বেশি পার্সেল (Mobile Buzz) আর হোম অ্যাপ্লায়েন্সের ওজনভিত্তিক চার্জ (Kry) `shipping-notice` নোটে।
+
 ## Migration
 
 - `supabase/migrations/20261220090000_warranty-delivery.sql` — enum + ৪ কলাম, `categories.delivery_class` (device তালিকা স্পষ্ট, বাকি সব accessory), Vertech-এর আসল delivery JSON, HP 255R ফিক্স (CT9L8AT → ৳77,500 out of stock; AD1U9ET নতুন variant+offer ৳79,999 in stock), Vertech-এর ৩ অফারে ঘোষিত warranty। সব হিসাব দোকানের পাতা থেকে, যাচাই ২০ ডিসেম্বর।
 - `supabase/migrations/20261221090000_offer-delivery.sql` — `offers.delivery_dhaka / delivery_outside / delivery_source / delivery_checked_at` আর `warranty_source / warranty_checked_at`। `npm run db:push` করে deploy করতে হবে; না চালালে worker-এর নতুন কলাম লেখা ব্যর্থ হবে (তাই push আগে, deploy পরে)।
+- `supabase/migrations/20261221100000_delivery-class-specific.sql` — `products.delivery_class` (পণ্যের নিজের শ্রেণি override) আর `speaker`/`watch` ক্যাটাগরি accessory (Vertech নীতি আর ১৪টা পণ্যের নীতির প্রমাণে)।
+- `supabase/migrations/20261221110000_speaker-device.sql` — speaker আবার device: Vertech-এর ১১টা speaker পাতাই ঢাকা/বাইরে ৳২২০ দেখায়, তাই accessory নয়; watch/eardbuds/trimmer-ই accessory (৳৬০/১৩০)।
 
 ## কাজের তালিকা
 
@@ -71,6 +86,8 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 - [x] ProductView: কেনার বক্সের নিচে চিপ
 - [x] **২১ ডিসেম্বর:** প্রতি-অফারের verified delivery (`offers.delivery_*`) + seller panel রিডিজাইন (এক লিস্ট, merge শুধু চার্জ+দিন সমান হলে, labels, per-region days); worker prices/discover পাতা থেকে চার্জ ও warranty পার্স করে offer-এ লেখে; admin/page source নিয়ম
 - [ ] `npm run db:push` (migration `20261221090000_offer-delivery.sql`) → edit push → rebuild; লাইভে যাচাই
+- [ ] `npm run db:push` (migration `20261221100000_delivery-class-specific.sql`: `products.delivery_class`, speaker/watch accessory) → push → rebuild; Vertech-এর earbuds/speaker/watch/trimmer-এ চার্জ মিলিয়ে দেখা
+- [x] **২১ ডিসেম্বর আরও যাচাই:** Vertech-এর ২৮টা পণ্য-পাতা পড়ে শ্রেণি মিলানো (speaker ২২০ = device; watch/earbuds/trimmer ১৩০ = accessory); JSON-LD-র একক `maxValue` শুধু `outside` হিসেবে লেখা হয়; UI-তে ঘর ধরে merge (`deliveryDhaka` না থাকলে rule-এর ঢাকা রাখা) — `20261221110000_speaker-device.sql`
 - [x] `docs/schema-diagram.html` আপডেট (নতুন কলামসহ)
 - [x] **লাইভে নেওয়া (২০ ডিসেম্বর)**: `npm run db:push` → git push → rebuild deploy — লাইভ যাচাই করা। শিক্ষা: প্রোডাকশনে `sellers.id` uuid ("vertech.com.bd" সাইটের alias শুধু), migration-এ website দিয়ে খুঁজতে হয়; লাইভে দোকানের URL-ও uuid (`/seller/<uuid>/`, sitemap দেখে) — `catalog.generated.ts`-এর slug id শুধু dev-pipeline-এর।
 - [x] লাইভ যাচাই (dordam.app): HP 255R 16GB-তে Vertech row — "সার্ভিস ১ বছর" সবুজ badge, CT9L8AT ৳৭৭,৫০০ স্টকে নেই, "সারা দেশে ডেলিভারি +৳২২০" (laptop=device tier ✓), "ক্যাশ অন ডেলিভারি", warranty note; Vertech দোকানের পাতায় পিকআপ ফ্রি, এক্সেসরি ৳৬০/১৩০ rule, Return & Refund + অগ্রিম লিংক

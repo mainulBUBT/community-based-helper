@@ -13,7 +13,7 @@ import type { Condition, OfferView, PricePoint, Promo } from "@/types/catalog";
 import { warrantyLabel, warrantyTone } from "@/utils/categories";
 import { neverCharged, realOldPrice } from "@/utils/catalog";
 import { offerDeliveryCharges } from "@/utils/delivery";
-import { formatTaka, telLink } from "@/utils/format";
+import { formatTaka, takaRange, telLink } from "@/utils/format";
 
 const TONE: Partial<Record<Condition, "ok" | "gold" | "brand">> = { official: "ok", unofficial: "gold", replica_premium: "brand" };
 
@@ -121,13 +121,16 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
   const { seller } = offer;
   const link = withAffiliate(offer.url ?? seller.website, seller.affiliateCode);
   const oldPrice = inflated ? null : realOldPrice(offer.oldPrice, official);
-  const fee = (amount: number) => (amount ? `+${formatTaka(amount, lang)}` : t.product.deliveryFree);
+  const fee = (amount: number, max?: number | null) => {
+    const text = takaRange(amount, max, lang, t.product.deliveryFree) ?? "";
+    return amount ? `+${text}` : text;
+  };
   // এই পণ্যের শ্রেণি ধরে দোকানের rule; অফারে যাচাই করা চার্জ থাকলে সেটাই আগে
   const charges = offerDeliveryCharges(offer, seller.delivery, deliveryClass);
   const deliveryParts = (
-    charges?.dhaka != null && charges.dhaka === charges.outside
-      ? [t.product.deliveryEverywhere(fee(charges.dhaka))]
-      : [charges?.dhaka != null && t.product.deliveryDhaka(fee(charges.dhaka)), charges?.outside != null && t.product.deliveryOutside(fee(charges.outside))]
+    charges?.dhaka != null && charges.dhaka === charges.outside && charges.dhakaMax === charges.outsideMax
+      ? [t.product.deliveryEverywhere(fee(charges.dhaka, charges.dhakaMax))]
+      : [charges?.dhaka != null && t.product.deliveryDhaka(fee(charges.dhaka, charges.dhakaMax)), charges?.outside != null && t.product.deliveryOutside(fee(charges.outside, charges.outsideMax))]
   ).filter((part): part is string => Boolean(part));
 
   const stock = offer.inStock === null ? t.stock.unknown : offer.inStock ? t.stock.yes : t.stock.no;

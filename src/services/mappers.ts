@@ -39,6 +39,7 @@ export const toProduct = (row: Row): Product => ({
   name: String(row.name),
   brand: String(row.brand),
   category: row.category as Product["category"],
+  deliveryClass: str(row.delivery_class) as Product["deliveryClass"],
   releaseYear: (row.release_year as number | null) ?? null,
   popularity: Number(row.popularity ?? 0),
   variants: ((row.variants as Row[] | undefined) ?? [])

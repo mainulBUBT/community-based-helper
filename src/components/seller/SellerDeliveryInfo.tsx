@@ -4,7 +4,7 @@ import { Banknote, ExternalLink, Info, RotateCcw, ShieldCheck, Store, Truck, Wal
 import { Panel } from "@/components/ui/Panel";
 import { useI18n } from "@/hooks/useI18n";
 import type { SellerDelivery, SellerDeliveryLink } from "@/types/catalog";
-import { dayRange, formatTaka } from "@/utils/format";
+import { dayRange, takaRange } from "@/utils/format";
 
 // নীতি-লিংকের টাইপ অনুযায়ী আইকন; অচেনা টাইপে লিংক হলে ExternalLink, নোট হলে Info
 const LINK_ICONS: [RegExp, LucideIcon][] = [
@@ -23,6 +23,8 @@ interface ChargeRow {
   label: string | null;
   dhaka: number | null;
   outside: number | null;
+  dhakaMax: number | null;
+  outsideMax: number | null;
   dhakaDays: Days | null;
   outsideDays: Days | null;
 }
@@ -30,7 +32,7 @@ interface ChargeRow {
 export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | null | undefined }) {
   const { t, num, lang } = useI18n();
   const info: Partial<SellerDelivery> = delivery ?? {};
-  const fee = (amount: number) => (amount ? formatTaka(amount, lang) : t.product.deliveryFree);
+  const fee = (amount: number, max?: number | null) => takaRange(amount, max, lang, t.product.deliveryFree) ?? t.product.deliveryFree;
   const baseDays: Days | null = info.minDays != null || info.maxDays != null ? { min: info.minDays ?? null, max: info.maxDays ?? null } : null;
   const daysText = (days: Days | null | undefined) => {
     const range = dayRange(days?.min ?? null, days?.max ?? null);
@@ -47,6 +49,8 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
     label: tierName(rule),
     dhaka: rule.free ? 0 : (rule.dhaka ?? info.dhaka ?? null),
     outside: rule.free ? 0 : (rule.outside ?? info.outside ?? null),
+    dhakaMax: rule.free ? 0 : (rule.dhakaMax ?? null),
+    outsideMax: rule.free ? 0 : (rule.outsideMax ?? null),
     dhakaDays: rule.dhakaDays ?? info.dhakaDays ?? baseDays,
     outsideDays: rule.outsideDays ?? info.outsideDays ?? baseDays,
   }));
@@ -56,6 +60,8 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
       label: classRules.length ? t.seller.tierOther : null,
       dhaka: info.dhaka ?? null,
       outside: info.outside ?? null,
+      dhakaMax: info.dhakaMax ?? null,
+      outsideMax: info.outsideMax ?? null,
       dhakaDays: info.dhakaDays ?? baseDays,
       outsideDays: info.outsideDays ?? baseDays,
     });
@@ -80,14 +86,14 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
             {rows.map((row) => {
               const dhakaDays = daysText(row.dhakaDays);
               const outsideDays = daysText(row.outsideDays);
-              const merged = row.dhaka != null && row.outside != null && row.dhaka === row.outside && dhakaDays === outsideDays;
-              const lines: { key: string; label: string; amount: number; days: string | null }[] =
+              const merged = row.dhaka != null && row.outside != null && row.dhaka === row.outside && row.dhakaMax === row.outsideMax && dhakaDays === outsideDays;
+              const lines: { key: string; label: string; amount: number; max: number | null; days: string | null }[] =
                 merged && row.dhaka != null
-                  ? [{ key: "all", label: t.seller.everywhere, amount: row.dhaka, days: dhakaDays }]
+                  ? [{ key: "all", label: t.seller.everywhere, amount: row.dhaka, max: row.dhakaMax, days: dhakaDays }]
                   : [
-                      row.dhaka != null && { key: "dhaka", label: t.seller.deliveryDhaka, amount: row.dhaka, days: dhakaDays },
-                      row.outside != null && { key: "outside", label: t.seller.deliveryOutside, amount: row.outside, days: outsideDays },
-                    ].filter((line): line is { key: string; label: string; amount: number; days: string | null } => Boolean(line));
+                      row.dhaka != null && { key: "dhaka", label: t.seller.deliveryDhaka, amount: row.dhaka, max: row.dhakaMax, days: dhakaDays },
+                      row.outside != null && { key: "outside", label: t.seller.deliveryOutside, amount: row.outside, max: row.outsideMax, days: outsideDays },
+                    ].filter((line): line is { key: string; label: string; amount: number; max: number | null; days: string | null } => Boolean(line));
               if (!lines.length) return null;
               return (
                 <div key={row.key} className="flex flex-col gap-1.5 px-4 py-3 md:px-5">
@@ -101,7 +107,7 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
                     <div key={line.key} className="flex items-baseline justify-between gap-3 text-sm">
                       <span className="text-dim">{line.label}</span>
                       <span className="flex items-baseline gap-2 text-right">
-                        <span className="font-semibold text-ink">{fee(line.amount)}</span>
+                        <span className="font-semibold text-ink">{fee(line.amount, line.max)}</span>
                         {line.days && <span className="text-xs whitespace-nowrap text-dim">{line.days}</span>}
                       </span>
                     </div>
