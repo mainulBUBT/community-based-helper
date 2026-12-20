@@ -16,82 +16,115 @@ const LINK_ICONS: [RegExp, LucideIcon][] = [
 ];
 const linkIcon = (link: SellerDeliveryLink) => LINK_ICONS.find(([pattern]) => pattern.test(link.type))?.[1] ?? (link.url ? ExternalLink : Info);
 
-const chip = "inline-flex items-center gap-1.5 rounded-md border border-line-soft bg-surface-2 px-2.5 py-1.5 text-xs text-ink";
+type Days = { min: number | null; max: number | null };
+
+interface ChargeRow {
+  key: string;
+  label: string | null;
+  dhaka: number | null;
+  outside: number | null;
+  dhakaDays: Days | null;
+  outsideDays: Days | null;
+}
 
 export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | null | undefined }) {
   const { t, num, lang } = useI18n();
   const info: Partial<SellerDelivery> = delivery ?? {};
   const fee = (amount: number) => (amount ? formatTaka(amount, lang) : t.product.deliveryFree);
-  const days = dayRange(info.minDays ?? null, info.maxDays ?? null);
-  const hasUnknown = info.dhaka == null || info.outside == null || info.cod == null;
-  // base থেকে আলাদা হওয়া শ্রেণি-চার্জই আলাদা করে দেখানো দরকার (একই হলে base-ই বোঝায়)
-  const rules = (info.rules ?? []).filter(
-    (rule) => rule.if?.deliveryClass && (rule.free || (rule.dhaka != null && rule.dhaka !== info.dhaka) || (rule.outside != null && rule.outside !== info.outside)),
-  );
+  const baseDays: Days | null = info.minDays != null || info.maxDays != null ? { min: info.minDays ?? null, max: info.maxDays ?? null } : null;
+  const daysText = (days: Days | null | undefined) => {
+    const range = dayRange(days?.min ?? null, days?.max ?? null);
+    return range ? t.product.deliveryDays(num(range)) : null;
+  };
   const tierName = (rule: NonNullable<SellerDelivery["rules"]>[number]) =>
-    rule.if?.deliveryClass === "device" ? t.seller.tierDevice : rule.if?.deliveryClass === "accessory" ? t.seller.tierAccessory : rule.if?.deliveryClass ?? "";
+    rule.label?.trim() || (rule.if?.deliveryClass === "device" ? t.seller.tierDevice : rule.if?.deliveryClass === "accessory" ? t.seller.tierAccessory : rule.if?.deliveryClass ?? "");
+
+  // শ্রেণির rule-গুলোই দোকানের রেট-তালিকা; base তখনই আলাদা সারি যদি সব শ্রেণি rule দিয়ে ঢাকা না থাকে
+  const classRules = (info.rules ?? []).filter((rule) => rule.if?.deliveryClass);
+  const covered = classRules.some((rule) => rule.if?.deliveryClass === "device") && classRules.some((rule) => rule.if?.deliveryClass === "accessory");
+  const rows: ChargeRow[] = classRules.map((rule) => ({
+    key: tierName(rule),
+    label: tierName(rule),
+    dhaka: rule.free ? 0 : (rule.dhaka ?? info.dhaka ?? null),
+    outside: rule.free ? 0 : (rule.outside ?? info.outside ?? null),
+    dhakaDays: rule.dhakaDays ?? info.dhakaDays ?? baseDays,
+    outsideDays: rule.outsideDays ?? info.outsideDays ?? baseDays,
+  }));
+  if (!covered && (info.dhaka != null || info.outside != null)) {
+    rows.unshift({
+      key: "base",
+      label: classRules.length ? t.seller.tierOther : null,
+      dhaka: info.dhaka ?? null,
+      outside: info.outside ?? null,
+      dhakaDays: info.dhakaDays ?? baseDays,
+      outsideDays: info.outsideDays ?? baseDays,
+    });
+  }
+
+  const hasUnknown = info.dhaka == null || info.outside == null || info.cod == null;
   // নীতি-লিংক পিল হিসেবে (URL লুকানো), লেখা-নোট সতর্কতা-কলআউট হিসেবে
   const pills = (info.links ?? []).filter((link) => link.url);
   const notices = (info.links ?? []).filter((link) => !link.url && link.text);
-  const hasCharges = info.dhaka != null || info.outside != null;
-  if (!hasCharges && info.cod == null && info.pickup == null && !rules.length && !pills.length && !notices.length && !hasUnknown) return null;
-
-  const cards = [
-    hasCharges && info.dhaka != null && { label: t.seller.deliveryDhaka, price: info.dhaka },
-    hasCharges && info.outside != null && { label: t.seller.deliveryOutside, price: info.outside },
-  ].filter(Boolean) as { label: string; price: number }[];
+  const meta: { icon: LucideIcon; text: string }[] = [
+    info.cod != null && { icon: Banknote, text: `${t.seller.cod}: ${info.cod ? t.seller.yes : t.seller.no}` },
+    info.pickup != null && { icon: Store, text: `${t.seller.pickup}: ${info.pickup === false ? t.seller.pickupUnavailable : fee(info.pickup)}` },
+    info.returnDays != null && { icon: RotateCcw, text: `${t.seller.returns}: ${t.seller.returnDays(num(info.returnDays))}` },
+  ].filter((item): item is { icon: LucideIcon; text: string } => Boolean(item));
+  if (!rows.length && !meta.length && !pills.length && !notices.length && !hasUnknown) return null;
 
   return (
     <Panel title={t.seller.deliveryTitle}>
-      <div className="flex flex-col gap-3 p-4 md:p-5">
-        {cards.length > 0 && (
-          <div className="grid grid-cols-2 gap-2">
-            {cards.map((card) => (
-              <div key={card.label} className="rounded-lg border border-line-soft bg-surface-2 p-3">
-                <p className="flex items-center gap-1.5 text-xs text-dim">
-                  <Truck size={13} className="text-faint" aria-hidden="true" />
-                  {card.label}
-                </p>
-                <p className="mt-1 text-lg leading-tight font-bold tracking-tight text-ink">{fee(card.price)}</p>
-                {days && <p className="mt-0.5 text-xs text-dim">{t.product.deliveryDays(num(days))}</p>}
-              </div>
+      <div className="flex flex-col">
+        {rows.length > 0 && (
+          <div className="flex flex-col divide-y divide-line-soft">
+            {rows.map((row) => {
+              const dhakaDays = daysText(row.dhakaDays);
+              const outsideDays = daysText(row.outsideDays);
+              const merged = row.dhaka != null && row.outside != null && row.dhaka === row.outside && dhakaDays === outsideDays;
+              const lines: { key: string; label: string; amount: number; days: string | null }[] =
+                merged && row.dhaka != null
+                  ? [{ key: "all", label: t.seller.everywhere, amount: row.dhaka, days: dhakaDays }]
+                  : [
+                      row.dhaka != null && { key: "dhaka", label: t.seller.deliveryDhaka, amount: row.dhaka, days: dhakaDays },
+                      row.outside != null && { key: "outside", label: t.seller.deliveryOutside, amount: row.outside, days: outsideDays },
+                    ].filter((line): line is { key: string; label: string; amount: number; days: string | null } => Boolean(line));
+              if (!lines.length) return null;
+              return (
+                <div key={row.key} className="flex flex-col gap-1.5 px-4 py-3 md:px-5">
+                  {row.label && (
+                    <p className="flex items-center gap-1.5 text-xs font-semibold text-dim">
+                      <Truck size={13} className="text-faint" aria-hidden="true" />
+                      {row.label}
+                    </p>
+                  )}
+                  {lines.map((line) => (
+                    <div key={line.key} className="flex items-baseline justify-between gap-3 text-sm">
+                      <span className="text-dim">{line.label}</span>
+                      <span className="flex items-baseline gap-2 text-right">
+                        <span className="font-semibold text-ink">{fee(line.amount)}</span>
+                        {line.days && <span className="text-xs whitespace-nowrap text-dim">{line.days}</span>}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {meta.length > 0 && (
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line-soft px-4 py-2.5 text-xs text-dim md:px-5">
+            {meta.map(({ icon: Icon, text }) => (
+              <span key={text} className="inline-flex items-center gap-1.5">
+                <Icon size={13} className="text-faint" aria-hidden="true" />
+                {text}
+              </span>
             ))}
           </div>
         )}
 
-        {(info.cod != null || info.pickup != null) && (
-          <div className="flex flex-wrap gap-2">
-            {info.cod != null && (
-              <span className={chip}>
-                <Banknote size={13} className="text-faint" aria-hidden="true" />
-                {t.seller.cod}: <b className="font-semibold">{info.cod ? t.seller.yes : t.seller.no}</b>
-              </span>
-            )}
-            {info.pickup != null && (
-              <span className={chip}>
-                <Store size={13} className="text-faint" aria-hidden="true" />
-                {t.seller.pickup}: <b className="font-semibold">{info.pickup === false ? t.seller.pickupUnavailable : fee(info.pickup)}</b>
-              </span>
-            )}
-          </div>
-        )}
-
-        {rules.length > 0 && (
-          <p className="flex items-start gap-1.5 text-xs text-dim">
-            <Truck size={13} className="mt-px shrink-0 text-faint" aria-hidden="true" />
-            <span className="flex flex-wrap gap-x-3 gap-y-1">
-              {rules.map((rule) => (
-                <span key={tierName(rule)}>
-                  {tierName(rule)}: {fee(rule.free ? 0 : rule.dhaka ?? 0)}
-                  {rule.outside != null && rule.outside !== info.outside && ` · ${t.seller.deliveryOutside} ${fee(rule.outside)}`}
-                </span>
-              ))}
-            </span>
-          </p>
-        )}
-
         {notices.length > 0 && (
-          <ul className="flex flex-col gap-1.5">
+          <ul className="flex flex-col gap-1.5 px-4 py-3 md:px-5">
             {notices.map((link, i) => {
               const Icon = linkIcon(link);
               return (
@@ -105,7 +138,7 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
         )}
 
         {pills.length > 0 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 px-4 pb-4 md:px-5 md:pb-5">
             {pills.map((link, i) => {
               const Icon = linkIcon(link);
               return (
@@ -125,7 +158,7 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
           </div>
         )}
 
-        {hasUnknown && <p className="border-t border-line-soft pt-3 text-xs text-dim">{t.seller.deliveryInfoUnknown}</p>}
+        {hasUnknown && <p className="border-t border-line-soft px-4 py-2.5 text-xs text-dim md:px-5">{t.seller.deliveryInfoUnknown}</p>}
       </div>
     </Panel>
   );

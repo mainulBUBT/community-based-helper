@@ -302,6 +302,8 @@ export const en: Messages = {
     pickupUnavailable: "No pickup",
     tierDevice: "Devices",
     tierAccessory: "Accessories",
+    tierOther: "Other products",
+    everywhere: "Nationwide",
     policiesTitle: "Policies & notes",
   },
   compare: {

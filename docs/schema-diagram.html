@@ -3,498 +3,1017 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>দরদাম — Database Schema Map</title>
+<title>দরদাম — ডাটাবেজের সম্পর্কের মানচিত্র</title>
 <style>
   :root{
-    --bg:#0b1020; --card:#121a2e; --card2:#0e1526; --line:#26324e;
-    --txt:#e6ecff; --mut:#9aa7c7;
-    --cat:#4f9cff; --ops:#b48cff; --ana:#3fd6a4; --ext:#8a93a8; --warn:#ffb454;
+    color-scheme: light dark;
+    --bg:#f4f1ea; --surface:#fffdf9; --surface-2:#f7f4ec; --surface-3:#efebe0;
+    --line:#e2dccf; --line-soft:#eee9dd; --line-strong:#cfc7b6;
+    --ink:#211f1a; --dim:#5f5a4f; --faint:#8c8678;
+    --cat:#366a9c; --ops:#7a5aa6; --ana:#2c876b; --ext:#8a8476;
+    --accent:#c2643f; --accent-soft:#fbf0e8;
+    --warn:#9a6414; --warn-soft:#fdf4e4; --warn-line:#ecd9b4;
+    --ok:#22724f; --ok-soft:#ebf5ef;
+    --shadow:0 1px 2px rgb(45 38 24 / .04), 0 10px 28px -22px rgb(45 38 24 / .30);
+    --shadow-sm:0 1px 2px rgb(45 38 24 / .05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161513; --surface:#1f1e1b; --surface-2:#252420; --surface-3:#2c2a25;
+      --line:#3a3731; --line-soft:#2e2c27; --line-strong:#4b463d;
+      --ink:#f1ede3; --dim:#b3ac9d; --faint:#8c8678;
+      --cat:#7fa8d6; --ops:#b397dd; --ana:#6ec7a4; --ext:#a29b8d;
+      --accent:#e08a66; --accent-soft:#33231b;
+      --warn:#e0b267; --warn-soft:#2e2718; --warn-line:#4c3f26;
+      --ok:#7fd0a9; --ok-soft:#1d2c24;
+      --shadow:0 1px 2px rgb(0 0 0 / .25), 0 12px 30px -22px rgb(0 0 0 / .7);
+      --shadow-sm:0 1px 2px rgb(0 0 0 / .3);
+    }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);
-    font:14px/1.45 "Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif}
-  header.top{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,#101830f2,#0b1020e8);
-    border-bottom:1px solid var(--line);padding:14px 20px 10px;backdrop-filter:blur(6px)}
-  header.top h1{margin:0;font-size:19px;letter-spacing:.2px}
-  header.top h1 small{color:var(--mut);font-weight:400;font-size:12.5px;margin-left:10px}
-  .caveat{margin-top:5px;font-size:12.5px;color:#ffd28a}
-  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:9px;font-size:12px;color:var(--mut);align-items:center}
-  .legend .sw{display:inline-block;width:22px;height:0;border-top:2.5px solid;margin-right:5px;vertical-align:middle;border-radius:2px}
-  .badge-key b{display:inline-block;min-width:22px;text-align:center;border-radius:5px;font-size:10px;padding:1.5px 4px;margin-right:4px;font-weight:700}
-  .zoom{position:fixed;right:16px;top:64px;z-index:11;display:flex;flex-direction:column;gap:6px}
-  .zoom button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px;cursor:pointer}
-  .zoom button:hover{border-color:var(--cat)}
-  #wrap{overflow:auto;padding:16px 16px 40px}
-  #canvas{position:relative;width:1780px;height:2120px;transform-origin:0 0}
-  #edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .band-label{position:absolute;font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);text-transform:uppercase}
-  .band-line{position:absolute;left:0;right:0;border-top:1px dashed #2b3757;opacity:.7}
-  .tbl{position:absolute;width:300px;background:var(--card);border:1px solid var(--line);
-    border-radius:12px;overflow:hidden;box-shadow:0 6px 18px #0007;font-size:12px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.55 "Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  /* ── header ── */
+  .hero{padding:40px 0 8px}
+  .eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .hero h1{margin:0;font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+  .lede{margin:10px 0 0;max-width:760px;font-size:15.5px;line-height:1.65;color:var(--dim)}
+  .lede code{font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:20px;padding:12px 16px;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--dim);box-shadow:var(--shadow-sm)}
+  .legend .item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .legend .sw{width:20px;height:0;border-top:2.5px solid;border-radius:2px;display:inline-block}
+  .legend .sw.dash{border-top-style:dashed}
+  .legend .key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:18px;padding:0 6px;
+    border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.02em}
+  .legend .key.pk{background:#f6e3b6;color:#7a5611}
+  .legend .key.fk{background:#dfeaf8;color:#2c5f97}
+  .legend .key.u{background:#dcefe5;color:#20704e}
+  .legend .key.card{background:var(--surface-2);border:1px solid var(--line-strong);color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+  .legend .key.logic{background:var(--warn-soft);color:var(--warn)}
+  @media (prefers-color-scheme: dark){
+    .legend .key.pk{background:#3a311c;color:#e0b267}
+    .legend .key.fk{background:#1f2c3d;color:#8fb5de}
+    .legend .key.u{background:#1d2e26;color:#7fd0a9}
+  }
+  .source{margin:12px 0 0;font-size:12.5px;color:var(--faint)}
+  .source b{color:var(--dim);font-weight:600}
+
+  /* ── reading guide ── */
+  .guide{margin-top:34px}
+  .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .rule{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+  .rule h3{margin:0 0 6px;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .rule p{margin:0;font-size:13px;line-height:1.7;color:var(--dim)}
+  .rule code{font-size:12px;color:var(--ink)}
+  .rule .pill{display:inline-flex;align-items:center;justify-content:center;height:19px;padding:0 7px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.02em}
+  .pill.fk{background:#dfeaf8;color:#2c5f97}
+  .pill.card{background:#dcefe5;color:#20704e;font-family:ui-monospace,Menlo,monospace}
+  .pill.logic{background:var(--warn-soft);color:var(--warn)}
+  @media (prefers-color-scheme: dark){
+    .pill.fk{background:#1f2c3d;color:#8fb5de}
+    .pill.card{background:#1d2e26;color:#7fd0a9}
+  }
+  .guide-tip{margin:12px 0 0;font-size:12.5px;color:var(--dim);display:flex;align-items:baseline;gap:8px}
+  .guide-tip b{color:var(--ink);font-weight:600}
+
+  /* ── map shell ── */
+  .map-sec{margin-top:40px}
+  .map-head{max-width:1760px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 30px}
+  .map-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .map-head p{margin:4px 0 0;font-size:13px;color:var(--dim)}
+  .zoom{display:flex;align-items:center;gap:6px;flex:none}
+  .zoom button{height:32px;min-width:32px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm)}
+  .zoom button:hover{border-color:var(--line-strong);background:var(--surface-2)}
+  .zoom .zval{min-width:44px;text-align:center;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .map-frame{width:min(1760px,calc(100% - 24px));margin:14px auto 0;padding:18px;overflow:auto;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  #stage{position:relative;margin:0 auto}
+  #canvas{position:absolute;left:0;top:0;width:1716px;transform-origin:0 0}
+  #edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+
+  /* ── map sections ── */
+  .band-label{position:absolute;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .band-label em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:500;margin-left:6px;color:var(--faint)}
+  .band-line{position:absolute;left:0;right:0;border-top:1px dashed var(--line);opacity:.9}
+
+  /* ── table cards ── */
+  .tbl{position:absolute;width:292px;background:var(--surface);border:1px solid var(--line);border-radius:13px;
+    overflow:hidden;box-shadow:var(--shadow-sm);font-size:12px;transition:border-color .15s,box-shadow .15s,opacity .15s}
+  .tbl.focus{border-color:var(--line-strong);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow-sm)}
   .tbl header{display:flex;justify-content:space-between;align-items:center;gap:8px;
-    padding:8px 12px;background:#1a2440;border-bottom:1px solid var(--line)}
-  .tbl header b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
-  .tbl header span{font-size:10.5px;color:var(--mut)}
-  .tbl.cat header{border-top:3px solid var(--cat)}
-  .tbl.ops header{border-top:3px solid var(--ops)}
-  .tbl.ana header{border-top:3px solid var(--ana)}
-  .tbl.ext{border-style:dashed;background:var(--card2)}
-  .tbl.ext header{background:#161d33;border-top:3px solid var(--ext)}
+    padding:9px 14px;background:var(--surface-2);border-bottom:1px solid var(--line-soft)}
+  .tbl header b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:-.01em}
+  .tbl header span{font-size:10.5px;color:var(--faint);white-space:nowrap}
+  .tbl.cat{border-top:2.5px solid var(--cat)}
+  .tbl.ops{border-top:2.5px solid var(--ops)}
+  .tbl.ana{border-top:2.5px solid var(--ana)}
+  .tbl.ext{border-style:dashed;background:var(--surface-2);border-top:2.5px solid var(--ext)}
+  .tbl.ext header{background:transparent}
   .tbl ul{list-style:none;margin:0;padding:5px 0}
-  .tbl li{display:flex;align-items:baseline;gap:7px;padding:2.5px 12px;white-space:nowrap}
-  .tbl li code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
-  .tbl li small{color:var(--mut);font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
-  .tbl li em{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;border-radius:5px;padding:1px 5px}
-  .tbl li.pk em{background:#ffd16633;color:#ffd166}
-  .tbl li.fk em{background:#7aa2ff2e;color:#8fb3ff}
-  .tbl li.u  em{background:#3fd6a42e;color:#3fd6a4}
-  .tbl li.pk code{color:#ffd166}
-  .tbl li.fk code{color:#8fb3ff}
-  .tbl .note{padding:6px 12px;border-top:1px dashed var(--line);color:var(--mut);font-size:10.5px;white-space:normal;line-height:1.5}
-  .callout{position:absolute;width:300px;border:1px solid #ffb45466;background:#1d1a26;border-radius:12px;padding:11px 14px;font-size:12px;color:#ffd28a;line-height:1.55}
-  .callout b{display:block;margin-bottom:4px;color:#ffb454;font-size:12.5px}
-  .enums{position:absolute;width:960px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-  .enums h3{margin:0 0 10px;font-size:12.5px;color:var(--mut);font-weight:700;letter-spacing:.4px}
-  .enums .row{display:flex;gap:18px}
-  .enums .en{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
-  .enums .en b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;margin-bottom:5px;color:#c9d6f5}
-  .enums .en i{display:block;font-style:normal;font-size:10.5px;color:var(--mut);padding:1px 0}
-  .enums .en i::before{content:"·";margin-right:6px;color:#5b6a8f}
-  .foot{position:absolute;left:0;right:0;text-align:center;color:#5f6c8f;font-size:11.5px}
-  svg .edge{fill:none;stroke-width:1.6;transition:opacity .15s}
+  .tbl li{display:flex;align-items:baseline;gap:7px;padding:2.5px 14px;white-space:nowrap;border-left:2px solid transparent;transition:background .12s,border-color .12s}
+  .tbl li code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
+  .tbl li small{color:var(--faint);font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+  .tbl li em{margin-left:auto;font-style:normal;font-size:9px;font-weight:700;border-radius:4px;padding:1px 4px;line-height:1.4;letter-spacing:.02em}
+  .tbl li.pk code{color:#8a620f}
+  .tbl li.fk code{color:#2c5f97}
+  .tbl li.pe.pk em{background:#f6e3b6;color:#7a5611}
+  .tbl li.pk em{background:#f6e3b6;color:#7a5611}
+  .tbl li.fk em{background:#dfeaf8;color:#2c5f97}
+  .tbl li.u em{background:#dcefe5;color:#20704e}
+  .tbl li.hot{background:var(--accent-soft);border-left-color:var(--accent)}
+  .tbl .note{padding:7px 14px;border-top:1px dashed var(--line);color:var(--dim);font-size:10.8px;white-space:normal;line-height:1.55}
+  .tbl .note b{color:var(--ink);font-weight:600}
+  @media (prefers-color-scheme: dark){
+    .tbl li.pe.pk em,.tbl li.pk em{background:#3a311c;color:#e0b267}
+    .tbl li.fk em{background:#1f2c3d;color:#8fb5de}
+    .tbl li.u em{background:#1d2e26;color:#7fd0a9}
+    .tbl li.pk code{color:#e0b267}
+    .tbl li.fk code{color:#8fb5de}
+  }
+
+  /* ── in-map panels ── */
+  .panelbox{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+  .panelbox h3{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:-.01em}
+  .panelbox .sub{margin:0 0 12px;font-size:11.5px;color:var(--dim)}
+  .panelbox code{font-size:11px;color:var(--ink)}
+  .callout{width:292px;border-color:var(--warn-line);background:var(--warn-soft);color:var(--warn)}
+  .callout h3{color:var(--warn);display:flex;align-items:center;gap:6px}
+  .callout p{margin:6px 0 0;font-size:11.5px;line-height:1.65}
+  .callout code{color:var(--warn);background:transparent}
+  .callout .tag{display:inline-block;margin-bottom:6px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+  .flow{width:960px}
+  .flow .steps{display:flex;align-items:stretch;gap:10px;margin-top:12px}
+  .flow .step{flex:1;position:relative;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:11px 12px 10px;font-size:11.3px;line-height:1.6;color:var(--dim)}
+  .flow .step b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .flow .step .n{position:absolute;top:-9px;left:10px;width:20px;height:20px;border-radius:50%;background:var(--cat);color:#fff;
+    font-weight:700;font-size:10.5px;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
+  .flow .arr{align-self:center;color:var(--faint);font-size:13px;font-weight:600;flex:none}
+  .flow .flow-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .flow .flow-note{background:var(--surface);border:1px dashed var(--line);border-radius:9px;padding:8px 11px;font-size:11px;line-height:1.65;color:var(--dim)}
+  .flow .flow-note b{color:var(--ink);font-weight:600}
+  .flow .flow-note .w{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.03em;border-radius:4px;padding:1px 5px;margin-right:4px;background:var(--warn-soft);color:var(--warn)}
+
+  /* ── enums panel ── */
+  .enums{width:960px}
+  .enums .egrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+  .enums .en{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:9px;padding:8px 11px}
+  .enums .en b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .enums .en span{font-size:10.5px;color:var(--dim);line-height:1.6}
+  .enums .en span i{font-style:normal;color:var(--dim)}
+  .enums .en span i + i::before{content:" · ";color:var(--line-strong)}
+
+  /* ── svg edges ── */
+  svg .edge{fill:none;stroke-width:1.5;transition:opacity .15s,stroke-width .15s;stroke-linecap:round;stroke-linejoin:round}
   svg .edge.cat{stroke:var(--cat)} svg .edge.ops{stroke:var(--ops)}
   svg .edge.ana{stroke:var(--ana)} svg .edge.ext{stroke:var(--ext);stroke-dasharray:5 4}
-  svg .edge.on{stroke-width:2.6}
-  svg .edge.dim{opacity:.07}
-  svg .arrow{fill:context-stroke}
+  svg .edge.on{stroke-width:2.2}
+  svg .edge.dim{opacity:.1}
+  svg .elabel{transition:opacity .15s;pointer-events:none}
+  svg .elabel.dim{opacity:.12}
+  svg .elabel rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}
+  svg .elabel text{fill:var(--dim);font-family:ui-monospace,Menlo,monospace;font-size:9.5px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+  svg .elabel.cat rect{stroke:#9fb9d3} svg .elabel.ops rect{stroke:#bfa9dc}
+  svg .elabel.ana rect{stroke:#9bcdbb} svg .elabel.ext rect{stroke:#bdb6a8}
+
+  /* ── below the map ── */
+  .below{margin-top:56px}
+  .sec-head{margin-bottom:18px}
+  .sec-head .eyebrow{margin-bottom:6px}
+  .sec-head h2{margin:0;font-size:23px;font-weight:700;letter-spacing:-.015em}
+  .sec-head p{margin:6px 0 0;max-width:760px;font-size:13.5px;line-height:1.65;color:var(--dim)}
+
+  .relmap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm)}
+  .relmap .cols{display:grid;grid-template-columns:1.05fr 1fr 1.3fr;gap:26px}
+  .relmap h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .relmap h3 + ul{margin-top:0}
+  .relmap h4{margin:16px 0 8px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .relmap ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .relmap li{border:1px solid transparent;border-radius:9px;padding:8px 10px;transition:background .14s,border-color .14s}
+  .relmap li[data-f]{cursor:default}
+  .relmap li[data-f]:hover,.relmap li.hot{background:var(--surface-2);border-color:var(--line)}
+  .relmap li.logic:hover{background:var(--warn-soft);border-color:var(--warn-line)}
+  .relmap li.logic.hot{background:var(--warn-soft);border-color:var(--warn-line)}
+  .relmap li .r{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:600;color:var(--ink)}
+  .relmap li .r .arr{color:var(--cat);font-family:inherit;font-size:11px;font-weight:500}
+  .relmap li .r .arr.ops{color:var(--ops)} .relmap li .r .arr.ana{color:var(--ana)}
+  .relmap li .r .arr.logic{color:var(--warn)}
+  .relmap li .d{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:var(--dim)}
+  .relmap li .d code{font-size:11.5px;color:var(--ink)}
+  .relmap li .d code.ref{font-size:11px;color:var(--dim)}
+  .relmap li.closed{cursor:default}
+
+  footer{margin:44px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;line-height:1.6}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+
+  @media (max-width: 1100px){
+    .guide-grid{grid-template-columns:1fr}
+    .relmap .cols{grid-template-columns:1fr;gap:8px}
+    .relmap h3{margin-top:10px}
+  }
+  @media (max-width: 680px){
+    .hero{padding-top:28px}
+    .hero h1{font-size:26px}
+    .map-head{padding:0 18px;flex-direction:column;align-items:flex-start}
+    .map-frame{padding:10px}
+  }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <h1>দরদাম — Database Schema Map <small>18 public table · 5 enum · সব table-এ RLS চালু</small></h1>
-  <div class="caveat">⚠ উৎস: repo-র ৮০টা migration (অক্টো ২০২৬ → ডিসে ২০২৬)। Live production DB-র সাথে সরাসরি যাচাই করা হয়নি — schema-only export দিলে মিলিয়ে দেখা যাবে।</div>
-  <div class="legend">
-    <span><span class="sw" style="border-color:var(--cat)"></span>ক্যাটালগ</span>
-    <span><span class="sw" style="border-color:var(--ops)"></span>Ops ও Admin</span>
-    <span><span class="sw" style="border-color:var(--ana)"></span>Analytics</span>
-    <span><span class="sw" style="border-color:var(--ext);border-top-style:dashed"></span>বাইরের schema</span>
-    <span class="badge-key"><b style="background:#ffd16633;color:#ffd166">PK</b>primary key</span>
-    <span class="badge-key"><b style="background:#7aa2ff2e;color:#8fb3ff">FK</b>foreign key</span>
-    <span class="badge-key"><b style="background:#3fd6a42e;color:#3fd6a4">U</b>unique</span>
-    <span>কার্ড/কলামে মাউস রাখলে সংযোগ হাইলাইট হয়</span>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">দরদাম · ডাটাবেজ স্কিমা</p>
+    <h1>ডাটাবেজের সম্পর্কের মানচিত্র</h1>
+    <p class="lede">১৮টা পাবলিক টেবিল, ৬টা enum আর বাইরের <code>auth.users</code> — কোন টেবিল কোনটার সাথে কীভাবে যুক্ত, আর ডেলিভারি ও ওয়ারেন্টির মান কোন ক্রমে ঠিক হয়, এক নজরে।</p>
+    <div class="legend">
+      <span class="item"><span class="sw" style="border-color:var(--cat)"></span>ক্যাটালগ</span>
+      <span class="item"><span class="sw" style="border-color:var(--ops)"></span>Ops ও Admin</span>
+      <span class="item"><span class="sw" style="border-color:var(--ana)"></span>Analytics</span>
+      <span class="item"><span class="sw dash" style="border-color:var(--ext)"></span>বাইরের schema</span>
+      <span class="item"><span class="key pk">PK</span>primary key</span>
+      <span class="item"><span class="key fk">FK</span>foreign key</span>
+      <span class="item"><span class="key u">U</span>unique</span>
+      <span class="item"><span class="key card">N:1</span>তীরের গায়ে cardinality</span>
+      <span class="item"><span class="key logic">⇢</span>লজিক্যাল সম্পর্ক (FK নয়)</span>
+    </div>
+    <p class="source"><b>উৎস:</b> repo-র ৮১টা migration (অক্টো ২০২৬ → ২১ ডিসে ২০২৬)। লাইভ production DB-র সাথে সরাসরি যাচাই করা হয়নি — schema-only export দিলে মিলিয়ে দেখা যাবে।</p>
   </div>
 </header>
 
-<div class="zoom">
-  <button id="zi" title="বড় করুন">+</button>
-  <button id="zo" title="ছোট করুন">−</button>
-  <button id="zr" title="রিসেট" style="font-size:11px">1:1</button>
-</div>
-
-<div id="wrap"><div id="canvas">
-  <svg id="edges">
-    <defs>
-      <marker id="am-cat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f9cff"/></marker>
-      <marker id="am-ops" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b48cff"/></marker>
-      <marker id="am-ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fd6a4"/></marker>
-      <marker id="am-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93a8"/></marker>
-    </defs>
-  </svg>
-
-  <div class="band-label" style="left:60px;top:44px">ক্যাটালগ — price comparison core</div>
-  <div class="band-line" style="top:1012px"></div>
-  <div class="band-label" style="left:60px;top:1022px">Operations ও Admin</div>
-  <div class="band-line" style="top:1662px"></div>
-  <div class="band-label" style="left:60px;top:1672px">Analytics ও Engagement</div>
-
-  <!-- ─── catalog ─── -->
-  <article class="tbl cat" id="t-categories" style="left:60px;top:80px">
-    <header><b>categories</b><span>15 cols</span></header>
-    <ul>
-      <li data-n="slug" class="pk"><code>slug</code><small>text</small><em>PK</em></li>
-      <li data-n="name"><code>name</code><small>text</small></li>
-      <li data-n="name_en"><code>name_en</code><small>text</small></li>
-      <li data-n="icon"><code>icon</code><small>text · default 'package'</small></li>
-      <li data-n="parent" class="fk"><code>parent</code><small>→ categories.slug</small><em>FK</em></li>
-      <li data-n="variant_axes"><code>variant_axes</code><small>text[]</small></li>
-      <li data-n="position"><code>position</code><small>int</small></li>
-      <li data-n="active"><code>active</code><small>boolean</small></li>
-      <li data-n="warranty"><code>warranty</code><small>boolean — শুধু flag</small></li>
-      <li data-n="conditions"><code>conditions</code><small>text[]</small></li>
-      <li data-n="verify_note"><code>verify_note</code><small>boolean</small></li>
-      <li data-n="quality_note"><code>quality_note</code><small>boolean</small></li>
-      <li data-n="collection_products"><code>collection_products</code><small>text[]</small></li>
-      <li data-n="show_on_home"><code>show_on_home</code><small>boolean</small></li>
-      <li data-n="delivery_class"><code>delivery_class</code><small>device | accessory</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl cat" id="t-products" style="left:400px;top:80px">
-    <header><b>products</b><span>20 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
-      <li data-n="slug" class="u"><code>slug</code><small>text</small><em>U</em></li>
-      <li data-n="name"><code>name</code><small>text</small></li>
-      <li data-n="brand"><code>brand</code><small>text</small></li>
-      <li data-n="category" class="fk"><code>category</code><small>→ categories.slug</small><em>FK</em></li>
-      <li data-n="release_year"><code>release_year</code><small>int</small></li>
-      <li data-n="popularity"><code>popularity</code><small>int</small></li>
-      <li data-n="images"><code>images</code><small>text[]</small></li>
-      <li data-n="colors"><code>colors</code><small>text[]</small></li>
-      <li data-n="regions"><code>regions</code><small>text[]</small></li>
-      <li data-n="description"><code>description</code><small>text (bn)</small></li>
-      <li data-n="description_en"><code>description_en</code><small>text</small></li>
-      <li data-n="specs"><code>specs</code><small>jsonb</small></li>
-      <li data-n="specs_source"><code>specs_source</code><small>text</small></li>
-      <li data-n="active"><code>active</code><small>boolean</small></li>
-      <li data-n="tags"><code>tags</code><small>text[]</small></li>
-      <li data-n="discover_requested_at"><code>discover_requested_at</code><small>timestamptz</small></li>
-      <li data-n="discovered_at"><code>discovered_at</code><small>timestamptz</small></li>
-      <li data-n="commodity"><code>commodity</code><small>boolean</small></li>
-      <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl cat" id="t-variants" style="left:740px;top:80px">
-    <header><b>variants</b><span>7 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
-      <li data-n="product_id" class="fk"><code>product_id</code><small>→ products.id</small><em>FK</em></li>
-      <li data-n="label"><code>label</code><small>text — 8GB/128GB</small></li>
-      <li data-n="official_price"><code>official_price</code><small>int</small></li>
-      <li data-n="position"><code>position</code><small>int</small></li>
-      <li data-n="attributes"><code>attributes</code><small>jsonb</small></li>
-      <li data-n="sku"><code>sku</code><small>text</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl cat" id="t-offers" style="left:1080px;top:80px">
-    <header><b>offers</b><span>20 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
-      <li data-n="variant_id" class="fk"><code>variant_id</code><small>→ variants.id</small><em>FK</em></li>
-      <li data-n="seller_id" class="fk"><code>seller_id</code><small>→ sellers.id</small><em>FK</em></li>
-      <li data-n="condition"><code>condition</code><small>enum offer_condition</small></li>
-      <li data-n="region"><code>region</code><small>text</small></li>
-      <li data-n="price"><code>price</code><small>int · check &gt; 0</small></li>
-      <li data-n="old_price"><code>old_price</code><small>int</small></li>
-      <li data-n="in_stock"><code>in_stock</code><small>boolean</small></li>
-      <li data-n="url"><code>url</code><small>text</small></li>
-      <li data-n="source"><code>source</code><small>enum offer_source</small></li>
-      <li data-n="published"><code>published</code><small>boolean</small></li>
-      <li data-n="checked_at"><code>checked_at</code><small>timestamptz</small></li>
-      <li data-n="expires_at"><code>expires_at</code><small>timestamptz</small></li>
-      <li data-n="variant_key"><code>variant_key</code><small>text — sync key</small></li>
-      <li data-n="title"><code>title</code><small>text — commodity</small></li>
-      <li data-n="brand"><code>brand</code><small>text — commodity</small></li>
-      <li data-n="warranty_kind"><code>warranty_kind</code><small>enum warranty_kind</small></li>
-      <li data-n="warranty_months"><code>warranty_months</code><small>int</small></li>
-      <li data-n="replacement_days"><code>replacement_days</code><small>int</small></li>
-      <li data-n="warranty_note"><code>warranty_note</code><small>text — দোকানের মূল লেখা</small></li>
-    </ul>
-    <div class="note">unique (variant_id, seller_id, condition)<br>trigger: insert / দাম বদলালে → price_history</div>
-  </article>
-
-  <article class="tbl cat" id="t-price_history" style="left:1420px;top:80px">
-    <header><b>price_history</b><span>3 cols</span></header>
-    <ul>
-      <li data-n="offer_id" class="pk fk"><code>offer_id</code><small>→ offers.id</small><em>PK·FK</em></li>
-      <li data-n="seen_at" class="pk"><code>seen_at</code><small>timestamptz</small><em>PK</em></li>
-      <li data-n="price"><code>price</code><small>int</small></li>
-    </ul>
-  </article>
-
-  <div class="callout" style="left:1420px;top:250px">
-    <b>✅ Warranty/Return — ২০ ডিসেম্বর যোগ হলো</b>
-    এখন প্রতি-offer-এ <code style="font-size:11px">warranty_kind/months</code>, <code style="font-size:11px">replacement_days</code>, <code style="font-size:11px">warranty_note</code> আছে (দোকানের পাতার ঘোষণা); sellers.delivery JSON-এ <code style="font-size:11px">rules[]/links[]/pickup</code>; ক্যাটাগরিতে <code style="font-size:11px">delivery_class</code> দোকানের rule মেলায়।
+<section class="guide wrap">
+  <div class="guide-grid">
+    <div class="rule">
+      <h3><span class="pill fk">FK</span> কঠিন সম্পর্ক (তীর)</h3>
+      <p>তীরের <b>শুরুর</b> কলামের মান <b>শেষের</b> টেবিলের PK ধরে রাখে; DB-তে FK constraint থাকে। যেমন <code>offers.variant_id → variants.id</code>।</p>
+    </div>
+    <div class="rule">
+      <h3><span class="pill card">N:1</span> কার্ডিনালিটি</h3>
+      <p><b>N:1</b> মানে শুরুর দিকে অনেক (N) সারি, শেষের দিকে এক (1)। যেমন <code>offers → sellers</code>: এক দোকানে অনেক অফার। <b>1:1</b> মানে দুদিকেই এক।</p>
+    </div>
+    <div class="rule">
+      <h3><span class="pill logic">⇢</span> লজিক্যাল সম্পর্ক</h3>
+      <p>DB-তে FK নয়, কোড/worker মেলায়। যেমন <code>categories.delivery_class</code> ⇢ দোকানের <code>delivery.rules[].if.deliveryClass</code>, বা <code>offers.delivery_*</code> ⇢ দোকানের নীতি।</p>
+    </div>
   </div>
+  <p class="guide-tip"><b>মাউস:</b> টেবিল কার্ডে রাখলে ওর সব তীর উজ্জ্বল হয়; নির্দিষ্ট কলামে রাখলে শুধু সেই কলামের সম্পর্ক; আর নিচের সম্পর্কের মানচিত্রের সারিতে রাখলে মানচিত্রের সেই তীর ও কলাম উজ্জ্বল হয়।</p>
+</section>
 
-  <article class="tbl cat" id="t-sellers" style="left:1080px;top:590px">
-    <header><b>sellers</b><span>15 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
-      <li data-n="name"><code>name</code><small>text</small></li>
-      <li data-n="kind"><code>kind</code><small>enum seller_kind</small></li>
-      <li data-n="website"><code>website</code><small>text</small></li>
-      <li data-n="phone"><code>phone</code><small>text</small></li>
-      <li data-n="whatsapp"><code>whatsapp</code><small>text</small></li>
-      <li data-n="facebook"><code>facebook</code><small>text</small></li>
-      <li data-n="area"><code>area</code><small>text</small></li>
-      <li data-n="verified"><code>verified</code><small>boolean</small></li>
-      <li data-n="active"><code>active</code><small>boolean</small></li>
-      <li data-n="delivery"><code>delivery</code><small>jsonb — rules/links/pickup</small></li>
-      <li data-n="discovered_at"><code>discovered_at</code><small>timestamptz</small></li>
-      <li data-n="affiliate_code"><code>affiliate_code</code><small>text</small></li>
-      <li data-n="address"><code>address</code><small>text — short</small></li>
-      <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl cat" id="t-promos" style="left:1420px;top:590px">
-    <header><b>promos</b><span>8 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
-      <li data-n="seller_id" class="fk"><code>seller_id</code><small>→ sellers.id</small><em>FK</em></li>
-      <li data-n="kind"><code>kind</code><small>text</small></li>
-      <li data-n="text"><code>text</code><small>text</small></li>
-      <li data-n="scope"><code>scope</code><small>text</small></li>
-      <li data-n="ends_on"><code>ends_on</code><small>date</small></li>
-      <li data-n="active"><code>active</code><small>boolean</small></li>
-      <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
-
-  <!-- ─── ops & admin ─── -->
-  <article class="tbl ops" id="t-jobs" style="left:60px;top:1060px">
-    <header><b>jobs</b><span>9 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>text — prices, discover…</small><em>PK</em></li>
-      <li data-n="name"><code>name</code><small>text</small></li>
-      <li data-n="runner"><code>runner</code><small>text — pg_cron / GH Actions</small></li>
-      <li data-n="schedule"><code>schedule</code><small>text</small></li>
-      <li data-n="enabled"><code>enabled</code><small>boolean</small></li>
-      <li data-n="run_requested_at"><code>run_requested_at</code><small>timestamptz</small></li>
-      <li data-n="last_run_at"><code>last_run_at</code><small>timestamptz</small></li>
-      <li data-n="last_status"><code>last_status</code><small>text</small></li>
-      <li data-n="last_message"><code>last_message</code><small>text</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl ops" id="t-job_runs" style="left:400px;top:1060px">
-    <header><b>job_runs</b><span>6 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>bigint identity</small><em>PK</em></li>
-      <li data-n="job_id" class="fk"><code>job_id</code><small>→ jobs.id</small><em>FK</em></li>
-      <li data-n="status"><code>status</code><small>text</small></li>
-      <li data-n="message"><code>message</code><small>text</small></li>
-      <li data-n="started_at"><code>started_at</code><small>timestamptz</small></li>
-      <li data-n="finished_at"><code>finished_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl ops" id="t-review_queue" style="left:740px;top:1060px">
-    <header><b>review_queue</b><span>7 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
-      <li data-n="kind"><code>kind</code><small>enum review_kind</small></li>
-      <li data-n="status"><code>status</code><small>enum review_status</small></li>
-      <li data-n="payload"><code>payload</code><small>jsonb — মূল তথ্য</small></li>
-      <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
-      <li data-n="resolved_at"><code>resolved_at</code><small>timestamptz</small></li>
-      <li data-n="applied_at"><code>applied_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl ops" id="t-audit_log" style="left:1080px;top:1060px">
-    <header><b>audit_log</b><span>5 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>bigint identity</small><em>PK</em></li>
-      <li data-n="actor"><code>actor</code><small>uuid · auth.uid()</small></li>
-      <li data-n="action"><code>action</code><small>text</small></li>
-      <li data-n="detail"><code>detail</code><small>jsonb</small></li>
-      <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl ops" id="t-admins" style="left:1420px;top:1060px">
-    <header><b>admins</b><span>2 cols</span></header>
-    <ul>
-      <li data-n="user_id" class="pk fk"><code>user_id</code><small>→ auth.users</small><em>PK·FK</em></li>
-      <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl ext" id="t-auth.users" style="left:1420px;top:1235px">
-    <header><b>auth.users</b><span>Supabase Auth</span></header>
-    <ul><li data-n="id" class="pk"><code>id</code><small>uuid — অন্য schema</small><em>PK</em></li></ul>
-  </article>
-
-  <article class="tbl ops" id="t-site_settings" style="left:60px;top:1400px">
-    <header><b>site_settings</b><span>2 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>boolean · সবসময় true</small><em>PK</em></li>
-      <li data-n="value"><code>value</code><small>jsonb — public config</small></li>
-    </ul>
-  </article>
-
-  <article class="tbl ops" id="t-private_settings" style="left:400px;top:1400px">
-    <header><b>private_settings</b><span>4 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>boolean · সবসময় true</small><em>PK</em></li>
-      <li data-n="value"><code>value</code><small>jsonb — llm, telegram…</small></li>
-      <li data-n="usage"><code>usage</code><small>jsonb</small></li>
-      <li data-n="catalog_commit"><code>catalog_commit</code><small>text</small></li>
-    </ul>
-  </article>
-
-  <div class="enums" style="left:740px;top:1400px">
-    <h3>ENUM TYPES</h3>
-    <div class="row">
-      <div class="en"><b>offer_condition</b><i>official</i><i>unofficial</i><i>used</i><i>replica_premium</i><i>replica</i></div>
-      <div class="en"><b>offer_source</b><i>site</i><i>seller</i><i>user</i><i>admin</i></div>
-      <div class="en"><b>seller_kind</b><i>website</i><i>shop</i><i>group</i></div>
-      <div class="en"><b>review_kind</b><i>match</i><i>anomaly</i><i>submission</i></div>
-      <div class="en"><b>review_status</b><i>pending</i><i>approved</i><i>rejected</i></div>
+<section class="map-sec">
+  <div class="map-head">
+    <div>
+      <h2>মূল ডায়াগ্রাম</h2>
+      <p>তীরগুলো FK; কার্ডের রঙ ডোমেইন বোঝায়। <code>offers</code> কার্ডে ২১ ডিসেম্বরে যোগ হওয়া per-offer delivery ও warranty কলামও আছে।</p>
+    </div>
+    <div class="zoom">
+      <button id="zo" title="ছোট করুন" aria-label="ছোট করুন">−</button>
+      <span class="zval" id="zval">100%</span>
+      <button id="zi" title="বড় করুন" aria-label="বড় করুন">+</button>
+      <button id="zr" title="রিসেট" aria-label="রিসেট">রিসেট</button>
     </div>
   </div>
 
-  <!-- ─── analytics ─── -->
-  <article class="tbl ana" id="t-page_views" style="left:60px;top:1700px">
-    <header><b>page_views</b><span>8 cols</span></header>
-    <ul>
-      <li data-n="id" class="pk"><code>id</code><small>bigint identity</small><em>PK</em></li>
-      <li data-n="visitor"><code>visitor</code><small>text · hash</small></li>
-      <li data-n="path"><code>path</code><small>text · ≤300</small></li>
-      <li data-n="product_id" class="fk"><code>product_id</code><small>→ products.id (set null)</small><em>FK</em></li>
-      <li data-n="referrer"><code>referrer</code><small>text</small></li>
-      <li data-n="country"><code>country</code><small>text</small></li>
-      <li data-n="device"><code>device</code><small>text</small></li>
-      <li data-n="source"><code>source</code><small>text · default 'page'</small></li>
-    </ul>
-  </article>
+  <div class="map-frame" id="wrap">
+    <div id="stage"><div id="canvas">
+      <svg id="edges" aria-hidden="true">
+        <defs>
+          <marker id="am-cat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b86b3"/></marker>
+          <marker id="am-ops" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9878bf"/></marker>
+          <marker id="am-ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5aa88c"/></marker>
+          <marker id="am-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a09a8c"/></marker>
+        </defs>
+      </svg>
 
-  <article class="tbl ana" id="t-rate_limits" style="left:400px;top:1700px">
-    <header><b>rate_limits</b><span>4 cols</span></header>
-    <ul>
-      <li data-n="bucket" class="pk"><code>bucket</code><small>text</small><em>PK</em></li>
-      <li data-n="key" class="pk"><code>key</code><small>text · IP hash</small><em>PK</em></li>
-      <li data-n="window_start" class="pk"><code>window_start</code><small>timestamptz</small><em>PK</em></li>
-      <li data-n="hits"><code>hits</code><small>int</small></li>
-    </ul>
-  </article>
+      <!-- ── ক্যাটালগ + অফার ── -->
+      <div class="band-label" style="left:40px;top:20px">ক্যাটালগ <em>মূল সম্পর্কের শিকল</em></div>
 
-  <article class="tbl ana" id="t-price_alerts" style="left:740px;top:1700px">
-    <header><b>price_alerts</b><span>8 cols</span></header>
-    <ul>
-      <li data-n="endpoint" class="pk"><code>endpoint</code><small>text · push endpoint</small><em>PK</em></li>
-      <li data-n="p256dh"><code>p256dh</code><small>text</small></li>
-      <li data-n="auth"><code>auth</code><small>text</small></li>
-      <li data-n="product_id" class="pk fk"><code>product_id</code><small>→ products.id</small><em>PK·FK</em></li>
-      <li data-n="lang"><code>lang</code><small>text · bn | en</small></li>
-      <li data-n="price"><code>price</code><small>int</small></li>
-      <li data-n="notified_at"><code>notified_at</code><small>timestamptz</small></li>
-      <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
+      <article class="tbl cat" id="t-categories" style="left:40px;top:64px">
+        <header><b>categories</b><span>15 cols</span></header>
+        <ul>
+          <li data-n="slug" class="pk"><code>slug</code><small>text</small><em>PK</em></li>
+          <li data-n="name"><code>name</code><small>text</small></li>
+          <li data-n="name_en"><code>name_en</code><small>text</small></li>
+          <li data-n="icon"><code>icon</code><small>text · default 'package'</small></li>
+          <li data-n="parent" class="fk"><code>parent</code><small>→ categories.slug</small><em>FK</em></li>
+          <li data-n="variant_axes"><code>variant_axes</code><small>text[]</small></li>
+          <li data-n="position"><code>position</code><small>int</small></li>
+          <li data-n="active"><code>active</code><small>boolean</small></li>
+          <li data-n="warranty"><code>warranty</code><small>boolean — শুধু flag</small></li>
+          <li data-n="conditions"><code>conditions</code><small>text[]</small></li>
+          <li data-n="verify_note"><code>verify_note</code><small>boolean</small></li>
+          <li data-n="quality_note"><code>quality_note</code><small>boolean</small></li>
+          <li data-n="collection_products"><code>collection_products</code><small>text[]</small></li>
+          <li data-n="show_on_home"><code>show_on_home</code><small>boolean</small></li>
+          <li data-n="delivery_class"><code>delivery_class</code><small>device | accessory</small></li>
+        </ul>
+      </article>
 
-  <article class="tbl ana" id="t-agent_product_candidates" style="left:1080px;top:1700px">
-    <header><b>agent_product_candidates</b><span>4 cols</span></header>
-    <ul>
-      <li data-n="product_id" class="pk fk"><code>product_id</code><small>→ products.id</small><em>PK·FK</em></li>
-      <li data-n="status"><code>status</code><small>pending | published | cancelled</small></li>
-      <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
-      <li data-n="resolved_at"><code>resolved_at</code><small>timestamptz</small></li>
-    </ul>
-  </article>
+      <article class="tbl cat" id="t-products" style="left:374px;top:64px">
+        <header><b>products</b><span>20 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
+          <li data-n="slug" class="u"><code>slug</code><small>text</small><em>U</em></li>
+          <li data-n="name"><code>name</code><small>text</small></li>
+          <li data-n="brand"><code>brand</code><small>text</small></li>
+          <li data-n="category" class="fk"><code>category</code><small>→ categories.slug</small><em>FK</em></li>
+          <li data-n="release_year"><code>release_year</code><small>int</small></li>
+          <li data-n="popularity"><code>popularity</code><small>int</small></li>
+          <li data-n="images"><code>images</code><small>text[]</small></li>
+          <li data-n="colors"><code>colors</code><small>text[]</small></li>
+          <li data-n="regions"><code>regions</code><small>text[]</small></li>
+          <li data-n="description"><code>description</code><small>text (bn)</small></li>
+          <li data-n="description_en"><code>description_en</code><small>text</small></li>
+          <li data-n="specs"><code>specs</code><small>jsonb</small></li>
+          <li data-n="specs_source"><code>specs_source</code><small>text</small></li>
+          <li data-n="active"><code>active</code><small>boolean</small></li>
+          <li data-n="tags"><code>tags</code><small>text[]</small></li>
+          <li data-n="discover_requested_at"><code>discover_requested_at</code><small>timestamptz</small></li>
+          <li data-n="discovered_at"><code>discovered_at</code><small>timestamptz</small></li>
+          <li data-n="commodity"><code>commodity</code><small>boolean</small></li>
+          <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
 
-  <div class="foot" style="top:2050px">
-    তৈরি ২০ ডিসেম্বর ২০২৬ · উৎস: supabase/migrations (৮০টা ফাইল) · production DB সরাসরি query করা হয়নি
+      <article class="tbl cat" id="t-variants" style="left:708px;top:64px">
+        <header><b>variants</b><span>7 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
+          <li data-n="product_id" class="fk"><code>product_id</code><small>→ products.id</small><em>FK</em></li>
+          <li data-n="label"><code>label</code><small>text — 8GB/128GB</small></li>
+          <li data-n="official_price"><code>official_price</code><small>int</small></li>
+          <li data-n="position"><code>position</code><small>int</small></li>
+          <li data-n="attributes"><code>attributes</code><small>jsonb</small></li>
+          <li data-n="sku"><code>sku</code><small>text</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl cat" id="t-offers" style="left:1042px;top:64px">
+        <header><b>offers</b><span>26 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
+          <li data-n="variant_id" class="fk"><code>variant_id</code><small>→ variants.id</small><em>FK</em></li>
+          <li data-n="seller_id" class="fk"><code>seller_id</code><small>→ sellers.id</small><em>FK</em></li>
+          <li data-n="condition"><code>condition</code><small>enum offer_condition</small></li>
+          <li data-n="region"><code>region</code><small>text</small></li>
+          <li data-n="price"><code>price</code><small>int · check &gt; 0</small></li>
+          <li data-n="old_price"><code>old_price</code><small>int</small></li>
+          <li data-n="in_stock"><code>in_stock</code><small>boolean</small></li>
+          <li data-n="url"><code>url</code><small>text</small></li>
+          <li data-n="source"><code>source</code><small>enum offer_source</small></li>
+          <li data-n="published"><code>published</code><small>boolean</small></li>
+          <li data-n="checked_at"><code>checked_at</code><small>timestamptz</small></li>
+          <li data-n="expires_at"><code>expires_at</code><small>timestamptz</small></li>
+          <li data-n="variant_key"><code>variant_key</code><small>text — sync key</small></li>
+          <li data-n="title"><code>title</code><small>text — commodity</small></li>
+          <li data-n="brand"><code>brand</code><small>text — commodity</small></li>
+          <li data-n="warranty_kind"><code>warranty_kind</code><small>enum warranty_kind</small></li>
+          <li data-n="warranty_months"><code>warranty_months</code><small>int</small></li>
+          <li data-n="replacement_days"><code>replacement_days</code><small>int</small></li>
+          <li data-n="warranty_note"><code>warranty_note</code><small>text — দোকানের মূল লেখা</small></li>
+          <li data-n="delivery_dhaka"><code>delivery_dhaka</code><small>int — যাচাই করা</small></li>
+          <li data-n="delivery_outside"><code>delivery_outside</code><small>int — যাচাই করা</small></li>
+          <li data-n="delivery_source"><code>delivery_source</code><small>page | ai | admin</small></li>
+          <li data-n="delivery_checked_at"><code>delivery_checked_at</code><small>timestamptz</small></li>
+          <li data-n="warranty_source"><code>warranty_source</code><small>page | ai | admin</small></li>
+          <li data-n="warranty_checked_at"><code>warranty_checked_at</code><small>timestamptz</small></li>
+        </ul>
+        <div class="note"><b>unique</b> (variant_id, seller_id, condition) · <b>trigger:</b> insert / দাম বদলালে → price_history</div>
+        <div class="note"><b>২১ ডিসেম্বর:</b> delivery_dhaka/outside/source/checked_at + warranty_source/checked_at — দোকান × পণ্যের জোড়ায় যাচাই করা মান।</div>
+      </article>
+
+      <article class="tbl cat" id="t-price_history" style="left:1376px;top:64px">
+        <header><b>price_history</b><span>3 cols</span></header>
+        <ul>
+          <li data-n="offer_id" class="pk fk"><code>offer_id</code><small>→ offers.id</small><em>PK·FK</em></li>
+          <li data-n="seen_at" class="pk"><code>seen_at</code><small>timestamptz</small><em>PK</em></li>
+          <li data-n="price"><code>price</code><small>int</small></li>
+        </ul>
+      </article>
+
+      <!-- ── analytics cards (products-এর কাছে) ── -->
+      <div class="band-label" style="left:40px;top:472px;color:var(--ana)">Analytics <em>products-এর সাথে যুক্ত</em></div>
+
+      <article class="tbl ana" id="t-page_views" style="left:40px;top:500px">
+        <header><b>page_views</b><span>8 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>bigint identity</small><em>PK</em></li>
+          <li data-n="visitor"><code>visitor</code><small>text · hash</small></li>
+          <li data-n="path"><code>path</code><small>text · ≤300</small></li>
+          <li data-n="product_id" class="fk"><code>product_id</code><small>→ products.id (set null)</small><em>FK</em></li>
+          <li data-n="referrer"><code>referrer</code><small>text</small></li>
+          <li data-n="country"><code>country</code><small>text</small></li>
+          <li data-n="device"><code>device</code><small>text</small></li>
+          <li data-n="source"><code>source</code><small>text · default 'page'</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ana" id="t-price_alerts" style="left:374px;top:620px">
+        <header><b>price_alerts</b><span>8 cols</span></header>
+        <ul>
+          <li data-n="endpoint" class="pk"><code>endpoint</code><small>text · push endpoint</small><em>PK</em></li>
+          <li data-n="p256dh"><code>p256dh</code><small>text</small></li>
+          <li data-n="auth"><code>auth</code><small>text</small></li>
+          <li data-n="product_id" class="pk fk"><code>product_id</code><small>→ products.id</small><em>PK·FK</em></li>
+          <li data-n="lang"><code>lang</code><small>text · bn | en</small></li>
+          <li data-n="price"><code>price</code><small>int</small></li>
+          <li data-n="notified_at"><code>notified_at</code><small>timestamptz</small></li>
+          <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ana" id="t-agent_product_candidates" style="left:708px;top:318px">
+        <header><b>agent_product_candidates</b><span>4 cols</span></header>
+        <ul>
+          <li data-n="product_id" class="pk fk"><code>product_id</code><small>→ products.id</small><em>PK·FK</em></li>
+          <li data-n="status"><code>status</code><small>pending | published | cancelled</small></li>
+          <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
+          <li data-n="resolved_at"><code>resolved_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ana" id="t-rate_limits" style="left:708px;top:489px">
+        <header><b>rate_limits</b><span>4 cols</span></header>
+        <ul>
+          <li data-n="bucket" class="pk"><code>bucket</code><small>text</small><em>PK</em></li>
+          <li data-n="key" class="pk"><code>key</code><small>text · IP hash</small><em>PK</em></li>
+          <li data-n="window_start" class="pk"><code>window_start</code><small>timestamptz</small><em>PK</em></li>
+          <li data-n="hits"><code>hits</code><small>int</small></li>
+        </ul>
+      </article>
+
+      <div class="panelbox callout" style="left:1376px;top:228px">
+        <span class="tag">২১ ডিসেম্বর যোগ হয়েছে</span>
+        <h3>Per-offer delivery ও warranty</h3>
+        <p>প্রতি অফারে দোকান × পণ্যের জোড়ায় যাচাই করা চার্জ <code>delivery_dhaka / delivery_outside</code> (+ <code>source</code>, <code>checked_at</code>); না থাকলে দোকানের শ্রেণি-নিয়ম, শেষে <code>base</code>। ওয়ারেন্টি <code>warranty_kind / months / replacement_days / warranty_note</code> (+ <code>source</code>, <code>checked_at</code>)।</p>
+      </div>
+
+      <!-- ── sellers / promos ── -->
+      <article class="tbl cat" id="t-sellers" style="left:1042px;top:904px">
+        <header><b>sellers</b><span>15 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
+          <li data-n="name"><code>name</code><small>text</small></li>
+          <li data-n="kind"><code>kind</code><small>enum seller_kind</small></li>
+          <li data-n="website"><code>website</code><small>text</small></li>
+          <li data-n="phone"><code>phone</code><small>text</small></li>
+          <li data-n="whatsapp"><code>whatsapp</code><small>text</small></li>
+          <li data-n="facebook"><code>facebook</code><small>text</small></li>
+          <li data-n="area"><code>area</code><small>text</small></li>
+          <li data-n="verified"><code>verified</code><small>boolean</small></li>
+          <li data-n="active"><code>active</code><small>boolean</small></li>
+          <li data-n="delivery"><code>delivery</code><small>jsonb — rules/links/pickup</small></li>
+          <li data-n="discovered_at"><code>discovered_at</code><small>timestamptz</small></li>
+          <li data-n="affiliate_code"><code>affiliate_code</code><small>text</small></li>
+          <li data-n="address"><code>address</code><small>text — short</small></li>
+          <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl cat" id="t-promos" style="left:1376px;top:904px">
+        <header><b>promos</b><span>8 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
+          <li data-n="seller_id" class="fk"><code>seller_id</code><small>→ sellers.id</small><em>FK</em></li>
+          <li data-n="kind"><code>kind</code><small>text</small></li>
+          <li data-n="text"><code>text</code><small>text</small></li>
+          <li data-n="scope"><code>scope</code><small>text</small></li>
+          <li data-n="ends_on"><code>ends_on</code><small>date</small></li>
+          <li data-n="active"><code>active</code><small>boolean</small></li>
+          <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
+
+      <!-- ── delivery / warranty flow panel (inside map whitespace) ── -->
+      <div class="panelbox flow" id="flow" style="left:40px;top:892px">
+        <h3>ডেলিভারি চার্জ কীভাবে ঠিক হয়</h3>
+        <p class="sub">ক্রমে প্রথম পাওয়া মানটাই ব্যবহার হয় — কোনো স্তরে না মিললে অনুমান নয়, “দোকানে নিশ্চিত করুন”।</p>
+        <div class="steps">
+          <div class="step">
+            <span class="n">১</span>
+            <b>offers.delivery_dhaka / delivery_outside</b>
+            অফারের নিজের যাচাই করা চার্জ (দোকান × পণ্যের জোড়া)। পণ্যের পাতা (JSON-LD / AI) বা admin বসায়; সাথে <code>delivery_source</code>, <code>delivery_checked_at</code>।
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="step">
+            <span class="n">২</span>
+            <b>sellers.delivery.rules[]</b>
+            <code>categories.delivery_class</code> (device / accessory) ধরে দোকানের rule-এর <code>if.deliveryClass</code> মেলায়; চার্জ, দিন ও চাইলে আলাদা শ্রেণির নাম।
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="step">
+            <span class="n">৩</span>
+            <b>sellers.delivery (base)</b>
+            দোকানের সাধারণ <code>dhaka</code> / <code>outside</code>; দিন <code>dhakaDays</code> / <code>outsideDays</code> না থাকলে <code>minDays</code> / <code>maxDays</code>।
+          </div>
+        </div>
+        <div class="flow-notes">
+          <div class="flow-note"><b>দোকানের প্যানেলে:</b> চার্জ ও দিন দুটোই সমান হলে “সারা দেশে” এক লাইনে merge, নইলে ঢাকা / বাইরে আলাদা। Vertech উদাহরণ: device ২২০/২২০, accessory ৬০/১৩০, pickup ০।</div>
+          <div class="flow-note"><span class="w">Warranty</span> আলাদা মাত্রা, তবু দোকান × পণ্যের জোড়া: <code>offers.warranty_kind / warranty_months / replacement_days / warranty_note</code> — <code>warranty_kind = unknown</code> হলে <code>condition</code> থেকে পুরনো লেবেল।</div>
+        </div>
+      </div>
+
+      <!-- ── ops & admin ── -->
+      <div class="band-label" style="left:40px;top:1352px">Operations ও Admin <em>কাজের রান, রিভিউ ও সেটিংস</em></div>
+      <div class="band-line" style="top:1378px"></div>
+
+      <article class="tbl ops" id="t-jobs" style="left:40px;top:1394px">
+        <header><b>jobs</b><span>9 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>text — prices, discover…</small><em>PK</em></li>
+          <li data-n="name"><code>name</code><small>text</small></li>
+          <li data-n="runner"><code>runner</code><small>text — pg_cron / GH Actions</small></li>
+          <li data-n="schedule"><code>schedule</code><small>text</small></li>
+          <li data-n="enabled"><code>enabled</code><small>boolean</small></li>
+          <li data-n="run_requested_at"><code>run_requested_at</code><small>timestamptz</small></li>
+          <li data-n="last_run_at"><code>last_run_at</code><small>timestamptz</small></li>
+          <li data-n="last_status"><code>last_status</code><small>text</small></li>
+          <li data-n="last_message"><code>last_message</code><small>text</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ops" id="t-job_runs" style="left:374px;top:1394px">
+        <header><b>job_runs</b><span>6 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>bigint identity</small><em>PK</em></li>
+          <li data-n="job_id" class="fk"><code>job_id</code><small>→ jobs.id</small><em>FK</em></li>
+          <li data-n="status"><code>status</code><small>text</small></li>
+          <li data-n="message"><code>message</code><small>text</small></li>
+          <li data-n="started_at"><code>started_at</code><small>timestamptz</small></li>
+          <li data-n="finished_at"><code>finished_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ops" id="t-review_queue" style="left:708px;top:1394px">
+        <header><b>review_queue</b><span>7 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>uuid</small><em>PK</em></li>
+          <li data-n="kind"><code>kind</code><small>enum review_kind</small></li>
+          <li data-n="status"><code>status</code><small>enum review_status</small></li>
+          <li data-n="payload"><code>payload</code><small>jsonb — মূল তথ্য</small></li>
+          <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
+          <li data-n="resolved_at"><code>resolved_at</code><small>timestamptz</small></li>
+          <li data-n="applied_at"><code>applied_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ops" id="t-audit_log" style="left:1042px;top:1394px">
+        <header><b>audit_log</b><span>5 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>bigint identity</small><em>PK</em></li>
+          <li data-n="actor"><code>actor</code><small>uuid · auth.uid()</small></li>
+          <li data-n="action"><code>action</code><small>text</small></li>
+          <li data-n="detail"><code>detail</code><small>jsonb</small></li>
+          <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ops" id="t-admins" style="left:1376px;top:1394px">
+        <header><b>admins</b><span>2 cols</span></header>
+        <ul>
+          <li data-n="user_id" class="pk fk"><code>user_id</code><small>→ auth.users</small><em>PK·FK</em></li>
+          <li data-n="created_at"><code>created_at</code><small>timestamptz</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ext" id="t-auth.users" style="left:1376px;top:1536px">
+        <header><b>auth.users</b><span>Supabase Auth</span></header>
+        <ul><li data-n="id" class="pk"><code>id</code><small>uuid — অন্য schema</small><em>PK</em></li></ul>
+      </article>
+
+      <div class="panelbox enums" style="left:40px;top:1707px">
+        <h3>ENUM TYPES</h3>
+        <div class="egrid">
+          <div class="en"><b>offer_condition</b><span><i>official</i><i>unofficial</i><i>used</i><i>replica_premium</i><i>replica</i></span></div>
+          <div class="en"><b>offer_source</b><span><i>site</i><i>seller</i><i>user</i><i>admin</i></span></div>
+          <div class="en"><b>seller_kind</b><span><i>website</i><i>shop</i><i>group</i></span></div>
+          <div class="en"><b>review_kind</b><span><i>match</i><i>anomaly</i><i>submission</i></span></div>
+          <div class="en"><b>review_status</b><span><i>pending</i><i>approved</i><i>rejected</i></span></div>
+          <div class="en"><b>warranty_kind</b><span><i>brand</i><i>service</i><i>shop</i><i>no_warranty</i><i>unknown</i></span></div>
+        </div>
+      </div>
+
+      <article class="tbl ops" id="t-site_settings" style="left:1042px;top:1707px">
+        <header><b>site_settings</b><span>2 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>boolean · সবসময় true</small><em>PK</em></li>
+          <li data-n="value"><code>value</code><small>jsonb — public config</small></li>
+        </ul>
+      </article>
+
+      <article class="tbl ops" id="t-private_settings" style="left:1376px;top:1707px">
+        <header><b>private_settings</b><span>4 cols</span></header>
+        <ul>
+          <li data-n="id" class="pk"><code>id</code><small>boolean · সবসময় true</small><em>PK</em></li>
+          <li data-n="value"><code>value</code><small>jsonb — llm, telegram…</small></li>
+          <li data-n="usage"><code>usage</code><small>jsonb</small></li>
+          <li data-n="catalog_commit"><code>catalog_commit</code><small>text</small></li>
+        </ul>
+      </article>
+
+    </div></div>
   </div>
-</div></div>
+</section>
+
+<section class="below wrap">
+  <div class="sec-head">
+    <p class="eyebrow">সম্পর্ক</p>
+    <h2>সম্পর্কের মানচিত্র</h2>
+    <p>কোন টেবিল কোনটার সাথে কীভাবে যুক্ত — কঠিন FK, কার্ডিনালিটি, আর কোডে মেলানো লজিক্যাল সম্পর্ক। যেকোনো FK সারিতে মাউস রাখলে উপরের ডায়াগ্রামের সেই তীর ও কলাম উজ্জ্বল হবে।</p>
+  </div>
+
+  <div class="relmap" id="relmap">
+    <div class="cols">
+      <div class="col">
+        <h3>ক্যাটালগ শিকল — এক থেকে অনেক</h3>
+        <ul>
+          <li data-f="products.category" data-t="categories.slug">
+            <span class="r">categories <span class="arr">1 ──N▶</span> products</span>
+            <span class="d"><code>products.category → categories.slug</code> — এক ক্যাটাগরিতে অনেক পণ্য</span>
+          </li>
+          <li data-f="variants.product_id" data-t="products.id">
+            <span class="r">products <span class="arr">1 ──N▶</span> variants</span>
+            <span class="d"><code>variants.product_id → products.id</code> — এক পণ্যে অনেক ভ্যারিয়েন্ট (8GB / 128GB…)</span>
+          </li>
+          <li data-f="offers.variant_id" data-t="variants.id">
+            <span class="r">variants <span class="arr">1 ──N▶</span> offers</span>
+            <span class="d"><code>offers.variant_id → variants.id</code> — এক ভ্যারিয়েন্টে দোকানভেদে অনেক অফার</span>
+          </li>
+          <li data-f="offers.seller_id" data-t="sellers.id">
+            <span class="r">sellers <span class="arr">1 ──N▶</span> offers</span>
+            <span class="d"><code>offers.seller_id → sellers.id</code> — এক দোকানে অনেক পণ্যের অফার; unique <code>(variant_id, seller_id, condition)</code></span>
+          </li>
+          <li data-f="price_history.offer_id" data-t="offers.id">
+            <span class="r">offers <span class="arr">1 ──N▶</span> price_history</span>
+            <span class="d"><code>price_history.offer_id → offers.id</code> — দাম বদলালে trigger ইতিহাসের সারি লেখে</span>
+          </li>
+          <li data-f="promos.seller_id" data-t="sellers.id">
+            <span class="r">sellers <span class="arr">1 ──N▶</span> promos</span>
+            <span class="d"><code>promos.seller_id → sellers.id</code> — দোকানের প্রচার / অফার</span>
+          </li>
+          <li data-f="categories.parent" data-t="categories.slug">
+            <span class="r">categories <span class="arr">1 ──N▶</span> categories</span>
+            <span class="d"><code>categories.parent → categories.slug</code> — সাব-ক্যাটাগরি (self FK); এক ক্যাটাগরিতে অনেক সাব-ক্যাটাগরি</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h3>Ops ও Analytics</h3>
+        <ul>
+          <li data-f="job_runs.job_id" data-t="jobs.id">
+            <span class="r">jobs <span class="arr ops">1 ──N▶</span> job_runs</span>
+            <span class="d"><code>job_runs.job_id → jobs.id</code> — প্রতিবার job চললে এক রান</span>
+          </li>
+          <li data-f="page_views.product_id" data-t="products.id">
+            <span class="r">products <span class="arr ana">1 ──N▶</span> page_views</span>
+            <span class="d"><code>page_views.product_id → products.id</code> — পণ্য মুছলে null হয়</span>
+          </li>
+          <li data-f="price_alerts.product_id" data-t="products.id">
+            <span class="r">products <span class="arr ana">1 ──N▶</span> price_alerts</span>
+            <span class="d"><code>price_alerts.product_id → products.id</code> — এক পণ্যে অনেক ডিভাইসের অ্যালার্ট</span>
+          </li>
+          <li data-f="agent_product_candidates.product_id" data-t="products.id">
+            <span class="r">products <span class="arr ana">1 ──1▶</span> agent_product_candidates</span>
+            <span class="d"><code>product_id → products.id</code> · PK-ও, তাই এক পণ্যে এক সারি</span>
+          </li>
+          <li data-f="admins.user_id" data-t="auth.users.id">
+            <span class="r">auth.users <span class="arr">1 ──1▶</span> admins</span>
+            <span class="d"><code>admins.user_id → auth.users.id</code> · PK·FK — একজন user-এ এক admin সারি</span>
+          </li>
+        </ul>
+        <h4>বন্ধ (কোনো FK নেই)</h4>
+        <ul>
+          <li class="closed">
+            <span class="r">rate_limits · review_queue · audit_log · site_settings · private_settings</span>
+            <span class="d">স্বতন্ত্র টেবিল; analytics / ops-এর সাথে FK-তে জোড়া নেই, কোডে ব্যবহার হয়</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h3>লজিক্যাল সম্পর্ক (FK নয়, কোডে মেলে)</h3>
+        <ul>
+          <li class="logic">
+            <span class="r">offers → variants → products → categories <span class="arr logic">⟶ delivery_class</span></span>
+            <span class="d">এই শিকলে পণ্যের শ্রেণি: <code>offers.variant_id → variants.product_id → products.category → categories.slug</code>; শেষ ধাপে <code>delivery_class</code> (device / accessory)</span>
+          </li>
+          <li class="logic">
+            <span class="r">categories.delivery_class <span class="arr logic">⇢</span> sellers.delivery.rules[].if.deliveryClass</span>
+            <span class="d">device / accessory শ্রেণি দোকানের সেই রেট-সারির সাথে মেলে; Vertech-এ device ২২০/২২০, accessory ৬০/১৩০</span>
+          </li>
+          <li class="logic">
+            <span class="r">offers.delivery_* <span class="arr logic">⇢</span> sellers.delivery.rules[] <span class="arr logic">→</span> base</span>
+            <span class="d">ক্রম: আগে অফারে যাচাই করা চার্জ (page / ai / admin), না থাকলে শ্রেণির rule, শেষে দোকানের base; জানা না থাকলে অনুমান নয়</span>
+          </li>
+          <li class="logic">
+            <span class="r">offers.warranty_kind / months / replacement_days / note</span>
+            <span class="d">দোকান × পণ্যের জোড়ায় ঘোষিত warranty; <code>warranty_kind = unknown</code> হলে <code>condition</code> থেকে পুরনো লেবেল; যাচাইয়ের উৎস <code>warranty_source / checked_at</code></span>
+          </li>
+          <li class="logic">
+            <span class="r">sellers.delivery.links[] / pickup <span class="arr logic">→</span> দোকানের প্যানেল</span>
+            <span class="d">নীতি-লিংক, নোট (অগ্রিম / ভারী পণ্য) আর পিকআপ চার্জ UI-তে দেখায়; এগুলো FK নয়, jsonb-র ভেতরের অংশ</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>তৈরি ২০ ডিসেম্বর ২০২৬ · হালনাগাদ ২১ ডিসেম্বর ২০২৬ (per-offer delivery / warranty)</span>
+    <span>উৎস: <code>supabase/migrations</code> · production DB সরাসরি query করা হয়নি</span>
+  </div>
+</footer>
 
 <script>
 const rels = [
-  {f:['products','category'],            t:['categories','slug'],  c:'cat'},
-  {f:['variants','product_id'],          t:['products','id'],      c:'cat'},
-  {f:['offers','variant_id'],            t:['variants','id'],      c:'cat'},
-  {f:['offers','seller_id'],             t:['sellers','id'],       c:'cat'},
-  {f:['price_history','offer_id'],       t:['offers','id'],        c:'cat'},
-  {f:['promos','seller_id'],             t:['sellers','id'],       c:'cat'},
-  {f:['categories','parent'],            t:['categories','slug'],  c:'cat', self:true},
-  {f:['page_views','product_id'],        t:['products','id'],      c:'ana'},
-  {f:['price_alerts','product_id'],      t:['products','id'],      c:'ana'},
-  {f:['agent_product_candidates','product_id'], t:['products','id'], c:'ana'},
-  {f:['job_runs','job_id'],              t:['jobs','id'],          c:'ops'},
-  {f:['admins','user_id'],               t:['auth.users','id'],    c:'ext'},
+  {f:['products','category'], t:['categories','slug'], c:'cat', n:'N:1', route:{kind:'h'}},
+  {f:['variants','product_id'], t:['products','id'], c:'cat', n:'N:1', route:{kind:'h'}},
+  {f:['offers','variant_id'], t:['variants','id'], c:'cat', n:'N:1', route:{kind:'h'}},
+  {f:['offers','seller_id'], t:['sellers','id'], c:'cat', n:'N:1', route:{kind:'gutter', side:'r'}},
+  {f:['price_history','offer_id'], t:['offers','id'], c:'cat', n:'N:1', route:{kind:'h'}},
+  {f:['promos','seller_id'], t:['sellers','id'], c:'cat', n:'N:1', route:{kind:'h'}},
+  {f:['categories','parent'], t:['categories','slug'], c:'cat', n:'N:1', route:{kind:'self'}},
+  {f:['job_runs','job_id'], t:['jobs','id'], c:'ops', n:'N:1', route:{kind:'h'}},
+  {f:['page_views','product_id'], t:['products','id'], c:'ana', n:'N:1', route:{kind:'gutter', side:'r'}},
+  {f:['price_alerts','product_id'], t:['products','id'], c:'ana', n:'N:1', route:{kind:'vstack'}},
+  {f:['agent_product_candidates','product_id'], t:['products','id'], c:'ana', n:'1:1', route:{kind:'gutter', side:'l'}},
+  {f:['admins','user_id'], t:['auth.users','id'], c:'ext', n:'1:1', route:{kind:'gutter', side:'l'}},
 ];
+rels.forEach(r => { r.keyF = r.f.join('.'); r.keyT = r.t.join('.'); });
 
 const canvas = document.getElementById('canvas');
+const stage = document.getElementById('stage');
+const wrapEl = document.getElementById('wrap');
 const svg = document.getElementById('edges');
 const NS = 'http://www.w3.org/2000/svg';
+const CW = 1716;
 
 function liOf(tbl, col){ return document.querySelector(`#t-${CSS.escape(tbl)} li[data-n="${col}"]`); }
+function cardOf(tbl){ return document.getElementById('t-'+tbl); }
 
-// layout coordinates (offset* chain), not viewport rects — immune to zoom/scale quirks
-function anchorPos(el){
+function colBox(el){
   const card = el.closest('.tbl');
-  const x = card.offsetLeft + el.offsetLeft, w = el.offsetWidth, h = el.offsetHeight;
-  return {l:x, r:x+w, cx:x+w/2, cy:card.offsetTop + el.offsetTop + h/2, h};
+  const l = card.offsetLeft + el.offsetLeft, w = el.offsetWidth, h = el.offsetHeight;
+  const t = card.offsetTop + el.offsetTop;
+  return {l, r:l+w, cx:l+w/2, t, b:t+h, cy:t+h/2, h};
+}
+function cardBox(card){
+  return {l:card.offsetLeft, t:card.offsetTop, r:card.offsetLeft+card.offsetWidth, b:card.offsetTop+card.offsetHeight,
+    cx:card.offsetLeft+card.offsetWidth/2, cy:card.offsetTop+card.offsetHeight/2};
 }
 
-function draw(){
-  svg.querySelectorAll('path.edge').forEach(p=>p.remove());
-  for(const r of rels){
-    const a = liOf(...r.f), b = liOf(...r.t);
-    if(!a||!b) continue;
-    const pa = anchorPos(a), pb = anchorPos(b);
-    const ca = a.closest('.tbl'), cb = b.closest('.tbl');
-    const dx = (ca.offsetLeft+ca.offsetWidth/2)-(cb.offsetLeft+cb.offsetWidth/2);
-    const nSame = rels.filter(x=>x.t.join('.')===r.t.join('.')).length;
-    const idx = rels.filter(x=>x.t.join('.')===r.t.join('.')).indexOf(r);
-    const yShift = (idx-(nSame-1)/2)*7;
-    let d;
-    const mk = `url(#am-${r.c})`;
-    if(r.self){
-      d = `M ${pa.l} ${pa.cy} C ${pa.l-46} ${pa.cy}, ${pa.l-46} ${pb.cy+8}, ${pb.l} ${pb.cy+8}`;
-    } else if(Math.abs(dx) > 140){
-      // inner sides: the curve stays in the gap between the two cards
-      const aSide = dx>0 ? 'l' : 'r', bSide = dx>0 ? 'r' : 'l';
-      const x1 = aSide==='r'?pa.r:pa.l, x2 = bSide==='r'?pb.r:pb.l;
-      const k = Math.max(42, Math.abs(x2-x1)*0.9);
-      d = `M ${x1} ${pa.cy+yShift*0.3} C ${x1+(aSide==='r'?k:-k)} ${pa.cy+yShift*0.3},`
-        + ` ${x2+(bSide==='r'?k:-k)} ${pb.cy+yShift}, ${x2} ${pb.cy+yShift}`;
-    } else {
-      const p1y = pa.cy + pa.h/2, p2y = pb.cy + yShift - pb.h/2;
-      const k = Math.max(34, (p2y-p1y)*0.45);
-      d = `M ${pa.cx} ${p1y} C ${pa.cx} ${p1y+k}, ${pb.cx} ${p2y-k}, ${pb.cx} ${p2y}`;
+// গোল-কোণা orthogonal path
+function roundedPath(pts, rad=10){
+  const clean = [pts[0]];
+  for(let i=1;i<pts.length;i++){
+    const prev = clean[clean.length-1], cur = pts[i];
+    if(Math.abs(prev[0]-cur[0]) < .5 && Math.abs(prev[1]-cur[1]) < .5) continue;
+    clean.push(cur);
+  }
+  if(clean.length === 2) return `M ${clean[0][0]} ${clean[0][1]} L ${clean[1][0]} ${clean[1][1]}`;
+  let d = `M ${clean[0][0]} ${clean[0][1]}`;
+  for(let i=1;i<clean.length-1;i++){
+    const [px,py] = clean[i-1], [x,y] = clean[i], [nx,ny] = clean[i+1];
+    const d1 = Math.hypot(x-px, y-py), d2 = Math.hypot(nx-x, ny-y);
+    const r = Math.min(rad, d1/2, d2/2);
+    const ux = d1 ? (px-x)/d1 : 0, uy = d1 ? (py-y)/d1 : 0;
+    const vx = d2 ? (nx-x)/d2 : 0, vy = d2 ? (ny-y)/d2 : 0;
+    d += ` L ${x+ux*r} ${y+uy*r} Q ${x} ${y} ${x+vx*r} ${y+vy*r}`;
+  }
+  const last = clean[clean.length-1];
+  return d + ` L ${last[0]} ${last[1]}`;
+}
+
+function routePoints(r){
+  const a = liOf(...r.f), b = liOf(...r.t);
+  if(!a || !b) return null;
+  const ca = cardOf(r.f[0]), cb = cardOf(r.t[0]);
+  const pa = colBox(a), pb = colBox(b), A = cardBox(ca), B = cardBox(cb);
+  const rt = r.route;
+
+  if(rt.kind === 'self'){
+    const gx = 17;
+    return [[pa.l, pa.cy], [gx, pa.cy], [gx, pb.cy], [pb.l + 1, pb.cy]];
+  }
+  if(rt.kind === 'vstack'){
+    if(A.t >= B.b){ // source card below target
+      return [[A.cx, A.t - 1], [A.cx, B.b + 1]];
     }
-    const p = document.createElementNS(NS,'path');
-    p.setAttribute('d', d);
-    p.setAttribute('class', `edge ${r.c}`);
-    p.setAttribute('marker-end', mk);
-    p.dataset.f = r.f.join('.'); p.dataset.t = r.t.join('.'); p.dataset.tb = r.f[0]+','+r.t[0];
-    svg.appendChild(p);
+    return [[A.cx, A.b + 1], [A.cx, B.t - 1]];
+  }
+  if(rt.kind === 'gutter'){
+    const side = rt.side;
+    const gx = side === 'r' ? A.r + 21 : A.l - 21;
+    const sx = side === 'r' ? pa.r + 1 : pa.l - 1;
+    const ex = B.l >= gx ? pb.l - 1 : pb.r + 1;
+    return [[sx, pa.cy], [gx, pa.cy], [gx, pb.cy], [ex, pb.cy]];
+  }
+  // 'h' — পাশাপাশি কার্ডের মাঝের গ্যাপ দিয়ে
+  if(A.l > B.l + 40){
+    const sx = pa.l - 1, ex = pb.r + 1;
+    if(Math.abs(pa.cy - pb.cy) < 2) return [[sx, pa.cy], [ex, pb.cy]];
+    const mx = (sx + ex) / 2;
+    return [[sx, pa.cy], [mx, pa.cy], [mx, pb.cy], [ex, pb.cy]];
+  }
+  if(A.l + 40 < B.l){
+    const sx = pa.r + 1, ex = pb.l - 1;
+    if(Math.abs(pa.cy - pb.cy) < 2) return [[sx, pa.cy], [ex, pb.cy]];
+    const mx = (sx + ex) / 2;
+    return [[sx, pa.cy], [mx, pa.cy], [mx, pb.cy], [ex, pb.cy]];
+  }
+  // একই কলামের কার্ড (উপর-নিচ)
+  const up = A.t < B.t;
+  const sx = A.cx, ex = B.cx;
+  const sy = up ? A.b + 1 : A.t - 1, ey = up ? B.t - 1 : B.b + 1;
+  return [[sx, sy], [sx, (sy+ey)/2], [ex, (sy+ey)/2], [ex, ey]];
+}
+
+function occluders(){
+  const out = [canvasBox()];
+  document.querySelectorAll('.tbl,.panelbox').forEach(el => {
+    out.push({l:el.offsetLeft, t:el.offsetTop, r:el.offsetLeft+el.offsetWidth, b:el.offsetTop+el.offsetHeight, el});
+  });
+  return out;
+}
+function canvasBox(){ return {l:0, t:0, r:CW, b:canvas.offsetHeight, el:canvas}; }
+function hits(box, x, y, m=0){
+  return x > box.l - m && x < box.r + m && y > box.t - m && y < box.b + m;
+}
+
+let placedLabels = [];
+
+function placeLabel(r, cx, cy, W, H, boxes){
+  const rectBox = {l:cx-W/2, r:cx+W/2, t:cy-H/2, b:cy+H/2};
+  if(cx - W/2 < 3 || cx + W/2 > CW - 3 || cy - H/2 < 3) return false;
+  if(boxes.some(b => b.el !== canvas && !(rectBox.r < b.l - 3 || rectBox.l > b.r + 3 || rectBox.b < b.t - 3 || rectBox.t > b.b + 3))) return false;
+  if(placedLabels.some(b => !(rectBox.r < b.l - 2 || rectBox.l > b.r + 2 || rectBox.b < b.t - 2 || rectBox.t > b.b + 2))) return false;
+  placedLabels.push(rectBox);
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', `elabel ${r.c}`);
+  g.dataset.f = r.keyF; g.dataset.t = r.keyT;
+  const rect = document.createElementNS(NS, 'rect');
+  rect.setAttribute('x', cx - W/2); rect.setAttribute('y', cy - H/2);
+  rect.setAttribute('width', W); rect.setAttribute('height', H);
+  rect.setAttribute('rx', 7.5);
+  const text = document.createElementNS(NS, 'text');
+  text.setAttribute('x', cx); text.setAttribute('y', cy + .5);
+  text.textContent = r.n;
+  g.append(rect, text);
+  svg.appendChild(g);
+  return true;
+}
+
+function addLabel(r, path){
+  if(!r.n) return;
+  const len = path.getTotalLength();
+  const boxes = occluders();
+  const W = 31, H = 15;
+  if(r.route.kind === 'self'){
+    const mid = path.getPointAtLength(len * 0.5);
+    if(placeLabel(r, 21, mid.y, W, H, boxes)) return;
+  }
+  for(const frac of [0.5, 0.4, 0.6, 0.33, 0.67, 0.26, 0.74, 0.2, 0.8, 0.14, 0.86, 0.1, 0.9]){
+    const pt = path.getPointAtLength(len * frac);
+    for(const dy of [-10, 11]){
+      if(placeLabel(r, pt.x, pt.y + dy, W, H, boxes)) return;
+    }
   }
 }
 
-function highlight(pred){
-  svg.querySelectorAll('path.edge').forEach(p=>{
-    p.classList.toggle('on', pred(p));
-    p.classList.toggle('dim', !pred(p));
+function draw(){
+  svg.querySelectorAll('path.edge,g.elabel').forEach(p => p.remove());
+  placedLabels = [];
+  for(const r of rels){
+    const pts = routePoints(r);
+    if(!pts) continue;
+    const d = roundedPath(pts, 10);
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('class', `edge ${r.c}`);
+    p.setAttribute('marker-end', `url(#am-${r.c})`);
+    p.dataset.f = r.keyF; p.dataset.t = r.keyT; p.dataset.tb = r.f[0] + ',' + r.t[0];
+    svg.appendChild(p);
+    addLabel(r, p);
+  }
+}
+
+function matchEdge(p, sel){
+  if(sel.kind === 'card') return p.dataset.tb.split(',').includes(sel.table);
+  if(sel.kind === 'col') return p.dataset.f === sel.key || p.dataset.t === sel.key;
+  if(sel.kind === 'rel') return p.dataset.f === sel.f && p.dataset.t === sel.t;
+  return false;
+}
+
+function highlight(sel){
+  const active = [];
+  svg.querySelectorAll('path.edge').forEach(p => {
+    const hit = matchEdge(p, sel);
+    p.classList.toggle('on', hit);
+    p.classList.toggle('dim', !hit);
+    if(hit) active.push(p);
+  });
+  svg.querySelectorAll('g.elabel').forEach(g => g.classList.toggle('dim', !matchEdge(g, sel)));
+
+  // কোন কলামগুলো এই সম্পর্কের অংশ
+  const hotKeys = new Set();
+  active.forEach(p => { hotKeys.add(p.dataset.f); hotKeys.add(p.dataset.t); });
+  document.querySelectorAll('.tbl li[data-n]').forEach(li => {
+    const key = li.closest('.tbl').id.slice(2) + '.' + li.dataset.n;
+    li.classList.toggle('hot', hotKeys.has(key));
+  });
+
+  // কার্ড ফোকাস
+  document.querySelectorAll('.tbl').forEach(card => {
+    const name = card.id.slice(2);
+    let focus = false;
+    if(sel.kind === 'card') focus = name === sel.table;
+    else if(sel.kind === 'col') focus = name === sel.key.split('.')[0];
+    else if(sel.kind === 'rel') focus = name === sel.f.split('.')[0] || name === sel.t.split('.')[0];
+    card.classList.toggle('focus', focus);
+  });
+
+  // সম্পর্কের মানচিত্রের সারিও উজ্জ্বল (দুই দিকেই)
+  document.querySelectorAll('.relmap li[data-f]').forEach(li => {
+    let hit = false;
+    if(sel.kind === 'rel') hit = li.dataset.f === sel.f && li.dataset.t === sel.t;
+    else if(sel.kind === 'card') hit = li.dataset.f.split('.')[0] === sel.table || li.dataset.t.split('.')[0] === sel.table;
+    else if(sel.kind === 'col') hit = li.dataset.f === sel.key || li.dataset.t === sel.key;
+    li.classList.toggle('hot', hit);
   });
 }
-function clear(){ svg.querySelectorAll('path.edge').forEach(p=>p.classList.remove('on','dim')); }
 
-document.querySelectorAll('.tbl').forEach(card=>{
-  const name = card.id.slice(2);
-  card.addEventListener('mouseenter', ()=>highlight(p=>p.dataset.tb.split(',').includes(name)));
+function clear(){
+  svg.querySelectorAll('path.edge').forEach(p => p.classList.remove('on','dim'));
+  svg.querySelectorAll('g.elabel').forEach(g => g.classList.remove('dim'));
+  document.querySelectorAll('.tbl li.hot,.relmap li.hot,.tbl.focus').forEach(el => el.classList.remove('hot','focus'));
+}
+
+document.querySelectorAll('.tbl').forEach(card => {
+  const table = card.id.slice(2);
+  card.addEventListener('mouseenter', () => highlight({kind:'card', table}));
   card.addEventListener('mouseleave', clear);
 });
-document.querySelectorAll('.tbl li[data-n]').forEach(li=>{
-  li.addEventListener('mouseenter', e=>{
+document.querySelectorAll('.tbl li[data-n]').forEach(li => {
+  li.addEventListener('mouseenter', e => {
     e.stopPropagation();
-    const key = li.closest('.tbl').id.slice(2)+'.'+li.dataset.n;
-    highlight(p=>p.dataset.f===key||p.dataset.t===key);
+    highlight({kind:'col', key: li.closest('.tbl').id.slice(2) + '.' + li.dataset.n});
   });
   li.addEventListener('mouseleave', clear);
 });
+document.querySelectorAll('.relmap li[data-f]').forEach(li => {
+  li.addEventListener('mouseenter', () => highlight({kind:'rel', f: li.dataset.f, t: li.dataset.t}));
+  li.addEventListener('mouseleave', clear);
+});
 
-// zoom
-let zoom = 1;
-function setZoom(z){
-  zoom = Math.min(1.6, Math.max(.45, z));
-  canvas.style.transform = `scale(${zoom})`;
+// ── zoom ও stage আকার ──
+let zoom = 1, autoFit = true;
+const zval = document.getElementById('zval');
+const H = () => parseFloat(canvas.style.height) || canvas.offsetHeight;
+
+function layoutHeight(){
+  let max = 0;
+  document.querySelectorAll('#canvas > .tbl, #canvas > .panelbox, #canvas > .band-line').forEach(el => {
+    max = Math.max(max, el.offsetTop + el.offsetHeight + (el.classList.contains('band-line') ? 0 : 0));
+  });
+  const bottom = Math.max(max, 1480) + 46;
+  canvas.style.height = bottom + 'px';
 }
-document.getElementById('zi').onclick = ()=>setZoom(zoom+.12);
-document.getElementById('zo').onclick = ()=>setZoom(zoom-.12);
-document.getElementById('zr').onclick = ()=>setZoom(1);
-function fit(){ setZoom(Math.min(1, (innerWidth-28)/1780)); }
-if(innerWidth < 1808) fit();
 
-draw();
-addEventListener('resize', draw);
-document.fonts?.ready.then(draw);
+function setZoom(z){
+  zoom = Math.max(.45, Math.min(1.6, Math.round(z * 100) / 100));
+  const h = H();
+  stage.style.width = (CW * zoom) + 'px';
+  stage.style.height = (h * zoom) + 'px';
+  canvas.style.transform = `scale(${zoom})`;
+  zval.textContent = Math.round(zoom * 100) + '%';
+}
+function fit(){
+  const avail = wrapEl.clientWidth - 36;
+  setZoom(Math.min(1, avail / CW));
+}
+document.getElementById('zi').onclick = () => { autoFit = false; setZoom(zoom + .1); };
+document.getElementById('zo').onclick = () => { autoFit = false; setZoom(zoom - .1); };
+document.getElementById('zr').onclick = () => { autoFit = false; setZoom(1); };
+
+function init(){
+  layoutHeight();
+  draw();
+  if(autoFit) fit(); else setZoom(zoom);
+}
+init();
+addEventListener('resize', () => {
+  if(autoFit){ fit(); draw(); }
+});
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { draw(); });
 </script>
 </body>
 </html>

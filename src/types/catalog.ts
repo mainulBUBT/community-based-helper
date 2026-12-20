@@ -88,8 +88,13 @@ export interface SellerDeliveryLink {
 export interface SellerDeliveryRule {
   // ভবিষ্যতে আরও শর্ত যোগ হতে পারে (minAmount ইত্যাদি); অচেনা শর্তের rule উপেক্ষা করা হয়
   if?: { deliveryClass?: string };
+  // দোকানের ভাষায় এই শ্রেণির নাম (যেমন "ডিভাইস পণ্য"); না থাকলে deliveryClass থেকে
+  label?: string | null;
   dhaka?: number | null;
   outside?: number | null;
+  // এই শ্রেণির জন্য আলাদা দিন; না থাকলে দোকানের সাধারণ দিন
+  dhakaDays?: { min: number; max: number } | null;
+  outsideDays?: { min: number; max: number } | null;
   free?: boolean;
 }
 
@@ -98,6 +103,9 @@ export interface SellerDelivery {
   outside: number | null;
   minDays: number | null;
   maxDays: number | null;
+  // ঢাকা আর বাইরে আলাদা দিন; না থাকলে minDays/maxDays দুই জায়গায়
+  dhakaDays?: { min: number; max: number } | null;
+  outsideDays?: { min: number; max: number } | null;
   cod: boolean | null;
   returnDays: number | null;
   // দোকান থেকে পিকআপ: চার্জ (০ = ফ্রি) | false = নেই | null = জানা নেই
@@ -146,6 +154,13 @@ export interface Offer {
   replacementDays?: number | null;
   // দোকানের মূল লেখাটাই (যেমন "1 Year Parts + 2 Years Service")
   warrantyNote?: string | null;
+  // দোকান+পণ্যের জোড়ায় যাচাই করা ডেলিভারি চার্জ; null হলে দোকানের নীতি/rule
+  deliveryDhaka?: number | null;
+  deliveryOutside?: number | null;
+  deliverySource?: "page" | "ai" | "admin" | null;
+  deliveryCheckedAt?: string | null;
+  warrantySource?: "page" | "ai" | "admin" | null;
+  warrantyCheckedAt?: string | null;
   source: OfferSource;
   published: boolean;
   checkedAt: string;

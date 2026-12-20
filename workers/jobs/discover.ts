@@ -5,12 +5,12 @@ import { findProducts, MULTI_MODEL, sameSpec, type CatalogProduct, type CatalogV
 import { pool } from "../lib/pool";
 import { isOpened, place, single, type PageOffer } from "../lib/variants";
 import { loadCatalog, markDiscovered, requestedAfter, type CatalogEntry } from "../services/catalog";
-import { offerSlots, saveProductImage, slot, upsertOffer, variantPrices, type KnownPrice } from "../services/offers";
+import { offerSlots, saveOfferDelivery, saveOfferWarranty, saveProductImage, slot, upsertOffer, variantPrices, type KnownPrice } from "../services/offers";
 import { decisionExamples, enqueue, reviewedUrls } from "../services/review";
 import { ensureSellers, markStoreDiscovered, sellersByStore, storesWithSellers, type SellerRef } from "../services/sellers";
 import { shopOffers } from "../services/shop";
 import { handledListings, saveHandled, storeListings } from "../stores/listings";
-import { readPage } from "../stores/page";
+import { readPage, type Page } from "../stores/page";
 import { conditionOf, genericStore, stores } from "../stores";
 import type { Listing, Store } from "../stores/types";
 import { deadline } from "./budget";
@@ -65,7 +65,7 @@ function claim(shop: Shop, spot: Spot): boolean {
 }
 
 // দাম সত্যিই সাইটে বসলে true
-async function save(shop: Shop, spot: Spot): Promise<boolean> {
+async function save(shop: Shop, spot: Spot, page: Page): Promise<boolean> {
   if (!claim(shop, spot)) return false;
   // অফিসিয়াল দাম না থাকলে অন্য দোকানের দামই ভরসা — দূরের অংক (কটন-বাডসের ৳৩২০ হারের) সরাসরি ঢুকতে দেওয়া হয় না
   const known = shop.prices.get(spot.variant.id)?.map((k) => k.price);
@@ -76,7 +76,9 @@ async function save(shop: Shop, spot: Spot): Promise<boolean> {
       return false;
     }
   }
-  await upsertOffer({ variantId: spot.variant.id, sellerId: shop.seller.id, condition: spot.condition, url: spot.listing.url, title: spot.listing.title }, spot.offer);
+  const offerId = await upsertOffer({ variantId: spot.variant.id, sellerId: shop.seller.id, condition: spot.condition, url: spot.listing.url, title: spot.listing.title }, spot.offer);
+  if (offerId && page.delivery) await saveOfferDelivery([offerId], page.delivery.found, page.delivery.source);
+  if (offerId && page.warranty) await saveOfferWarranty([offerId], page.warranty);
   shop.tally.added++;
   return true;
 }
@@ -207,12 +209,12 @@ async function handle(shop: Shop, listing: Listing, products: CatalogEntry[], wa
         }
         if (!verdict.variant || verdict.confidence < MAYBE) continue;
         const spot = { product, variant: verdict.variant, listing, title, condition, offer: found[0] };
-        if (await (verdict.confidence >= SURE ? save(shop, spot) : review(shop, spot, verdict.reason, verdict.confidence))) pictured.push(spot.variant);
+        if (await (verdict.confidence >= SURE ? save(shop, spot, page) : review(shop, spot, verdict.reason, verdict.confidence))) pictured.push(spot.variant);
         continue;
       }
       const offer = single(found);
       const spot = { product, variant: variants[0], listing, title, condition, offer: offer ?? found[0] };
-      if (await (offer ? save(shop, spot) : review(shop, spot, "পাতায় একাধিক অপশন এই ভার্সনের সাথে মেলে, সবচেয়ে কম দামটা ধরা হয়েছে", 60))) pictured.push(spot.variant);
+      if (await (offer ? save(shop, spot, page) : review(shop, spot, "পাতায় একাধিক অপশন এই ভার্সনের সাথে মেলে, সবচেয়ে কম দামটা ধরা হয়েছে", 60))) pictured.push(spot.variant);
     }
   }
   // ছবি শুধু সেই পণ্যে, যার দাম এই পাতা থেকে সত্যিই বসেছে; কভার বা ভুল পণ্যের পাতার ছবি নয়

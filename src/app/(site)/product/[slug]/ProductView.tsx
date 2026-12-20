@@ -26,7 +26,7 @@ import { AXES, type Axis, type Condition, type OfferView, type ProductDetail, ty
 import { byStock, neverCharged, realOldPrice } from "@/utils/catalog";
 import { categoryConditions, conditionLabel, isReplica, warrantyLabel } from "@/utils/categories";
 import { isComparable } from "@/utils/compare";
-import { deliveryChargeFor, deliveryChargeRange } from "@/utils/delivery";
+import { deliveryChargeRange, offerDeliveryCharges } from "@/utils/delivery";
 import { formatTaka, telLink } from "@/utils/format";
 import { primaryRegion } from "@/utils/region";
 import { brandPath, categoryPath, hostOf } from "@/utils/url";
@@ -386,7 +386,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
           {/* কেনার আগের সংক্ষিপ্ত চিপ: এই পণ্যের ডেলিভারি আর ওয়ারেন্টি — সব দোকান এক হলে মান, নাহলে "দোকানভেদে" */}
           {(() => {
             const deliveryClass = info?.deliveryClass ?? null;
-            const charges = variantOffers.map((o) => deliveryChargeFor(o.seller.delivery, deliveryClass)).filter((c): c is number => c != null);
+            const charges = variantOffers.map((o) => offerDeliveryCharges(o, o.seller.delivery, deliveryClass)?.dhaka ?? null).filter((c): c is number => c != null);
             const range = deliveryChargeRange(charges);
             const hasOwnWarranty = variantOffers.some((o) => o.warrantyKind && o.warrantyKind !== "unknown");
             const showWarrantyChip = warranty || hasOwnWarranty;

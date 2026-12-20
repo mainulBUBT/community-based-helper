@@ -12,7 +12,7 @@ import { trackEvent } from "@/services/analytics";
 import type { Condition, OfferView, PricePoint, Promo } from "@/types/catalog";
 import { warrantyLabel, warrantyTone } from "@/utils/categories";
 import { neverCharged, realOldPrice } from "@/utils/catalog";
-import { deliveryChargesFor } from "@/utils/delivery";
+import { offerDeliveryCharges } from "@/utils/delivery";
 import { formatTaka, telLink } from "@/utils/format";
 
 const TONE: Partial<Record<Condition, "ok" | "gold" | "brand">> = { official: "ok", unofficial: "gold", replica_premium: "brand" };
@@ -102,11 +102,12 @@ function PromoSheet({ promos, offer, link }: { promos: Promo[]; offer: OfferView
 function InfoLine({ icon: Icon, parts }: { icon: LucideIcon; parts: string[] }) {
   if (!parts.length) return null;
   return (
-    <span className="flex items-start gap-1.5 text-xs text-dim">
-      <Icon size={14} className="mt-px shrink-0 text-faint" aria-hidden="true" />
-      <span className="flex flex-wrap gap-x-3">
-        {parts.map((part) => (
-          <span key={part} className="whitespace-nowrap">
+    <span className="flex items-start gap-2 text-xs leading-5 text-dim">
+      <Icon size={14} className="mt-0.5 shrink-0 text-faint" aria-hidden="true" />
+      <span className="flex flex-wrap items-center gap-x-2">
+        {parts.map((part, i) => (
+          <span key={part} className="inline-flex items-center gap-2 whitespace-nowrap">
+            {i > 0 && <span className="text-line" aria-hidden="true">·</span>}
             {part}
           </span>
         ))}
@@ -121,8 +122,8 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
   const link = withAffiliate(offer.url ?? seller.website, seller.affiliateCode);
   const oldPrice = inflated ? null : realOldPrice(offer.oldPrice, official);
   const fee = (amount: number) => (amount ? `+${formatTaka(amount, lang)}` : t.product.deliveryFree);
-  // এই পণ্যের শ্রেণি ধরে দোকানের rule মিলিয়ে চার্জ — দোকানে accessory/device আলাদা হলেও ঠিক সংখ্যা আসে
-  const charges = deliveryChargesFor(seller.delivery, deliveryClass);
+  // এই পণ্যের শ্রেণি ধরে দোকানের rule; অফারে যাচাই করা চার্জ থাকলে সেটাই আগে
+  const charges = offerDeliveryCharges(offer, seller.delivery, deliveryClass);
   const deliveryParts = (
     charges?.dhaka != null && charges.dhaka === charges.outside
       ? [t.product.deliveryEverywhere(fee(charges.dhaka))]
@@ -131,87 +132,92 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
 
   const stock = offer.inStock === null ? t.stock.unknown : offer.inStock ? t.stock.yes : t.stock.no;
   const stockDot = offer.inStock === null ? "bg-faint" : offer.inStock ? "bg-ok" : "bg-danger";
-  const action = `flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3 text-[13px] font-semibold transition-colors md:h-10 md:px-4 md:text-sm ${best ? "bg-cta text-cta-ink hover:bg-cta-hover" : "border border-line text-ink hover:border-dim"}`;
+  const action = `flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors md:h-10 md:px-4 md:text-sm ${best ? "bg-cta text-cta-ink hover:bg-cta-hover" : "border border-line bg-surface text-ink hover:border-brand hover:text-brand"}`;
 
   return (
-    <li className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2.5 px-4 py-3.5 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-5 md:px-5 md:py-4 ${best ? "bg-ok-soft/40" : ""}`}>
-      <div className="col-start-1 row-start-1 flex min-w-0 items-center gap-3">
-        <SellerLogo seller={seller} />
-        <span className="flex min-w-0 flex-col items-start gap-1 md:flex-row md:items-center md:gap-2">
-          <span className="flex max-w-full min-w-0 items-center gap-1.5">
-            <Link href={`${prefix}/seller/${seller.id}/`} className="truncate font-semibold text-ink hover:text-brand">
+    <li className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 px-4 py-4 transition-colors md:items-center md:gap-x-6 md:px-5 md:py-5 ${best ? "bg-ok-soft/35" : ""}`}>
+      <div className="flex min-w-0 items-start gap-3">
+        <SellerLogo seller={seller} size={36} />
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <Link href={`${prefix}/seller/${seller.id}/`} className="max-w-full truncate text-[15px] leading-snug font-semibold text-ink hover:text-brand">
               {seller.name}
             </Link>
             <VerifiedBadge verified={seller.verified} />
-            {/* কমোডিটি পণ্যে দোকান যে ব্র্যান্ডের প্যাকেট বেচে সেটাই আলাদা — নামের পাশে লেবেল; ছোট স্ক্রিনে ছোট সাইজ */}
-            {offer.brand && (
-              <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[10px] font-bold text-dim md:rounded-md md:px-2 md:py-0.5 md:text-xs md:font-semibold">
-                {offer.brand}
+            {/* কমোডিটি পণ্যে দোকান যে ব্র্যান্ডের প্যাকেট বেচে সেটাই আলাদা — নামের পাশে লেবেল */}
+            {offer.brand && <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[10.5px] font-semibold text-dim">{offer.brand}</span>}
+            {showCondition && (
+              <Badge tone={warrantyTone(offer) ?? TONE[offer.condition] ?? "neutral"}>
+                <span className="whitespace-nowrap">{warrantyLabel(t, offer, warranty, num)}</span>
+              </Badge>
+            )}
+            {offer.region && (
+              <Badge tone="neutral">
+                <span className="whitespace-nowrap">{offer.region}</span>
+              </Badge>
+            )}
+          </div>
+
+          {offer.title && <span className="text-[13px] leading-relaxed text-dim">{offer.title}</span>}
+
+          <div className="flex flex-col gap-1">
+            <span className="flex items-center gap-2 text-xs leading-5 text-dim">
+              <span className="flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
+                <span className={`size-1.5 rounded-full ${stockDot}`} />
+              </span>
+              <span className="min-w-0">
+                {stock}, {ago(offer.checkedAt)}
+              </span>
+            </span>
+            <InfoLine icon={Truck} parts={deliveryParts} />
+            {seller.delivery?.cod && <InfoLine icon={Banknote} parts={[t.product.cod]} />}
+            {/* দোকানের মূল warranty-লেখা (badge সংক্ষেপ হলেও পুরো শর্ত এখানে) */}
+            {offer.warrantyNote && <InfoLine icon={ShieldCheck} parts={[offer.warrantyNote]} />}
+            {sharedLink && variantHint && (
+              <span className="flex items-start gap-2 text-xs leading-5 font-medium text-gold-text">
+                <AlertTriangle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
+                {t.product.checkVariant(variantHint)}
               </span>
             )}
-          </span>
-          {showCondition ? (
-            <Badge tone={warrantyTone(offer) ?? TONE[offer.condition] ?? "neutral"}>
-              {warrantyLabel(t, offer, warranty, num)}
-              {offer.region ? ` (${offer.region})` : ""}
-            </Badge>
+            {!link && seller.phone && <span className="text-[13px] font-semibold text-ink">{seller.phone}</span>}
+          </div>
+
+          {offer.promos.length > 0 && (
+            <div className="flex flex-col gap-1 pt-0.5">
+              <PromoSheet promos={offer.promos} offer={offer} link={link} />
+              {offer.promos.map((promo) => (
+                <span key={promo.id} className="hidden items-start gap-1.5 text-xs leading-5 font-medium text-gold-text md:flex">
+                  <Tag size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 break-words">{promo.text}</span>
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-col items-end gap-2.5 self-start md:flex-row md:items-center md:gap-6 md:self-center">
+        <span className="flex flex-col items-end">
+          {best && <span className="text-[11px] leading-4 font-semibold text-ok">{t.product.cheapest}</span>}
+          <span className="text-[19px] leading-tight font-semibold tracking-tight text-ink tabular-nums md:text-[20px]">{formatTaka(offer.price, lang)}</span>
+          {oldPrice && oldPrice > offer.price && <span className="text-xs leading-4 text-faint line-through tabular-nums">{formatTaka(oldPrice, lang)}</span>}
+        </span>
+
+        <span className="flex shrink-0">
+          {link ? (
+            <a href={link} target="_blank" rel="noopener nofollow" onClick={() => trackEvent("store-click", `/seller/${seller.id}/`)} className={action}>
+              {t.product.goToStore}
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
           ) : (
-            offer.region && <Badge tone="neutral">{offer.region}</Badge>
+            seller.phone && (
+              <a href={telLink(seller.phone)} className={action}>
+                <Phone size={14} aria-hidden="true" />
+                {t.seller.call}
+              </a>
+            )
           )}
         </span>
-      </div>
-
-      <div className="col-start-1 row-start-2 flex min-w-0 flex-col gap-1 pl-10">
-        {/* ছোট স্ক্রিনেও পুরো টাইটেল পড়া যায় — ছাঁটা নয়, ভেঙে দুই লাইন */}
-        {offer.title && <span className="text-xs text-dim">{offer.title}</span>}
-        <span className="flex items-center gap-1.5 text-xs text-dim">
-          <span className="flex size-3.5 shrink-0 items-center justify-center" aria-hidden="true">
-            <span className={`size-1.5 rounded-full ${stockDot}`} />
-          </span>
-          <span className="truncate">
-            {stock}, {ago(offer.checkedAt)}
-          </span>
-        </span>
-        <InfoLine icon={Truck} parts={deliveryParts} />
-        {seller.delivery?.cod && <InfoLine icon={Banknote} parts={[t.product.cod]} />}
-        {/* দোকানের মূল warranty-লেখা (badge সংক্ষেপ হলেও পুরো শর্ত এখানে) */}
-        {offer.warrantyNote && <InfoLine icon={ShieldCheck} parts={[offer.warrantyNote]} />}
-        {sharedLink && variantHint && (
-          <span className="flex items-start gap-1.5 text-xs font-medium text-gold-text">
-            <AlertTriangle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
-            {t.product.checkVariant(variantHint)}
-          </span>
-        )}
-        {!link && seller.phone && <span className="text-[13px] font-semibold text-ink">{seller.phone}</span>}
-        {offer.promos.length > 0 && <PromoSheet promos={offer.promos} offer={offer} link={link} />}
-        {offer.promos.map((promo) => (
-          <span key={promo.id} className="hidden items-start gap-1 text-[13px] font-medium text-gold-text md:flex">
-            <Tag size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
-            <span className="min-w-0 break-words">{promo.text}</span>
-          </span>
-        ))}
-      </div>
-
-      <span className="col-start-2 row-start-1 flex flex-col items-end md:row-span-2 md:self-center">
-        {best && <span className="text-[11px] font-semibold text-ok">{t.product.cheapest}</span>}
-        <span className="text-[17px] leading-tight font-bold tracking-tight text-ink md:text-lg">{formatTaka(offer.price, lang)}</span>
-        {oldPrice && oldPrice > offer.price && <span className="text-xs text-faint line-through">{formatTaka(oldPrice, lang)}</span>}
-      </span>
-
-      <div className="col-start-2 row-start-2 justify-self-end md:col-start-3 md:row-span-2 md:row-start-1 md:self-center">
-        {link ? (
-          <a href={link} target="_blank" rel="noopener nofollow" onClick={() => trackEvent("store-click", `/seller/${seller.id}/`)} className={action}>
-            {t.product.goToStore}
-            <ExternalLink size={14} aria-hidden="true" />
-          </a>
-        ) : (
-          seller.phone && (
-            <a href={telLink(seller.phone)} className={action}>
-              <Phone size={14} aria-hidden="true" />
-              {t.seller.call}
-            </a>
-          )
-        )}
       </div>
     </li>
   );

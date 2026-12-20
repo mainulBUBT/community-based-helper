@@ -1,7 +1,9 @@
 import { bn } from "../lib/bn";
 import { all, db, must } from "../lib/db";
-import { offerBrand } from "../../src/utils/catalog";
+import type { ParsedWarranty } from "../lib/price";
 import type { PageOffer } from "../lib/variants";
+import type { SellerDelivery } from "../../src/types/catalog";
+import { offerBrand } from "../../src/utils/catalog";
 import { closeAnomaly, enqueue, pendingAnomaly, rejectedAnomaly } from "./review";
 
 const JUMP = 0.6;
@@ -91,9 +93,9 @@ export interface NewOffer {
   title?: string;
 }
 
-export async function upsertOffer(target: NewOffer, found: Pick<PageOffer, "price" | "oldPrice" | "inStock"> & Partial<Pick<PageOffer, "key" | "region">>) {
+export async function upsertOffer(target: NewOffer, found: Pick<PageOffer, "price" | "oldPrice" | "inStock"> & Partial<Pick<PageOffer, "key" | "region">>): Promise<string | null> {
   const brand = target.title ? offerBrand(target.title) : null;
-  await must(
+  const row = await must(
     db()
       .from("offers")
       .upsert(
@@ -113,8 +115,59 @@ export async function upsertOffer(target: NewOffer, found: Pick<PageOffer, "pric
           checked_at: new Date().toISOString(),
         },
         { onConflict: "variant_id,seller_id,condition" },
-      ),
+      )
+      .select("id")
+      .maybeSingle<{ id: string }>(),
   );
+  return row?.id ?? null;
+}
+
+// দোকান+পণ্যের জোড়ায় পাওয়া চার্জ ওই অফারে বসে (দোকানের এক নীতি ভাঙে না); admin-এর হাতে বসানো বদলায় না
+export async function saveOfferDelivery(offerIds: string[], found: Partial<SellerDelivery>, source: "page" | "ai") {
+  if (!offerIds.length || (found.dhaka == null && found.outside == null)) return;
+  const rows = (await must(db().from("offers").select("id, delivery_source").in("id", offerIds))) as { id: string; delivery_source: string | null }[];
+  const checkedAt = new Date().toISOString();
+  for (const row of rows) {
+    if (row.delivery_source === "admin" || (row.delivery_source === "page" && source === "ai")) continue;
+    await must(
+      db()
+        .from("offers")
+        .update({
+          ...(found.dhaka != null ? { delivery_dhaka: found.dhaka } : {}),
+          ...(found.outside != null ? { delivery_outside: found.outside } : {}),
+          delivery_source: source,
+          delivery_checked_at: checkedAt,
+        })
+        .eq("id", row.id),
+    );
+  }
+}
+
+// পণ্যের পাতায় পাওয়া warranty অফারে বসে; আগের ঘোষিত তথ্য (migration/admin) অক্ষত
+export async function saveOfferWarranty(offerIds: string[], found: ParsedWarranty) {
+  if (!offerIds.length) return;
+  const rows = (await must(db().from("offers").select("id, warranty_kind, warranty_source").in("id", offerIds))) as {
+    id: string;
+    warranty_kind: string | null;
+    warranty_source: string | null;
+  }[];
+  const checkedAt = new Date().toISOString();
+  for (const row of rows) {
+    if (row.warranty_source === "admin" || (row.warranty_kind && row.warranty_kind !== "unknown")) continue;
+    await must(
+      db()
+        .from("offers")
+        .update({
+          warranty_kind: found.kind,
+          ...(found.months != null ? { warranty_months: found.months } : {}),
+          ...(found.replacementDays != null ? { replacement_days: found.replacementDays } : {}),
+          warranty_note: found.note,
+          warranty_source: "page",
+          warranty_checked_at: checkedAt,
+        })
+        .eq("id", row.id),
+    );
+  }
 }
 
 export async function markGone(offerIds: string[]) {

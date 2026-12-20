@@ -1,4 +1,4 @@
-import { decode, jsonLd, metaContent } from "./html";
+import { decode, jsonLd, metaContent, visibleText } from "./html";
 import type { SellerDelivery } from "../../src/types/catalog";
 
 export interface Quote {
@@ -168,4 +168,43 @@ export function structuredQuote(html: string): Quote | null {
   const quote = (main ? fromJsonLd(main) : null) ?? (declaresNoPrice(html) ? null : (fromItemprop(html) ?? fromOpenGraph(html)));
   if (quote && !quote.image) quote.image = metaContent(html, "og:image");
   return quote;
+}
+
+export interface ParsedWarranty {
+  kind: "brand" | "service" | "shop" | "no_warranty" | "unknown";
+  months: number | null;
+  replacementDays: number | null;
+  note: string;
+}
+
+const WARRANTY = /warranty|ওয়ারেন্টি|গ্যারান্টি/i;
+const WARRANTY_LINK = /^(warranty|ওয়ারেন্টি|গ্যারান্টি)(\s+(policy|policies|নীতি|তথ্য|information|info))?$/i;
+const NOT_WARRANTY = /void|বাতিল|নষ্ট|breakage|ফাটা|পানি|water\s*damage/i;
+
+function warrantyKind(text: string): ParsedWarranty["kind"] {
+  if (/\bno\s+warranty\b|ওয়ারেন্টি\s*(নেই|নাই)|warranty\s+(is\s+)?(not\s+)?(available|applicable|included)/i.test(text)) return "no_warranty";
+  if (/service\s*warranty|সার্ভিস\s*ওয়ারেন্টি/i.test(text)) return "service";
+  if (/(brand|official|manufacturer|company)\s*(product\s*)?warranty|ব্র্যান্ড\s*ওয়ারেন্টি/i.test(text)) return "brand";
+  if (/(shop|seller|store)\s*warranty|দোকান(ের)?\s*ওয়ারেন্টি/i.test(text)) return "shop";
+  return "unknown";
+}
+
+// পণ্যের পাতার লেখা থেকে দোকানের ঘোষিত warranty — নীতি-লিংক বা "void" শর্ত নয়;
+// একাধিক মেয়াদ (যেমন "1 Year Parts + 2 Years Service") থাকলে অংক বসানো হয় না, শুধু মূল লেখা
+export function pageWarranty(html: string): ParsedWarranty | null {
+  const pieces = visibleText(html)
+    .split(/[।\n•|]+|(?<=[.!?])\s+(?=[A-Z0-9\u0980-\u09FF])/)
+    .map((part) => part.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  for (const sentence of pieces) {
+    if (!WARRANTY.test(sentence) || WARRANTY_LINK.test(sentence) || NOT_WARRANTY.test(sentence)) continue;
+    const note = sentence.slice(0, 160);
+    const kind = warrantyKind(sentence);
+    const durations = [...sentence.matchAll(/(\d+)\s*(years?|yrs?|months?|বছর|মাস)/gi)];
+    const replacement = /(\d+)\s*(?:days?|দিন)[^।.;]{0,30}(?:replacement|রিপ্লেসমেন্ট|বদল)/i.exec(sentence) ?? /(?:replacement|রিপ্লেসমেন্ট|বদল)[^।.;]{0,30}(\d+)\s*(?:days?|দিন)/i.exec(sentence);
+    if (kind === "unknown" && durations.length === 0 && !replacement) continue;
+    const months = durations.length === 1 ? Number(durations[0][1]) * (/মাস|month/i.test(durations[0][2]) ? 1 : 12) : null;
+    return { kind, months, replacementDays: replacement ? Number(replacement[1]) : null, note };
+  }
+  return null;
 }

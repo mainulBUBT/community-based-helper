@@ -302,6 +302,8 @@ export const bn = {
     pickupUnavailable: "পিকআপ নেই",
     tierDevice: "ডিভাইস",
     tierAccessory: "এক্সেসরি",
+    tierOther: "অন্যান্য পণ্য",
+    everywhere: "সারা দেশে",
     policiesTitle: "নীতি আর নোট",
   },
   compare: {

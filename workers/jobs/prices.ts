@@ -9,8 +9,7 @@ import type { Page } from "../stores/page";
 import { applyApproved } from "../services/apply-approved";
 import { autoReview } from "../services/auto-review";
 import { autoVersions } from "../services/auto-version";
-import { markGone, refreshOffer, saveProductImage } from "../services/offers";
-import { saveDelivery } from "../services/sellers";
+import { markGone, refreshOffer, saveOfferDelivery, saveOfferWarranty, saveProductImage } from "../services/offers";
 import { readPage } from "../stores/page";
 import { storeFor } from "../stores";
 import { isLocalUrl } from "../stores/local";
@@ -59,6 +58,7 @@ async function applyPage(page: Page, group: OfferRow[], storeName: string, tally
   const url = group[0].url;
   let matched: OfferRow | null = null;
   const gone: string[] = [];
+  const verified: string[] = [];
   for (const row of group) {
     const siblings = row.variants?.products?.variants.map((v) => v.label) ?? [];
     const target = { product: row.variants?.products?.name ?? "", label: row.variants?.label ?? "", siblings, condition: row.condition, price: row.price, key: row.variant_key };
@@ -77,6 +77,7 @@ async function applyPage(page: Page, group: OfferRow[], storeName: string, tally
       { id: row.id, variantId: row.variant_id, sellerId: row.seller_id, url, price: row.price, productLabel: label(row), sellerName, hidden: !row.published },
       found,
     );
+    verified.push(row.id);
     matched ??= row;
     tally.checked++;
     if (result === "changed") tally.changed++;
@@ -88,7 +89,9 @@ async function applyPage(page: Page, group: OfferRow[], storeName: string, tally
     tally.gone += gone.length;
   }
   if (matched) await saveProductImage(matched.variant_id, page.image);
-  if (matched && page.delivery) await saveDelivery(matched.seller_id, page.delivery.found, page.delivery.source);
+  // পাতা থেকে পাওয়া চার্জ/warranty ওই দোকান-পণ্যের অফারে বসে, দোকানের এক নীতিতে নয়
+  if (verified.length && page.delivery) await saveOfferDelivery(verified, page.delivery.found, page.delivery.source);
+  if (verified.length && page.warranty) await saveOfferWarranty(verified, page.warranty);
 }
 
 // প্রতিটা লিংক একবার পড়া হয়, ওই পাতার সব ভার্সনের দাম একসাথে; সবচেয়ে পুরনো যাচাই আগে।
