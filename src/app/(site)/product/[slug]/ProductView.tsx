@@ -207,7 +207,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
   const { lang, t, num, ago, prefix } = useI18n();
   const { product, offers, history, category, alternatives, startVariant } = initial;
   const { slugs, isSaved } = useSaved();
-  useRecordView({ slug: product.slug, name: product.name, category: product.category });
+  useRecordView(initial.card);
   const comparable = isComparable(product);
   const compareWith = useRecentlyViewed()
     .filter((v) => v.category === product.category && v.slug !== product.slug)
@@ -372,7 +372,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
                 <SellerLogo seller={best.seller} size={22} />
                 <span className="font-medium text-ink">{t.product.atStore(best.seller.name)}</span>
                 {best.region && <span className="text-dim">({best.region})</span>}
-                <VerifiedBadge verified={best.seller.verified} />
+                <VerifiedBadge verified={best.seller.verified} lang={lang} />
                 {official && official !== reference && !isReplica(best.condition) && (
                   <span className="text-dim">
                     · {warranty ? t.product.officialShort : t.product.listPrice} {formatTaka(official, lang)}

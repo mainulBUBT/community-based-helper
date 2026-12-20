@@ -1,9 +1,12 @@
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { preload as preloadResource } from "react-dom";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 import { Toaster } from "@/components/ui/Toaster";
+import { popupInitScript } from "@/lib/popup";
 import { preferencesInitScript, splashInitScript, type Lang } from "@/lib/preferences";
+import { imageFallbackScript } from "@/utils/image";
 import { getSiteSettings } from "@/services/catalog.server";
 import "@/app/globals.css";
 
@@ -11,13 +14,19 @@ const latin = Inter({ subsets: ["latin"], variable: "--font-latin", display: "sw
 const bengali = Noto_Sans_Bengali({ subsets: ["bengali"], variable: "--font-bengali", display: "swap" });
 
 // bn, en আর admin তিনটা আলাদা root layout, যাতে স্ট্যাটিক HTML এই সঠিক lang থাকে
-export async function RootDocument({ lang, children }: { lang: Lang; children: ReactNode }) {
-  const { cloudflareAnalyticsToken } = await getSiteSettings();
+export async function RootDocument({ lang, children, popup = true }: { lang: Lang; children: ReactNode; popup?: boolean }) {
+  const settings = await getSiteSettings();
+  const { cloudflareAnalyticsToken } = settings;
+  const popupImage = popup && settings.popupEnabled && settings.popupImage && settings.popupLink ? settings.popupImage : null;
+  const popupScript = popupImage ? popupInitScript(popupImage, settings.popupLink) : null;
+  if (popupImage) preloadResource(popupImage, { as: "image", fetchPriority: "high" });
   return (
     <html lang={lang} className={`${latin.variable} ${bengali.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: preferencesInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: splashInitScript }} />
+        {popupScript && <script dangerouslySetInnerHTML={{ __html: popupScript }} />}
+        <script dangerouslySetInnerHTML={{ __html: imageFallbackScript }} />
         {children}
         <Toaster />
         <ServiceWorker />

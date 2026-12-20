@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <RootDocument lang="en">
+    <RootDocument lang="en" popup={false}>
       <AdminShell>{children}</AdminShell>
     </RootDocument>
   );

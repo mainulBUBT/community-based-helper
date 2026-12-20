@@ -10,11 +10,6 @@ function cardStep(track: HTMLElement): number {
   return first && second ? second.offsetLeft - first.offsetLeft : track.clientWidth;
 }
 
-// ভগ্নাংশ width এ gap বাদ পড়ে, তাই শেষ কার্ড কেটে যেত; calc এ গ্যাপ বাদ দিয়ে ঠিক ফিট করি
-export function SlideItem({ children }: { children: ReactNode }) {
-  return <div className="w-[calc(50%-6px)] shrink-0 snap-start sm:w-[calc(33.333%-8px)] lg:w-[calc(20%-9.6px)] xl:w-[calc(16.667%-10px)]">{children}</div>;
-}
-
 // হাতে সরানো যায়: মোবাইলে সোয়াইপ, ডেস্কটপে মাউসে টেনে বা তীর চেপে; interval দিলে নিজে নিজেও সরে
 export function SlideTrack({ children, interval }: { children: ReactNode; interval?: number }) {
   const { t } = useI18n();

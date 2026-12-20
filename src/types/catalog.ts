@@ -206,6 +206,27 @@ export interface ProductSummary {
   drop: number | null;
 }
 
+export type ProductVisual = Pick<Product, "name" | "brand" | "category" | "images" | "commodity">;
+
+export interface CardProduct {
+  slug: string;
+  name: string;
+  brand: string;
+  category: Category;
+  commodity?: boolean;
+  images?: string[];
+}
+
+export interface CardSummary {
+  product: CardProduct;
+  lowest: number | null;
+  size: string | null;
+  condition: Condition | null;
+  compareAt: number | null;
+  inStock: boolean;
+  sellerCount: number;
+}
+
 export interface Alternative {
   summary: ProductSummary;
   variantId: string;
@@ -219,6 +240,7 @@ export interface Alternative {
 
 export interface ProductDetail {
   product: Product;
+  card: CardSummary;
   category: CategoryInfo | null;
   offers: OfferView[];
   history: PricePoint[];

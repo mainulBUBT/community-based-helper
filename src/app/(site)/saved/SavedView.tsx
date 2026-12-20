@@ -13,7 +13,8 @@ import { useSaved } from "@/hooks/useSaved";
 import { listSummaries } from "@/services/catalog";
 
 export function SavedView() {
-  const { t, prefix } = useI18n();
+  const i18n = useI18n();
+  const { t, prefix } = i18n;
   const { slugs } = useSaved();
   const { data, error, loading, reload } = useAsync(listSummaries, []);
   const saved = slugs.map((slug) => data?.find((s) => s.product.slug === slug)).filter((s) => s !== undefined);
@@ -37,7 +38,7 @@ export function SavedView() {
           <PriceAlertToggle slugs={saved.map((s) => s.product.slug)} />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {saved.map((summary) => (
-              <ProductCard key={summary.product.id} summary={summary} />
+              <ProductCard key={summary.product.id} summary={summary} i18n={i18n} />
             ))}
           </div>
         </>

@@ -20,6 +20,7 @@ export interface BakedChunk {
 }
 
 export const SUMMARIES_URL = `${BASE}/summaries.json`;
+export const spotlightUrl = (slug: string) => `${BASE}/spotlight/${slug}.json`;
 
 let summariesP: Promise<ProductSummary[]> | null = null;
 

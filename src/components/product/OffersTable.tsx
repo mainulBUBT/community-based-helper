@@ -146,7 +146,7 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
             <Link href={`${prefix}/seller/${seller.id}/`} className="max-w-full truncate text-[15px] leading-snug font-semibold text-ink hover:text-brand">
               {seller.name}
             </Link>
-            <VerifiedBadge verified={seller.verified} />
+            <VerifiedBadge verified={seller.verified} lang={lang} />
             {/* কমোডিটি পণ্যে দোকান যে ব্র্যান্ডের প্যাকেট বেচে সেটাই আলাদা — নামের পাশে লেবেল */}
             {offer.brand && <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[10.5px] font-semibold text-dim">{offer.brand}</span>}
             {showCondition && (

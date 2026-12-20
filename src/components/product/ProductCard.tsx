@@ -1,17 +1,20 @@
-"use client";
-
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import type { SiteI18n } from "@/i18n/site";
 import { SaveButton } from "@/components/product/SaveButton";
-import { useI18n } from "@/hooks/useI18n";
-import type { ProductSummary } from "@/types/catalog";
+import type { CardSummary } from "@/types/catalog";
 import { isReplica } from "@/utils/categories";
 import { formatTaka } from "@/utils/format";
-import { ProductIcon } from "./ProductIcon";
+import { responsiveImage } from "@/utils/image";
+import { ProductGlyph, ProductIcon } from "./ProductIcon";
+
+const CARD_WIDTHS = [160, 320, 480, 640] as const;
+const CARD_SIZES = "(min-width: 1024px) 240px, (min-width: 640px) 30vw, 48vw";
 
 interface ProductCardProps {
-  summary: ProductSummary;
+  summary: CardSummary;
+  i18n: SiteI18n;
   deal?: number | null;
   badge?: ReactNode;
   category?: string;
@@ -19,20 +22,10 @@ interface ProductCardProps {
   loading?: "lazy" | "eager";
 }
 
-export function ProductCard({ summary, deal, badge, category, compact, loading = "lazy" }: ProductCardProps) {
-  const { t, num, prefix, lang } = useI18n();
+export function ProductCard({ summary, i18n, deal, badge, category, compact, loading = "lazy" }: ProductCardProps) {
+  const { t, num, prefix, lang } = i18n;
   const { product, lowest, size, condition, compareAt, inStock, sellerCount } = summary;
-  const [imgIndex, setImgIndex] = useState(0);
-  const [failed, setFailed] = useState(false);
-  const images = product.images ?? [];
-  const photo = !failed && images[imgIndex];
-  const failPhoto = () => {
-    if (imgIndex + 1 < images.length) {
-      setImgIndex((prev) => prev + 1);
-    } else {
-      setFailed(true);
-    }
-  };
+  const image = responsiveImage(product.images, 480, CARD_WIDTHS, CARD_SIZES);
   const off = lowest && compareAt ? Math.round(((compareAt - lowest) / compareAt) * 100) : 0;
 
   return (
@@ -56,20 +49,25 @@ export function ProductCard({ summary, deal, badge, category, compact, loading =
           <SaveButton slug={product.slug} compact />
         </span>
         {badge && <span className="absolute bottom-2.5 left-2.5 z-10 max-w-[calc(100%-1.25rem)] overflow-hidden">{badge}</span>}
-        {photo ? (
-          <img
-            ref={(el) => {
-              // hydration-এর আগে ভাঙলে onError মিস হয় — mount-এই ধরে ফেলা
-              if (el?.complete && el.naturalWidth === 0) failPhoto();
-            }}
-            src={photo}
-            alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
-            loading={loading}
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={failPhoto}
-            className="absolute inset-0 size-full object-contain p-4 transition-transform duration-300 group-hover:scale-[1.04]"
-          />
+        {image ? (
+          <>
+            <img
+              src={image.src}
+              srcSet={image.srcset}
+              sizes={image.sizes}
+              data-fb={image.fallback}
+              width={400}
+              height={400}
+              alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
+              loading={loading}
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 size-full object-contain p-4 transition-transform duration-300 group-hover:scale-[1.04]"
+            />
+            <span data-fb-fallback="" style={{ display: "none" }} className="flex size-20 items-center justify-center rounded-md p-2 text-faint">
+              <ProductGlyph category={product.category} size={40} />
+            </span>
+          </>
         ) : (
           <ProductIcon product={product} size="lg" plain />
         )}

@@ -1,14 +1,13 @@
-"use client";
-
 import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { SubmitPriceDialog } from "@/components/forms/SubmitPriceDialog";
-import { useCategories } from "@/hooks/useCategories";
-import { useI18n } from "@/hooks/useI18n";
+import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
+import { i18nFor } from "@/i18n/site";
+import type { Lang } from "@/lib/preferences";
 import type { SiteSettings } from "@/types/admin";
+import type { CategoryInfo } from "@/types/catalog";
 import { categoryPath } from "@/utils/url";
 import { BrandMark } from "./BrandMark";
+import { FooterMobile } from "./FooterMobile";
 
 const link = "text-sm text-white/75 hover:text-white";
 
@@ -29,13 +28,17 @@ function YouTubeIcon({ size }: { size: number }) {
   );
 }
 
-export function SiteFooter({ settings }: { settings: SiteSettings }) {
-  const { t, num, lang, prefix } = useI18n();
-  const { categories } = useCategories();
-  const pathname = usePathname();
+export function SiteFooter({
+  settings,
+  categories,
+  lang,
+}: {
+  settings: SiteSettings;
+  categories: CategoryInfo[];
+  lang: Lang;
+}) {
+  const { t, num, prefix } = i18nFor(lang);
   const siteName = lang === "en" && settings.nameEn ? settings.nameEn : settings.name;
-  // পণ্যের পাতায় নিচে "কেনার" বার থাকে (bottom 4rem), তাই মোবাইল স্ট্রিপ আরও উপরে
-  const lifted = /\/product\//.test(pathname);
   const socials = [
     settings.facebook && { href: settings.facebook, label: "Facebook", icon: FacebookIcon },
     settings.youtube && { href: settings.youtube, label: "YouTube", icon: YouTubeIcon },
@@ -82,13 +85,9 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <Link href={`${prefix}/contact/`} className={link}>
               {t.contact.title}
             </Link>
-            <SubmitPriceDialog
-              trigger={(open) => (
-                <button type="button" onClick={open} className={`${link} text-left`}>
-                  {t.footer.reportPrice}
-                </button>
-              )}
-            />
+            <SubmitPriceButton className={`${link} text-left`}>
+              {t.footer.reportPrice}
+            </SubmitPriceButton>
           </nav>
           {(settings.phone || settings.email || settings.facebook || settings.youtube) && (
             <div className="flex flex-col gap-2">
@@ -136,36 +135,31 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       </footer>
 
       {/* মোবাইলে ফুটারের বদলে ছোট, হালকা একটা সারি */}
-      <nav
-        aria-label={t.footer.follow}
-        className={`border-t border-line-soft bg-surface md:hidden ${lifted ? "pb-[calc(8.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(5rem+env(safe-area-inset-bottom))]"}`}
-      >
-        <div className="page-container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-          <div className="flex items-center gap-2.5">
-            <span className="text-[11px] font-semibold text-dim">{t.footer.follow}</span>
-            {socials.map(({ href, label, icon: Icon }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noopener"
-                aria-label={label}
-                className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-brand-text transition hover:bg-brand hover:text-brand-ink active:scale-95"
-              >
-                <Icon size={15} />
-              </a>
-            ))}
-          </div>
-          <div className="flex gap-4 text-[11px] text-dim">
-            <Link href={`${prefix}/privacy/`} className="hover:text-brand">
-              {t.privacy.title}
-            </Link>
-            <Link href={`${prefix}/terms/`} className="hover:text-brand">
-              {t.terms.title}
-            </Link>
-          </div>
+      <FooterMobile label={t.footer.follow}>
+        <div className="flex items-center gap-2.5">
+          <span className="text-[11px] font-semibold text-dim">{t.footer.follow}</span>
+          {socials.map(({ href, label, icon: Icon }) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noopener"
+              aria-label={label}
+              className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-brand-text transition hover:bg-brand hover:text-brand-ink active:scale-95"
+            >
+              <Icon size={15} />
+            </a>
+          ))}
         </div>
-      </nav>
+        <div className="flex gap-4 text-[11px] text-dim">
+          <Link href={`${prefix}/privacy/`} className="hover:text-brand">
+            {t.privacy.title}
+          </Link>
+          <Link href={`${prefix}/terms/`} className="hover:text-brand">
+            {t.terms.title}
+          </Link>
+        </div>
+      </FooterMobile>
     </>
   );
 }

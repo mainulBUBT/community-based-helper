@@ -13,7 +13,7 @@ export default async function Page() {
   return (
     <>
       <JsonLd data={websiteData(name, "", { alternateName: home.settings.nameEn, sameAs: [home.settings.facebook, home.settings.youtube] })} />
-      <HomeView initial={home} />
+      <HomeView initial={home} lang="bn" />
     </>
   );
 }

@@ -61,7 +61,7 @@ export function SellerView({ initial }: { initial: Detail }) {
             <div className="flex min-w-0 flex-col gap-1">
               <h1 className="flex flex-wrap items-center gap-2 text-xl font-bold md:text-2xl">
                 {seller.name}
-                <VerifiedBadge verified={seller.verified} size={20} />
+                <VerifiedBadge verified={seller.verified} size={20} lang={lang} />
               </h1>
               <p className="text-sm text-dim">{meta}</p>
             </div>

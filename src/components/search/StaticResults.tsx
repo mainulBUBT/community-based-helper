@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { Messages } from "@/i18n/bn";
+import { i18nFor } from "@/i18n/site";
 import type { ProductSummary } from "@/types/catalog";
 import { toBnDigits } from "@/utils/format";
 
@@ -19,6 +20,7 @@ interface StaticResultsProps {
 // ফিল্টার ব্রাউজারে চালু হওয়ার আগের স্ট্যাটিক HTML: শিরোনাম আর প্রথম পাতার পণ্য, যাতে খোঁজার ইঞ্জিন লিস্টটা দেখে
 export function StaticResults({ t, prefix, title, trail = [], heading, summaries, extra }: StaticResultsProps) {
   const count = String(summaries.length);
+  const i18n = i18nFor(prefix ? "en" : "bn");
   return (
     <div className="flex flex-col gap-4">
       <nav aria-label="breadcrumb" className="flex items-center gap-1 text-sm text-dim">
@@ -43,7 +45,7 @@ export function StaticResults({ t, prefix, title, trail = [], heading, summaries
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         {summaries.slice(0, 30).map((summary) => (
-          <ProductCard key={summary.product.id} summary={summary} />
+          <ProductCard key={summary.product.id} summary={summary} i18n={i18n} />
         ))}
       </div>
     </div>

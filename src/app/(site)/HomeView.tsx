@@ -1,8 +1,6 @@
-"use client";
-
 import { ArrowRight, Megaphone } from "lucide-react";
 import Link from "next/link";
-import { SubmitPriceDialog } from "@/components/forms/SubmitPriceDialog";
+import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
 import { CategoryRows } from "@/components/home/CategoryRows";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
@@ -15,23 +13,15 @@ import { PageBanner } from "@/components/layout/PageBanner";
 import { CompareCard } from "@/components/product/CompareCard";
 import { SellerCard } from "@/components/seller/SellerCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { useI18n } from "@/hooks/useI18n";
-import type { HomeData } from "@/services/catalog-core";
-import { pickHomeBrands } from "@/utils/brands";
+import { i18nFor } from "@/i18n/site";
+import type { Lang } from "@/lib/preferences";
+import type { HomeData } from "@/types/home";
 
-export function HomeView({ initial }: { initial: HomeData }) {
-  const { lang, t, prefix } = useI18n();
-  const { summaries, sellers, settings, comparisons } = initial;
+export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
+  const i18n = i18nFor(lang);
+  const { t, prefix } = i18n;
+  const { settings, comparisons, tiles, totalModels, rows, deals, spotlight, brands, sellers } = initial;
 
-  const byId = new Map(summaries.map((s) => [s.product.id, s]));
-  const deals = initial.drops.flatMap((d) => {
-    const summary = byId.get(d.productId);
-    return summary ? [{ ...d, summary }] : [];
-  });
-  const brands = pickHomeBrands(summaries);
-  const trusted = [...sellers]
-    .sort((a, b) => Number(b.verified) - Number(a.verified))
-    .slice(0, 5);
   const heroTitle =
     (lang === "en" ? settings.heroTitleEn : settings.heroTitle) ||
     t.home.heroTitle;
@@ -93,32 +83,34 @@ export function HomeView({ initial }: { initial: HomeData }) {
       </div>
 
       {/* সোনা-রূপা রেট-বোর্ড — বাজুসের ঘোষণা থেকে দিনে দুইবার হালনাগাদ হয় (workers/jobs/sona-rupa.ts) */}
-      <GoldRateBoard />
+      <GoldRateBoard lang={lang} />
 
       <PageBanner page="home" />
 
-      <CategoryTiles summaries={summaries} />
+      <CategoryTiles tiles={tiles} total={totalModels} lang={lang} />
 
-      <RecentShelf summaries={summaries} />
+      <RecentShelf />
 
       {(settings.showDrops ?? true) && (
-        <DealsShelf deals={deals} interval={settings.dropsInterval ?? 4} />
+        <DealsShelf deals={deals} interval={settings.dropsInterval ?? 4} i18n={i18n} />
       )}
 
-      {(settings.showSpotlight ?? true) && <SpotlightShelf summaries={summaries} />}
+      {(settings.showSpotlight ?? true) && spotlight.categories.length > 0 && (
+        <SpotlightShelf categories={spotlight.categories} initial={spotlight.initial} />
+      )}
 
-      {(settings.showCategoryRows ?? true) && <CategoryRows summaries={summaries} />}
+      {(settings.showCategoryRows ?? true) && <CategoryRows rows={rows} i18n={i18n} />}
 
       {(settings.showBrands ?? true) && (
-        <Shelf>
+        <Shelf className="content-auto">
           <SectionHeader title={t.home.brands} />
-          <BrandMarquee brands={brands} />
+          <BrandMarquee brands={brands} lang={lang} />
         </Shelf>
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         {(settings.showSellers ?? true) && (
-          <Shelf>
+          <Shelf className="content-auto">
             <SectionHeader
               title={t.home.sellers}
               subtitle={t.home.sellersSub}
@@ -126,8 +118,8 @@ export function HomeView({ initial }: { initial: HomeData }) {
               linkLabel={t.common.seeAll}
             />
             <div className="-mx-4 divide-y divide-line-soft md:-mx-6">
-              {trusted.map((seller) => (
-                <SellerCard key={seller.id} seller={seller} />
+              {sellers.map((seller) => (
+                <SellerCard key={seller.id} seller={seller} lang={lang} />
               ))}
             </div>
           </Shelf>
@@ -149,22 +141,14 @@ export function HomeView({ initial }: { initial: HomeData }) {
             <p className="text-xl leading-snug font-bold tracking-tight">{t.home.reportTitle}</p>
             <p className="text-sm leading-relaxed text-dim">{t.home.reportSub}</p>
           </div>
-          <SubmitPriceDialog
-            trigger={(open) => (
-              <button
-                type="button"
-                onClick={open}
-                className="group relative inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 font-bold text-brand-ink shadow-[0_12px_28px_-14px_rgb(15_118_110/0.7)] transition-colors hover:bg-brand-hover"
-              >
-                {t.home.reportCta}
-                <ArrowRight
-                  size={16}
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </button>
-            )}
-          />
+          <SubmitPriceButton className="group relative inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 font-bold text-brand-ink shadow-[0_12px_28px_-14px_rgb(15_118_110/0.7)] transition-colors hover:bg-brand-hover">
+            {t.home.reportCta}
+            <ArrowRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5"
+            />
+          </SubmitPriceButton>
         </section>
       </div>
     </div>

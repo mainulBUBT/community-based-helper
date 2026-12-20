@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-export function Shelf({ children }: { children: ReactNode }) {
+export function Shelf({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section className="flex flex-col gap-4 rounded-md bg-surface p-4 shadow-sm ring-1 ring-line-soft md:p-6">
+    <section className={`flex flex-col gap-4 rounded-md bg-surface p-4 shadow-sm ring-1 ring-line-soft md:p-6 ${className}`}>
       {children}
     </section>
   );

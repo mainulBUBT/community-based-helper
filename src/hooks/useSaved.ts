@@ -20,6 +20,7 @@ function readSaved(): string[] {
 }
 
 const savedStore = createStore(readSaved());
+const subscribeSaved = savedStore.subscribe;
 
 interface ToggleText {
   saved: string;
@@ -27,7 +28,7 @@ interface ToggleText {
   saveFailed: string;
 }
 
-function toggle(slug: string, text: ToggleText, lang: Lang) {
+export function toggleSaved(slug: string, text: ToggleText, lang: Lang) {
   const slugs = savedStore.get();
   const saved = slugs.includes(slug);
   const next = saved ? slugs.filter((s) => s !== slug) : [slug, ...slugs];
@@ -39,10 +40,24 @@ function toggle(slug: string, text: ToggleText, lang: Lang) {
     return;
   }
   showToast(saved ? text.removed : text.saved);
-  syncAlert(slug, !saved, lang).catch(() => {});
+  const sync = () => syncAlert(slug, !saved, lang).catch(() => {});
+  if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+    window.requestIdleCallback(sync, { timeout: 1500 });
+  } else {
+    setTimeout(sync, 250);
+  }
+}
+
+// একটা বোতাম শুধু নিজের স্লাগের সেভ অবস্থা ধরে; অন্য পণ্য সেভ করলে বাকি ১৪০ বোতাম রি-রেন্ডার হয় না
+export function useSavedState(slug: string) {
+  return useSyncExternalStore(
+    subscribeSaved,
+    () => savedStore.get().includes(slug),
+    () => false,
+  );
 }
 
 export function useSaved() {
   const slugs = useSyncExternalStore(savedStore.subscribe, savedStore.get, () => NONE);
-  return { slugs, isSaved: (slug: string) => slugs.includes(slug), toggle };
+  return { slugs, isSaved: (slug: string) => slugs.includes(slug), toggle: toggleSaved };
 }

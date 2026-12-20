@@ -1,7 +1,4 @@
-"use client";
-
-import { useState } from "react";
-
+/* eslint-disable @next/next/no-img-element */
 const BRAND_SLUG: Record<string, string> = {
   "Aecooly": "aecooly",
   "Amazfit": "amazfit",
@@ -58,32 +55,27 @@ export function BrandIcon({
   size?: number;
   className?: string;
 }) {
-  const [failed, setFailed] = useState(false);
   const slug = slugify(brand);
 
-  if (failed) {
-    return (
-      <span
-        className={`flex items-center justify-center rounded-sm bg-brand-soft text-xs font-bold text-brand ${className}`}
+  return (
+    <>
+      <img
+        src={`/brands/${slug}.png`}
+        alt=""
+        width={size}
+        height={size}
+        loading="lazy"
+        decoding="async"
+        className={`object-contain ${className}`}
         style={{ width: size, height: size }}
+      />
+      <span
+        data-fb-fallback=""
+        className={`flex items-center justify-center rounded-sm bg-brand-soft text-xs font-bold text-brand ${className}`}
+        style={{ display: "none", width: size, height: size }}
       >
         {brand.slice(0, 1)}
       </span>
-    );
-  }
-
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/brands/${slug}.png`}
-      alt=""
-      width={size}
-      height={size}
-      loading="lazy"
-      decoding="async"
-      onError={() => setFailed(true)}
-      className={`object-contain ${className}`}
-      style={{ width: size, height: size }}
-    />
+    </>
   );
 }

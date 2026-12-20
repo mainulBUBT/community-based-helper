@@ -15,7 +15,7 @@ export default async function GlobalNotFound() {
   const [settings, categories] = await Promise.all([getSiteSettings(), listCategories()]);
   return (
     <RootDocument lang="bn">
-      <AppShell settings={settings} categories={categories}>
+      <AppShell settings={settings} categories={categories} lang="bn">
         <EmptyState icon={SearchX} title={bn.notFound.title}>
           <p lang="en" className="text-sm text-dim">
             {en.notFound.title}

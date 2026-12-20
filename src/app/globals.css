@@ -254,3 +254,12 @@
     display: none;
   }
 }
+
+html[data-popup-skip] .promo-popup {
+  display: none;
+}
+
+@utility content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}

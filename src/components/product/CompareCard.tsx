@@ -6,8 +6,9 @@ import { useState, useSyncExternalStore } from "react";
 import { SellerLogo } from "@/components/seller/SellerLogo";
 import { Badge } from "@/components/ui/Badge";
 import { useI18n } from "@/hooks/useI18n";
-import type { ComparePick } from "@/services/catalog-core";
+import type { ComparePickData } from "@/types/home";
 import { formatTaka } from "@/utils/format";
+import { isRemoteImage, optimizedImage, optimizedSrcSet } from "@/utils/image";
 import { ProductIcon } from "./ProductIcon";
 
 // প্রতিবার পাতা খুললে একবার; পাতার ভেতরে ঘোরাঘুরিতে কার্ড বদলায় না
@@ -16,15 +17,24 @@ const still = () => () => {};
 // পাশের হিরোর সমান উচ্চতায় থাকতে সবচেয়ে সস্তা ৩টা দোকানই দেখাই, বাকিগুলো "সব দাম"-এ
 const SHOWN_SHOPS = 3;
 
-export function CompareCard({ picks }: { picks: ComparePick[] }) {
+export function CompareCard({ picks }: { picks: ComparePickData[] }) {
   const { t, num, lang, prefix } = useI18n();
   // build এর HTML এ প্রথমটা, ব্রাউজারে hydration এর পরে এলোমেলো একটা
   const roll = useSyncExternalStore(still, () => seed, () => 0);
   const [failed, setFailed] = useState(false);
+  const [directSrc, setDirectSrc] = useState<string | null>(null);
   const pick = picks[Math.floor(roll * picks.length)];
   if (!pick) return null;
   const { product, compareAt } = pick.summary;
   const photo = !failed && product.images?.[0];
+  const proxied = photo && directSrc !== photo;
+  const failImage = () => {
+    if (photo && directSrc !== photo && isRemoteImage(photo)) {
+      setDirectSrc(photo);
+      return;
+    }
+    setFailed(true);
+  };
   // কার্ডে যেই ভার্সন দেখাই লিংকেও সেটাই পাঠাই — পণ্যের পাতা ওই ভার্সনেই খোলে
   const link = `${prefix}/product/${product.slug}/?v=${pick.variantId}`;
   const shops = pick.offers.slice(0, SHOWN_SHOPS);
@@ -59,13 +69,18 @@ export function CompareCard({ picks }: { picks: ComparePick[] }) {
             <img
               ref={(el) => {
                 // hydration-এর আগে ভাঙলে onError মিস হয় — mount-এই ধরে ফেলা
-                if (el?.complete && el.naturalWidth === 0) setFailed(true);
+                if (el?.complete && el.naturalWidth === 0) failImage();
               }}
-              src={photo}
+              src={proxied ? optimizedImage(photo, 192) : photo}
+              srcSet={proxied ? optimizedSrcSet(photo, [96, 192, 320]) : undefined}
+              sizes={proxied ? "80px" : undefined}
+              width={160}
+              height={160}
               alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
-              onError={() => setFailed(true)}
+              onError={failImage}
               className="size-full object-contain p-1.5"
             />
           ) : (

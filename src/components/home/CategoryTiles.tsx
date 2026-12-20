@@ -1,53 +1,45 @@
-"use client";
-
 import { Snowflake } from "lucide-react";
 import Link from "next/link";
+import type { Lang } from "@/lib/preferences";
+import { i18nFor } from "@/i18n/site";
 import { AllCategoriesIcon, CategoryIcon } from "@/components/product/CategoryIcon";
-import { useCategories } from "@/hooks/useCategories";
-import { useI18n } from "@/hooks/useI18n";
-import { trackEvent } from "@/services/analytics";
-import type { ProductSummary } from "@/types/catalog";
+import type { CategoryTileData } from "@/types/home";
 import { categoryPath } from "@/utils/url";
+import { TrackedTileLink } from "./TrackedTileLink";
 
-export function CategoryTiles({ summaries }: { summaries: ProductSummary[] }) {
-  const { t, num, lang, prefix } = useI18n();
-  const { top, has } = useCategories();
-  const shown = top
-    .filter((c) => c.showOnHome !== false && summaries.some((s) => has(c.slug, s.product)))
-    .map((c) => ({
-      c,
-      count: summaries.filter((s) => has(c.slug, s.product)).length,
-    }));
+export function CategoryTiles({ tiles, total, lang }: { tiles: CategoryTileData[]; total: number; lang: Lang }) {
+  const { t, num, prefix } = i18nFor(lang);
   return (
-    <nav
-      aria-label={t.home.categoryEyebrow}
-      className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2"
-    >
-      {shown.map(({ c, count }) => (
-        <Link
-          key={c.slug}
-          href={categoryPath(prefix, c.slug)}
-          onClick={() => c.collection && trackEvent("seasonal-tile", categoryPath(prefix, c.slug))}
-          className={`relative flex w-24 shrink-0 flex-col items-center gap-1.5 overflow-hidden rounded-md px-2 py-3 text-center shadow-md ring-2 ${c.collection ? "bg-gradient-to-br from-gold-soft to-accent-soft ring-gold/40" : "bg-surface ring-line-soft"}`}
-        >
-          {c.collection && (
-            <Snowflake
-              size={48}
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-2 -bottom-2 z-0 text-gold/20"
-            />
-          )}
-          <span className={`relative z-10 flex size-11 items-center justify-center rounded-full ${c.collection ? "bg-gold text-gold-ink" : "bg-brand-soft text-brand"}`}>
-            <CategoryIcon name={c.icon} size={20} />
-          </span>
-          <span className="relative z-10 text-[13px] leading-tight font-semibold">
-            {lang === "en" ? c.nameEn : c.name}
-          </span>
-          <span className="relative z-10 text-[11px] font-bold text-dim">
-            {t.home.models(num(count))}
-          </span>
-        </Link>
-      ))}
+    <nav aria-label={t.home.categoryEyebrow} className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2">
+      {tiles.map((tile) => {
+        const href = categoryPath(prefix, tile.slug);
+        const className = `relative flex w-24 shrink-0 flex-col items-center gap-1.5 overflow-hidden rounded-md px-2 py-3 text-center shadow-md ring-2 ${tile.collection ? "bg-gradient-to-br from-gold-soft to-accent-soft ring-gold/40" : "bg-surface ring-line-soft"}`;
+        const body = (
+          <>
+            {tile.collection && (
+              <Snowflake size={48} aria-hidden="true" className="pointer-events-none absolute -right-2 -bottom-2 z-0 text-gold/20" />
+            )}
+            <span className={`relative z-10 flex size-11 items-center justify-center rounded-full ${tile.collection ? "bg-gold text-gold-ink" : "bg-brand-soft text-brand"}`}>
+              <CategoryIcon name={tile.icon} size={20} />
+            </span>
+            <span className="relative z-10 text-[13px] leading-tight font-semibold">
+              {lang === "en" ? tile.nameEn : tile.name}
+            </span>
+            <span className="relative z-10 text-[11px] font-bold text-dim">
+              {t.home.models(num(tile.count))}
+            </span>
+          </>
+        );
+        return tile.collection ? (
+          <TrackedTileLink key={tile.slug} href={href} path={href} className={className}>
+            {body}
+          </TrackedTileLink>
+        ) : (
+          <Link key={tile.slug} href={href} className={className}>
+            {body}
+          </Link>
+        );
+      })}
       <Link
         href={`${prefix}/search/`}
         className="flex w-24 shrink-0 flex-col items-center justify-center gap-1.5 rounded-md bg-surface px-2 py-3 text-center shadow-sm ring-1 ring-line-soft"
@@ -59,7 +51,7 @@ export function CategoryTiles({ summaries }: { summaries: ProductSummary[] }) {
           {t.home.allCategories}
         </span>
         <span className="text-[11px] font-bold text-dim">
-          {t.home.models(num(summaries.length))}
+          {t.home.models(num(total))}
         </span>
       </Link>
     </nav>

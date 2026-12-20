@@ -74,7 +74,7 @@ export function TypeView({ id }: { id: string }) {
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
             <SellerLogo seller={BAJUS} size={22} />
             <span className="font-medium text-ink">বাজুস — জাতীয় ঘোষিত রেট</span>
-            <VerifiedBadge verified />
+            <VerifiedBadge verified lang={lang} />
             <span className="rounded-xs bg-ok-soft px-1.5 py-0.5 text-[11px] font-bold text-ok">অফিসিয়াল</span>
             <span className="text-dim">· বাজুস ঘোষিত</span>
             <FreshnessChip compact />
@@ -162,7 +162,7 @@ export function TypeView({ id }: { id: string }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[14px] font-bold text-ink">বাজুস — বাংলাদেশ জুয়েলার্স সমিতি</span>
-              <VerifiedBadge verified />
+              <VerifiedBadge verified lang={lang} />
               <span className="rounded-xs bg-ok-soft px-1.5 py-0.5 text-[11px] font-bold text-ok">অফিসিয়াল ঘোষণা</span>
             </div>
             <span className="text-[12px] leading-snug text-dim">

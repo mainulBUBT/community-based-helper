@@ -13,7 +13,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const [settings, categories] = await Promise.all([getSiteSettings(), listCategories()]);
   return (
     <RootDocument lang="bn">
-      <AppShell settings={settings} categories={categories}>
+      <AppShell settings={settings} categories={categories} lang="bn">
         {children}
       </AppShell>
     </RootDocument>

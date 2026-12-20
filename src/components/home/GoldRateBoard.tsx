@@ -1,10 +1,8 @@
-"use client";
-
 import { ChevronRight, Coins, Gem, Landmark, TrendingDown, TrendingUp } from "lucide-react";
 import Link from "next/link";
-import { useI18n } from "@/hooks/useI18n";
 import { rateById } from "@/app/(site)/sona-rupa/rates";
 import { FreshnessChip } from "@/app/(site)/sona-rupa/Freshness";
+import type { Lang } from "@/lib/preferences";
 import { formatTaka } from "@/utils/format";
 
 const KARAT_DOT: Record<string, string> = {
@@ -14,8 +12,7 @@ const KARAT_DOT: Record<string, string> = {
   "sonar-procholito": "bg-accent",
 };
 
-export function GoldRateBoard() {
-  const { lang } = useI18n();
+export function GoldRateBoard({ lang }: { lang: Lang }) {
   const cells = ["sonar-22-karet", "sonar-21-karet", "sonar-18-karet", "sonar-procholito"].map(rateById);
   const silverHeavy = rateById("rupa-22-karet");
   const silverPlain = rateById("rupa-21-karet");

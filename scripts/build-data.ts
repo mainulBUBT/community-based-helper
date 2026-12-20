@@ -1,11 +1,12 @@
 // build এর আগে Supabase থেকে পুরো ক্যাটালগ এনে public/data/catalog/ এ বেক করে।
 // সাইট তখন ভিজিটরের ডেটা CDN থেকে দেয়, Supabase এ egress হয় না।
 // Supabase যুক্ত না থাকলে নমুনা ডেটা বেক হয় (ডেমো মোড)।
-import { mkdir, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { DEFAULT_SETTINGS } from "../src/config/site";
 import { summarize } from "../src/services/catalog-core";
+import { buildSpotlight } from "../src/services/home-builder";
 import { toCategory, toOffer, toPricePoint, toProduct, toPromo, toSeller } from "../src/services/mappers";
 import { toCard } from "../src/utils/catalog";
 import { safeUrl } from "../src/utils/url";
@@ -147,9 +148,17 @@ async function main() {
   }
   // খোঁজা, সাজেশন আর সেভ পাতা শুধু কার্ড দেখায়: পুরো ক্যাটালগের বদলে এই হালকা ফাইল (স্পেক, বিবরণ, দামের ইতিহাস ছাড়া)
   const catalog = { categories: raw.categories, products: raw.products, sellers: raw.sellers, offers: raw.offers, promos: raw.promos };
-  await writeFile(path.join(OUT, "summaries.json"), JSON.stringify(raw.products.map((product) => toCard(summarize(catalog, product)))));
+  const summaries = raw.products.map((product) => toCard(summarize(catalog, product)));
+  await writeFile(path.join(OUT, "summaries.json"), JSON.stringify(summaries));
+  const spotlight = buildSpotlight(raw.categories, summaries);
+  const spotlightDir = path.join(OUT, "spotlight");
+  await rm(spotlightDir, { recursive: true, force: true });
+  await mkdir(spotlightDir, { recursive: true });
+  for (const [slug, data] of Object.entries(spotlight.data)) {
+    await writeFile(path.join(spotlightDir, `${slug}.json`), JSON.stringify(data));
+  }
   const offers = raw.offers.length;
-  console.log(`${live ? "লাইভ Supabase" : "নমুনা ডেটা"} থেকে বেক হলো: ${raw.products.length} পণ্য, ${offers} দাম, ${chunks.size} ভাগ → public/data/catalog/`);
+  console.log(`${live ? "লাইভ Supabase" : "নমুনা ডেটা"} থেকে বেক হলো: ${raw.products.length} পণ্য, ${offers} দাম, ${chunks.size} ভাগ, ${spotlight.categories.length} স্পটলাইট → public/data/catalog/`);
 }
 
 main().catch((error) => {

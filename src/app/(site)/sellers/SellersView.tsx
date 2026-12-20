@@ -24,7 +24,7 @@ function matchesText(seller: Seller, query: string) {
 }
 
 export function SellersView({ sellers: all, counts }: { sellers: Seller[]; counts: Record<string, number> }) {
-  const { t, num } = useI18n();
+  const { t, num, lang } = useI18n();
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const sellers = all
@@ -69,7 +69,7 @@ export function SellersView({ sellers: all, counts }: { sellers: Seller[]; count
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {sellers.map((seller) => (
             <div key={seller.id} className="overflow-hidden rounded-lg border border-line bg-surface">
-              <SellerCard seller={seller} products={counts[seller.id]} />
+              <SellerCard seller={seller} products={counts[seller.id]} lang={lang} />
             </div>
           ))}
         </div>

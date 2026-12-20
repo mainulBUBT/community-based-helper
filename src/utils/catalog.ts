@@ -1,4 +1,4 @@
-import type { Offer, OfferView, PricePoint, ProductSummary } from "@/types/catalog";
+import type { CardSummary, Offer, OfferView, PricePoint, ProductSummary } from "@/types/catalog";
 import { isComparable } from "@/utils/compare";
 
 export const byPrice = (a: { price: number }, b: { price: number }) => a.price - b.price;
@@ -48,6 +48,27 @@ export const byStock = (a: { inStock: boolean | null }, b: { inStock: boolean | 
 export function toCard(summary: ProductSummary): ProductSummary {
   const { id, slug, name, brand, category, releaseYear, popularity, variants, images, tags, commodity } = summary.product;
   return { ...summary, product: { id, slug, name, brand, category, releaseYear, popularity, variants, images: images?.slice(0, 3), ...(tags?.length ? { tags } : {}), ...(commodity ? { commodity: true } : {}), ...(isComparable(summary.product) ? { comparable: true } : {}) } };
+}
+
+// ব্রাউজারে পাঠানোর জন্য সবচেয়ে হালকা কার্ড: ভার্সন, আইডি, বছর, জনপ্রিয়তা, ট্যাগ বাদ
+export function toCardSummary(summary: ProductSummary): CardSummary {
+  const { slug, name, brand, category, images, commodity } = summary.product;
+  return {
+    product: {
+      slug,
+      name,
+      brand,
+      category,
+      ...(commodity ? { commodity: true } : {}),
+      images: images?.slice(0, 2),
+    },
+    lowest: summary.lowest,
+    size: summary.size,
+    condition: summary.condition,
+    compareAt: summary.compareAt,
+    inStock: summary.inStock,
+    sellerCount: summary.sellerCount,
+  };
 }
 
 export function lowestOffer(offers: OfferView[]) {

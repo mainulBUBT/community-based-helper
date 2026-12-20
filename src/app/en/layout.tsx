@@ -15,7 +15,7 @@ export default async function EnLayout({ children }: { children: ReactNode }) {
   return (
     <RootDocument lang="en">
       <LocaleProvider lang="en">
-        <AppShell settings={settings} categories={categories}>
+        <AppShell settings={settings} categories={categories} lang="en">
           {children}
         </AppShell>
       </LocaleProvider>

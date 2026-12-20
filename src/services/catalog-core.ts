@@ -1,8 +1,7 @@
 import { findCheaperAlternatives } from "@/utils/alternatives";
-import { byPrice, byStock, realOldPrice, type RecentDrop } from "@/utils/catalog";
+import { byPrice, byStock, realOldPrice, toCardSummary } from "@/utils/catalog";
 import { isReplica } from "@/utils/categories";
 import { capacityIn } from "@/utils/variants";
-import type { SiteSettings } from "@/types/admin";
 import type { Alternative, CategoryInfo, Offer, OfferView, PricePoint, Product, ProductDetail, ProductSummary, Promo, Seller } from "@/types/catalog";
 
 export interface Catalog {
@@ -96,14 +95,6 @@ export interface ComparePick {
   variantLabel: string;
 }
 
-export interface HomeData {
-  summaries: ProductSummary[];
-  sellers: Seller[];
-  settings: SiteSettings;
-  comparisons: ComparePick[];
-  drops: RecentDrop[];
-}
-
 export type CatalogLoader = (fresh?: boolean) => Promise<Catalog>;
 export type HistoryLoader = (offerIds: string[]) => Promise<PricePoint[]>;
 
@@ -183,7 +174,7 @@ export function makeService(load: CatalogLoader, loadHistory: HistoryLoader = ()
     const alternatives = buildAlternatives(catalog, product, category);
     // পাতা খোলে কার্ডের দামের ভার্সনে, যাতে কার্ডে যা দেখা গেল ভেতরেও তাই থাকে
     const startVariant = cardOffer(catalog.offers, product).best?.variantId ?? null;
-    return { product, category, offers, history: await loadHistory(offers.map((o) => o.id)), alternatives, startVariant };
+    return { product, card: toCardSummary(summarize(catalog, product)), category, offers, history: await loadHistory(offers.map((o) => o.id)), alternatives, startVariant };
   };
 
   const getSellerDetail = async (id: string) => {

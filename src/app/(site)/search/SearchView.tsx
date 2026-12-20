@@ -83,7 +83,8 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const { t, num: n, prefix, lang } = useI18n();
+  const i18n = useI18n();
+  const { t, num: n, prefix, lang } = i18n;
   const { categories, find, name, has } = useCategories();
   const { data, error, loading, reload } = useAsync(() => (initial ? Promise.resolve(initial) : listSummaries()), [], initial ?? null);
   const [drawer, setDrawer] = useState(false);
@@ -318,7 +319,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
             <>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
                 {paged.items.map((summary, i) => (
-                  <ProductCard key={summary.product.id} summary={summary} loading={i < 4 ? "eager" : "lazy"} />
+                  <ProductCard key={summary.product.id} summary={summary} i18n={i18n} loading={i < 4 ? "eager" : "lazy"} />
                 ))}
               </div>
               <Pagination page={paged.page} pages={paged.pages} onChange={goTo} labels={t.common.pager} format={n} />

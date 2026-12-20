@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type TouchEvent } from "react";
 import { useI18n } from "@/hooks/useI18n";
 import type { Product } from "@/types/catalog";
+import { isRemoteImage, optimizedImage, optimizedSrcSet } from "@/utils/image";
 import { ProductIcon } from "./ProductIcon";
 
 const ZOOM = 2.2;
@@ -55,10 +56,11 @@ function useSwipe(onSwipe: (direction: 1 | -1) => void, onTap?: () => void) {
   };
 }
 
-function Viewer({ images, index, alt, onClose, onStep, onBroken }: { images: string[]; index: number; alt: string; onClose: () => void; onStep: (by: 1 | -1) => void; onBroken: (src: string) => void }) {
+function Viewer({ images, index, alt, direct, onClose, onStep, onBroken }: { images: string[]; index: number; alt: string; direct: ReadonlySet<string>; onClose: () => void; onStep: (by: 1 | -1) => void; onBroken: (src: string) => void }) {
   const { t, num } = useI18n();
   const [zoomed, setZoomed] = useState(false);
   const lastTap = useRef(0);
+  const srcOf = (src: string, width: number) => (direct.has(src) ? src : optimizedImage(src, width));
   const { drag, handlers } = useSwipe((by) => !zoomed && onStep(by));
 
   useEffect(() => {
@@ -94,12 +96,34 @@ function Viewer({ images, index, alt, onClose, onStep, onBroken }: { images: str
       </div>
       <div className={`relative flex-1 ${zoomed ? "cursor-zoom-out overflow-auto" : "cursor-zoom-in overflow-hidden"}`} {...(zoomed ? {} : handlers)} onClick={toggleZoom}>
         {zoomed ? (
-          <img src={images[index]} alt={alt} referrerPolicy="no-referrer" onError={() => onBroken(images[index])} className="max-w-none bg-white" style={{ width: "250%" }} />
+          <img
+            src={srcOf(images[index], 1600)}
+            srcSet={direct.has(images[index]) ? undefined : optimizedSrcSet(images[index], [800, 1200, 1600])}
+            sizes="250vw"
+            width={1200}
+            height={1200}
+            alt={alt}
+            referrerPolicy="no-referrer"
+            onError={() => onBroken(images[index])}
+            className="max-w-none bg-white"
+            style={{ width: "250%" }}
+          />
         ) : (
           <div className="flex h-full transition-transform duration-200 ease-out" style={{ transform: `translateX(calc(${-index * 100}% + ${drag}px))`, transitionDuration: drag ? "0ms" : undefined }}>
             {images.map((src) => (
               <div key={src} className="flex h-full w-full shrink-0 items-center justify-center bg-white">
-                <img src={src} alt={alt} draggable={false} referrerPolicy="no-referrer" onError={() => onBroken(src)} className="max-h-full w-full object-contain p-4" />
+                <img
+                  src={srcOf(src, 1200)}
+                  srcSet={direct.has(src) ? undefined : optimizedSrcSet(src, [480, 800, 1200])}
+                  sizes="(min-width: 768px) 640px, 100vw"
+                  width={800}
+                  height={800}
+                  alt={alt}
+                  draggable={false}
+                  referrerPolicy="no-referrer"
+                  onError={() => onBroken(src)}
+                  className="max-h-full w-full object-contain p-4"
+                />
               </div>
             ))}
           </div>
@@ -119,6 +143,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
   const images = product.images ?? [];
   // ভাঙা ছবি (মরা হোস্ট/ফাইল) লুকিয়ে ফেলা হয় — সব ভাঙলে পণ্যের আইকন দেখায়
   const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
+  const [direct, setDirect] = useState<ReadonlySet<string>>(new Set());
   const markBroken = (src: string) =>
     setBroken((prev) => {
       if (prev.has(src)) return prev;
@@ -126,6 +151,18 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
       next.add(src);
       return next;
     });
+  const failImage = (src: string) => {
+    if (!direct.has(src) && isRemoteImage(src)) {
+      setDirect((prev) => {
+        if (prev.has(src)) return prev;
+        const next = new Set(prev);
+        next.add(src);
+        return next;
+      });
+      return;
+    }
+    markBroken(src);
+  };
   const alive = images.filter((src) => !broken.has(src));
   const current = alive[active];
   const alt = product.commodity ? product.name : `${product.brand} ${product.name}`;
@@ -159,16 +196,20 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                 <img
                   ref={(el) => {
                     // hydration-এর আগে ভাঙলে onError মিস হয় — mount-এই ধরে ফেলা
-                    if (el?.complete && el.naturalWidth === 0) markBroken(src);
+                    if (el?.complete && el.naturalWidth === 0) failImage(src);
                   }}
-                  src={src}
+                  src={direct.has(src) ? src : optimizedImage(src, 1200)}
+                  srcSet={direct.has(src) ? undefined : optimizedSrcSet(src, [480, 800, 1200])}
+                  sizes="(min-width: 768px) 640px, 100vw"
+                  width={800}
+                  height={800}
                   alt={i ? `${alt} ${num(i + 1)}` : alt}
                   draggable={false}
                   referrerPolicy="no-referrer"
                   decoding="async"
                   loading={i === active ? "eager" : "lazy"}
                   fetchPriority={i === start ? "high" : "auto"}
-                  onError={() => markBroken(src)}
+                  onError={() => failImage(src)}
                   style={i === active && lens ? { transform: `scale(${ZOOM})`, transformOrigin: `${lens.x}% ${lens.y}%` } : undefined}
                   className="size-full object-contain p-4 transition-transform duration-150 ease-out md:p-6"
                 />
@@ -239,13 +280,18 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
               >
                 <img
                   ref={(el) => {
-                    if (el?.complete && el.naturalWidth === 0) markBroken(src);
+                    if (el?.complete && el.naturalWidth === 0) failImage(src);
                   }}
-                  src={src}
+                  src={direct.has(src) ? src : optimizedImage(src, 160)}
+                  srcSet={direct.has(src) ? undefined : optimizedSrcSet(src, [80, 160])}
+                  sizes="56px"
+                  width={56}
+                  height={56}
                   alt={`${alt} ${num(i + 1)}`}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
-                  onError={() => markBroken(src)}
+                  onError={() => failImage(src)}
                   className="size-full object-contain p-1"
                 />
               </button>
@@ -254,7 +300,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
         </>
       )}
 
-      {viewer && current && <Viewer images={alive} index={active} alt={alt} onClose={() => setViewer(false)} onStep={step} onBroken={markBroken} />}
+      {viewer && current && <Viewer images={alive} index={active} alt={alt} direct={direct} onClose={() => setViewer(false)} onStep={step} onBroken={failImage} />}
     </div>
   );
 }

@@ -4,12 +4,14 @@ import { BRAND_MIN_PRODUCTS } from "@/config/brands";
 import { BUDGET_MIN_PRODUCTS, BUDGETS } from "@/config/budgets";
 import { DEFAULT_SETTINGS } from "@/config/site";
 import type { SiteSettings } from "@/types/admin";
-import { groupBrands, groupProductBrands, type BrandGroup } from "@/utils/brands";
-import { byStock, recentDrops, toCard } from "@/utils/catalog";
+import type { HomeData } from "@/types/home";
+import { pickHomeBrands, groupBrands, groupProductBrands, type BrandGroup } from "@/utils/brands";
+import { byStock, toCard } from "@/utils/catalog";
 import { belongsToCategory } from "@/utils/categories";
 import { brandSlug, safeUrl } from "@/utils/url";
-import { makeService, type Catalog, type HomeData } from "./catalog-core";
+import { makeService, type Catalog } from "./catalog-core";
 import type { BakedChunk, BakedManifest } from "./catalog";
+import { buildCategoryRows, buildCategoryTiles, buildDeals, buildSpotlight, compactComparePicks } from "./home-builder";
 
 // build এর সময় সার্ভার-সাইড পেজগুলো একই বেক করা ফাইল সরাসরি ডিস্ক থেকে পড়ে।
 const DIR = path.join(process.cwd(), "public", "data", "catalog");
@@ -64,9 +66,31 @@ export const { loadCatalog, listSummaries, listCategories, listSellers, listComp
 );
 
 export async function getHomeData(): Promise<HomeData> {
-  const [summaries, sellers, settings, comparisons, { offers }] = await Promise.all([listSummaries(), listSellers(), getSiteSettings(), listComparisons(), loadCatalog()]);
-  const drops = recentDrops(summaries, offers, await loadHistory(offers.map((o) => o.id)));
-  return { summaries: summaries.map(toCard), sellers, settings, comparisons, drops };
+  const [summaries, categories, allSellers, settings, comparisons, { offers }] = await Promise.all([
+    listSummaries(),
+    listCategories(),
+    listSellers(),
+    getSiteSettings(),
+    listComparisons(),
+    loadCatalog(),
+  ]);
+  const history = await loadHistory(offers.map((o) => o.id));
+  const spotlight = buildSpotlight(categories, summaries);
+  const sellers = [...allSellers].sort((a, b) => Number(b.verified) - Number(a.verified)).slice(0, 5);
+  return {
+    settings,
+    comparisons: compactComparePicks(comparisons),
+    tiles: buildCategoryTiles(categories, summaries),
+    totalModels: summaries.length,
+    rows: buildCategoryRows(categories, summaries),
+    deals: buildDeals(summaries, offers, history),
+    spotlight: {
+      categories: spotlight.categories,
+      initial: spotlight.categories.length ? spotlight.data[spotlight.categories[0].slug] ?? null : null,
+    },
+    brands: pickHomeBrands(summaries),
+    sellers,
+  };
 }
 
 export async function getSellersPage() {

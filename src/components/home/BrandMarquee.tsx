@@ -1,12 +1,10 @@
-"use client";
-
 import Link from "next/link";
 import { BrandIcon } from "@/components/ui/BrandIcon";
-import { useI18n } from "@/hooks/useI18n";
+import { i18nFor } from "@/i18n/site";
+import type { Lang } from "@/lib/preferences";
 import { brandPath } from "@/utils/url";
 
-function BrandTile({ brand }: { brand: string }) {
-  const { prefix } = useI18n();
+function BrandTile({ brand, prefix }: { brand: string; prefix: string }) {
   return (
     <Link
       href={brandPath(prefix, brand)}
@@ -18,14 +16,15 @@ function BrandTile({ brand }: { brand: string }) {
   );
 }
 
-export function BrandMarquee({ brands }: { brands: string[] }) {
+export function BrandMarquee({ brands, lang }: { brands: string[]; lang: Lang }) {
+  const { prefix } = i18nFor(lang);
   // দুই কপিই যথেষ্ট: -50% সরলে দ্বিতীয় কপি ঠিক প্রথমটার জায়গায় আসে; গতি ব্র্যান্ডের সংখ্যা ধরে একই থাকে
   const loop = [...brands, ...brands];
   return (
     <div className="brand-marquee-space overflow-hidden">
       <div className="brand-marquee flex w-max gap-3" style={{ animationDuration: `${Math.max(40, brands.length * 2)}s` }}>
         {loop.map((brand, i) => (
-          <BrandTile key={`${brand}-${i}`} brand={brand} />
+          <BrandTile key={`${brand}-${i}`} brand={brand} prefix={prefix} />
         ))}
       </div>
     </div>
