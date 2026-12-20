@@ -70,6 +70,8 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 
 - **Return / replacement / warranty সার্ভে (২১ ডিসেম্বর):** ১০২ দোকানের ৭৪টায় return/warranty নীতি পাওয়া গেছে। ফেরতের উইন্ডো ২ দিন (eFamas, IndianMartBD) থেকে ৩০ দিন (Skin Revive BD) — সবচেয়ে সাধারণ ৭ দিন; replacement-ও সাধারণত ৭ দিন, ডিভাইসে ১০ দিন (Diamu, Rio, Mobile Buzz), Rio-তে ফোনে ১ বছরের instant replacement। ওয়ারেন্টি: Apple ১ বছর international, ল্যাপটপ ১–৩ বছর, অ্যাপ্লায়েন্সে motor/parts/service আলাদা মেয়াদ, accessories-এ প্রায়ই নেই; refund process সাধারণত ৩–১০ কর্মদিবস। শুধু স্পষ্ট ফেরত-উইন্ডো `returnDays`-এ বসানো হয়েছে (১২ দোকান, `20261221160000_return-windows.sql`) — refund-প্রসেসিংয়ের দিন নয়; warranty অফার-ভিত্তিক, worker পণ্যের পাতা থেকে ভরে।
 
+- **নীতি-লিংক DB-তে (২১ ডিসেম্বর):** প্রতিটা দোকানের পাওয়া delivery / return / warranty নীতির ঠিকানা `sellers.delivery.links`-এ সেভ (`20261221170000_policy-links.sql`) — ৭৪ দোকানে মোট ১৩২টা লিংক, একই URL/ধরন বা দোকানের বাইরের ডোমেইনের লিংক বাদ। দোকানের পাতায় এগুলো পিল হিসেবে দেখা যায়, তাই পড়া তথ্য হারায় না।
+
 ## Migration
 
 - `supabase/migrations/20261220090000_warranty-delivery.sql` — enum + ৪ কলাম, `categories.delivery_class` (device তালিকা স্পষ্ট, বাকি সব accessory), Vertech-এর আসল delivery JSON, HP 255R ফিক্স (CT9L8AT → ৳77,500 out of stock; AD1U9ET নতুন variant+offer ৳79,999 in stock), Vertech-এর ৩ অফারে ঘোষিত warranty। সব হিসাব দোকানের পাতা থেকে, যাচাই ২০ ডিসেম্বর।
