@@ -18,9 +18,24 @@ export function visibleText(html: string): string {
 }
 
 // পাতার মূল অংশ: মেগা-মেনু, হেডার আর ফুটার বাদ (নইলে AI কে দেওয়া প্রথম কয়েক হাজার অক্ষর শুধু মেনুতেই শেষ হয়)
+function mainMarkup(html: string): string {
+  const body = /<body[\s\S]*<\/body>/i.exec(html)?.[0] ?? html;
+  const cleaned = body.replace(/<(script|style|noscript|svg|template)[\s\S]*?<\/\1>/gi, " ");
+  const starts = [...cleaned.matchAll(/<main[\s>]/gi)];
+  const start = starts.length ? (starts[starts.length - 1].index ?? -1) : -1;
+  const end = cleaned.toLowerCase().lastIndexOf("</main>");
+  if (start >= 0 && end > start) return cleaned.slice(start, end + 7);
+  return cleaned.replace(/<(header|nav|footer|aside)[\s>][\s\S]*?<\/\1>/gi, " ");
+}
+
 export function mainText(html: string): string {
-  const main = /<main[\s>][\s\S]*?<\/main>/i.exec(html)?.[0];
-  return visibleText(main ?? html.replace(/<(header|nav|footer|aside)[\s>][\s\S]*?<\/\1>/gi, " "));
+  return visibleText(mainMarkup(html));
+}
+
+// block-এর শেষে নতুন লাইন রাখে, যাতে আলাদা লাইনের লেখা (যেমন warranty) একসাথে মিশে না যায়
+export function blockText(html: string): string {
+  const blocks = mainMarkup(html).replace(/<\/(p|div|li|tr|h[1-6]|section|article|header|footer|nav|aside|dt|dd|ul|ol|table|td|th)>|<br\s*\/?>/gi, "\n");
+  return decode(blocks.replace(/<[^>]+>/g, " ")).replace(/[ \t\f\v]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
 }
 
 export function jsonLd(html: string): unknown[] {

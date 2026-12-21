@@ -1751,7 +1751,12 @@
           "condition": "official",
           "region": null,
           "checkedAt": "2026-10-31",
-          "variant": "Standard"
+          "variant": "Standard",
+          "warranty": {
+            "kind": "shop",
+            "months": 1,
+            "note": "01 Month Warranty (For Warranty must claim with box and accessories)"
+          }
         },
         {
           "site": "Apple Gadgets",
@@ -1772,7 +1777,12 @@
           "region": null,
           "checkedAt": "2026-10-31",
           "variant": "Standard",
-          "oldPrice": 1550
+          "oldPrice": 1550,
+          "warranty": {
+            "kind": "shop",
+            "months": null,
+            "note": "Warranty: 7 Days"
+          }
         },
         {
           "site": "Gadget Breeze",

@@ -91,7 +91,7 @@ export const adminEn: AdminMessages = {
     conditionsHint: "The kinds this category's shops sell. With more than one, the product page splits prices by type.",
     products: "Products",
     active: "Active",
-    warranty: "Brand warranty",
+    warranty: "Warranty",
     verifyNote: "Authenticity note",
     qualityNote: "Quality varies note",
     hasProducts: "This category has products; move them first",

@@ -15,8 +15,8 @@ import { ShareButton } from "@/components/ui/ShareButton";
 import { useCategories } from "@/hooks/useCategories";
 import { useI18n } from "@/hooks/useI18n";
 import type { getSellerDetail } from "@/services/catalog.server";
-import type { Condition } from "@/types/catalog";
-import { conditionLabel } from "@/utils/categories";
+import type { Condition, Offer } from "@/types/catalog";
+import { conditionLabel, warrantyLabel } from "@/utils/categories";
 import { formatTaka } from "@/utils/format";
 import { matchesQuery } from "@/utils/search";
 
@@ -142,7 +142,13 @@ export function SellerView({ initial }: { initial: Detail }) {
             {shown.map((items) => {
               const { product } = items[0];
               const condition = (c: Condition) => (conditions(product.category).length > 1 ? conditionLabel(t, c, warranty(product.category)) : null);
-              const shared = items.every(({ offer }) => offer.condition === items[0].offer.condition) ? condition(items[0].offer.condition) : null;
+              const sharedCondition = items.every(({ offer }) => offer.condition === items[0].offer.condition) ? condition(items[0].offer.condition) : null;
+              // দোকানের তালিকাতেও পণ্যভেদে আসল ওয়ারেন্টি — condition লেবেল নয়
+              const warrantyOf = (offer: Offer) => warrantyLabel(t, offer, warranty(product.category), num);
+              const warranties = items.map(({ offer }) => warrantyOf(offer));
+              const sameWarranty = warranties.every((label) => label === warranties[0]);
+              const sharedWarranty = sameWarranty ? warranties[0] : t.product.warrantyVaries;
+              const meta = [...new Set([product.brand, sharedCondition, sharedWarranty].filter(Boolean))].join(" · ");
               return (
                 <Link
                   key={product.id}
@@ -152,12 +158,12 @@ export function SellerView({ initial }: { initial: Detail }) {
                   <ProductIcon product={product} size="sm" />
                   <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <span className="flex min-w-0 flex-col">
-                      <span className="text-xs text-dim">{[product.brand, shared].filter(Boolean).join(" · ")}</span>
+                      <span className="text-xs text-dim">{meta}</span>
                       <span className="line-clamp-2 text-[15px] font-semibold group-hover:text-brand">{product.name}</span>
                     </span>
                     <span className="flex flex-wrap gap-1.5">
                       {items.map(({ offer, variant }) => {
-                        const label = [variant.label, !shared && condition(offer.condition)].filter(Boolean).join(", ");
+                        const label = [...new Set([variant.label, !sharedCondition && condition(offer.condition), !sameWarranty && warrantyOf(offer)].filter(Boolean))].join(", ");
                         return (
                           <span key={offer.id} className="inline-flex items-center gap-1.5 rounded-md bg-surface-2 px-2 py-0.5 text-xs">
                             {label && <span className="text-dim">{label}</span>}

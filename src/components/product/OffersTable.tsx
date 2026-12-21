@@ -150,7 +150,7 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
             {/* কমোডিটি পণ্যে দোকান যে ব্র্যান্ডের প্যাকেট বেচে সেটাই আলাদা — নামের পাশে লেবেল */}
             {offer.brand && <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[10.5px] font-semibold text-dim">{offer.brand}</span>}
             {showCondition && (
-              <Badge tone={warrantyTone(offer) ?? TONE[offer.condition] ?? "neutral"}>
+              <Badge tone={warrantyTone(offer, warranty) ?? TONE[offer.condition] ?? "neutral"}>
                 <span className="whitespace-nowrap">{warrantyLabel(t, offer, warranty, num)}</span>
               </Badge>
             )}

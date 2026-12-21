@@ -20,11 +20,18 @@ export const isReplica = (condition: Condition) => condition === "replica" || co
 // ওয়ারেন্টি নেই এমন ক্যাটাগরিতে (জুতা) official মানে আসল পণ্য, "ব্র্যান্ড ওয়ারেন্টি" নয়
 export const conditionLabel = (t: Messages, condition: Condition, warranty: boolean) => (condition === "official" && !warranty ? t.conditionOriginal : t.condition[condition]);
 
-const WARRANTY_TONE: Partial<Record<WarrantyKind, "ok" | "gold" | "brand" | "neutral">> = { brand: "ok", service: "ok", shop: "gold", no_warranty: "neutral" };
+const WARRANTY_TONE: Record<WarrantyKind, "ok" | "gold" | "brand" | "neutral"> = { brand: "ok", service: "ok", shop: "gold", no_warranty: "neutral", unknown: "neutral" };
 
-export const warrantyTone = (offer: Offer) => WARRANTY_TONE[offer.warrantyKind ?? "unknown"] ?? undefined;
+export const warrantyTone = (offer: Offer, warranty = true) => {
+  const kind = offer.warrantyKind ?? "unknown";
+  if (kind === "unknown") {
+    if (!warranty || offer.condition === "used" || isReplica(offer.condition)) return undefined;
+    return "neutral";
+  }
+  return WARRANTY_TONE[kind];
+};
 
-// দোকানের ঘোষিত warranty (offer-এ থাকলে) নাহলে condition-এর পুরনো fallback লেবেল
+// দোকানের ঘোষিত warranty (offer-এ থাকলে); না জানা থাকলে অনুমান নয়, "ওয়ারেন্টি জেনে নিন"
 export function warrantyLabel(t: Messages, offer: Offer, warranty: boolean, num: (n: number) => string) {
   const kind = offer.warrantyKind;
   if (kind && kind !== "unknown") {
@@ -34,5 +41,6 @@ export function warrantyLabel(t: Messages, offer: Offer, warranty: boolean, num:
         : t.product.warrantyWithPeriod(t.product.warrantyKinds[kind], offer.warrantyMonths % 12 === 0 ? t.product.years(num(offer.warrantyMonths / 12)) : t.product.months(num(offer.warrantyMonths)));
     return offer.replacementDays ? `${base} · ${t.product.replacementDays(num(offer.replacementDays))}` : base;
   }
-  return conditionLabel(t, offer.condition, warranty);
+  if (!warranty || offer.condition === "used" || isReplica(offer.condition)) return conditionLabel(t, offer.condition, warranty);
+  return t.product.warrantyKinds.unknown;
 }

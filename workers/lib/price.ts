@@ -1,4 +1,4 @@
-import { decode, jsonLd, metaContent, visibleText } from "./html";
+import { blockText, decode, jsonLd, metaContent } from "./html";
 import type { SellerDelivery } from "../../src/types/catalog";
 
 export interface Quote {
@@ -193,20 +193,22 @@ function warrantyKind(text: string): ParsedWarranty["kind"] {
 }
 
 // পণ্যের পাতার লেখা থেকে দোকানের ঘোষিত warranty — নীতি-লিংক বা "void" শর্ত নয়;
-// একাধিক মেয়াদ (যেমন "1 Year Parts + 2 Years Service") থাকলে অংক বসানো হয় না, শুধু মূল লেখা
+// একাধিক মেয়াদ (যেমন "1 Year Parts + 2 Years Service") থাকলে অংক বসানো হয় না, শুধু মূল লেখা।
+// EMI/কিস্তির মেয়াদ warranty-এর মেয়াদ নয়; no_warranty-তে মেয়াদ বসে না।
 export function pageWarranty(html: string): ParsedWarranty | null {
-  const pieces = visibleText(html)
+  const pieces = blockText(html)
     .split(/[।\n•|]+|(?<=[.!?])\s+(?=[A-Z0-9\u0980-\u09FF])/)
     .map((part) => part.replace(/\s+/g, " ").trim())
     .filter(Boolean);
   for (const sentence of pieces) {
     if (!WARRANTY.test(sentence) || WARRANTY_LINK.test(sentence) || NOT_WARRANTY.test(sentence)) continue;
-    const note = sentence.slice(0, 160);
+    const note = sentence.replace(/[✓✔]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
     const kind = warrantyKind(sentence);
-    const durations = [...sentence.matchAll(/(\d+)\s*(years?|yrs?|months?|বছর|মাস)/gi)];
+    const withoutEmi = sentence.replace(/\bEMI\b[^.;\n]*/gi, " ").replace(/কিস্তি[^।;\n]*/g, " ");
+    const durations = [...withoutEmi.matchAll(/(\d+)\s*(years?|yrs?|months?|বছর|মাস)/gi)];
     const replacement = /(\d+)\s*(?:days?|দিন)[^।.;]{0,30}(?:replacement|রিপ্লেসমেন্ট|বদল)/i.exec(sentence) ?? /(?:replacement|রিপ্লেসমেন্ট|বদল)[^।.;]{0,30}(\d+)\s*(?:days?|দিন)/i.exec(sentence);
     if (kind === "unknown" && durations.length === 0 && !replacement) continue;
-    const months = durations.length === 1 ? Number(durations[0][1]) * (/মাস|month/i.test(durations[0][2]) ? 1 : 12) : null;
+    const months = kind === "no_warranty" || durations.length !== 1 ? null : Number(durations[0][1]) * (/মাস|month/i.test(durations[0][2]) ? 1 : 12);
     return { kind, months, replacementDays: replacement ? Number(replacement[1]) : null, note };
   }
   return null;

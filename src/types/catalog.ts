@@ -3,7 +3,7 @@ export type SellerKind = "website" | "shop" | "group";
 export const CONDITIONS = ["official", "unofficial", "used", "replica_premium", "replica"] as const;
 export type Condition = (typeof CONDITIONS)[number];
 export type OfferSource = "site" | "seller" | "user" | "admin";
-// দোকানের পণ্য-পাতায় ঘোষিত আসল warranty; না জানা হলে unknown — তখন condition থেকে fallback লেবেল
+// দোকানের পণ্য-পাতায় ঘোষিত আসল warranty; না জানা হলে unknown — তখন অনুমান নয়, "ওয়ারেন্টি জেনে নিন"
 export type WarrantyKind = "brand" | "service" | "shop" | "no_warranty" | "unknown";
 
 export const AXES = ["chip", "ram", "storage", "size", "connectivity", "edition", "color", "gpu", "cpu", "resolution", "battery", "capacity", "wattage"] as const;
@@ -19,7 +19,7 @@ export interface CategoryInfo {
   parent?: Category | null;
   position: number;
   active: boolean;
-  // false: ব্র্যান্ড ওয়ারেন্টি বলে কিছু নেই (স্কিনকেয়ার, জুতা), তাই অফিসিয়াল/আনঅফিসিয়াল ভাগ দেখানো হয় না
+  // false: ওয়ারেন্টি প্রযোজ্য নয় (স্কিনকেয়ার, জুতা), তাই অফিসিয়াল/আনঅফিসিয়াল ভাগ দেখানো হয় না
   warranty?: boolean;
   // এই ক্যাটাগরিতে দামের কোন কোন ধরন হয় (ক্রমে); না থাকলে ইলেকট্রনিক্সের official/unofficial/used
   conditions?: Condition[];

@@ -22,6 +22,8 @@ const httpUrl = (url) => (typeof url === "string" && /^https?:\/\//i.test(url) ?
 const pgArray = (items) => `{${items.map((x) => `"${String(x).replace(/["\\]/g, "\\$&")}"`).join(",")}}`;
 const sql = (value) => (value === null || value === undefined ? "null" : typeof value === "number" || typeof value === "boolean" ? String(value) : `'${String(value).replace(/'/g, "''")}'`);
 
+const WARRANTY_KINDS = ["brand", "service", "shop", "no_warranty", "unknown"];
+
 const files = readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "specs.json");
 const specsCache = (() => {
   try {
@@ -88,6 +90,14 @@ for (const file of files) {
         // টাইটেলে ব্র্যান্ড লেখা থাকলে চেনা যায় (Danish, Pran, Vitacare...); ডেটা ফাইলে দেওয়া থাকলে সেটাই থাকে
         brand: typeof offer.brand === "string" && offer.brand ? offer.brand : offerBrand(typeof offer.title === "string" ? offer.title : "") || null,
         checkedAt: offer.checkedAt ?? new Date().toISOString().slice(0, 10),
+        warranty: offer.warranty && WARRANTY_KINDS.includes(offer.warranty.kind)
+          ? {
+              kind: offer.warranty.kind,
+              months: Number.isInteger(offer.warranty.months) && offer.warranty.months > 0 ? offer.warranty.months : null,
+              replacementDays: Number.isInteger(offer.warranty.replacementDays) && offer.warranty.replacementDays > 0 ? offer.warranty.replacementDays : null,
+              note: typeof offer.warranty.note === "string" && offer.warranty.note ? offer.warranty.note : null,
+            }
+          : null,
       });
     }
     offers.push(...kept);
@@ -164,6 +174,16 @@ export const catalogOffers: Offer[] = JSON.parse(${JSON.stringify(JSON.stringify
     source: "site",
     published: true,
     checkedAt: new Date(`${o.checkedAt}T09:00:00+06:00`).toISOString(),
+    ...(o.warranty
+      ? {
+          warrantyKind: o.warranty.kind,
+          warrantyMonths: o.warranty.months,
+          replacementDays: o.warranty.replacementDays,
+          warrantyNote: o.warranty.note,
+          warrantySource: "admin",
+          warrantyCheckedAt: new Date(`${o.checkedAt}T09:00:00+06:00`).toISOString(),
+        }
+      : {}),
   })),
 ))});
 `;
@@ -197,6 +217,15 @@ for (const o of offers) {
   lines.push(
     `insert into offers (variant_id, seller_id, condition, region, price, old_price, in_stock, url, title, brand, source, checked_at) select md5(${sql(`variant:${o.variantId}`)})::uuid, s.id, ${sql(o.condition)}, ${sql(o.region)}, ${o.price}, ${sql(o.oldPrice)}, ${sql(o.inStock)}, ${sql(o.url)}, ${sql(o.title)}, ${sql(o.brand)}, 'site', ${sql(`${o.checkedAt} 09:00+06`)} from sellers s where s.website ilike ${sql(`%${o.host}%`)} limit 1 on conflict (variant_id, seller_id, condition) do nothing;`,
   );
+}
+const warrantyOffers = offers.filter((o) => o.warranty);
+if (warrantyOffers.length) {
+  lines.push("", "-- যাচাই করা warranty: migration-এর মতোই admin source, যাতে worker আর seed আবার চালালেও ঘোষিত তথ্য অক্ষত থাকে");
+  for (const o of warrantyOffers) {
+    lines.push(
+      `update offers set warranty_kind = ${sql(o.warranty.kind)}, warranty_months = ${sql(o.warranty.months)}, replacement_days = ${sql(o.warranty.replacementDays)}, warranty_note = ${sql(o.warranty.note)}, warranty_source = 'admin', warranty_checked_at = now() where variant_id = md5(${sql(`variant:${o.variantId}`)})::uuid and seller_id = (select id from sellers where website ilike ${sql(`%${o.host}%`)} limit 1) and condition = ${sql(o.condition)};`,
+    );
+  }
 }
 writeFileSync("supabase/seed.sql", `${lines.join("\n")}\n`);
 
