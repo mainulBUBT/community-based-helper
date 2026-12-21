@@ -385,7 +385,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
             <EmptyState icon={Store} title={t.product.noOffers} />
           )}
 
-          {/* কেনার আগের সংক্ষিপ্ত চিপ: এই পণ্যের ডেলিভারি আর ওয়ারেন্টি — সব দোকান এক হলে মান, নাহলে "দোকানভেদে" */}
+          {/* কেনার আগের সংক্ষিপ্ত কার্ড: ডেলিভারি, ওয়ারেন্টি আর অগ্রিম পেমেন্টের তথ্য একসাথে গুছানো */}
           {(() => {
             const charges = variantOffers.flatMap((o) => {
               const c = offerDeliveryCharges(o, o.seller.delivery, deliveryClass);
@@ -398,53 +398,76 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
             const varies = showWarrantyChip && variantOffers.length > 1 && labels.length > 1;
             const single = showWarrantyChip && !varies && labels[0];
             const advance = variantOffers.some((o) => o.seller.delivery?.links?.some((l) => l.type === "payment" && (l.text || l.url)));
-            const chip = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-dim";
-            if (!range && !single && !varies && !advance) return null;
+            const hasSummary = Boolean(range || single || varies || advance);
+            if (!hasSummary && !comparable) return null;
+            const hasBothMetrics = Boolean(range && (varies || single));
             return (
-              <div className="flex flex-wrap gap-1.5">
-                {range && (
-                  <span className={chip}>
-                    <Truck size={13} className="text-faint" aria-hidden="true" />
-                    {range.min === range.max ? t.product.deliveryOne(formatTaka(range.min, lang)) : t.product.deliveryRange(formatTaka(range.min, lang), formatTaka(range.max, lang))}
-                  </span>
+              <div className="flex flex-col gap-2.5">
+                {hasSummary && (
+                  <div className="overflow-hidden rounded-lg border border-line-soft bg-surface-2/60">
+                    {(range || varies || single) && (
+                      <div className={`grid ${hasBothMetrics ? "grid-cols-2 divide-x divide-line-soft" : "grid-cols-1"}`}>
+                        {range && (
+                          <div className="flex min-w-0 items-center gap-2.5 px-3 py-2.5">
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-line-soft bg-surface text-brand-text">
+                              <Truck size={15} aria-hidden="true" />
+                            </span>
+                            <div className="flex min-w-0 flex-col leading-tight">
+                              <span className="text-[11px] font-medium text-faint">{t.product.deliveryLabel}</span>
+                              <span className="mt-0.5 truncate text-[13px] font-semibold text-ink tabular-nums">
+                                {range.min === range.max ? formatTaka(range.min, lang) : `${formatTaka(range.min, lang)}–${formatTaka(range.max, lang)}`}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                        {(varies || single) && (
+                          <div className="flex min-w-0 items-center gap-2.5 px-3 py-2.5">
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-line-soft bg-surface text-brand-text">
+                              <ShieldCheck size={15} aria-hidden="true" />
+                            </span>
+                            <div className="flex min-w-0 flex-col leading-tight">
+                              <span className="text-[11px] font-medium text-faint">{t.product.condition}</span>
+                              <span className="mt-0.5 truncate text-[13px] font-semibold text-ink">
+                                {varies ? t.product.variesByShop : single}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    {advance && (
+                      <div className={`flex items-center gap-2 bg-gold-soft/75 px-3 py-2 text-xs font-medium text-gold-text ${range || varies || single ? "border-t border-gold/20" : ""}`}>
+                        <AlertTriangle size={14} className="shrink-0" aria-hidden="true" />
+                        <span className="min-w-0">{t.product.advanceSome}</span>
+                      </div>
+                    )}
+                  </div>
                 )}
-                {(varies || single) && (
-                  <span className={chip}>
-                    <ShieldCheck size={13} className="text-faint" aria-hidden="true" />
-                    {varies ? t.product.warrantyVaries : single}
-                  </span>
-                )}
-                {advance && (
-                  <span className={`${chip} border-gold/30 bg-gold-soft text-gold-text`}>
-                    <AlertTriangle size={13} aria-hidden="true" />
-                    {t.product.advanceSome}
-                  </span>
+
+                {comparable && (
+                  <div className="flex flex-wrap gap-2">
+                    {compareWith.map((v) => (
+                      <Link
+                        key={v.slug}
+                        href={`${prefix}/compare/?p=${encodeURIComponent(product.slug)},${encodeURIComponent(v.slug)}`}
+                        className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-brand/30 bg-brand-soft px-3 text-sm font-semibold text-brand-text hover:border-brand sm:flex-none"
+                      >
+                        <GitCompareArrows size={16} className="shrink-0" aria-hidden="true" />
+                        <span className="truncate">{t.product.compareWithName(v.name)}</span>
+                      </Link>
+                    ))}
+                    <Link
+                      href={`${prefix}/compare/?p=${encodeURIComponent(product.slug)}`}
+                      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 text-sm font-semibold text-dim transition-colors hover:border-brand/50 hover:text-brand-text ${compareWith.length ? "" : "flex-1 sm:flex-none"}`}
+                    >
+                      {!compareWith.length && <GitCompareArrows size={16} className="shrink-0" aria-hidden="true" />}
+                      {compareWith.length ? t.product.compareOther : t.product.compareWith}
+                    </Link>
+                  </div>
                 )}
               </div>
             );
           })()}
-
-          {comparable && (
-            <div className="flex flex-wrap gap-2">
-              {compareWith.map((v) => (
-                <Link
-                  key={v.slug}
-                  href={`${prefix}/compare/?p=${encodeURIComponent(product.slug)},${encodeURIComponent(v.slug)}`}
-                  className="inline-flex h-9 min-w-0 items-center gap-1.5 rounded-md border border-brand/30 bg-brand-soft px-3 text-sm font-semibold text-brand-text hover:border-brand"
-                >
-                  <GitCompareArrows size={16} className="shrink-0" aria-hidden="true" />
-                  <span className="truncate">{t.product.compareWithName(v.name)}</span>
-                </Link>
-              ))}
-              <Link
-                href={`${prefix}/compare/?p=${encodeURIComponent(product.slug)}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-dim hover:border-dim hover:text-ink"
-              >
-                {!compareWith.length && <GitCompareArrows size={16} aria-hidden="true" />}
-                {compareWith.length ? t.product.compareOther : t.product.compareWith}
-              </Link>
-            </div>
-          )}
 
           {variant && (product.variants.length > 1 || variantLabel(variant.attributes)) && <VariantPicker variants={product.variants} current={variant} onPick={setPickedId} priceOf={variantLowest} />}
 

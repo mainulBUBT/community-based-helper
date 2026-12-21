@@ -20,7 +20,7 @@ export const isReplica = (condition: Condition) => condition === "replica" || co
 // ওয়ারেন্টি নেই এমন ক্যাটাগরিতে (জুতা) official মানে আসল পণ্য, "ব্র্যান্ড ওয়ারেন্টি" নয়
 export const conditionLabel = (t: Messages, condition: Condition, warranty: boolean) => (condition === "official" && !warranty ? t.conditionOriginal : t.condition[condition]);
 
-const WARRANTY_TONE: Record<WarrantyKind, "ok" | "gold" | "brand" | "neutral"> = { brand: "ok", service: "ok", shop: "gold", no_warranty: "neutral", unknown: "neutral" };
+const WARRANTY_TONE: Record<WarrantyKind, "ok" | "gold" | "brand" | "neutral"> = { brand: "ok", service: "gold", shop: "gold", no_warranty: "neutral", unknown: "neutral" };
 
 export const warrantyTone = (offer: Offer, warranty = true) => {
   const kind = offer.warrantyKind ?? "unknown";
@@ -43,4 +43,33 @@ export function warrantyLabel(t: Messages, offer: Offer, warranty: boolean, num:
   }
   if (!warranty || offer.condition === "used" || isReplica(offer.condition)) return conditionLabel(t, offer.condition, warranty);
   return t.product.warrantyKinds.unknown;
+}
+
+// উপরের badge-এ শুধু ব্র্যান্ড/দোকানের/ওয়ারেন্টি নেই/জানা নেই — service, মেয়াদ ও replacement নিচের ShieldCheck লাইনে
+export function warrantyBadgeLabel(t: Messages, offer: Offer, warranty: boolean) {
+  if (offer.warrantyKind === "no_warranty") return t.product.warrantyKinds.no_warranty;
+  if (offer.warrantyKind === "brand") return warranty ? t.product.warrantyKinds.brand : t.conditionOriginal;
+  if (offer.warrantyKind === "service" || offer.warrantyKind === "shop") return t.product.warrantyKinds.shop;
+  if (!warranty || offer.condition === "used" || isReplica(offer.condition)) return conditionLabel(t, offer.condition, warranty);
+  return t.product.warrantyKinds.unknown;
+}
+
+// প্রতি-অফারের (product basis) ShieldCheck লাইনের পরিষ্কার warranty ও replacement তথ্য;
+// পাতা থেকে auto-scrape করা এলোমেলো warrantyNote দেখানো হয় না
+export function warrantyDetails(t: Messages, offer: Offer, num: (n: number) => string): string[] {
+  if (offer.warrantySource === "admin" && offer.warrantyNote) return [offer.warrantyNote];
+  const parts: string[] = [];
+  const kind = offer.warrantyKind;
+  if (kind && kind !== "unknown" && kind !== "no_warranty") {
+    if (offer.warrantyMonths) {
+      const period = offer.warrantyMonths % 12 === 0 ? t.product.years(num(offer.warrantyMonths / 12)) : t.product.months(num(offer.warrantyMonths));
+      parts.push(t.product.warrantyWithPeriod(t.product.warrantyKinds[kind], period));
+    } else {
+      parts.push(t.product.warrantyKinds[kind]);
+    }
+  }
+  if (offer.replacementDays) {
+    parts.push(t.product.replacementDays(num(offer.replacementDays)));
+  }
+  return parts;
 }

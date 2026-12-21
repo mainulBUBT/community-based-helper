@@ -249,6 +249,8 @@ export const bn = {
     // দোকানভেদে আসল warranty/replacement (অফারে ঘোষিত); না জানা থাকলে অনুমান নয়, "ওয়ারেন্টি জেনে নিন"
     deliveryRange: (min: string, max: string) => `ডেলিভারি ${min}–${max} দোকানভেদে`,
     deliveryOne: (fee: string) => `ডেলিভারি ${fee}`,
+    deliveryLabel: "ডেলিভারি",
+    variesByShop: "দোকানভেদে",
     warrantyVaries: "ওয়ারেন্টি দোকানভেদে",
     advanceSome: "কিছু দোকানে অগ্রিম লাগে",
     years: (n: string) => `${n} বছর`,

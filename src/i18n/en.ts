@@ -246,6 +246,8 @@ export const en: Messages = {
     deliveryDays: (range) => `${range} days`,
     deliveryRange: (min, max) => `Delivery ৳${min}–${max} by shop`,
     deliveryOne: (fee) => `Delivery ${fee}`,
+    deliveryLabel: "Delivery",
+    variesByShop: "By shop",
     warrantyVaries: "Warranty varies by shop",
     advanceSome: "Advance payment needed at some shops",
     years: (n) => `${n} yr`,
