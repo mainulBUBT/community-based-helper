@@ -21,12 +21,16 @@ export async function render(target: string, waitFor?: string): Promise<string> 
       );
       const res = await page.goto(url.href, { waitUntil: "domcontentloaded", timeout: 45_000 });
       const status = res?.status() ?? 0;
-      if (waitFor) await page.waitForSelector(waitFor, { timeout: 15_000 }).catch(() => undefined);
-      else await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => undefined);
+      // waitFor মিললে আসল পাতা এসেছে ধরেই status-এর আটকানো বাদ: Cloudflare চ্যালেঞ্জ প্রথমে 403/503 দিয়ে
+      // পরে নিজের JS-এ আসল পাতা দেখায়, তাই প্রথম response-এর status শেষ পাতার সত্যি নয়
+      const landed = waitFor
+        ? await page.waitForSelector(waitFor, { timeout: 20_000 }).then(() => true).catch(() => false)
+        : false;
+      if (!waitFor) await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => undefined);
       const html = await page.content();
-      checkStatus(url.host, status, html);
+      checkStatus(url.host, landed ? 200 : status, html);
       if (status === 404 || status === 410) throw new NotFound(`${url.href} ${status}`);
-      if (status >= 400) throw new Error(`${url.href} HTTP ${status}`);
+      if (!landed && status >= 400) throw new Error(`${url.href} HTTP ${status}`);
       return html;
     });
   } finally {

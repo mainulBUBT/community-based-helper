@@ -109,6 +109,13 @@ export function blockedHosts(): StoreBlocked[] {
   return [...blocked.values()];
 }
 
+// আগের চেষ্টায় হোস্ট আটকানো থাকলেও নতুন পথ (যেমন আসল ব্রাউজার) দিয়ে আবার চেষ্টার আগে মোছা হয়
+export function unblock(host: string) {
+  blocked.delete(host);
+  robotsCache.delete(`https://${host}`);
+  robotsCache.delete(`http://${host}`);
+}
+
 export async function assertAllowed(target: string | URL): Promise<URL> {
   const url = new URL(target);
   await assertPublic(url);

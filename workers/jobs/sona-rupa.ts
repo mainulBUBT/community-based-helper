@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { render } from "../lib/browser";
-import { CHALLENGE, getText } from "../lib/http";
+import { message } from "../lib/errors";
+import { CHALLENGE, getText, unblock } from "../lib/http";
 import { jinaHtml } from "../lib/jina";
 
 // বাজুসের ঘোষণা পাতা থেকে সোনা-রূপার প্রতি-গ্রাম দাম, ঘোষণার তারিখ (PDF-এর নামে) পড়ে
@@ -88,15 +89,28 @@ const bnNumber = (value: number) => value.toLocaleString("bn-BD");
 const usable = (html: string | null): html is string => Boolean(html && !CHALLENGE.test(html.slice(0, 5000)) && Object.keys(parseRates(html)).length);
 
 const fetchRatesHtml = async (): Promise<string> => {
-  const plain = await getText(PAGE).catch(() => null);
-  if (usable(plain)) return plain;
-  const viaJina = await jinaHtml(PAGE);
-  if (usable(viaJina)) {
+  const attempt = async (label: string, work: () => Promise<string | null>): Promise<string | null> => {
+    try {
+      const html = await work();
+      if (usable(html)) return html;
+      console.warn(`sona_rupa: ${label} থেকে রেট-সারি আসেনি`);
+    } catch (error) {
+      console.warn(`sona_rupa: ${label} ব্যর্থ — ${message(error)}`);
+    }
+    return null;
+  };
+
+  const plain = await attempt("সাধারণ ডাক", () => getText(PAGE));
+  if (plain) return plain;
+  const viaJina = await attempt("Jina Reader", () => jinaHtml(PAGE));
+  if (viaJina) {
     console.log("sona_rupa: সাধারণ ডাকে পাতা আসেনি, Jina দিয়ে এসেছে");
     return viaJina;
   }
-  const viaBrowser = await render(PAGE).catch(() => null);
-  if (usable(viaBrowser)) {
+  // আগের চেষ্টায় বাজুসের হোস্ট আটকানো থাকলে ব্রাউজারও না খুলেই ফিরে যেত; মোছে আবার চেষ্টা
+  unblock(new URL(PAGE).host);
+  const viaBrowser = await attempt("ব্রাউজার", () => render(PAGE, "table.gold-table"));
+  if (viaBrowser) {
     console.log("sona_rupa: Jina-ও চ্যালেঞ্জ খেয়েছে, ব্রাউজার দিয়ে এসেছে");
     return viaBrowser;
   }
