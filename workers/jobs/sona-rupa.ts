@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { render } from "../lib/browser";
 import { message } from "../lib/errors";
-import { CHALLENGE, getText, unblock } from "../lib/http";
+import { CHALLENGE, getJson, getText, unblock } from "../lib/http";
 import { jinaHtml } from "../lib/jina";
 
 // বাজুসের ঘোষণা পাতা থেকে সোনা-রূপার প্রতি-গ্রাম দাম, ঘোষণার তারিখ (PDF-এর নামে) পড়ে
@@ -88,6 +88,36 @@ const bnNumber = (value: number) => value.toLocaleString("bn-BD");
 // Jina-ও এখন চ্যালেঞ্জ খায়, তাই শেষ চেষ্টা আসল chromium — চ্যালেঞ্জটা নিজেই পাস করে (workers/lib/browser.ts)
 const usable = (html: string | null): html is string => Boolean(html && !CHALLENGE.test(html.slice(0, 5000)) && Object.keys(parseRates(html)).length);
 
+// সব পথ আটকে গেলে শেষ ভরসা: বাজুসের ঘোষণা থেকে বানানো খোলা JSON API (প্রতি গ্রামে দাম, ৮ ধরনই)
+const MIRROR = "https://gold-price.bd/api";
+const MIRROR_KEYS: ["gold" | "silver", "k22" | "k21" | "k18" | "traditional", string][] = [
+  ["gold", "k22", "sonar-22-karet"],
+  ["gold", "k21", "sonar-21-karet"],
+  ["gold", "k18", "sonar-18-karet"],
+  ["gold", "traditional", "sonar-procholito"],
+  ["silver", "k22", "rupa-22-karet"],
+  ["silver", "k21", "rupa-21-karet"],
+  ["silver", "k18", "rupa-18-karet"],
+  ["silver", "traditional", "rupa-procholito"],
+];
+
+interface MirrorPrice {
+  lastUpdate?: string;
+  latest?: Record<string, number>;
+}
+
+const fetchMirrorRates = async (): Promise<Record<string, number>> => {
+  const found: Record<string, number> = {};
+  for (const commodity of ["gold", "silver"] as const) {
+    const data = (await getJson(`${MIRROR}/${commodity}/latest.json`)) as MirrorPrice | null;
+    if (!data?.latest) continue;
+    console.log(`sona_rupa: ${commodity} আয়না থেকে — ${data.lastUpdate ?? "তারিখ নেই"}`);
+    for (const [kind, key, id] of MIRROR_KEYS) if (kind === commodity && typeof data.latest[key] === "number") found[id] = data.latest[key];
+  }
+  if (!Object.keys(found).length) throw new Error("আয়নার API-তেও রেট নেই");
+  return found;
+};
+
 const fetchRatesHtml = async (): Promise<string> => {
   const attempt = async (label: string, work: () => Promise<string | null>): Promise<string | null> => {
     try {
@@ -117,27 +147,38 @@ const fetchRatesHtml = async (): Promise<string> => {
   throw new Error("বাজুসের পাতায় রেট-সারি পাওয়া যায়নি — চ্যালেঞ্জ বা পাতার গঠন বদলেছে হয়তো");
 };
 
+const dhakaToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
+
 export async function updateSonaRupa(): Promise<string> {
   const old: RatesFile = JSON.parse(readFileSync(FILE, "utf8"));
-  const html = await fetchRatesHtml();
-  const parsed = parseRates(html);
+  // বাজুসের পাতা না এলে ঘোষণার তারিখ/লিঙ্ক পুরনোই থাকে (মিথ্যা তারিখ বসানো হয় না); দাম আসে আয়না থেকে
+  const html = await fetchRatesHtml().catch((error) => {
+    console.warn(`sona_rupa: ${message(error)}`);
+    return null;
+  });
+  const parsed = html ? parseRates(html) : await fetchMirrorRates();
   const missing = Object.values(ID_BY_ROW).filter((id) => parsed[id] == null);
   if (missing.length) console.log(`sona_rupa: পাওয়া যায়নি, পুরনো দাম রাখা হলো — ${missing.join(", ")}`);
 
-  const notice = noticeOf(html);
+  const notice = html ? noticeOf(html) : null;
+  const noticeDate = notice?.date ?? old.noticeDate;
+  const noticeSource = notice?.source ?? old.noticeSource;
   const rates: Record<string, number> = { ...old.rates, ...parsed };
   const changed = Object.values(ID_BY_ROW).filter((id) => rates[id] != null && old.rates[id] !== rates[id]);
-  const noticeChanged = old.noticeDate !== notice.date || old.noticeSource !== notice.source;
+  const noticeChanged = old.noticeDate !== noticeDate || old.noticeSource !== noticeSource;
 
   // প্রতি সফল যাচাইয়েই checkedAt বসে — দাম না বদলালেও পাতার "আজ যাচাই করা" চিপ সত্যি থাকে
-  const history = changed.length ? [...old.history.filter((entry) => entry.date !== notice.date), { date: notice.date, rates }] : old.history;
-  const next: RatesFile = { ...old, noticeDate: notice.date, noticeSource: notice.source, checkedAt: new Date().toISOString(), rates, history: history.slice(-HISTORY_MAX) };
+  // ঘোষণা না পড়া গেলে ইতিহাসের তারিখ আজকের দিন (দামটা তখনই দেখা)
+  const pointDate = notice?.date ?? dhakaToday();
+  const history = changed.length ? [...old.history.filter((entry) => entry.date !== pointDate), { date: pointDate, rates }] : old.history;
+  const next: RatesFile = { ...old, noticeDate, noticeSource, checkedAt: new Date().toISOString(), rates, history: history.slice(-HISTORY_MAX) };
   writeFileSync(FILE, `${JSON.stringify(next, null, 2)}\n`);
 
+  const via = notice ? "" : " (আয়না থেকে, ঘোষণার লিঙ্ক আগের)";
   const moves = changed.map((id) => `${LABEL[id]} ${bnNumber(old.rates[id] ?? 0)} → ${bnNumber(rates[id])}`).join(" · ");
   return changed.length
-    ? `${moves} (গ্রামে) — ঘোষণা ${notice.date}, ${next.history.length} পয়েন্ট ইতিহাস`
+    ? `${moves} (গ্রামে)${via} — ঘোষণা ${noticeDate}, ${next.history.length} পয়েন্ট ইতিহাস`
     : noticeChanged
-      ? `ঘোষণার তারিখ/সংস্করণ বদলেছে (${notice.date}) — দাম একই`
-      : `রেট অপরিবর্তিত, যাচাই-সময় হালনাগাদ — ঘোষণা ${notice.date} (${notice.source})`;
+      ? `ঘোষণার তারিখ/সংস্করণ বদলেছে (${noticeDate}) — দাম একই`
+      : `রেট অপরিবর্তিত${via}, যাচাই-সময় হালনাগাদ — ঘোষণা ${noticeDate} (${noticeSource})`;
 }
