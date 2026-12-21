@@ -261,5 +261,6 @@ html[data-popup-skip] .promo-popup {
 
 @utility content-auto {
   content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  /* শুধু উচ্চতার ফলব্যাক; এক মান দিলে প্রস্থও ৪৮০px ধরে নেয়, তাই গ্রিডের কলাম ৫১২px হয়ে মোবাইলে পাশে স্ক্রল আসত */
+  contain-intrinsic-size: auto none auto 480px;
 }

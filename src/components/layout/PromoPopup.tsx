@@ -120,7 +120,7 @@ export function PromoPopup({
             decoding="async"
             onLoad={recordView}
             onError={closeBroken}
-            className="block max-h-dvh w-full rounded-2xl object-contain"
+            className="mx-auto block h-auto max-h-[calc(100dvh-4rem)] w-auto max-w-full rounded-2xl object-contain"
           />
         </Link>
       </dialog>

@@ -131,7 +131,7 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
             <li key={offer.id} className="flex flex-1">
               <Link
                 href={link}
-                className={`relative z-10 flex max-h-13 min-h-9 flex-1 items-center gap-2.5 rounded-xs px-2 transition-colors hover:bg-surface-2 ${best ? "bg-ok-soft/40" : ""}`}
+                className={`relative z-10 flex max-h-13 min-h-9 min-w-0 flex-1 items-center gap-2.5 rounded-xs px-2 transition-colors hover:bg-surface-2 ${best ? "bg-ok-soft/40" : ""}`}
               >
                 <SellerLogo seller={offer.seller} size={22} />
                 <span className="flex min-w-0 flex-1 items-center gap-1.5">
