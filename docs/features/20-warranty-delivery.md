@@ -90,7 +90,7 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 - `supabase/migrations/20261221090000_offer-delivery.sql` — `offers.delivery_dhaka / delivery_outside / delivery_source / delivery_checked_at` আর `warranty_source / warranty_checked_at`। `npm run db:push` করে deploy করতে হবে; না চালালে worker-এর নতুন কলাম লেখা ব্যর্থ হবে (তাই push আগে, deploy পরে)।
 - `supabase/migrations/20261221100000_delivery-class-specific.sql` — `products.delivery_class` (পণ্যের নিজের শ্রেণি override) আর `speaker`/`watch` ক্যাটাগরি accessory (Vertech নীতি আর ১৪টা পণ্যের নীতির প্রমাণে)।
 - `supabase/migrations/20261221110000_speaker-device.sql` — speaker আবার device: Vertech-এর ১১টা speaker পাতাই ঢাকা/বাইরে ৳২২০ দেখায়, তাই accessory নয়; watch/eardbuds/trimmer-ই accessory (৳৬০/১৩০)।
-- `supabase/migrations/20261221180000_km234-warranty-fix.sql` — KM-234-এর ৫টা offer-এর যাচাই করা warranty ডেটা (Star Tech ১ মাস দোকান, Vertech no warranty + ভুল ৩৬ মাস বাদ, Shaver Shop ৬ মাস সার্ভিস, Salextra ১ বছর দোকান, Shei Tech ৭ দিন); `warranty_source='admin'`। `npm run db:push` বাকি।
+- `supabase/migrations/20261221180000_km234-warranty-fix.sql` — KM-234-এর ৫টা offer-এর যাচাই করা warranty ডেটা (Star Tech ১ মাস দোকান, Vertech no warranty + ভুল ৩৬ মাস বাদ, Shaver Shop ৬ মাস সার্ভিস, Salextra ১ বছর দোকান, Shei Tech ৭ দিন); `warranty_source='admin'`। ২১ ডিসেম্বর `npm run db:push` চালানো হয়েছে।
 
 ## কাজের তালিকা
 
@@ -111,6 +111,6 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 - [ ] **AD1U9ET পিকারে দৃশ্যমান করা**: v2 (CT9L8AT) আর v3 (AD1U9ET)-এর RAM/স্টোরেজ/CPU attribute একই — ভ্যারিয়েন্ট পিকার একটাই দেখায়, তাই AD1U9ET-এর ৳৭৯,৯৯৯ অফার (আর Dazzle-এর ৳৮৬,৯৯৯ — discover নিজেই v3-তে বসিয়েছে) টেবিলে আসে না। সমাধানের রাস্তা: পিকারে একই-attribute ভ্যারিয়েন্টের অফার union করা, বা পিকারে label-ভিত্তিক আলাদা এন্ট্রি
 - [x] **২১ ডিসেম্বর KM-234 warranty:** Star Tech-এর ভুল "ব্র্যান্ড ওয়ারেন্টি" fallback ধরা; ৭ দোকানের পাতা ও নীতি যাচাই; ৫টা offer-এর warranty ডেটা ফিক্স (`20261221180000_km234-warranty-fix.sql`), neutral unknown label, condition লেবেল official/unofficial, parser `blockText` + EMI/no_warranty fix, seed sync
 - [x] **২১ ডিসেম্বর seller details:** দোকানের পণ্য তালিকায় condition লেবেলের বদলে প্রতিটা offer-এর আসল warranty দেখানো হয় (এক হলে পণ্যের নিচে, ভিন্ন হলে "ওয়ারেন্টি দোকানভেদে" + প্রতি chip-এ আলাদা); Vertech-এর Enchen/Kemei এখন "ওয়ারেন্টি নেই" দেখাবে
-- [ ] নতুন migration `20261221180000_km234-warranty-fix.sql` → `npm run db:push` → commit/push → rebuild; KM-234 পাতায় ৭ দোকানের badge/নোট লাইভে যাচাই
+- [x] **লাইভে নেওয়া ও যাচাই (২১ ডিসেম্বর):** migration `20261221180000_km234-warranty-fix.sql` → `npm run db:push` → commit/push → rebuild deploy। KM-234 পাতায় ৭ দোকানের badge/নোট, condition ফিল্টার "অফিসিয়াল/আনঅফিসিয়াল", আর Vertech দোকানের পাতায় Enchen/Kemei "ওয়ারেন্টি নেই" যাচাই করা
 - [ ] পরের দোকানের warranty সংগ্রহ: scrape/agent-এ দোকানের পণ্য-পাতার warranty-লাইন পার্স করে `warranty_*` ভরানো; প্রথম পাইলট Vertech (চলেছে)
 - [ ] P2 (স্থগিত): "সম্ভাব্য মোট" (দাম+ডেলিভারি) sort, structured advance ফিল্ড
