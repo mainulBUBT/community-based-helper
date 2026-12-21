@@ -25,64 +25,68 @@ export function CategoryDiscountShelf({
   return (
     <section
       id="deals-20"
-      className="content-auto scroll-mt-24 flex flex-col gap-3.5 rounded-md border border-gold/25 bg-gradient-to-b from-gold-soft/35 via-surface to-surface p-4 shadow-sm md:p-5"
+      className="content-auto scroll-mt-24 overflow-hidden rounded-xl border border-line bg-surface shadow-soft"
     >
-      <div className="flex flex-col gap-3 border-b border-line-soft pb-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-xs bg-gold text-gold-ink">
-            <Layers size={16} aria-hidden="true" />
+      <div className="relative flex items-center justify-between gap-3 overflow-hidden bg-gradient-to-r from-[#b45309] via-[#a84a08] to-[#92400e] px-4 py-3 text-white md:px-5 md:py-3.5">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-white/10"
+        />
+        <div className="relative flex min-w-0 items-center gap-2.5 md:gap-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25 md:size-9">
+            <Layers size={17} aria-hidden="true" />
           </span>
           <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-[16px] leading-tight font-bold tracking-tight text-ink md:text-[18px]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <h2 className="truncate text-[15px] leading-tight font-bold tracking-tight md:text-[18px]">
                 {t.home.discountTiers.tier20Title}
               </h2>
-              <span className="inline-flex items-center rounded-xs bg-gold-soft px-1.5 py-0.5 text-[10px] font-bold text-gold-text tabular-nums">
+              <span className="inline-flex shrink-0 items-center rounded-xs bg-white/20 px-1.5 py-0.5 text-[10px] leading-none font-bold text-white ring-1 ring-white/20 tabular-nums">
                 {t.home.discountTiers.tier20Badge}
               </span>
             </div>
-            <p className="text-[12px] text-dim">{t.home.discountTiers.tier20Sub}</p>
+            <p className="truncate text-[11.5px] text-white/80 md:text-[12px]">{t.home.discountTiers.tier20Sub}</p>
           </div>
         </div>
-
-        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
-          {categories.map((cat) => {
-            const selected = cat.slug === current.slug;
-            return (
-              <button
-                key={cat.slug}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => setActive(cat.slug)}
-                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xs border px-2.5 text-[12px] font-semibold transition-colors ${
-                  selected
-                    ? "border-gold bg-gold text-gold-ink"
-                    : "border-line bg-surface text-ink hover:border-gold/50 hover:bg-gold-soft/40"
-                }`}
-              >
-                <CategoryIcon name={cat.icon} size={13} />
-                <span>{lang === "en" ? cat.nameEn : cat.name}</span>
-                <span
-                  className={`rounded-xs px-1 py-0.5 text-[9.5px] leading-none font-bold tabular-nums ${
-                    selected ? "bg-black/15 text-gold-ink" : "bg-surface-2 text-dim"
-                  }`}
-                >
-                  {num(cat.total)}
-                </span>
-              </button>
-            );
-          })}
-          <Link
-            href={categoryPath(prefix, current.slug)}
-            className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-xs border border-line bg-surface px-2.5 text-[11.5px] font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
-          >
-            {t.common.seeAll}
-            <ChevronRight size={13} aria-hidden="true" />
-          </Link>
-        </div>
+        <Link
+          href={categoryPath(prefix, current.slug)}
+          className="relative inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md bg-white px-2.5 text-[11.5px] font-bold whitespace-nowrap text-[#92400e] shadow-sm transition-colors hover:bg-white/90 md:px-3 md:text-[12px]"
+        >
+          {t.common.seeAll}
+          <ChevronRight size={14} aria-hidden="true" />
+        </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="no-scrollbar flex items-center gap-2 overflow-x-auto border-b border-line-soft bg-surface-2/45 px-4 py-2.5 md:px-5">
+        {categories.map((cat) => {
+          const selected = cat.slug === current.slug;
+          return (
+            <button
+              key={cat.slug}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => setActive(cat.slug)}
+              className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-3 text-[12px] font-semibold transition-colors ${
+                selected
+                  ? "border-[#b45309] bg-[#b45309] text-white shadow-sm"
+                  : "border-line bg-surface text-ink hover:border-[#b45309]/45 hover:text-[#92400e]"
+              }`}
+            >
+              <CategoryIcon name={cat.icon} size={13} />
+              <span>{lang === "en" ? cat.nameEn : cat.name}</span>
+              <span
+                className={`rounded-xs px-1 py-0.5 text-[10px] leading-none font-bold tabular-nums ${
+                  selected ? "bg-white/20 text-white" : "bg-surface-2 text-dim"
+                }`}
+              >
+                {num(cat.total)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="grid grid-cols-1 gap-2.5 p-3.5 md:grid-cols-2 md:gap-3 md:p-5 xl:grid-cols-3">
         {current.items.map((item) => (
           <ComparisonDealCard
             key={item.card.product.slug}

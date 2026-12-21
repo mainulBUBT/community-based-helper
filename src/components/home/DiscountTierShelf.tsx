@@ -6,18 +6,18 @@ import { ComparisonDealCard, type DealBadgeTone } from "./ComparisonDealCard";
 import { SlideItem } from "./SlideItem";
 import { SlideTrack } from "./SlideTrack";
 
-const ICON_BG: Record<DealBadgeTone, string> = {
-  brand: "bg-brand-soft text-brand",
-  gold: "bg-gold-soft text-gold-text",
-  accent: "bg-accent-soft text-accent",
-  sale: "bg-sale-soft text-sale",
+const HEADER_THEME: Record<DealBadgeTone, string> = {
+  brand: "bg-gradient-to-r from-[#0f766e] via-[#0d736b] to-[#115e59]",
+  gold: "bg-gradient-to-r from-[#b45309] via-[#a84a08] to-[#92400e]",
+  accent: "bg-gradient-to-r from-[#c2410c] via-[#b4390b] to-[#9a3412]",
+  sale: "bg-gradient-to-r from-[#9f1239] via-[#be123c] to-[#c2410c]",
 };
 
-const CHIP_STYLES: Record<DealBadgeTone, string> = {
-  brand: "bg-brand-soft text-brand-text",
-  gold: "bg-gold-soft text-gold-text",
-  accent: "bg-accent-soft text-accent",
-  sale: "bg-sale-soft text-sale",
+const CTA_THEME: Record<DealBadgeTone, string> = {
+  brand: "text-[#0f766e] hover:bg-white/90",
+  gold: "text-[#92400e] hover:bg-white/90",
+  accent: "text-[#9a3412] hover:bg-white/90",
+  sale: "text-[#be123c] hover:bg-white/90",
 };
 
 export function DiscountTierShelf({
@@ -45,40 +45,50 @@ export function DiscountTierShelf({
   const Icon = tone === "accent" ? Zap : Tag;
 
   return (
-    <section id={id} className="content-auto scroll-mt-24 flex flex-col gap-3.5 rounded-md border border-line bg-surface p-4 shadow-sm md:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft pb-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className={`flex size-8 shrink-0 items-center justify-center rounded-xs ${ICON_BG[tone]}`}>
-            <Icon size={16} aria-hidden="true" />
+    <section
+      id={id}
+      className="content-auto scroll-mt-24 rounded-xl border border-line bg-surface shadow-soft"
+    >
+      <div className={`relative flex items-center justify-between gap-3 overflow-hidden rounded-t-[11px] px-4 py-3 text-white md:px-5 md:py-3.5 ${HEADER_THEME[tone]}`}>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-white/10"
+        />
+        <div className="relative flex min-w-0 items-center gap-2.5 md:gap-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25 md:size-9">
+            <Icon size={17} aria-hidden="true" />
           </span>
           <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-[16px] leading-tight font-bold tracking-tight text-ink md:text-[18px]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <h2 className="truncate text-[15px] leading-tight font-bold tracking-tight md:text-[18px]">
                 {title}
               </h2>
-              <span className={`inline-flex items-center rounded-xs px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${CHIP_STYLES[tone]}`}>
+              <span className="inline-flex shrink-0 items-center rounded-xs bg-white/20 px-1.5 py-0.5 text-[10px] leading-none font-bold text-white ring-1 ring-white/20 tabular-nums">
                 {badge}
               </span>
             </div>
-            <p className="text-[12px] text-dim">{subtitle}</p>
+            <p className="truncate text-[11.5px] text-white/80 md:text-[12px]">{subtitle}</p>
           </div>
         </div>
         <Link
           href={href}
-          className="inline-flex h-7 shrink-0 items-center gap-0.5 rounded-xs border border-line bg-page/70 px-2.5 text-[11.5px] font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+          className={`relative inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md bg-white px-2.5 text-[11.5px] font-bold whitespace-nowrap shadow-sm transition-colors md:px-3 md:text-[12px] ${CTA_THEME[tone]}`}
         >
-          {t.home.seeAllIn(num(bucket.total))}
-          <ChevronRight size={13} aria-hidden="true" />
+          <span className="hidden sm:inline">{t.home.seeAllIn(num(bucket.total))}</span>
+          <span className="sm:hidden">{t.common.seeAll}</span>
+          <ChevronRight size={14} aria-hidden="true" />
         </Link>
       </div>
 
-      <SlideTrack>
-        {bucket.items.map((item) => (
-          <SlideItem key={item.card.product.slug}>
-            <ComparisonDealCard item={item} tone={tone} variant="vertical" i18n={i18n} />
-          </SlideItem>
-        ))}
-      </SlideTrack>
+      <div className="p-3.5 md:p-5">
+        <SlideTrack>
+          {bucket.items.map((item) => (
+            <SlideItem key={item.card.product.slug}>
+              <ComparisonDealCard item={item} tone={tone} variant="vertical" i18n={i18n} />
+            </SlideItem>
+          ))}
+        </SlideTrack>
+      </div>
     </section>
   );
 }

@@ -102,6 +102,13 @@ export interface DiscountTiersData {
   tier40: DiscountTierBucket;
 }
 
+export interface HomeBrandData {
+  slug: string;
+  name: string;
+  count: number;
+  maxOff: number;
+}
+
 export interface HomeData {
   settings: SiteSettings;
   comparisons: ComparePickData[];
@@ -115,5 +122,6 @@ export interface HomeData {
     initial: SpotlightData | null;
   };
   brands: string[];
+  brandCards?: HomeBrandData[];
   sellers: Seller[];
 }

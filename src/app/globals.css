@@ -223,13 +223,23 @@
   }
 }
 
-/* Home brand strip: slow continuous slide, pauses on hover, off for reduced motion. */
-/* No fade mask here: the mask would clip the tile borders at the strip edges. */
+/* Home brand strip: slow continuous two-row marquee, pauses on hover, off for reduced motion. */
 .brand-marquee-space {
   padding-block: 4px;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
 }
 .brand-marquee {
   animation: marquee 180s linear infinite;
+  &:hover,
+  &:focus-within {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+.brand-marquee-reverse {
+  animation: marquee 180s linear infinite reverse;
   &:hover,
   &:focus-within {
     animation-play-state: paused;

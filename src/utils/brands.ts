@@ -1,5 +1,6 @@
 import { BRAND_MIN_PRODUCTS, HOME_BRAND_LIMIT, HOME_BRAND_MIN_PRODUCTS, brandRank } from "@/config/brands";
 import type { Product, ProductSummary } from "@/types/catalog";
+import type { HomeBrandData } from "@/types/home";
 import { brandSlug } from "@/utils/url";
 
 export interface BrandGroup {
@@ -39,4 +40,23 @@ export function pickHomeBrands(summaries: readonly ProductSummary[]): string[] {
   const rich = all.filter((b) => b.count >= HOME_BRAND_MIN_PRODUCTS);
   const pool = rich.length ? rich : all.filter((b) => b.count >= BRAND_MIN_PRODUCTS);
   return (pool.length ? pool : all).sort(byBrandPopularity).slice(0, HOME_BRAND_LIMIT).map((b) => b.name);
+}
+
+export function pickHomeBrandCards(summaries: readonly ProductSummary[]): HomeBrandData[] {
+  const maxOffBySlug = new Map<string, number>();
+  for (const s of summaries) {
+    if (s.product.commodity || !s.inStock || !s.lowest || !s.compareAt || s.compareAt <= s.lowest) continue;
+    const off = Math.round(((s.compareAt - s.lowest) / s.compareAt) * 100);
+    if (off <= 0 || off > 50) continue;
+    const slug = brandSlug(s.product.brand);
+    if (!slug) continue;
+    if (off > (maxOffBySlug.get(slug) ?? 0)) maxOffBySlug.set(slug, off);
+  }
+  const all = groupBrands(summaries);
+  const rich = all.filter((b) => b.count >= HOME_BRAND_MIN_PRODUCTS);
+  const pool = rich.length ? rich : all.filter((b) => b.count >= BRAND_MIN_PRODUCTS);
+  return (pool.length ? pool : all)
+    .sort(byBrandPopularity)
+    .slice(0, HOME_BRAND_LIMIT)
+    .map((b) => ({ slug: b.slug, name: b.name, count: b.count, maxOff: maxOffBySlug.get(b.slug) ?? 0 }));
 }

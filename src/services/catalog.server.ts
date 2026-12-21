@@ -5,7 +5,7 @@ import { BUDGET_MIN_PRODUCTS, BUDGETS } from "@/config/budgets";
 import { DEFAULT_SETTINGS } from "@/config/site";
 import type { SiteSettings } from "@/types/admin";
 import type { HomeData } from "@/types/home";
-import { pickHomeBrands, groupBrands, groupProductBrands, type BrandGroup } from "@/utils/brands";
+import { pickHomeBrandCards, pickHomeBrands, groupBrands, groupProductBrands, type BrandGroup } from "@/utils/brands";
 import { byStock, toCard } from "@/utils/catalog";
 import { belongsToCategory } from "@/utils/categories";
 import { brandSlug, safeUrl } from "@/utils/url";
@@ -90,6 +90,7 @@ export async function getHomeData(): Promise<HomeData> {
       initial: spotlight.categories.length ? spotlight.data[spotlight.categories[0].slug] ?? null : null,
     },
     brands: pickHomeBrands(summaries),
+    brandCards: pickHomeBrandCards(summaries),
     sellers,
   };
 }

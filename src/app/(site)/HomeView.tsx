@@ -1,4 +1,4 @@
-import { ArrowRight, Megaphone } from "lucide-react";
+import { ArrowRight, ChevronRight, Megaphone, Store } from "lucide-react";
 import Link from "next/link";
 import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
@@ -10,19 +10,19 @@ import { DiscountTierShelf } from "@/components/home/DiscountTierShelf";
 import { FeaturedDealsShelf } from "@/components/home/FeaturedDealsShelf";
 import { GoldRateBoard } from "@/components/home/GoldRateBoard";
 import { RecentShelf } from "@/components/home/RecentShelf";
-import { Shelf } from "@/components/home/Shelf";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { CompareCard } from "@/components/product/CompareCard";
-import { SellerCard } from "@/components/seller/SellerCard";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SellerLogo } from "@/components/seller/SellerLogo";
+import { VerifiedBadge } from "@/components/seller/VerifiedBadge";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";
 import type { HomeData } from "@/types/home";
+import { splitList } from "@/utils/format";
 
 export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
   const i18n = i18nFor(lang);
   const { t, prefix } = i18n;
-  const { settings, comparisons, tiles, totalModels, deals, discountTiers, brands, sellers } = initial;
+  const { settings, comparisons, tiles, totalModels, deals, discountTiers, brands, brandCards, sellers } = initial;
 
   const heroTitle =
     (lang === "en" ? settings.heroTitleEn : settings.heroTitle) ||
@@ -95,18 +95,15 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
 
       <DiscountJumpBar tiers={discountTiers} i18n={i18n} />
 
-      <DiscountTierShelf
-        id="deals-10"
-        bucket={discountTiers.tier10}
-        badge={t.home.discountTiers.tier10Badge}
-        title={t.home.discountTiers.tier10Title}
-        subtitle={t.home.discountTiers.tier10Sub}
+      <FeaturedDealsShelf
+        bucket={discountTiers.tier40}
         href={`${prefix}/search/?sort=drop`}
-        tone="brand"
         i18n={i18n}
       />
 
-      <CategoryDiscountShelf categories={discountTiers.tier20Categories} />
+      {(settings.showDrops ?? true) && (
+        <DealsShelf deals={deals} interval={settings.dropsInterval ?? 4} i18n={i18n} />
+      )}
 
       <DiscountTierShelf
         id="deals-30"
@@ -119,57 +116,104 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
         i18n={i18n}
       />
 
-      <FeaturedDealsShelf
-        bucket={discountTiers.tier40}
+      <CategoryDiscountShelf categories={discountTiers.tier20Categories} />
+
+      <DiscountTierShelf
+        id="deals-10"
+        bucket={discountTiers.tier10}
+        badge={t.home.discountTiers.tier10Badge}
+        title={t.home.discountTiers.tier10Title}
+        subtitle={t.home.discountTiers.tier10Sub}
         href={`${prefix}/search/?sort=drop`}
+        tone="brand"
         i18n={i18n}
       />
 
-      {(settings.showDrops ?? true) && (
-        <DealsShelf deals={deals} interval={settings.dropsInterval ?? 4} i18n={i18n} />
-      )}
-
       {(settings.showBrands ?? true) && (
-        <Shelf className="content-auto">
-          <SectionHeader title={t.home.brands} />
-          <BrandMarquee brands={brands} lang={lang} />
-        </Shelf>
+        <section className="content-auto flex flex-col gap-3 py-1">
+          <div className="flex flex-col gap-0.5 px-1">
+            <h2 className="text-[17px] leading-tight font-bold tracking-tight text-ink md:text-[19px]">
+              {t.home.brands}
+            </h2>
+            <p className="text-[12.5px] text-dim">{t.home.brandsSub}</p>
+          </div>
+          <BrandMarquee brands={brands} brandCards={brandCards} lang={lang} />
+        </section>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[1.65fr_1fr]">
         {(settings.showSellers ?? true) && (
-          <Shelf className="content-auto">
-            <SectionHeader
-              title={t.home.sellers}
-              subtitle={t.home.sellersSub}
-              href={`${prefix}/sellers/`}
-              linkLabel={t.common.seeAll}
-            />
-            <div className="-mx-4 divide-y divide-line-soft md:-mx-6">
-              {sellers.map((seller) => (
-                <SellerCard key={seller.id} seller={seller} lang={lang} />
-              ))}
+          <section className="content-auto overflow-hidden rounded-xl border border-line bg-surface shadow-soft">
+            <div className="relative flex items-center justify-between gap-3 overflow-hidden bg-gradient-to-r from-[#0f4c5c] via-[#0f766e] to-[#0d9488] px-4 py-3 text-white md:px-5 md:py-3.5">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-white/10"
+              />
+              <div className="relative flex min-w-0 items-center gap-2.5 md:gap-3">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25 md:size-9">
+                  <Store size={17} aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-col gap-0.5">
+                  <h2 className="truncate text-[15px] leading-tight font-bold tracking-tight md:text-[17px]">
+                    {t.home.sellers}
+                  </h2>
+                  <p className="truncate text-[11.5px] text-white/80 md:text-[12px]">{t.home.sellersSub}</p>
+                </div>
+              </div>
+              <Link
+                href={`${prefix}/sellers/`}
+                className="relative inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md bg-white px-2.5 text-[11.5px] font-bold whitespace-nowrap text-[#0f4c5c] shadow-sm transition-colors hover:bg-white/90 md:px-3 md:text-[12px]"
+              >
+                {t.common.seeAll}
+                <ChevronRight size={14} aria-hidden="true" />
+              </Link>
             </div>
-          </Shelf>
+            <div className="grid grid-cols-1 gap-2.5 p-3.5 sm:grid-cols-2 md:p-4">
+              {sellers.map((seller, idx) => {
+                const [area, ...more] = splitList(seller.area);
+                const meta = [t.sellerKind[seller.kind], area && (more.length ? `${area} +${i18n.num(more.length)}` : area)].filter(Boolean).join(" · ");
+                const spanLast = sellers.length % 2 === 1 && idx === sellers.length - 1;
+                return (
+                  <Link
+                    key={seller.id}
+                    href={`${prefix}/seller/${seller.id}/`}
+                    className={`group flex min-w-0 items-center gap-3 rounded-lg border border-line bg-surface p-3 shadow-soft transition-[border-color,box-shadow,transform] hover:-translate-y-px hover:border-brand/45 hover:shadow-lift ${spanLast ? "sm:col-span-2" : ""}`}
+                  >
+                    <SellerLogo seller={seller} size={40} />
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="flex min-w-0 items-center gap-1.5">
+                        <span className="truncate text-[14px] font-bold text-ink group-hover:text-brand">{seller.name}</span>
+                        <VerifiedBadge verified={seller.verified} lang={lang} />
+                      </span>
+                      <span className="truncate text-[12px] text-dim">{meta}</span>
+                    </span>
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-2 text-faint transition-colors group-hover:bg-brand-soft group-hover:text-brand">
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
         )}
 
-        <section className="relative flex flex-col items-start justify-center gap-4 overflow-hidden rounded-lg bg-gold-soft p-6 ring-1 ring-gold/25 md:p-8">
+        <section className="relative flex flex-col items-start justify-center gap-4 overflow-hidden rounded-xl border border-gold/30 bg-gradient-to-br from-gold-soft via-gold-soft/45 to-surface p-6 shadow-soft md:p-8">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full border-[30px] border-gold/10"
+            className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full border-[28px] border-gold/15"
           />
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-20 -left-12 size-44 rounded-full bg-gold/10"
           />
-          <span className="relative flex size-12 items-center justify-center rounded-lg bg-gradient-to-br from-gold to-gold/75 text-gold-ink shadow-[0_12px_28px_-14px_rgb(217_119_6/0.75)]">
+          <span className="relative flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#d97706] to-[#b45309] text-white shadow-lift">
             <Megaphone size={22} aria-hidden="true" />
           </span>
           <div className="relative flex flex-col gap-1.5">
-            <p className="text-xl leading-snug font-bold tracking-tight">{t.home.reportTitle}</p>
+            <h2 className="text-xl leading-snug font-bold tracking-tight text-ink md:text-[22px]">{t.home.reportTitle}</h2>
             <p className="text-sm leading-relaxed text-dim">{t.home.reportSub}</p>
           </div>
-          <SubmitPriceButton className="group relative inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 font-bold text-brand-ink shadow-[0_12px_28px_-14px_rgb(15_118_110/0.7)] transition-colors hover:bg-brand-hover">
+          <SubmitPriceButton className="group relative inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-bold text-brand-ink shadow-lift transition-colors hover:bg-brand-hover">
             {t.home.reportCta}
             <ArrowRight
               size={16}

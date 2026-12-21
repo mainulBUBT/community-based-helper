@@ -64,37 +64,42 @@ export function DealsShelf({
   return (
     <section
       id="deals-7d"
-      className="content-auto scroll-mt-24 flex flex-col gap-3.5 rounded-md border border-ok/25 bg-gradient-to-br from-ok-soft/45 via-surface to-surface p-4 shadow-sm md:p-5"
+      className="content-auto scroll-mt-24 overflow-hidden rounded-xl border border-line bg-surface shadow-soft"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ok/15 pb-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-xs bg-ok text-white">
-            <TrendingDown size={16} aria-hidden="true" />
+      <div className="relative flex items-center justify-between gap-3 overflow-hidden bg-gradient-to-r from-[#065f46] via-[#067647] to-[#0f766e] px-4 py-3 text-white md:px-5 md:py-3.5">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-white/10"
+        />
+        <div className="relative flex min-w-0 items-center gap-2.5 md:gap-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25 md:size-9">
+            <TrendingDown size={17} aria-hidden="true" />
           </span>
           <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-[16px] leading-tight font-bold tracking-tight text-ink md:text-[18px]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <h2 className="truncate text-[15px] leading-tight font-bold tracking-tight md:text-[18px]">
                 {t.home.drops}
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-xs bg-ok-soft px-1.5 py-0.5 text-[10px] font-bold text-ok ring-1 ring-ok/20">
-                <span className="size-1.5 rounded-full bg-ok" aria-hidden="true" />
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-xs bg-white/20 px-1.5 py-0.5 text-[10px] leading-none font-bold text-white ring-1 ring-white/20">
+                <span className="size-1.5 rounded-full bg-[#6ee7b7]" aria-hidden="true" />
                 {t.home.dropsEyebrow}
               </span>
             </div>
-            <p className="text-[12px] text-dim">{t.home.dropsSub}</p>
+            <p className="truncate text-[11.5px] text-white/80 md:text-[12px]">{t.home.dropsSub}</p>
           </div>
         </div>
 
         <Link
           href={`${prefix}/search/?sort=drop`}
-          className="inline-flex h-7 shrink-0 items-center gap-0.5 rounded-xs border border-ok/25 bg-surface px-2.5 text-[11.5px] font-semibold text-ok transition-colors hover:bg-ok hover:text-white"
+          className="relative inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md bg-white px-2.5 text-[11.5px] font-bold whitespace-nowrap text-[#065f46] shadow-sm transition-colors hover:bg-white/90 md:px-3 md:text-[12px]"
         >
-          {t.home.seeAllIn(num(deals.length))}
-          <ChevronRight size={13} aria-hidden="true" />
+          <span className="hidden sm:inline">{t.home.seeAllIn(num(deals.length))}</span>
+          <span className="sm:hidden">{t.common.seeAll}</span>
+          <ChevronRight size={14} aria-hidden="true" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2.5 p-3.5 sm:grid-cols-2 md:gap-3 md:p-5 lg:grid-cols-3 xl:grid-cols-4">
         {shown.map((deal) => {
           const { card, from, amount, daysAgo, discountPct, variantId, cheapestOffer } = deal;
           const { product, lowest, sellerCount } = card;

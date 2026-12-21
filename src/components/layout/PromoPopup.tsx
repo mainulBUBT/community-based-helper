@@ -65,7 +65,7 @@ export function PromoPopup({
       document.documentElement.dataset.popupSkip = "1";
       return;
     }
-    if (isSeen(image)) {
+    if (recorded.current !== image && isSeen(image)) {
       document.documentElement.dataset.popupSkip = "1";
       return;
     }
@@ -90,22 +90,28 @@ export function PromoPopup({
 
   if (!open || !image || !href) return null;
   return (
-    <>
-      <div aria-hidden="true" onClick={() => setOpen(false)} className="promo-popup fixed inset-0 z-[70] bg-black/60" />
-      <dialog
-        open
-        aria-modal="true"
-        aria-label={alt ?? undefined}
-        onClose={() => setOpen(false)}
-        onClick={(event) => event.target === event.currentTarget && setOpen(false)}
-        className="promo-popup fixed inset-0 z-[75] m-auto max-h-dvh w-11/12 max-w-md overflow-visible bg-transparent p-0"
-      >
-        <div className="mb-2 flex justify-end">
-          <button type="button" aria-label={t.common.close} onClick={() => setOpen(false)} className="flex size-11 items-center justify-center rounded-full bg-surface text-ink shadow-lift">
-            <X size={22} aria-hidden="true" />
-          </button>
-        </div>
-        <Link href={href} prefetch={false} onClick={() => { trackEvent("popup-click", pathname); setOpen(false); }}>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={alt ?? undefined}
+      onClick={(event) => event.target === event.currentTarget && setOpen(false)}
+      className="promo-popup fixed inset-0 z-[75] flex items-center justify-center bg-black/65 p-4"
+    >
+      <div className="relative flex max-h-[calc(100dvh-2rem)] w-fit max-w-[min(92vw,420px)] flex-col items-end gap-2">
+        <button
+          type="button"
+          aria-label={t.common.close}
+          onClick={() => setOpen(false)}
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink shadow-lift ring-1 ring-black/10 transition-transform hover:scale-105"
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
+        <Link
+          href={href}
+          prefetch={false}
+          onClick={() => { trackEvent("popup-click", pathname); setOpen(false); }}
+          className="block max-h-[calc(100dvh-5.5rem)] overflow-hidden rounded-2xl shadow-2xl"
+        >
           <img
             ref={(el) => {
               imgRef.current = el;
@@ -120,10 +126,10 @@ export function PromoPopup({
             decoding="async"
             onLoad={recordView}
             onError={closeBroken}
-            className="block max-h-dvh w-full rounded-2xl object-contain"
+            className="block h-auto max-h-[calc(100dvh-5.5rem)] w-auto max-w-full object-contain"
           />
         </Link>
-      </dialog>
-    </>
+      </div>
+    </div>
   );
 }
