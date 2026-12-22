@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import type { ReactNode } from "react";
 import type { SiteI18n } from "@/i18n/site";
 import { SaveButton } from "@/components/product/SaveButton";

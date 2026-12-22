@@ -1,7 +1,7 @@
 "use client";
 
 import { ExternalLink, EyeOff, Undo2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ConditionSelect } from "@/components/admin/ConditionSelect";
 import { Field, Select } from "@/components/admin/Field";

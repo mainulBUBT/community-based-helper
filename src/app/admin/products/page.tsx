@@ -1,7 +1,7 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { ConditionSelect } from "@/components/admin/ConditionSelect";

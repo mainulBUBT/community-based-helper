@@ -1,5 +1,5 @@
 import { Mail, Phone } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";

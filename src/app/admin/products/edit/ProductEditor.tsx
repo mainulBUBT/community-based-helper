@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2, Circle, ExternalLink, Trash2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Field, Select, TextArea } from "@/components/admin/Field";

@@ -1,7 +1,7 @@
 "use client";
 
 import { BatteryCharging, Camera, Check, Cpu, Info, ListChecks, Plus, Search, Shield, Store, Tag, X, type LucideIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { ProductIcon } from "@/components/product/ProductIcon";

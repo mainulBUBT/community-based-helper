@@ -1,7 +1,7 @@
 "use client";
 
 import { BadgePercent, Clock, Loader2, Play, RefreshCw, Search, Sparkles, Tag, type LucideIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { AiSetup } from "@/components/admin/AiSetup";
 import { Field } from "@/components/admin/Field";

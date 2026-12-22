@@ -1,7 +1,7 @@
 "use client";
 
 import { Bookmark } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { PriceAlertToggle } from "@/components/product/PriceAlertToggle";
 import { ProductCard } from "@/components/product/ProductCard";
 import { EmptyState } from "@/components/ui/EmptyState";

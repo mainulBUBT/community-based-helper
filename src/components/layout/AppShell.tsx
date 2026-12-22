@@ -1,5 +1,5 @@
 import { Bookmark, Megaphone } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { Suspense, type ReactNode } from "react";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { AnalyticsTracker } from "@/components/layout/AnalyticsTracker";

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, SearchX, SlidersHorizontal, X } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { SubmitPriceDialog } from "@/components/forms/SubmitPriceDialog";

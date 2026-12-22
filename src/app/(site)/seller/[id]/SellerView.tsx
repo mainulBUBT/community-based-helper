@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, ExternalLink, Search, SearchX, Tag } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 import { ProductIcon } from "@/components/product/ProductIcon";
 import { SellerContact } from "@/components/seller/SellerContact";

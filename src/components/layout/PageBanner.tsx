@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/hooks/useI18n";
 import { useBanner } from "@/lib/banner";
