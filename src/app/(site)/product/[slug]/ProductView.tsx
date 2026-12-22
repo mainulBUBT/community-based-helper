@@ -23,7 +23,7 @@ import { useRecentlyViewed, useRecordView } from "@/hooks/useRecentlyViewed";
 import { useSaved } from "@/hooks/useSaved";
 import type { RegionNote } from "@/types/admin";
 import { AXES, type Axis, type Condition, type OfferView, type ProductDetail, type SpecGroup, type Variant } from "@/types/catalog";
-import { byStock, neverCharged, realOldPrice } from "@/utils/catalog";
+import { byStock, neverCharged, realOldPrice, withVariantLabel } from "@/utils/catalog";
 import { categoryConditions, conditionLabel, isReplica, warrantyLabel } from "@/utils/categories";
 import { isComparable } from "@/utils/compare";
 import { deliveryChargeRange, offerDeliveryCharges } from "@/utils/delivery";
@@ -570,7 +570,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
 
       {shown.length > 0 && (
         <Panel title={t.product.allPrices} subtitle={product.variants.length > 1 ? variantName : undefined} id="stores">
-          <OffersTable offers={shown} official={official} warranty={warranty} showCondition={kinds.length > 1} history={history} sharedLinks={sharedLinks} variantHint={variantHint} deliveryClass={deliveryClass} />
+          <OffersTable offers={shown} official={official} warranty={warranty} showCondition={kinds.length > 1} commodity={product.commodity} history={history} sharedLinks={sharedLinks} variantHint={variantHint} deliveryClass={deliveryClass} />
         </Panel>
       )}
 
@@ -601,7 +601,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
 
       <SubmitPriceDialog
         key={variant?.id}
-        fixed={{ name: `${fullName} ${variant?.label ?? ""}`.trim(), productId: product.id, variantId: variant?.id }}
+        fixed={{ name: withVariantLabel(fullName, variant?.label), productId: product.id, variantId: variant?.id }}
         trigger={(open) => (
           <button
             type="button"

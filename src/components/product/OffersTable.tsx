@@ -11,7 +11,7 @@ import { useI18n } from "@/hooks/useI18n";
 import { trackEvent } from "@/services/analytics";
 import type { Condition, OfferView, PricePoint, Promo } from "@/types/catalog";
 import { warrantyBadgeLabel, warrantyDetails, warrantyTone } from "@/utils/categories";
-import { neverCharged, realOldPrice } from "@/utils/catalog";
+import { neverCharged, realOldPrice, storeTitle } from "@/utils/catalog";
 import { offerDeliveryCharges } from "@/utils/delivery";
 import { formatTaka, takaRange, telLink } from "@/utils/format";
 
@@ -109,7 +109,7 @@ function InfoLine({ icon: Icon, parts }: { icon: LucideIcon; parts: string[] }) 
   );
 }
 
-function OfferRow({ offer, official, best, warranty, showCondition, inflated, sharedLink, variantHint, deliveryClass }: { offer: OfferView; official: number | null; best: boolean; warranty: boolean; showCondition: boolean; inflated: boolean; sharedLink: boolean; variantHint: string | null; deliveryClass: string | null | undefined }) {
+function OfferRow({ offer, official, best, warranty, showCondition, commodity, inflated, sharedLink, variantHint, deliveryClass }: { offer: OfferView; official: number | null; best: boolean; warranty: boolean; showCondition: boolean; commodity: boolean; inflated: boolean; sharedLink: boolean; variantHint: string | null; deliveryClass: string | null | undefined }) {
   const { t, ago, lang, prefix, num } = useI18n();
   const { seller } = offer;
   const link = withAffiliate(offer.url ?? seller.website, seller.affiliateCode);
@@ -125,6 +125,8 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
       ? [t.product.deliveryEverywhere(fee(charges.dhaka, charges.dhakaMax))]
       : [charges?.dhaka != null && t.product.deliveryDhaka(fee(charges.dhaka, charges.dhakaMax)), charges?.outside != null && t.product.deliveryOutside(fee(charges.outside, charges.outsideMax))]
   ).filter((part): part is string => Boolean(part));
+
+  const sellerTitle = storeTitle({ commodity }, offer);
 
   const stock = offer.inStock === null ? t.stock.unknown : offer.inStock ? t.stock.yes : t.stock.no;
   const stockDot = offer.inStock === null ? "bg-faint" : offer.inStock ? "bg-ok" : "bg-danger";
@@ -188,7 +190,7 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
             </span>
           </div>
 
-          {offer.title && <span className="text-[13px] leading-relaxed text-dim">{offer.title}</span>}
+          {sellerTitle && <span className="text-[13px] leading-relaxed text-dim">{sellerTitle}</span>}
 
           <div className="flex min-w-0 flex-col gap-1">
             <div className="flex min-w-0 items-center justify-between gap-3">
@@ -246,6 +248,8 @@ interface OffersTableProps {
   official: number | null;
   warranty: boolean;
   showCondition: boolean;
+  // কমোডিটি পণ্যে দোকানের নিজের শিরোনামে ব্র্যান্ড/জাত থাকে, তাই সেটা দেখানো হয়
+  commodity?: boolean;
   history: PricePoint[];
   // এই লিংকগুলো একই পণ্যের একাধিক ভার্সনে ব্যবহৃত — শপ পাতা ভুল ভার্সনে খুলতে পারে
   sharedLinks: Set<string>;
@@ -255,7 +259,7 @@ interface OffersTableProps {
   deliveryClass?: string | null;
 }
 
-export function OffersTable({ offers, official, warranty, showCondition, history, sharedLinks, variantHint, deliveryClass }: OffersTableProps) {
+export function OffersTable({ offers, official, warranty, showCondition, commodity = false, history, sharedLinks, variantHint, deliveryClass }: OffersTableProps) {
   // "সবচেয়ে কম" শুধু স্টকে থাকা দোকানের মধ্যে
   const available = offers.filter((offer) => offer.inStock !== false);
   const lowest = available.length ? Math.min(...available.map((offer) => offer.price)) : null;
@@ -269,6 +273,7 @@ export function OffersTable({ offers, official, warranty, showCondition, history
           best={available.includes(offer) && offer.price === lowest}
           warranty={warranty}
           showCondition={showCondition}
+          commodity={commodity}
           inflated={neverCharged(offer, history)}
           sharedLink={sharedLinks.has(offer.url ?? offer.seller.website ?? "")}
           variantHint={variantHint}

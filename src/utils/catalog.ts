@@ -26,6 +26,24 @@ export function withoutBrand(brand: string, name: string) {
   return trimmed.toLowerCase().startsWith(prefix) && trimmed.length > prefix.length ? trimmed.slice(prefix.length).trim() : trimmed;
 }
 
+const nameWords = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+// পণ্যের নামের ভেতরেই ভার্সনের শব্দগুলো থাকলে (যেমন "… Standard Combo" + "Standard Combo") আর জোড়া দেয় না
+export function withVariantLabel(name: string, label?: string | null) {
+  const labelWords = nameWords(label ?? "").split(/\s+/).filter(Boolean);
+  const baseWords = new Set(nameWords(name).split(/\s+/).filter(Boolean));
+  if (!labelWords.length || labelWords.every((word) => baseWords.has(word))) return name;
+  return `${name} ${label!.trim()}`;
+}
+
+// দোকানের নিজের লেখা শিরোনাম: শুধু কমোডিটি পণ্যে (মধু/গুড়/তেল) দরকার, কারণ ওখানে শিরোনামেই ব্র্যান্ড/জাত থাকে;
+// সাধারণ পণ্যে (ফোন, ল্যাপটপ, গ্রাফিক্স কার্ড, ক্যামেরা) পণ্যের নাম + ভার্সন + ব্র্যান্ডই ঠিকানা, দোকানের এলোমেলো
+// লেখাটা আবার দেখানোর দরকার নেই
+export function storeTitle(product: { commodity?: boolean }, offer: { title?: string | null }) {
+  const title = offer.title?.trim();
+  return product.commodity && title ? title : null;
+}
+
 export function sameProduct(a: { brand: string; name: string }, b: { brand: string; name: string }) {
   const [x, y] = [nameKey(a.brand, a.name), nameKey(b.brand, b.name)].sort((p, q) => p.length - q.length);
   return x === y || (y.startsWith(x) && SIZE_TAIL.test(y.slice(x.length)));
