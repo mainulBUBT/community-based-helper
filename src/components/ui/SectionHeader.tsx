@@ -1,4 +1,4 @@
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 interface SectionHeaderProps {

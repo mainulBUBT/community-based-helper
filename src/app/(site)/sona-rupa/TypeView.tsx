@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarClock, ExternalLink, Gem, Globe, Landmark, ReceiptText, Recycle, Scale, ShieldCheck, TrendingDown, TrendingUp, type LucideIcon } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { useMemo } from "react";
 import { PriceChart } from "@/components/product/PriceChart";
 import { Panel } from "@/components/ui/Panel";

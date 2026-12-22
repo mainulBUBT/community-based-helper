@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { X } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/hooks/useI18n";

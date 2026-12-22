@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { trackEvent } from "@/services/analytics";
 

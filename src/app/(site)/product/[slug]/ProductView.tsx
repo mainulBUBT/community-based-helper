@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, Check, ChevronDown, ChevronRight, Clock, GitCompareArrows, ExternalLink, Globe, Megaphone, Phone, ShieldCheck, Store, TrendingDown, Truck } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { SubmitPriceDialog } from "@/components/forms/SubmitPriceDialog";
 import { PageBanner } from "@/components/layout/PageBanner";

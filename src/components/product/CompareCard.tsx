@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, TrendingUp } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { SellerLogo } from "@/components/seller/SellerLogo";
 import { Badge } from "@/components/ui/Badge";

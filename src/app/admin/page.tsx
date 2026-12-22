@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, CheckCircle2, ChevronRight } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { PageTitle, Panel, StatCard } from "@/components/admin/Panel";
 import { VisitorChart } from "@/components/admin/VisitorChart";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";

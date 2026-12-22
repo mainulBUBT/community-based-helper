@@ -1,5 +1,5 @@
 import { Snowflake } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import type { Lang } from "@/lib/preferences";
 import { i18nFor } from "@/i18n/site";
 import { AllCategoriesIcon, CategoryIcon } from "@/components/product/CategoryIcon";

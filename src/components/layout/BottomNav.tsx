@@ -1,7 +1,7 @@
 "use client";
 
 import { Bookmark, GitCompareArrows, House, Search, Store, type LucideIcon } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Messages } from "@/i18n/bn";
 import { i18nFor } from "@/i18n/site";

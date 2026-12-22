@@ -1,5 +1,5 @@
 import { ChevronRight, Coins, Gem, Landmark, TrendingDown, TrendingUp } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { rateById } from "@/app/(site)/sona-rupa/rates";
 import { FreshnessChip } from "@/app/(site)/sona-rupa/Freshness";
 import type { Lang } from "@/lib/preferences";

@@ -1,6 +1,6 @@
 import { SearchX } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { AppShell } from "@/components/layout/AppShell";
 import { RootDocument } from "@/components/layout/RootDocument";
 import { EmptyState } from "@/components/ui/EmptyState";

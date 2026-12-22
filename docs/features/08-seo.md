@@ -5,7 +5,6 @@
 ## যা আছে
 
 - `next build` প্রতিটা পণ্য (`/product/<slug>/`) আর বিক্রেতার (`/seller/<id>/`) আলাদা static HTML বানায় (`generateStaticParams`)। তাই Cloudflare Pages এ রাখলেও Google পুরো পেজ পড়তে পারে।
-- **ফাইল-সীমা বাঁচাতে RSC segment `.txt` বাদ (২২ ডিসেম্বর):** Next static export প্রতিটা পেজের পাশে ৪টা segment-prefetch `.txt` (মোট ~৮৮০০) আর ১টা route `index.txt` বানায়; Cloudflare Pages-এর ২০,০০০ ফাইল সীমায় জায়গা নষ্ট হয়। `postbuild` (`scripts/prune-rsc.mjs`) `__next.*.txt` গুলো মোছে দেয়, শুধু route-এর `index.txt` থাকে। সব লিংক `components/ui/AppLink.tsx` দিয়ে `prefetch={false}` করে (নইলে মোছা ফাইলের ৪০৪ খোঁজে); ক্লিকে SPA-র মতোই `index.txt` দিয়ে পেজ বদলায়। লোকাল নমুনায় ফাইল ৯,০৮৪ → ৩,২৬৪; প্রতি পেজ এখন HTML+`index.txt` = ২টা (আগে ~৬টা), তাই আরও অনেক পণ্য যোগের জায়গা আছে।
 - English এর আসল পেজ: `src/app/en/` গাছ প্রতিটা পাতার English HTML prerender করে ([i18n](06-i18n-theme.md))।
 - **তিনটা root layout** (`(site)`, `en`, `admin`), সবাই `components/layout/RootDocument.tsx` দিয়ে: স্ট্যাটিক HTML এই `<html lang="bn">` বা `lang="en"`। ভাষা বদলালে পুরো পেজ রিলোড হয়। ভুল ঠিকানায় দুই ভাষার `app/global-not-found.tsx` (`experimental.globalNotFound`)।
 - **সব পেজের metadata এক জায়গা থেকে:** `lib/page-meta.ts` এর `pageMeta()`: canonical, `bn`/`en`/`x-default` hreflang, Open Graph (পণ্য আর ক্যাটাগরিতে পণ্যের ছবি, বাকিতে লোগো), Twitter card। শিরোনাম আর বর্ণনার লেখা `i18n` এর `seo` অংশে ("বাংলাদেশে … এর দাম", "… Price in Bangladesh")।

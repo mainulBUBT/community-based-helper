@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SearchView } from "@/app/(site)/search/SearchView";

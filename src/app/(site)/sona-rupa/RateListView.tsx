@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Coins, Gem, Landmark, TrendingDown, TrendingUp } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { useI18n } from "@/hooks/useI18n";
 import { RATES } from "./rates";
 import { FreshnessChip } from "./Freshness";

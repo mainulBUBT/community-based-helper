@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import Link from "@/components/ui/AppLink";
+import Link from "next/link";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";
 import type { Seller } from "@/types/catalog";
