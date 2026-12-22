@@ -242,7 +242,7 @@ export const bn = {
     monthLow: (price: string) => `গত ৩০ দিনে সবচেয়ে কম ছিল ${price}`,
     monthLowest: "এখনকার দাম গত ৩০ দিনে সবচেয়ে কম",
     deliveryDhaka: (fee: string) => `ঢাকায় ডেলিভারি ${fee}`,
-    deliveryOutside: (fee: string) => `বাইরে ${fee}`,
+    deliveryOutside: (fee: string) => `ঢাকার বাইরে ${fee}`,
     deliveryEverywhere: (fee: string) => `সারা দেশে ডেলিভারি ${fee}`,
     deliveryFree: "ফ্রি",
     deliveryDays: (range: string) => `${range} দিনে`,

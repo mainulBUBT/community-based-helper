@@ -128,7 +128,9 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
 
   const stock = offer.inStock === null ? t.stock.unknown : offer.inStock ? t.stock.yes : t.stock.no;
   const stockDot = offer.inStock === null ? "bg-faint" : offer.inStock ? "bg-ok" : "bg-danger";
-  const warrantyParts = warrantyDetails(t, offer, num);
+  const warrantyBadge = warrantyBadgeLabel(t, offer, warranty);
+  // badge-এ যে ওয়ারেন্টির নাম ইতিমধ্যে আছে সেটা নিচের লাইনে আবার দেখানো হয় না
+  const warrantyParts = warrantyDetails(t, offer, num).filter((part) => !showCondition || part !== warrantyBadge);
   const action = `flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors md:h-10 md:px-4 md:text-sm ${best ? "bg-cta text-cta-ink hover:bg-cta-hover" : "border border-line bg-surface text-ink hover:border-brand hover:text-brand"}`;
 
   const actionButton = link ? (
@@ -152,7 +154,7 @@ function OfferRow({ offer, official, best, warranty, showCondition, inflated, sh
       {offer.brand && <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[10.5px] font-semibold text-dim">{offer.brand}</span>}
       {showCondition && (
         <Badge size="sm" tone={warrantyTone(offer, warranty) ?? TONE[offer.condition] ?? "neutral"}>
-          <span className="whitespace-nowrap">{warrantyBadgeLabel(t, offer, warranty)}</span>
+          <span className="whitespace-nowrap">{warrantyBadge}</span>
         </Badge>
       )}
       {offer.region && (

@@ -389,7 +389,8 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
           {(() => {
             const charges = variantOffers.flatMap((o) => {
               const c = offerDeliveryCharges(o, o.seller.delivery, deliveryClass);
-              return c ? [c.dhaka, c.dhakaMax] : [];
+              // ঢাকা আর বাইরে দুটোর চার্জই ধরা হয়, নইলে শুধু বাইরের চার্জ জানা দোকান বাদ পড়ে
+              return c ? [c.dhaka, c.dhakaMax, c.outside, c.outsideMax] : [];
             }).filter((c): c is number => c != null);
             const range = deliveryChargeRange(charges);
             const hasOwnWarranty = variantOffers.some((o) => o.warrantyKind && o.warrantyKind !== "unknown");

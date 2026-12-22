@@ -240,7 +240,7 @@ export const en: Messages = {
     monthLow: (price) => `Lowest in the last 30 days: ${price}`,
     monthLowest: "Today's price is the lowest in 30 days",
     deliveryDhaka: (fee) => `Dhaka delivery ${fee}`,
-    deliveryOutside: (fee) => `Outside ${fee}`,
+    deliveryOutside: (fee) => `Outside Dhaka ${fee}`,
     deliveryEverywhere: (fee) => `Nationwide delivery ${fee}`,
     deliveryFree: "Free",
     deliveryDays: (range) => `${range} days`,

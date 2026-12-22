@@ -45,11 +45,11 @@ export function warrantyLabel(t: Messages, offer: Offer, warranty: boolean, num:
   return t.product.warrantyKinds.unknown;
 }
 
-// উপরের badge-এ শুধু ব্র্যান্ড/দোকানের/ওয়ারেন্টি নেই/জানা নেই — service, মেয়াদ ও replacement নিচের ShieldCheck লাইনে
+// উপরের badge-এ ওয়ারেন্টির ধরন (ব্র্যান্ড/সার্ভিস/দোকান/নেই/জানা নেই) — মেয়াদ ও replacement নিচের ShieldCheck লাইনে
 export function warrantyBadgeLabel(t: Messages, offer: Offer, warranty: boolean) {
   if (offer.warrantyKind === "no_warranty") return t.product.warrantyKinds.no_warranty;
   if (offer.warrantyKind === "brand") return warranty ? t.product.warrantyKinds.brand : t.conditionOriginal;
-  if (offer.warrantyKind === "service" || offer.warrantyKind === "shop") return t.product.warrantyKinds.shop;
+  if (offer.warrantyKind === "service" || offer.warrantyKind === "shop") return t.product.warrantyKinds[offer.warrantyKind];
   if (!warranty || offer.condition === "used" || isReplica(offer.condition)) return conditionLabel(t, offer.condition, warranty);
   return t.product.warrantyKinds.unknown;
 }
