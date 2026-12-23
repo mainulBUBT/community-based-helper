@@ -120,8 +120,8 @@ export function PromoPopup({
             }}
             src={image}
             alt={alt ?? ""}
-            width={1080}
-            height={1350}
+            width={640}
+            height={800}
             fetchPriority="high"
             decoding="async"
             onLoad={recordView}

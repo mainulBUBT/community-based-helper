@@ -15,8 +15,9 @@ import { byPopularity, byPrice, byStock, recentDrops, toCardSummary } from "@/ut
 import { belongsToCategory } from "@/utils/categories";
 
 const ROW_SIZE = 6;
+const HOME_ROWS_LIMIT = 10;
 const SPOTLIGHT_SIZE = 12;
-const DEAL_SIZE = 20;
+const DEAL_SIZE = 12;
 const TIER_SLIDE_SIZE = 12;
 const TIER_FEATURED_SIZE = 7;
 const TIER_CATEGORY_LIMIT = 3;
@@ -165,41 +166,59 @@ export function buildCategoryTiles(categories: CategoryInfo[], summaries: Produc
     .filter((tile): tile is CategoryTileData => tile !== null);
 }
 
+const realDiscount = (summary: ProductSummary) => {
+  const pct = discountPercent(summary);
+  return pct >= 10 && pct <= 50 ? pct : 0;
+};
+
+const byDiscountFirst = (a: ProductSummary, b: ProductSummary) =>
+  byStock(a, b) ||
+  realDiscount(b) - realDiscount(a) ||
+  b.sellerCount - a.sellerCount ||
+  byPopularity(a, b);
+
 export function buildCategoryRows(categories: CategoryInfo[], summaries: ProductSummary[]): HomeRowData[] {
   return categories
     .filter((c) => !c.parent && c.showOnHome !== false)
     .map((c) => {
-      const items = inCategory(categories, c.slug, summaries).sort((a, b) => byStock(a, b) || byPopularity(a, b));
+      const own = inCategory(categories, c.slug, summaries);
+      const discountedCount = own.filter((s) => realDiscount(s) > 0).length;
+      const items = [...own].sort(byDiscountFirst);
       return items.length
         ? {
-            slug: c.slug,
-            name: c.name,
-            nameEn: c.nameEn,
-            total: items.length,
-            items: items.slice(0, ROW_SIZE).map(toCardSummary),
+            discountedCount,
+            row: {
+              slug: c.slug,
+              name: c.name,
+              nameEn: c.nameEn,
+              total: items.length,
+              items: items.slice(0, ROW_SIZE).map(toCardSummary),
+            },
           }
         : null;
     })
-    .filter((row): row is HomeRowData => row !== null);
+    .filter((entry): entry is { discountedCount: number; row: HomeRowData } => entry !== null)
+    .sort((a, b) => b.discountedCount - a.discountedCount || b.row.total - a.row.total)
+    .slice(0, HOME_ROWS_LIMIT)
+    .map((entry) => entry.row);
 }
-
-const spotlightRank = (a: ProductSummary, b: ProductSummary) =>
-  byStock(a, b) || b.product.popularity + b.sellerCount * 5 - (a.product.popularity + a.sellerCount * 5);
 
 export function buildSpotlight(categories: CategoryInfo[], summaries: ProductSummary[]) {
   const eligible = categories
     .filter((c) => !c.collection && summaries.some((s) => belongsToCategory(categories, c.slug, s.product) && (s.sellerCount ?? 0) >= 3))
-    .map((c): { meta: SpotlightCategory; items: ProductSummary[] } => {
+    .map((c): { meta: SpotlightCategory; items: ProductSummary[]; discountedCount: number } => {
       const items = inCategory(categories, c.slug, summaries);
-      return { meta: { slug: c.slug, name: c.name, nameEn: c.nameEn, icon: c.icon, total: items.length }, items };
-    });
+      const discountedCount = items.filter((s) => realDiscount(s) > 0).length;
+      return { meta: { slug: c.slug, name: c.name, nameEn: c.nameEn, icon: c.icon, total: items.length }, items, discountedCount };
+    })
+    .sort((a, b) => b.discountedCount - a.discountedCount || b.meta.total - a.meta.total);
   const data: Record<string, SpotlightData> = Object.fromEntries(
     eligible.map(({ meta, items }) => [
       meta.slug,
       {
         slug: meta.slug,
         total: meta.total,
-        items: [...items].sort(spotlightRank).slice(0, SPOTLIGHT_SIZE).map(toCardSummary),
+        items: [...items].sort(byDiscountFirst).slice(0, SPOTLIGHT_SIZE).map(toCardSummary),
       },
     ]),
   );
@@ -259,6 +278,7 @@ export function buildDeals(
         },
       ];
     })
+    .sort((a, b) => b.discountPct - a.discountPct || b.amount - a.amount)
     .slice(0, DEAL_SIZE);
 }
 

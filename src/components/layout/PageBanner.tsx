@@ -29,8 +29,8 @@ export function PageBanner({ page }: { page: BannerPage }) {
         <img
           src={bannerImageMobile ?? bannerImage}
           alt={bannerAlt ?? ""}
-          width={bannerImageMobile ? 1200 : 1600}
-          height={bannerImageMobile ? 400 : 200}
+          width={bannerImageMobile ? 800 : 1600}
+          height={bannerImageMobile ? 267 : 200}
           className="block h-auto w-full"
         />
       </picture>

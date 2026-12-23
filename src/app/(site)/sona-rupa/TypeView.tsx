@@ -8,7 +8,7 @@ import { Panel } from "@/components/ui/Panel";
 import { SellerLogo } from "@/components/seller/SellerLogo";
 import { VerifiedBadge } from "@/components/seller/VerifiedBadge";
 import { useI18n } from "@/hooks/useI18n";
-import { BAJUS, NOTICE_SOURCE, OLD_GOLD_CUT, RATES, UPDATED_LABEL, VORI_GRAMS, historyFor, offerFor, oldGoldValue, perAna, perRati, premiumOverWorld, rateById, worldPerGramPure, worldVoriEquivalent, WORLD } from "./rates";
+import { BAJUS, CHECKED_AT, NOTICE_SOURCE, OLD_GOLD_CUT, RATES, UPDATED_LABEL, VORI_GRAMS, historyFor, offerFor, oldGoldValue, perAna, perRati, premiumOverWorld, rateById, worldPerGramPure, worldVoriEquivalent, WORLD } from "./rates";
 import { FreshnessChip } from "./Freshness";
 import { formatTaka } from "@/utils/format";
 
@@ -77,7 +77,7 @@ export function TypeView({ id }: { id: string }) {
             <VerifiedBadge verified lang={lang} />
             <span className="rounded-xs bg-ok-soft px-1.5 py-0.5 text-[11px] font-bold text-ok">অফিসিয়াল</span>
             <span className="text-dim">· বাজুস ঘোষিত</span>
-            <FreshnessChip compact />
+            <FreshnessChip checkedAt={CHECKED_AT} compact />
           </div>
           <div className="grid grid-cols-3 gap-2.5">
             {[
@@ -168,7 +168,7 @@ export function TypeView({ id }: { id: string }) {
             <span className="text-[12px] leading-snug text-dim">
               জাতীয় সমিতি — ঘোষিত সর্বোচ্চ খুচরা মূল্য · শেষ ঘোষণা {UPDATED_LABEL}
             </span>
-            <FreshnessChip compact />
+            <FreshnessChip checkedAt={CHECKED_AT} compact />
           </div>
           <a
             href={NOTICE_SOURCE ?? BAJUS.website ?? "https://bajus.org"}

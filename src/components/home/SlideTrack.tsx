@@ -67,7 +67,7 @@ export function SlideTrack({ children, interval }: { children: ReactNode; interv
     track.scrollTo({ left: Math.round(track.scrollLeft / step) * step, behavior: "smooth" });
   };
 
-  const arrow = "absolute top-1/2 z-10 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lift transition-colors hover:border-brand hover:bg-surface hover:text-brand md:flex";
+  const arrow = "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lift transition-colors hover:border-brand hover:text-brand md:flex";
 
   return (
     <div
@@ -98,10 +98,10 @@ export function SlideTrack({ children, interval }: { children: ReactNode; interv
       </div>
       {count > 2 && (
         <>
-          <button type="button" onClick={() => slide(-1)} aria-label={t.home.slidePrev} className={`${arrow} md:-left-4`}>
+          <button type="button" onClick={() => slide(-1)} aria-label={t.home.slidePrev} className={`${arrow} -left-3`}>
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => slide(1)} aria-label={t.home.slideNext} className={`${arrow} md:-right-4`}>
+          <button type="button" onClick={() => slide(1)} aria-label={t.home.slideNext} className={`${arrow} -right-3`}>
             <ChevronRight size={18} aria-hidden="true" />
           </button>
         </>

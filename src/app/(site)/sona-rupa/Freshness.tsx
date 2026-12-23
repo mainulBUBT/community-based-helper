@@ -2,7 +2,6 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { toBnDigits } from "@/utils/format";
-import { CHECKED_AT } from "./rates";
 
 const subscribeNever = () => () => {};
 
@@ -18,12 +17,12 @@ const dayPart = (hour: number) => [...DAY_PARTS].reverse().find(([from]) => hour
 
 // শেষ যাচাই কবে-কখন — তাজা হলে সবুজ নড়া বিন্দু। স্ট্যাটিক HTML-এ শুধু তারিখ (সার্ভার-ক্লায়েন্ট এক,
 // hydration mismatch নেই), ব্রাউজারে পৌঁছে দিনভেদ আর সময় বসে
-export function FreshnessChip({ compact = false }: { compact?: boolean }) {
+export function FreshnessChip({ checkedAt, compact = false }: { checkedAt: string; compact?: boolean }) {
   const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
   // রেন্ডারে Date.now() নিষিদ্ধ (react-hooks/purity) — তাই আজ-গতকাল state-এর initializer-এ একবারই হিসাব
   const [now] = useState(() => dhakaStamp(new Date()));
   const [yesterday] = useState(() => dhakaStamp(new Date(Date.now() - 86400000)));
-  const at = new Date(CHECKED_AT);
+  const at = new Date(checkedAt);
   const bnDay = new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" }).format(at);
   let text = `${bnDay} যাচাই করা`;
   let fresh = false;
@@ -40,7 +39,7 @@ export function FreshnessChip({ compact = false }: { compact?: boolean }) {
     }
   }
   return (
-    <span title={`শেষ যাচাই: ${CHECKED_AT}`} className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${fresh ? "bg-ok-soft text-ok" : "bg-surface-2 text-dim"}`}>
+    <span title={`শেষ যাচাই: ${checkedAt}`} className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${fresh ? "bg-ok-soft text-ok" : "bg-surface-2 text-dim"}`}>
       <span aria-hidden="true" className={`size-1.5 rounded-full ${fresh ? "animate-pulse bg-ok" : "bg-faint"}`} />
       {text}
     </span>

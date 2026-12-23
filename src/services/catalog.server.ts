@@ -90,7 +90,7 @@ export async function getHomeData(): Promise<HomeData> {
       initial: spotlight.categories.length ? spotlight.data[spotlight.categories[0].slug] ?? null : null,
     },
     brands: pickHomeBrands(summaries),
-    brandCards: pickHomeBrandCards(summaries),
+    brandCards: [...pickHomeBrandCards(summaries)].sort((a, b) => b.maxOff - a.maxOff || b.count - a.count).slice(0, 20),
     sellers,
   };
 }

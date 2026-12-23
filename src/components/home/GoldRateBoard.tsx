@@ -1,6 +1,6 @@
 import { ChevronRight, Coins, Gem, Landmark, TrendingDown, TrendingUp } from "lucide-react";
 import Link from "next/link";
-import { rateById } from "@/app/(site)/sona-rupa/rates";
+import { CHECKED_AT, rateById } from "@/app/(site)/sona-rupa/rates";
 import { FreshnessChip } from "@/app/(site)/sona-rupa/Freshness";
 import type { Lang } from "@/lib/preferences";
 import { formatTaka } from "@/utils/format";
@@ -30,7 +30,7 @@ export function GoldRateBoard({ lang }: { lang: Lang }) {
           বাজুস ঘোষিত
         </span>
         <span className="ml-auto flex items-center">
-          <FreshnessChip compact />
+          <FreshnessChip checkedAt={CHECKED_AT} compact />
         </span>
       </div>
       <div className="relative z-10 grid grid-cols-2 gap-px bg-line-soft md:grid-cols-4">

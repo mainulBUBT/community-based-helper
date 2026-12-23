@@ -100,7 +100,7 @@ export const bn = {
     categoryEyebrow: "ক্যাটাগরি ধরে",
     spotlight: "এই সপ্তাহে সবচেয়ে বেশি খোঁজা",
     spotlightEyebrow: (category: string) => `স্পটলাইটে ${category}`,
-    spotlightSub: "জনপ্রিয়তা আর দোকানের সংখ্যা ধরে সাজানো",
+    spotlightSub: "বেশি ছাড়, জনপ্রিয়তা আর দোকানের সংখ্যা ধরে সাজানো",
     recent: "আগে দেখেছিলেন",
     recentSub: "এখন কোন দোকানে কত, দেখে নিন",
     recentCta: "দাম দেখুন",

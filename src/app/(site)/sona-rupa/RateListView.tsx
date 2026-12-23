@@ -3,7 +3,7 @@
 import { ChevronRight, Coins, Gem, Landmark, TrendingDown, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/hooks/useI18n";
-import { RATES } from "./rates";
+import { CHECKED_AT, RATES } from "./rates";
 import { FreshnessChip } from "./Freshness";
 import { formatTaka } from "@/utils/format";
 
@@ -21,7 +21,7 @@ export function RateListView() {
             বাংলাদেশ জুয়েলার্স সমিতি (বাজুস)-এর ঘোষিত সর্বোচ্চ খুচরা মূল্য। দোকানে নকশা বা গাজ খরচ এর সাথে আলাদা যোগ হয়।
           </p>
           <div className="mt-1.5 flex items-center gap-2">
-            <FreshnessChip />
+            <FreshnessChip checkedAt={CHECKED_AT} />
           </div>
         </div>
       </div>

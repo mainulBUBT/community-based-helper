@@ -101,7 +101,7 @@ export const en: Messages = {
     categoryEyebrow: "Browse by category",
     spotlight: "Most searched this week",
     spotlightEyebrow: (category: string) => `${category} spotlight`,
-    spotlightSub: "Ranked by popularity and how many shops sell it",
+    spotlightSub: "Sorted by biggest discount, popularity, and shop count",
     recent: "Picked up where you left off",
     recentSub: "Check today's prices on items you viewed",
     recentCta: "Check prices",
