@@ -69,6 +69,7 @@
 | Gadget Bodda | sitemap নেই, পণ্য JS দিয়ে আসে | | ⛔ সাধারণ worker-এ পড়া যায় না |
 | iNext (Friend's Telecom) | product sitemap (`product-sitemap.xml`, `/product/`) | `inextProduct`: ওদের নিজের পণ্য-API (`my-site-be-production.up.railway.app/api/products-new/<slug>`) — region (Japan, Global…) × স্টোরেজ প্রতি দাম-স্টক; পাতার JSON-LD-এর দাম পুরনো থাকে বলে ওটা পড়া হয় না | ✅ ৭ ডিসেম্বর যোগ (region সেটের দোকান, unofficial) |
 | Culture Circle | মূল sitemap index-এ সব রিজিয়ন (in/ae/sa/bd/…) মেশানো, bd-র আলাদা children (`sitemap-products-bd-…`) — তাই নিজের `discover` শুধু bd children নামায়; পাতা `/bd/products/` | `cultureCircleVariants`: পাতার ভেতরের JSON-এ সাইজ-প্রতি দাম (`"title":"UK9",…,"lowestPrice":…,"isPurchasable":true`), স্টকে থাকা সাইজের সবচেয়ে কম দাম; রং-প্রতি আলাদা পাতা বলে slug থেকে `ccBrandTitle` ব্র্যান্ড জোড়া | ✅ ৮ ডিসেম্বর যোগ (authentic sneaker resell, unofficial; আমাদের ২৩ স্নিকার পণ্যের সবগুলোই আছে) |
+| Lavishta | Shopify sitemap (`/products/`, ~২,৪২১ পণ্য) | `shopifyProduct` (`/products/<handle>.js` — সব ভার্সনের দাম-স্টক-ছবি; HTML পাতা পড়াই লাগে না) | ✅ ২৫ ডিসেম্বর যোগ (skincare/makeup বিউটি দোকান, official; robots আর agents.md রিড-অনলি ব্রাউজিংয়ের অনুমতি দেয়; রেট-লিমিট কড়া — ঘণ্টার সীমার তালিকায়, মিনিটে ১ অনুরোধ; বিউটি ক্যাটালগের ৭৮টার মধ্যে ~৫৪টা পণ্য ওদের কাছে আছে; প্রথম discover run-এ GitHub-IP খোলে কি না দেখা হবে) |
 
 | Telegram এর দোকান | দোকান নিজে পাঠায় | ⬜ [telegram](15-telegram-bot.md) |
 | ক্রেতা | "দাম জানান" | 🟡 [price reports](05-price-reports.md) |

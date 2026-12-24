@@ -83,6 +83,8 @@ insert into sellers (name, kind, website, verified) select 'IndianMartBD', 'webs
 update sellers set verified = true where website ilike '%indianmartbd.com%';
 insert into sellers (name, kind, website, verified) select 'OHSOGO', 'website', 'https://www.ohsogo.com/', true where not exists (select 1 from sellers where website ilike '%ohsogo.com%');
 update sellers set verified = true where website ilike '%ohsogo.com%';
+insert into sellers (name, kind, website, verified) select 'Lavishta', 'website', 'https://lavishta.com/', true where not exists (select 1 from sellers where website ilike '%lavishta.com%');
+update sellers set verified = true where website ilike '%lavishta.com%';
 insert into sellers (name, kind, website, verified) select 'BabyCare', 'website', 'https://www.babycare.com.bd/', true where not exists (select 1 from sellers where website ilike '%babycare.com.bd%');
 update sellers set verified = true where website ilike '%babycare.com.bd%';
 insert into sellers (name, kind, website, verified) select 'Aureva', 'website', 'https://aurevashopbd.com/', true where not exists (select 1 from sellers where website ilike '%aurevashopbd.com%');
