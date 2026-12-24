@@ -37,12 +37,24 @@
   --color-accent-soft: light-dark(#fff1e7, #331c0c);
   --color-hero-ink: #ffffff;
   --color-live: #5fe3c9;
+  --color-fest-pine: #0e3434;
+  --color-fest-pine-mid: #1b4e4a;
+  --color-fest-sun: #f7c948;
+  --color-fest-sun-ink: #0e3434;
+  --color-fest-cream: #f4f1d6;
+  --color-fest-clay: #7f2f16;
+  --color-fest-clay-mid: #a84824;
+  --color-fest-night: #112a38;
+  --color-fest-night-mid: #1e4259;
+  --color-fest-gold: #54380c;
+  --color-fest-gold-mid: #7d5414;
+  --color-fest-card-top: light-dark(#fffcf0, #231e12);
 
-  --radius-xs: 4px;
-  --radius-sm: 5px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
 
   --shadow-soft: 0 1px 2px rgb(13 26 30 / 0.05);
   --shadow-lift: 0 2px 4px rgb(13 26 30 / 0.04), 0 8px 20px -12px rgb(13 26 30 / 0.12);

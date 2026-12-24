@@ -75,7 +75,7 @@ export async function getHomeData(): Promise<HomeData> {
     loadCatalog(),
   ]);
   const history = await loadHistory(offers.map((o) => o.id));
-  const spotlight = buildSpotlight(categories, summaries);
+  const spotlight = buildSpotlight(categories, summaries, offers, allSellers);
   const sellers = [...allSellers].sort((a, b) => Number(b.verified) - Number(a.verified)).slice(0, 5);
   return {
     settings,

@@ -9,7 +9,7 @@ import { categoryPath } from "@/utils/url";
 import { BrandMark } from "./BrandMark";
 import { FooterMobile } from "./FooterMobile";
 
-const link = "text-sm text-white/75 hover:text-white";
+const link = "text-[13px] text-white/80 transition-colors hover:text-fest-sun";
 
 // lucide-react এ আর brand icon নেই, তাই ফেসবুকের "f" নিজে এঁকেছি
 function FacebookIcon({ size }: { size: number }) {
@@ -43,21 +43,63 @@ export function SiteFooter({
     settings.facebook && { href: settings.facebook, label: "Facebook", icon: FacebookIcon },
     settings.youtube && { href: settings.youtube, label: "YouTube", icon: YouTubeIcon },
   ].filter(Boolean) as { href: string; label: string; icon: typeof FacebookIcon }[];
+  const hasContact = Boolean(settings.phone || settings.email);
+  const heading = `mb-2 text-[11px] font-bold text-fest-sun ${lang === "en" ? "tracking-[0.12em] uppercase" : ""}`;
 
   return (
     <>
-      <footer className="mt-12 hidden bg-hero text-white md:block">
-        <div className="page-container grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-3">
-            <Link href={`${prefix}/`} className="flex items-center gap-2 text-xl font-bold">
-              <BrandMark size={32} inverted />
+      <footer
+        className="relative mt-10 hidden overflow-hidden border-t border-fest-pine bg-hero text-white ring-1 ring-inset ring-white/10 md:block"
+        style={{
+          backgroundImage:
+            "linear-gradient(155deg, var(--color-fest-pine) 0%, var(--color-hero) 55%, var(--color-fest-night) 100%)",
+        }}
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 -right-24 size-72 rounded-full border-[38px] border-white/[0.04]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-20 size-56 rounded-full border-[28px] border-fest-sun/[0.05]"
+        />
+
+        <div
+          className={`page-container relative grid gap-8 py-10 sm:grid-cols-2 ${
+            hasContact
+              ? "lg:grid-cols-[1.3fr_1.45fr_0.95fr_1fr]"
+              : "lg:grid-cols-[1.3fr_1.5fr_1fr]"
+          }`}
+        >
+          <div className="flex flex-col gap-3.5">
+            <Link href={`${prefix}/`} className="flex w-fit items-center gap-2.5 text-xl font-bold text-fest-cream">
+              <BrandMark size={34} inverted />
               {siteName}
             </Link>
-            <p className="text-sm text-white/75">{(lang === "en" ? settings.taglineEn : settings.tagline) || t.footer.tagline}</p>
+            <p className="max-w-[30ch] text-[13px] leading-relaxed text-white/80">
+              {(lang === "en" ? settings.taglineEn : settings.tagline) || t.footer.tagline}
+            </p>
+            {socials.length > 0 && (
+              <div className="mt-1 flex items-center gap-2">
+                {socials.map(({ href, label, icon: Icon }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={label}
+                    className="flex size-9 items-center justify-center rounded-md border border-white/15 bg-white/[0.07] text-fest-cream transition-colors hover:border-fest-sun hover:bg-fest-sun hover:text-fest-sun-ink"
+                  >
+                    <Icon size={16} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
-          <nav aria-label={t.footer.categories} className="flex flex-col gap-2">
-            <span className="mb-1 text-sm font-bold">{t.footer.categories}</span>
-            <div className="thin-scrollbar grid max-h-60 grid-cols-2 gap-x-6 gap-y-2 overflow-y-auto pr-2">
+
+          <nav aria-label={t.footer.categories} className="flex flex-col gap-1.5">
+            <span className={heading}>{t.footer.categories}</span>
+            <div className="thin-scrollbar grid max-h-56 grid-cols-2 gap-x-6 gap-y-2 overflow-y-auto pr-2">
               {categories.map((c) => (
                 <Link key={c.slug} href={categoryPath(prefix, c.slug)} className={link}>
                   {lang === "en" ? c.nameEn : c.name}
@@ -65,10 +107,19 @@ export function SiteFooter({
               ))}
             </div>
           </nav>
+
           <nav aria-label={t.footer.explore} className="flex flex-col gap-2">
-            <span className="mb-1 text-sm font-bold">{t.footer.explore}</span>
+            <span className={heading}>{t.footer.explore}</span>
             <Link href={`${prefix}/search/?sort=drop`} className={link}>
               {t.nav.drops}
+            </Link>
+            {lang === "bn" && (
+              <Link href="/sona-rupa/" className={link}>
+                {t.nav.gold}
+              </Link>
+            )}
+            <Link href={`${prefix}/compare/`} className={link}>
+              {t.nav.compare}
             </Link>
             <Link href={`${prefix}/sellers/`} className={link}>
               {t.nav.sellers}
@@ -85,48 +136,42 @@ export function SiteFooter({
             <Link href={`${prefix}/contact/`} className={link}>
               {t.contact.title}
             </Link>
-            <SubmitPriceButton className={`${link} text-left`}>
+            <SubmitPriceButton className="mt-1 inline-flex w-fit items-center rounded-md bg-fest-sun px-3 py-1.5 text-left text-[12.5px] font-bold text-fest-sun-ink shadow-soft transition-transform duration-150 hover:-translate-y-px">
               {t.footer.reportPrice}
             </SubmitPriceButton>
           </nav>
-          {(settings.phone || settings.email || settings.facebook || settings.youtube) && (
-            <div className="flex flex-col gap-2">
-              <span className="mb-1 text-sm font-bold">{t.footer.contact}</span>
+
+          {hasContact && (
+            <div className="flex flex-col gap-2.5">
+              <span className={heading}>{t.footer.contact}</span>
               {settings.phone && (
-                <a href={`tel:${settings.phone}`} className={`${link} flex items-center gap-2`}>
-                  <Phone size={15} aria-hidden="true" />
-                  {settings.phone}
+                <a href={`tel:${settings.phone}`} className={`${link} flex items-center gap-2.5`}>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.07] text-fest-sun">
+                    <Phone size={14} aria-hidden="true" />
+                  </span>
+                  <span className="tabular-nums">{settings.phone}</span>
                 </a>
               )}
               {settings.email && (
-                <a href={`mailto:${settings.email}`} className={`${link} flex items-center gap-2`}>
-                  <Mail size={15} aria-hidden="true" />
-                  {settings.email}
-                </a>
-              )}
-              {settings.facebook && (
-                <a href={settings.facebook} target="_blank" rel="noopener" className={`${link} flex items-center gap-2`}>
-                  <FacebookIcon size={15} />
-                  Facebook
-                </a>
-              )}
-              {settings.youtube && (
-                <a href={settings.youtube} target="_blank" rel="noopener" className={`${link} flex items-center gap-2`}>
-                  <YouTubeIcon size={15} />
-                  YouTube
+                <a href={`mailto:${settings.email}`} className={`${link} flex items-center gap-2.5`}>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.07] text-fest-sun">
+                    <Mail size={14} aria-hidden="true" />
+                  </span>
+                  <span className="truncate">{settings.email}</span>
                 </a>
               )}
             </div>
           )}
         </div>
-        <div className="border-t border-white/10">
-          <div className="page-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
-            <p className="text-xs text-white/60">{t.footer.rights(siteName, num(new Date().getFullYear()))}</p>
-            <nav aria-label={t.footer.more} className="flex gap-4">
-              <Link href={`${prefix}/privacy/`} className="text-xs text-white/60 hover:text-white">
+
+        <div className="relative border-t border-white/10 bg-black/15">
+          <div className="page-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3.5">
+            <p className="text-xs text-white/75">{t.footer.rights(siteName, num(new Date().getFullYear()))}</p>
+            <nav aria-label={t.footer.more} className="flex items-center gap-5">
+              <Link href={`${prefix}/privacy/`} className="text-xs text-white/75 transition-colors hover:text-fest-sun">
                 {t.privacy.title}
               </Link>
-              <Link href={`${prefix}/terms/`} className="text-xs text-white/60 hover:text-white">
+              <Link href={`${prefix}/terms/`} className="text-xs text-white/75 transition-colors hover:text-fest-sun">
                 {t.terms.title}
               </Link>
             </nav>
@@ -136,7 +181,7 @@ export function SiteFooter({
 
       {/* মোবাইলে ফুটারের বদলে ছোট, হালকা একটা সারি */}
       <FooterMobile label={t.footer.follow}>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <span className="text-[11px] font-semibold text-dim">{t.footer.follow}</span>
           {socials.map(({ href, label, icon: Icon }) => (
             <a
@@ -145,17 +190,17 @@ export function SiteFooter({
               target="_blank"
               rel="noopener"
               aria-label={label}
-              className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-brand-text transition hover:bg-brand hover:text-brand-ink active:scale-95"
+              className="flex size-8 items-center justify-center rounded-md bg-hero text-white transition-colors hover:bg-fest-pine-mid active:scale-95"
             >
               <Icon size={15} />
             </a>
           ))}
         </div>
-        <div className="flex gap-4 text-[11px] text-dim">
-          <Link href={`${prefix}/privacy/`} className="hover:text-brand">
+        <div className="flex gap-4 text-[11px] font-medium text-dim">
+          <Link href={`${prefix}/privacy/`} className="hover:text-brand-text">
             {t.privacy.title}
           </Link>
-          <Link href={`${prefix}/terms/`} className="hover:text-brand">
+          <Link href={`${prefix}/terms/`} className="hover:text-brand-text">
             {t.terms.title}
           </Link>
         </div>

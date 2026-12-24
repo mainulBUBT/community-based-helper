@@ -114,7 +114,7 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
           e.preventDefault();
           submit(text);
         }}
-        className={`flex items-center gap-2 overflow-hidden rounded-lg border-2 border-brand bg-surface pl-3 ${hero ? "h-14" : "h-11"}`}
+        className={`flex items-center gap-2 overflow-hidden pl-3 transition-colors ${hero ? "h-14 rounded-lg border-2 border-brand bg-surface" : "h-10 rounded-md border border-line bg-surface-2/65 focus-within:border-brand focus-within:bg-surface"}`}
       >
         <Search size={18} className="shrink-0 text-dim" aria-hidden="true" />
         <div className="relative h-full min-w-0 flex-1">
@@ -141,7 +141,10 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
             className="h-full w-full bg-transparent text-base text-ink outline-none"
           />
         </div>
-        <button type="submit" className={`h-full bg-brand font-bold text-brand-ink hover:bg-brand-hover ${hero ? "px-6" : "px-4 text-sm"}`}>
+        <button
+          type="submit"
+          className={`h-full shrink-0 whitespace-nowrap transition-colors ${hero ? "bg-brand px-6 font-bold text-brand-ink hover:bg-brand-hover" : "min-w-[74px] border-l border-line-soft bg-hero px-3.5 text-[13px] font-semibold text-white hover:bg-fest-pine-mid"}`}
+        >
           {t.search.submit}
         </button>
       </form>

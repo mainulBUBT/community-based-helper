@@ -6,14 +6,16 @@ import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { CategoryIcon } from "@/components/product/CategoryIcon";
 import { ProductGlyph } from "@/components/product/ProductIcon";
+import { SellerLogo } from "@/components/seller/SellerLogo";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
 import { spotlightUrl } from "@/services/catalog";
-import type { CardSummary } from "@/types/catalog";
-import type { SpotlightCategory, SpotlightData } from "@/types/home";
+import type { SpotlightCategory, SpotlightData, SpotlightItem } from "@/types/home";
 import { formatTaka } from "@/utils/format";
 import { responsiveImage } from "@/utils/image";
 import { categoryPath } from "@/utils/url";
+import { BlendedShelf } from "./BlendedShelf";
+import { ScrollableTabs } from "./ScrollableTabs";
 
 const SPOTLIGHT_SIZE = 12;
 const THUMB_WIDTHS = [72, 144] as const;
@@ -24,10 +26,10 @@ function discountPct(lowest: number | null, compareAt: number | null) {
 }
 
 function rankBadgeClass(rank: number) {
-  if (rank === 1) return "bg-amber-400 text-slate-950 shadow-soft";
-  if (rank === 2) return "bg-slate-200 text-slate-900 ring-1 ring-slate-300";
-  if (rank === 3) return "bg-amber-700 text-white shadow-soft";
-  return "text-faint";
+  if (rank === 1) return "bg-fest-sun text-fest-sun-ink shadow-soft";
+  if (rank === 2) return "bg-surface-2 text-ink ring-1 ring-line";
+  if (rank === 3) return "bg-fest-clay-mid text-white shadow-soft";
+  return "bg-surface-2 text-dim";
 }
 
 export function SpotlightShelf({
@@ -76,93 +78,97 @@ export function SpotlightShelf({
   if (!current) return null;
 
   const currentName = lang === "en" ? current.nameEn : current.name;
-  const items: CardSummary[] = (data[current.slug] ?? (initial?.slug === current.slug ? initial : null))?.items.slice(0, SPOTLIGHT_SIZE) ?? [];
+  const items: SpotlightItem[] =
+    (data[current.slug] ?? (initial?.slug === current.slug ? initial : null))?.items.slice(0, SPOTLIGHT_SIZE) ?? [];
   const busy = !items.length && loading === current.slug;
 
   return (
-    <section className="content-auto overflow-hidden rounded-xl border border-line bg-surface shadow-lift">
-      <div className="relative flex flex-wrap items-center justify-between gap-2 overflow-hidden bg-slate-900 bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 px-3.5 py-2.5 text-white sm:flex-nowrap sm:gap-3 sm:px-5 sm:py-3">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-8 size-36 rounded-full bg-amber-400/10"
-        />
-        <div className="relative flex min-w-0 items-center gap-2.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-400 text-slate-950 shadow-soft sm:size-9">
-            <Flame size={17} strokeWidth={2.3} aria-hidden="true" />
-          </span>
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-            <h2 className="truncate text-[15px] leading-tight font-bold tracking-tight text-white sm:text-[17px]">
-              {t.home.spotlight}
-            </h2>
-            <span className="inline-flex shrink-0 items-center rounded-full bg-white/15 px-2 py-0.5 text-[10px] leading-none font-semibold text-white ring-1 ring-white/25">
-              {currentName}
+    <BlendedShelf
+      tone="pine"
+      header={
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="flex min-w-0 items-start gap-3 sm:items-center">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-fest-sun text-fest-sun-ink shadow-soft sm:size-11">
+              <Flame size={19} strokeWidth={2.3} className="sm:size-[21px]" aria-hidden="true" />
             </span>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-sm bg-fest-cream px-2 py-0.5 text-[10px] leading-none font-bold text-fest-pine sm:text-[11px]">
+                <span className="size-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                {t.home.spotlightEyebrow(currentName)}
+              </span>
+              <h2 className="text-base leading-snug font-bold tracking-tight text-fest-cream sm:text-lg md:text-[21px]">
+                {t.home.spotlight}
+              </h2>
+              <p className="line-clamp-2 text-[11.5px] leading-snug text-white/90 sm:line-clamp-1 sm:text-xs md:text-[13px]">
+                {t.home.spotlightSub}
+              </p>
+            </div>
           </div>
+
+          <Link
+            href={categoryPath(prefix, current.slug)}
+            className="inline-flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-md bg-fest-sun px-3.5 text-xs font-bold whitespace-nowrap text-fest-sun-ink shadow-soft transition-transform duration-150 hover:-translate-y-px sm:w-auto sm:justify-start sm:px-4 md:text-[13px]"
+          >
+            <span>{t.home.seeAllIn(num(current.total))}</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
-
-        <Link
-          href={categoryPath(prefix, current.slug)}
-          className="relative inline-flex h-7.5 shrink-0 items-center gap-1 rounded-md bg-white px-2.5 text-[11.5px] font-bold whitespace-nowrap text-slate-900 shadow-soft transition-colors hover:bg-amber-50 sm:h-8 sm:px-3 sm:text-xs"
-        >
-          <span>{t.home.seeAllIn(num(current.total))}</span>
-          <ArrowRight size={13} aria-hidden="true" />
-        </Link>
-      </div>
-
-      <div
-        role="tablist"
-        aria-label={t.home.spotlight}
-        className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto border-b border-line-soft bg-surface px-3 py-2 sm:px-4"
-      >
-        {categories.map((c) => {
-          const activeTab = c.slug === current.slug;
-          return (
-            <button
-              key={c.slug}
-              type="button"
-              role="tab"
-              aria-selected={activeTab}
-              onClick={() => select(c.slug)}
-              onMouseEnter={() => load(c.slug)}
-              onFocus={() => load(c.slug)}
-              className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[11.5px] font-semibold whitespace-nowrap transition-colors sm:px-3 sm:text-xs ${
-                activeTab
-                  ? "border-blue-900 bg-blue-900 text-white shadow-soft"
-                  : "border-line bg-surface text-dim hover:border-blue-500/60 hover:text-ink"
-              }`}
-            >
-              <CategoryIcon name={c.icon} size={13} />
-              <span>{lang === "en" ? c.nameEn : c.name}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div aria-busy={busy} className="p-2.5 sm:p-3.5 md:p-4">
+      }
+      subheader={
+        <div className="px-4 pb-3 sm:px-5 md:px-6">
+          <ScrollableTabs role="tablist" label={t.home.spotlight}>
+            {categories.map((c) => {
+              const activeTab = c.slug === current.slug;
+              return (
+                <button
+                  key={c.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab}
+                  onClick={() => select(c.slug)}
+                  onMouseEnter={() => load(c.slug)}
+                  onFocus={() => load(c.slug)}
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-3 text-[11.5px] font-semibold whitespace-nowrap transition-colors sm:text-xs ${
+                    activeTab
+                      ? "border-fest-sun bg-fest-sun text-fest-sun-ink shadow-soft"
+                      : "border-fest-cream bg-fest-cream text-fest-pine hover:border-white hover:bg-white"
+                  }`}
+                >
+                  <CategoryIcon name={c.icon} size={13} />
+                  <span>{lang === "en" ? c.nameEn : c.name}</span>
+                </button>
+              );
+            })}
+          </ScrollableTabs>
+        </div>
+      }
+    >
+      <div aria-busy={busy}>
         {items.length > 0 ? (
           <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-3">
-            {items.map(({ product, lowest, compareAt, inStock, sellerCount }, idx) => {
+            {items.map(({ product, lowest, compareAt, inStock, sellerCount, cheapestSeller }, idx) => {
               const rank = idx + 1;
               const off = discountPct(lowest, compareAt);
               const image = responsiveImage(product.images, 144, THUMB_WIDTHS, "72px");
+              const extraShops = Math.max(0, sellerCount - 1);
 
               return (
                 <li key={product.slug} className="min-w-0">
                   <Link
                     href={`${prefix}/product/${product.slug}/`}
-                    className={`group flex h-full min-w-0 items-center gap-2.5 rounded-lg border p-2 transition-[background-color,border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:shadow-soft sm:gap-3 sm:p-2.5 ${
+                    className={`group flex h-full min-w-0 items-center gap-2.5 rounded-md border p-2 transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:shadow-soft sm:gap-3 sm:p-2.5 ${
                       rank === 1
-                        ? "border-gold/55 bg-gold-soft/35 hover:border-gold"
-                        : "border-line bg-surface hover:border-blue-500/55 hover:bg-surface-2/30"
+                        ? "border-fest-sun bg-fest-card-top ring-1 ring-fest-sun/60"
+                        : "border-line bg-surface hover:border-brand/50"
                     }`}
                   >
                     <span
-                      className={`flex size-6 shrink-0 items-center justify-center rounded-md text-[11px] leading-none font-bold tabular-nums ${rankBadgeClass(rank)}`}
+                      className={`flex size-6 shrink-0 items-center justify-center rounded-sm text-[11px] leading-none font-bold tabular-nums ${rankBadgeClass(rank)}`}
                     >
                       {num(rank)}
                     </span>
 
-                    <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line-soft bg-white p-1.5 sm:size-[68px]">
+                    <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-line-soft bg-white p-1.5 sm:size-[68px]">
                       {image ? (
                         <>
                           <img
@@ -207,8 +213,8 @@ export function SpotlightShelf({
                         {product.name}
                       </span>
 
-                      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pt-1">
-                        <span className="flex items-baseline gap-1.5">
+                      <div className="mt-auto flex flex-col gap-1 pt-1">
+                        <span className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                           <span className="text-[13.5px] leading-none font-bold tracking-tight text-ink tabular-nums sm:text-[14.5px]">
                             {lowest ? formatTaka(lowest, lang) : t.product.noPrice}
                           </span>
@@ -219,13 +225,29 @@ export function SpotlightShelf({
                           )}
                         </span>
 
-                        <span className="inline-flex items-center gap-1 text-[10.5px] whitespace-nowrap text-dim">
-                          <span
-                            className={`size-1.5 shrink-0 rounded-full ${inStock ? "bg-ok" : "bg-faint"}`}
-                            aria-hidden="true"
-                          />
-                          {t.product.stores(num(sellerCount))}
-                        </span>
+                        <div className="flex items-center gap-1.5 text-[10.5px] text-dim sm:text-[11px]">
+                          {cheapestSeller ? (
+                            <>
+                              <SellerLogo seller={cheapestSeller} size={15} />
+                              <span className="min-w-0 flex-1 truncate font-medium">
+                                {cheapestSeller.name}
+                              </span>
+                              {extraShops > 0 && (
+                                <span className="shrink-0 rounded-full bg-brand-soft px-1.5 py-0.5 text-[10px] leading-none font-bold text-brand-text tabular-nums">
+                                  +{num(extraShops)}
+                                </span>
+                              )}
+                            </>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                              <span
+                                className={`size-1.5 shrink-0 rounded-full ${inStock ? "bg-ok" : "bg-faint"}`}
+                                aria-hidden="true"
+                              />
+                              {t.product.stores(num(sellerCount))}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </Link>
@@ -236,11 +258,11 @@ export function SpotlightShelf({
         ) : (
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-3">
             {Array.from({ length: SPOTLIGHT_SIZE }, (_, i) => (
-              <Skeleton key={`skel-${i}`} className="h-[88px] rounded-lg" />
+              <Skeleton key={`skel-${i}`} className="h-[88px] rounded-md" />
             ))}
           </div>
         )}
       </div>
-    </section>
+    </BlendedShelf>
   );
 }

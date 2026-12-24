@@ -8,6 +8,7 @@ import { useI18n } from "@/hooks/useI18n";
 import { useRecentlyViewed } from "@/hooks/useRecentlyViewed";
 import { formatTaka } from "@/utils/format";
 import { responsiveImage } from "@/utils/image";
+import { BlendedShelf } from "./BlendedShelf";
 import { SlideTrack } from "./SlideTrack";
 
 const THUMB_WIDTHS = [64, 128] as const;
@@ -19,33 +20,36 @@ export function RecentShelf() {
   if (!items.length) return null;
 
   return (
-    <section className="content-auto overflow-hidden rounded-xl border border-line bg-surface shadow-lift">
-      <div className="relative flex items-center justify-between gap-3 overflow-hidden bg-slate-900 bg-gradient-to-r from-slate-900 via-slate-800 to-zinc-800 px-3.5 py-2.5 text-white sm:px-5">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-8 size-28 rounded-full bg-white/6"
-        />
-        <div className="relative flex min-w-0 items-center gap-2.5">
-          <span className="flex size-7.5 shrink-0 items-center justify-center rounded-md bg-white/15 text-white ring-1 ring-white/20 sm:size-8">
-            <History size={16} strokeWidth={2.2} aria-hidden="true" />
-          </span>
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <h2 className="truncate text-[14.5px] leading-tight font-bold tracking-tight text-white sm:text-[16px]">
-              {t.home.recent}
-            </h2>
-            <span className="hidden truncate text-[11.5px] text-white/75 md:inline">
-              {t.home.recentSub}
+    <BlendedShelf
+      tone="night"
+      fadeSize="sm"
+      header={
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="flex min-w-0 items-start gap-3 sm:items-center">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-fest-sun text-fest-sun-ink shadow-soft sm:size-11">
+              <History size={19} strokeWidth={2.3} className="sm:size-[21px]" aria-hidden="true" />
             </span>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-sm bg-fest-cream px-2 py-0.5 text-[10px] leading-none font-bold text-fest-night sm:text-[11px]">
+                <span className="size-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                {t.home.models(num(items.length))}
+              </span>
+              <h2 className="text-base leading-snug font-bold tracking-tight text-fest-cream sm:text-lg md:text-[21px]">
+                {t.home.recent}
+              </h2>
+              <p className="line-clamp-2 text-[11.5px] leading-snug text-white/90 sm:line-clamp-1 sm:text-xs md:text-[13px]">
+                {t.home.recentSub}
+              </p>
+            </div>
           </div>
+
+          <span className="inline-flex h-8 w-fit shrink-0 items-center justify-center rounded-md bg-fest-sun px-3 text-xs font-bold text-fest-sun-ink tabular-nums shadow-soft sm:h-9 sm:px-3.5 md:text-[13px]">
+            {num(items.length)}
+          </span>
         </div>
-
-        <span className="relative shrink-0 rounded-full bg-white/15 px-2 py-0.5 text-[10.5px] leading-none font-bold text-white tabular-nums ring-1 ring-white/20">
-          {num(items.length)}
-        </span>
-      </div>
-
-      <div className="p-2.5 sm:p-3.5">
-        <SlideTrack>
+      }
+    >
+      <SlideTrack>
           {items.map(({ product, lowest, compareAt, inStock, sellerCount }) => {
             const off =
               lowest && compareAt && compareAt > lowest
@@ -127,8 +131,7 @@ export function RecentShelf() {
               </div>
             );
           })}
-        </SlideTrack>
-      </div>
-    </section>
+      </SlideTrack>
+    </BlendedShelf>
   );
 }

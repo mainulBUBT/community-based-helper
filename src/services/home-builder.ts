@@ -203,7 +203,31 @@ export function buildCategoryRows(categories: CategoryInfo[], summaries: Product
     .map((entry) => entry.row);
 }
 
-export function buildSpotlight(categories: CategoryInfo[], summaries: ProductSummary[]) {
+export function buildSpotlight(
+  categories: CategoryInfo[],
+  summaries: ProductSummary[],
+  offers: Offer[] = [],
+  sellers: Seller[] = [],
+) {
+  const sellerMap = new Map(sellers.map((s) => [s.id, s]));
+  const offersByVariant = new Map<string, Offer[]>();
+  for (const offer of offers) {
+    if (!sellerMap.has(offer.sellerId)) continue;
+    const list = offersByVariant.get(offer.variantId);
+    if (list) list.push(offer);
+    else offersByVariant.set(offer.variantId, [offer]);
+  }
+  const cheapestSellerFor = (summary: ProductSummary) => {
+    if (!sellerMap.size || !summary.lowest) return null;
+    const allOffers = summary.product.variants.flatMap((v) => offersByVariant.get(v.id) ?? []);
+    const match = allOffers
+      .filter((o) => o.price === summary.lowest && (summary.inStock ? o.inStock !== false : true))
+      .sort(byPrice)[0];
+    const seller = match ? sellerMap.get(match.sellerId) : null;
+    return seller
+      ? { id: seller.id, name: seller.name, website: seller.website, logo: seller.logo ?? null }
+      : null;
+  };
   const eligible = categories
     .filter((c) => !c.collection && summaries.some((s) => belongsToCategory(categories, c.slug, s.product) && (s.sellerCount ?? 0) >= 3))
     .map((c): { meta: SpotlightCategory; items: ProductSummary[]; discountedCount: number } => {
@@ -218,7 +242,10 @@ export function buildSpotlight(categories: CategoryInfo[], summaries: ProductSum
       {
         slug: meta.slug,
         total: meta.total,
-        items: [...items].sort(byDiscountFirst).slice(0, SPOTLIGHT_SIZE).map(toCardSummary),
+        items: [...items].sort(byDiscountFirst).slice(0, SPOTLIGHT_SIZE).map((s) => ({
+          ...toCardSummary(s),
+          cheapestSeller: cheapestSellerFor(s),
+        })),
       },
     ]),
   );

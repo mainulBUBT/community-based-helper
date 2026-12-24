@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Children, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { Children, useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useI18n } from "@/hooks/useI18n";
 
 // এক কার্ড থেকে পরের কার্ডের দূরত্ব (ফাঁকসহ)
@@ -19,6 +19,34 @@ export function SlideTrack({ children, interval }: { children: ReactNode; interv
   const dragged = useRef(false);
   const [paused, setPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
+
+  const syncFade = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const isMobile = window.innerWidth < 768;
+    if (!isMobile) {
+      setCanLeft(false);
+      setCanRight(false);
+      return;
+    }
+    setCanLeft(track.scrollLeft > 4);
+    setCanRight(track.scrollLeft + track.clientWidth < track.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    syncFade();
+    const ro = new ResizeObserver(syncFade);
+    ro.observe(track);
+    track.addEventListener("scroll", syncFade, { passive: true });
+    return () => {
+      ro.disconnect();
+      track.removeEventListener("scroll", syncFade);
+    };
+  }, [count, syncFade]);
 
   const slide = (direction: 1 | -1) => {
     const track = trackRef.current;
@@ -67,6 +95,15 @@ export function SlideTrack({ children, interval }: { children: ReactNode; interv
     track.scrollTo({ left: Math.round(track.scrollLeft / step) * step, behavior: "smooth" });
   };
 
+  const mask =
+    canLeft && canRight
+      ? "linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)"
+      : canLeft
+        ? "linear-gradient(to right, transparent, black 40px, black 100%)"
+        : canRight
+          ? "linear-gradient(to right, black 0%, black calc(100% - 40px), transparent)"
+          : undefined;
+
   const arrow = "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lift transition-colors hover:border-brand hover:text-brand md:flex";
 
   return (
@@ -81,6 +118,7 @@ export function SlideTrack({ children, interval }: { children: ReactNode; interv
     >
       <div
         ref={trackRef}
+        style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
         // py-2 -my-2: overflow ট্র্যাক হোভারের উঠানো ২px আর ছায়া কেটে দেয়, তাই ভেতরে ফাঁকা জায়গা
         className={`no-scrollbar -my-2 flex gap-3 overflow-x-auto overscroll-x-contain py-2 ${dragging ? "cursor-grabbing snap-none select-none" : "snap-x snap-mandatory md:cursor-grab"}`}
         onPointerDown={onPointerDown}

@@ -3,7 +3,7 @@ import type { Messages } from "./bn";
 export const plural = (n: string, word: string) => `${n} ${word}${n === "1" ? "" : "s"}`;
 
 export const en: Messages = {
-  nav: { home: "Home", search: "Search", compare: "Compare", sellers: "Sellers", saved: "Saved", menu: "Main menu", categories: "Categories", brands: "Brands", drops: "Biggest discounts" },
+  nav: { home: "Home", search: "Search", compare: "Compare", sellers: "Sellers", saved: "Saved", menu: "Main menu", categories: "Categories", brands: "Brands", drops: "Deals", gold: "Gold" },
   megaMenu: {
     subcategories: "Types",
     brands: "Brands",

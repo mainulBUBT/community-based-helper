@@ -36,10 +36,21 @@ export interface SpotlightCategory {
   total: number;
 }
 
+export interface SpotlightSeller {
+  id: string;
+  name: string;
+  website: string | null;
+  logo?: string | null;
+}
+
+export interface SpotlightItem extends CardSummary {
+  cheapestSeller?: SpotlightSeller | null;
+}
+
 export interface SpotlightData {
   slug: string;
   total: number;
-  items: CardSummary[];
+  items: SpotlightItem[];
 }
 
 export interface CompareOfferData {

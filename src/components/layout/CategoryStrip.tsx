@@ -3,7 +3,7 @@
 import { GitCompareArrows } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { CategoryIcon } from "@/components/product/CategoryIcon";
 import { i18nFor } from "@/i18n/site";
@@ -21,10 +21,23 @@ export function CategoryStrip({ categories, lang }: { categories: CategoryInfo[]
   const current = pathname === "/search" ? params.get("category") : (pathname.match(/^\/category\/([^/]+)$/)?.[1] ?? null);
   const appleActive = pathname === "/search" && params.get("brand") === "Apple";
   const stripRef = useRef<HTMLDivElement>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
+
+  const syncFade = useCallback(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    setCanLeft(el.scrollLeft > 4);
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
 
   useEffect(() => {
     const el = stripRef.current;
     if (!el) return;
+    syncFade();
+    const ro = new ResizeObserver(syncFade);
+    ro.observe(el);
+    el.addEventListener("scroll", syncFade, { passive: true });
     const onWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       if (el.scrollWidth <= el.clientWidth) return;
@@ -32,13 +45,27 @@ export function CategoryStrip({ categories, lang }: { categories: CategoryInfo[]
       event.preventDefault();
     };
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, []);
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("scroll", syncFade);
+      el.removeEventListener("wheel", onWheel);
+    };
+  }, [syncFade]);
+
+  const mask =
+    canLeft && canRight
+      ? "linear-gradient(to right, transparent, black 32px, black calc(100% - 32px), transparent)"
+      : canLeft
+        ? "linear-gradient(to right, transparent, black 32px, black 100%)"
+        : canRight
+          ? "linear-gradient(to right, black 0%, black calc(100% - 32px), transparent)"
+          : undefined;
 
   return (
     <nav aria-label={t.home.categoryEyebrow} className="bg-bar text-bar-ink">
       <div
         ref={stripRef}
+        style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
         className="no-scrollbar page-container flex h-11 items-center gap-1 overflow-x-auto"
       >
         {categories.map((c) => (

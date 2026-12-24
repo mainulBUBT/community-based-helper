@@ -1,7 +1,7 @@
 import { withEr } from "@/utils/bangla-name";
 
 export const bn = {
-  nav: { home: "হোম", search: "খুঁজুন", compare: "তুলনা", sellers: "বিক্রেতা", saved: "সেভ করা", menu: "প্রধান মেনু", categories: "ক্যাটাগরি", brands: "ব্র্যান্ড", drops: "বেশি ছাড়" },
+  nav: { home: "হোম", search: "খুঁজুন", compare: "তুলনা", sellers: "বিক্রেতা", saved: "সেভ করা", menu: "প্রধান মেনু", categories: "ক্যাটাগরি", brands: "ব্র্যান্ড", drops: "বেশি ছাড়", gold: "সোনা-রূপা" },
   megaMenu: {
     subcategories: "ভাগ",
     brands: "ব্র্যান্ড",

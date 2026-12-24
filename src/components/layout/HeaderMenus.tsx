@@ -71,7 +71,7 @@ function Dropdown({ label, children }: { label: string; children: (close: () => 
         type="button"
         aria-expanded={open}
         onClick={show}
-        className={`flex h-16 items-center gap-1 border-b-2 px-1 text-sm font-semibold transition-colors ${open ? "border-brand text-brand" : "border-transparent text-ink hover:text-brand"}`}
+        className={`flex h-16 items-center gap-1 border-b-2 px-1 text-[13.5px] font-semibold transition-colors ${open ? "border-brand text-brand-text" : "border-transparent text-ink hover:text-brand-text"}`}
       >
         {label}
         <ChevronDown size={15} className={`transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />

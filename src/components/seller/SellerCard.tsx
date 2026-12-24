@@ -15,12 +15,12 @@ export function SellerCard({ seller, products, lang }: { seller: Seller; product
       <SellerLogo seller={seller} size={36} />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="flex min-w-0 items-center gap-1.5">
-          <span className="truncate font-semibold group-hover:text-brand">{seller.name}</span>
+          <span className="truncate font-semibold text-ink transition-colors group-hover:text-brand-text">{seller.name}</span>
           <VerifiedBadge verified={seller.verified} lang={lang} />
         </span>
         <span className="truncate text-xs text-dim">{[t.sellerKind[seller.kind], area && (more.length ? `${area} +${num(more.length)}` : area), products ? t.seller.products(num(products)) : null].filter(Boolean).join(" · ")}</span>
       </span>
-      <ChevronRight size={18} className="text-faint" aria-hidden="true" />
+      <ChevronRight size={17} className="shrink-0 text-dim transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-brand-text" aria-hidden="true" />
     </Link>
   );
 }

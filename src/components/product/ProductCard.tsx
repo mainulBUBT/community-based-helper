@@ -32,11 +32,11 @@ export function ProductCard({ summary, i18n, deal, badge, category, compact, loa
     <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift">
       <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-white p-2.5 sm:p-3.5">
         {deal ? (
-          <span className="absolute top-1.5 left-1.5 z-10 rounded-sm bg-ok px-1.5 py-0.5 text-[9.5px] leading-none font-bold text-white shadow-soft tabular-nums sm:top-2 sm:left-2 sm:text-[10.5px]">
+          <span className="absolute top-1.5 left-1.5 z-10 rounded-sm bg-sale-soft px-1.5 py-0.5 text-[9.5px] leading-none font-bold text-sale ring-1 ring-sale/25 shadow-soft tabular-nums sm:top-2 sm:left-2 sm:text-[10.5px]">
             {t.home.droppedBy(formatTaka(deal, lang).replace("৳", ""))}
           </span>
         ) : off > 0 ? (
-          <span className="absolute top-1.5 left-1.5 z-10 rounded-sm bg-sale px-1.5 py-0.5 text-[9.5px] leading-none font-bold text-white shadow-soft tabular-nums sm:top-2 sm:left-2 sm:text-[10.5px]">
+          <span className="absolute top-1.5 left-1.5 z-10 rounded-sm bg-sale-soft px-1.5 py-0.5 text-[9.5px] leading-none font-bold text-sale ring-1 ring-sale/25 shadow-soft tabular-nums sm:top-2 sm:left-2 sm:text-[10.5px]">
             −{num(off)}%
           </span>
         ) : category ? (
