@@ -125,6 +125,11 @@
    "name": "Korean Skincare BD",
    "website": "https://koreanskincarebd.com",
    "note": "Korean skincare import shop; WooCommerce product pages carry a Product JSON-LD Offer with current price, availability and a struck-through regular price."
+  },
+  {
+   "name": "Lavishta",
+   "website": "https://lavishta.com",
+   "note": "Gulshan-based beauty retailer (skincare, makeup, hair care) on Shopify; all variant prices, stock and images read from the /products/<handle>.js endpoint. Rate-limited hard, so the worker reads it at one request per minute."
   }
  ],
  "products": [
