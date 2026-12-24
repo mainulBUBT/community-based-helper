@@ -100076,5 +100076,978 @@
     }
    ]
   }
+ ],
+ "https://www.startech.com.bd/realme-15": [
+  {
+   "group": "Display",
+   "items": [
+    {
+     "label": "Size",
+     "value": "6.8 inches, 112.8 cm2 (~91.2% screen-to-body ratio)"
+    },
+    {
+     "label": "Type",
+     "value": "AMOLED"
+    },
+    {
+     "label": "Resolution",
+     "value": "1280 x 2800 pixels, 19.5:9 ratio (~453 ppi density)"
+    },
+    {
+     "label": "Refresh Rate",
+     "value": "144Hz"
+    },
+    {
+     "label": "Brightness",
+     "value": "1800 nits (HBM), 6500 nits (peak)"
+    }
+   ]
+  },
+  {
+   "group": "Processor",
+   "items": [
+    {
+     "label": "Chipset",
+     "value": "Mediatek Dimensity 7300+ (4 nm)"
+    },
+    {
+     "label": "CPU Type",
+     "value": "Octa-core"
+    },
+    {
+     "label": "CPU Speed",
+     "value": "4x2.6 GHz Cortex-A78 & 4x2.0 GHz Cortex-A55"
+    },
+    {
+     "label": "GPU",
+     "value": "Mali-G615 MC2"
+    }
+   ]
+  },
+  {
+   "group": "Memory",
+   "items": [
+    {
+     "label": "RAM",
+     "value": "12GB LPDDR4X (Up to 12GB+14GB Dynamic RAM)"
+    },
+    {
+     "label": "Internal Storage",
+     "value": "256GB UFS 3.1"
+    },
+    {
+     "label": "Card Slot",
+     "value": "N/A"
+    }
+   ]
+  },
+  {
+   "group": "Rear Camera",
+   "items": [
+    {
+     "label": "Resolution",
+     "value": "50 MP, f/1.8, 24mm (wide), 1/1.56\", PDAF, OIS 8 MP, f/2.2, 112˚, 16mm (ultrawide)"
+    },
+    {
+     "label": "Features",
+     "value": "LED flash, HDR, panorama"
+    },
+    {
+     "label": "Video Recording",
+     "value": "4K@30fps, 1080p@30fps, gyro-EIS, OIS"
+    }
+   ]
+  },
+  {
+   "group": "Front Camera",
+   "items": [
+    {
+     "label": "Resolution",
+     "value": "50 MP, f/2.4, 23mm (wide)"
+    },
+    {
+     "label": "Features",
+     "value": "Panorama"
+    },
+    {
+     "label": "Video Recording",
+     "value": "4K@30fps, 1080p@30fps"
+    }
+   ]
+  },
+  {
+   "group": "Audio",
+   "items": [
+    {
+     "label": "Speaker",
+     "value": "Dual Stereo Speakers"
+    }
+   ]
+  },
+  {
+   "group": "Network & Connectivity",
+   "items": [
+    {
+     "label": "SIM",
+     "value": "Dual SIM (Nano-SIM, dual stand-by)"
+    },
+    {
+     "label": "Network",
+     "value": "2G, 3G, 4G, 5G"
+    },
+    {
+     "label": "Wi-Fi",
+     "value": "Wi-Fi 802.11 a/b/g/n/ac/6, dual-band"
+    },
+    {
+     "label": "Bluetooth",
+     "value": "Bluetooth 5.4, A2DP, LE"
+    },
+    {
+     "label": "GPS",
+     "value": "GPS, GLONASS, GALILEO, BDS"
+    },
+    {
+     "label": "USB",
+     "value": "USB Type-C 2.0"
+    },
+    {
+     "label": "Audio Jack",
+     "value": "N/A"
+    }
+   ]
+  },
+  {
+   "group": "OS",
+   "items": [
+    {
+     "label": "Operating System",
+     "value": "Android 15"
+    },
+    {
+     "label": "Upgradable",
+     "value": "up to 3 major Android upgrades"
+    },
+    {
+     "label": "Custom UI",
+     "value": "Realme UI 6.0"
+    }
+   ]
+  },
+  {
+   "group": "Features",
+   "items": [
+    {
+     "label": "Fingerprint",
+     "value": "under display, optical"
+    },
+    {
+     "label": "Sensors",
+     "value": "accelerometer, gyro, proximity, compass"
+    },
+    {
+     "label": "IP Rating",
+     "value": "IP68/IP69 dust tight and water resistant (high pressure water jets; immersible up to 2m for 30 min)"
+    },
+    {
+     "label": "Other Features",
+     "value": "MIL-STD-810H compliant * does not guarantee ruggedness or use in extreme conditions"
+    }
+   ]
+  },
+  {
+   "group": "Battery",
+   "items": [
+    {
+     "label": "Type",
+     "value": "Li-Ion 7000 mAh, non-removable"
+    },
+    {
+     "label": "Fast Charging",
+     "value": "80W wired, 50% in 25 min"
+    }
+   ]
+  },
+  {
+   "group": "Physical specification",
+   "items": [
+    {
+     "label": "Dimension",
+     "value": "162.3 x 76.2 x 7.7 / 7.8 / 8.0 mm"
+    },
+    {
+     "label": "Weight",
+     "value": "187 g or 189 g (6.60 oz)"
+    },
+    {
+     "label": "Body Material",
+     "value": "Glass front, aluminum frame, fiberglass back or silicone polymer (eco leather) back"
+    },
+    {
+     "label": "Colors",
+     "value": "Suit Titanium Silk Pink"
+    }
+   ]
+  }
+ ],
+ "https://www.mobiledokan.co/product/meizu-lucky-08": [],
+ "https://www.mobiledokan.co/product/meizu-note-22-4g": [],
+ "https://www.mobiledokan.com/mobile/meizu-lucky-08": [
+  {
+   "group": "General",
+   "items": [
+    {
+     "label": "Brand",
+     "value": "Meizu"
+    },
+    {
+     "label": "Model",
+     "value": "Lucky 08"
+    },
+    {
+     "label": "Device Type",
+     "value": "Smartphone"
+    },
+    {
+     "label": "Release Date",
+     "value": "20 September 2024"
+    },
+    {
+     "label": "Status",
+     "value": "Available"
+    }
+   ]
+  },
+  {
+   "group": "Hardware & Software",
+   "items": [
+    {
+     "label": "Operating System",
+     "value": "Flyme AIOS"
+    },
+    {
+     "label": "Chipset",
+     "value": "Qualcomm SM7435-AB Snapdragon 7s Gen 2"
+    },
+    {
+     "label": "CPU",
+     "value": "Octa-core (4x2.40 GHz Cortex-A78 & 4x1.95 GHz Cortex-A55)"
+    },
+    {
+     "label": "CPU Cores",
+     "value": "8 Cores"
+    },
+    {
+     "label": "Architecture",
+     "value": "64 bit"
+    },
+    {
+     "label": "Fabrication",
+     "value": "4 nm"
+    },
+    {
+     "label": "GPU",
+     "value": "Adreno 710"
+    }
+   ]
+  },
+  {
+   "group": "Display",
+   "items": [
+    {
+     "label": "Display Type",
+     "value": "LTPO AMOLED"
+    },
+    {
+     "label": "Screen Size",
+     "value": "6.78 inches (17.22 cm)"
+    },
+    {
+     "label": "Resolution",
+     "value": "1264x2780 px (FHD+)"
+    },
+    {
+     "label": "Pixel Density",
+     "value": "450 ppi"
+    },
+    {
+     "label": "Screen to Body Ratio",
+     "value": "88.5%"
+    },
+    {
+     "label": "Screen Protection",
+     "value": "Gorilla Glass"
+    },
+    {
+     "label": "Bezel-less Display",
+     "value": "Yes with punch-hole display"
+    },
+    {
+     "label": "Touch Screen",
+     "value": "Capacitive Touchscreen, Multi-touch"
+    },
+    {
+     "label": "Brightness",
+     "value": "5000 nits"
+    },
+    {
+     "label": "HDR 10 / HDR + support",
+     "value": "HDR"
+    },
+    {
+     "label": "Refresh Rate",
+     "value": "144 Hz"
+    },
+    {
+     "label": "Notch",
+     "value": "Punch-hole"
+    }
+   ]
+  },
+  {
+   "group": "Cameras",
+   "items": [
+    {
+     "label": "Camera Setup",
+     "value": "Dual"
+    },
+    {
+     "label": "Resolution",
+     "value": "108 MP, f/1.7, Wide Angle, Primary Camera, 2 MP, f/2.4, Macro Camera"
+    },
+    {
+     "label": "Autofocus",
+     "value": "Yes"
+    },
+    {
+     "label": "Flash",
+     "value": "LED Flash"
+    },
+    {
+     "label": "Image Resolution",
+     "value": "12000 x 9000 Pixels"
+    },
+    {
+     "label": "Settings",
+     "value": "Exposure compensation, ISO control"
+    },
+    {
+     "label": "Zoom",
+     "value": "Digital Zoom"
+    },
+    {
+     "label": "Shooting Modes",
+     "value": "Continuous Shooting, High Dynamic Range mode (HDR)"
+    },
+    {
+     "label": "Aperture",
+     "value": "f/1.7"
+    },
+    {
+     "label": "Camera Features",
+     "value": "Auto Flash, Face detection, Touch to focus"
+    },
+    {
+     "label": "Video Recording",
+     "value": "1920x1080"
+    },
+    {
+     "label": "Video FPS",
+     "value": "30 fps"
+    },
+    {
+     "label": "Camera Setup",
+     "value": "Single"
+    },
+    {
+     "label": "Resolution",
+     "value": "8 MP, f/2.0, Primary Camera"
+    },
+    {
+     "label": "Video Recording",
+     "value": "1920x1080"
+    },
+    {
+     "label": "Video FPS",
+     "value": "30 fps"
+    },
+    {
+     "label": "Aperture",
+     "value": "f/2.0"
+    }
+   ]
+  },
+  {
+   "group": "Design",
+   "items": [
+    {
+     "label": "Height",
+     "value": "163 mm"
+    },
+    {
+     "label": "Width",
+     "value": "77.5 mm"
+    },
+    {
+     "label": "Thickness",
+     "value": "8.6 mm"
+    },
+    {
+     "label": "Weight",
+     "value": "202 grams"
+    },
+    {
+     "label": "Colors",
+     "value": "Black, White"
+    }
+   ]
+  },
+  {
+   "group": "Battery",
+   "items": [
+    {
+     "label": "Battery type",
+     "value": "Li-Poly (Lithium Polymer)"
+    },
+    {
+     "label": "Capacity",
+     "value": "6000 mAh"
+    },
+    {
+     "label": "Quick Charging",
+     "value": "45W wired, QC4+, PD3.0, PPS"
+    },
+    {
+     "label": "Placement",
+     "value": "Non-removable"
+    },
+    {
+     "label": "USB Type-C",
+     "value": "Yes"
+    }
+   ]
+  },
+  {
+   "group": "Memory",
+   "items": [
+    {
+     "label": "Internal Storage",
+     "value": "256 GB"
+    },
+    {
+     "label": "USB OTG",
+     "value": "Yes"
+    },
+    {
+     "label": "RAM",
+     "value": "8 GB"
+    },
+    {
+     "label": "RAM Type",
+     "value": "LPDDR5"
+    }
+   ]
+  },
+  {
+   "group": "Network & Connectivity",
+   "items": [
+    {
+     "label": "Network",
+     "value": "2G, 3G, 4G, 5G"
+    },
+    {
+     "label": "SIM Slot",
+     "value": "Dual SIM, GSM+GSM"
+    },
+    {
+     "label": "SIM Size",
+     "value": "SIM1: Nano, SIM2: Nano"
+    },
+    {
+     "label": "EDGE",
+     "value": "Available"
+    },
+    {
+     "label": "GPRS",
+     "value": "Available"
+    },
+    {
+     "label": "VoLTE",
+     "value": "Yes"
+    },
+    {
+     "label": "Speed",
+     "value": "HSPA, LTE, 5G"
+    },
+    {
+     "label": "WLAN",
+     "value": "Wi-Fi 5 (802.11 a/b/g/n/ac) 5GHz"
+    },
+    {
+     "label": "Bluetooth",
+     "value": "v5.1"
+    },
+    {
+     "label": "GPS",
+     "value": "Yes with A-GPS, Glonass"
+    },
+    {
+     "label": "Wi-fi Hotspot",
+     "value": "Yes"
+    },
+    {
+     "label": "USB",
+     "value": "Mass storage device, USB charging"
+    }
+   ]
+  },
+  {
+   "group": "Sensors & security",
+   "items": [
+    {
+     "label": "Light Sensor",
+     "value": "Light sensor, Proximity sensor, Accelerometer, Compass, Gyroscope"
+    },
+    {
+     "label": "Fingerprint Sensor",
+     "value": "Yes"
+    },
+    {
+     "label": "Finger Sensor Position",
+     "value": "On-screen"
+    },
+    {
+     "label": "Finger Sensor Type",
+     "value": "Optical"
+    },
+    {
+     "label": "Face Unlock",
+     "value": "Yes"
+    }
+   ]
+  },
+  {
+   "group": "Multimedia",
+   "items": [
+    {
+     "label": "Loudspeaker",
+     "value": "Yes"
+    },
+    {
+     "label": "Audio Jack",
+     "value": "USB Type-C"
+    },
+    {
+     "label": "Video",
+     "value": "1080p@30fps, 720p@30fps"
+    }
+   ]
+  },
+  {
+   "group": "More",
+   "items": [
+    {
+     "label": "Made By",
+     "value": "China"
+    },
+    {
+     "label": "Features",
+     "value": "Accelerometer, gyro, proximity, compass"
+    }
+   ]
+  }
+ ],
+ "https://www.mobiledokan.com/mobile/meizu-note-22-4g": [
+  {
+   "group": "General",
+   "items": [
+    {
+     "label": "Brand",
+     "value": "Meizu"
+    },
+    {
+     "label": "Model",
+     "value": "Note 22 4G"
+    },
+    {
+     "label": "Device Type",
+     "value": "Smartphone"
+    },
+    {
+     "label": "Release Date",
+     "value": "04 March 2025"
+    },
+    {
+     "label": "Status",
+     "value": "Available"
+    }
+   ]
+  },
+  {
+   "group": "Hardware & Software",
+   "items": [
+    {
+     "label": "Operating System",
+     "value": "Android"
+    },
+    {
+     "label": "OS Version",
+     "value": "v15"
+    },
+    {
+     "label": "User Interface",
+     "value": "Flyme OS"
+    },
+    {
+     "label": "Chipset",
+     "value": "Mediatek Helio G99"
+    },
+    {
+     "label": "CPU",
+     "value": "Octa-core (2x2.2 GHz Cortex-A76 & 6x2.0 GHz Cortex-A55)"
+    },
+    {
+     "label": "CPU Cores",
+     "value": "8 Cores"
+    },
+    {
+     "label": "Architecture",
+     "value": "64 bit"
+    },
+    {
+     "label": "Fabrication",
+     "value": "6 nm"
+    },
+    {
+     "label": "GPU",
+     "value": "Mali-G57 MC2"
+    }
+   ]
+  },
+  {
+   "group": "Display",
+   "items": [
+    {
+     "label": "Display Type",
+     "value": "AMOLED"
+    },
+    {
+     "label": "Screen Size",
+     "value": "6.78 inches (17.22 cm)"
+    },
+    {
+     "label": "Resolution",
+     "value": "1080x2436 px (FHD+)"
+    },
+    {
+     "label": "Pixel Density",
+     "value": "393 ppi"
+    },
+    {
+     "label": "Screen to Body Ratio",
+     "value": "88.1%"
+    },
+    {
+     "label": "Screen Protection",
+     "value": "Gorilla Glass"
+    },
+    {
+     "label": "Bezel-less Display",
+     "value": "Yes with punch-hole display"
+    },
+    {
+     "label": "Touch Screen",
+     "value": "Capacitive Touchscreen, Multi-touch"
+    },
+    {
+     "label": "Brightness",
+     "value": "1800 nits"
+    },
+    {
+     "label": "Refresh Rate",
+     "value": "120 Hz"
+    },
+    {
+     "label": "Notch",
+     "value": "Punch-hole"
+    }
+   ]
+  },
+  {
+   "group": "Cameras",
+   "items": [
+    {
+     "label": "Camera Setup",
+     "value": "Triple"
+    },
+    {
+     "label": "Resolution",
+     "value": "108 MP, f/1.7, Wide Angle, Primary Camera, 8 MP, f/2.2, Ultra-Wide Angle Camera, 2 MP, Macro Camera"
+    },
+    {
+     "label": "Autofocus",
+     "value": "Yes"
+    },
+    {
+     "label": "Flash",
+     "value": "LED Flash"
+    },
+    {
+     "label": "Image Resolution",
+     "value": "12000 x 8992 pixels"
+    },
+    {
+     "label": "Settings",
+     "value": "Exposure compensation, ISO control"
+    },
+    {
+     "label": "Zoom",
+     "value": "Digital Zoom"
+    },
+    {
+     "label": "Shooting Modes",
+     "value": "Continuous Shooting, High Dynamic Range mode (HDR)"
+    },
+    {
+     "label": "Aperture",
+     "value": "f/1.7"
+    },
+    {
+     "label": "Camera Features",
+     "value": "Auto Flash, Face detection, Touch to focus"
+    },
+    {
+     "label": "Video Recording",
+     "value": "1920x1080"
+    },
+    {
+     "label": "Video FPS",
+     "value": "30 fps"
+    },
+    {
+     "label": "Camera Setup",
+     "value": "Single"
+    },
+    {
+     "label": "Resolution",
+     "value": "32 MP, f/2.0, Primary Camera"
+    },
+    {
+     "label": "Video Recording",
+     "value": "1920x1080"
+    },
+    {
+     "label": "Video FPS",
+     "value": "30 fps"
+    },
+    {
+     "label": "Aperture",
+     "value": "f/2.0"
+    }
+   ]
+  },
+  {
+   "group": "Design",
+   "items": [
+    {
+     "label": "Height",
+     "value": "165.2 mm"
+    },
+    {
+     "label": "Width",
+     "value": "75.5 mm"
+    },
+    {
+     "label": "Thickness",
+     "value": "8.4 mm"
+    },
+    {
+     "label": "Weight",
+     "value": "204 grams"
+    },
+    {
+     "label": "Colors",
+     "value": "Eclipse Black, Titanium Lux, Steel Blue, Graphite Mist"
+    },
+    {
+     "label": "Waterproof",
+     "value": "Splash proof"
+    },
+    {
+     "label": "IP Rating",
+     "value": "IP54"
+    },
+    {
+     "label": "Ruggedness",
+     "value": "Dust proof"
+    }
+   ]
+  },
+  {
+   "group": "Battery",
+   "items": [
+    {
+     "label": "Battery type",
+     "value": "Li-Poly (Lithium Polymer)"
+    },
+    {
+     "label": "Capacity",
+     "value": "5000 mAh"
+    },
+    {
+     "label": "Quick Charging",
+     "value": "40W wired, 40W PD, PD3"
+    },
+    {
+     "label": "Placement",
+     "value": "Non-removable"
+    },
+    {
+     "label": "USB Type-C",
+     "value": "USB Type-C 2.0"
+    }
+   ]
+  },
+  {
+   "group": "Memory",
+   "items": [
+    {
+     "label": "Internal Storage",
+     "value": "128 GB"
+    },
+    {
+     "label": "Storage Type",
+     "value": "UFS 2.2"
+    },
+    {
+     "label": "USB OTG",
+     "value": "Yes"
+    },
+    {
+     "label": "RAM",
+     "value": "8 GB"
+    }
+   ]
+  },
+  {
+   "group": "Network & Connectivity",
+   "items": [
+    {
+     "label": "Network",
+     "value": "2G, 3G, 4G"
+    },
+    {
+     "label": "SIM Slot",
+     "value": "Dual SIM, GSM+GSM"
+    },
+    {
+     "label": "SIM Size",
+     "value": "SIM1: Nano, SIM2: Nano"
+    },
+    {
+     "label": "EDGE",
+     "value": "Available"
+    },
+    {
+     "label": "GPRS",
+     "value": "Available"
+    },
+    {
+     "label": "VoLTE",
+     "value": "Yes"
+    },
+    {
+     "label": "Speed",
+     "value": "HSPA, LTE"
+    },
+    {
+     "label": "WLAN",
+     "value": "Wi-Fi 5 (802.11 a/b/g/n/ac) 5GHz"
+    },
+    {
+     "label": "Bluetooth",
+     "value": "v6.0"
+    },
+    {
+     "label": "GPS",
+     "value": "Yes with A-GPS, Glonass"
+    },
+    {
+     "label": "Infrared",
+     "value": "Yes"
+    },
+    {
+     "label": "Wi-fi Hotspot",
+     "value": "Yes"
+    },
+    {
+     "label": "NFC",
+     "value": "Yes"
+    },
+    {
+     "label": "USB",
+     "value": "Mass storage device, USB charging"
+    }
+   ]
+  },
+  {
+   "group": "Sensors & security",
+   "items": [
+    {
+     "label": "Light Sensor",
+     "value": "Light sensor, Proximity sensor, Accelerometer, Compass, Gyroscope"
+    },
+    {
+     "label": "Fingerprint Sensor",
+     "value": "Yes"
+    },
+    {
+     "label": "Finger Sensor Position",
+     "value": "On-screen"
+    },
+    {
+     "label": "Finger Sensor Type",
+     "value": "Optical"
+    },
+    {
+     "label": "Face Unlock",
+     "value": "Yes"
+    }
+   ]
+  },
+  {
+   "group": "Multimedia",
+   "items": [
+    {
+     "label": "FM Radio",
+     "value": "Yes"
+    },
+    {
+     "label": "Loudspeaker",
+     "value": "Yes"
+    },
+    {
+     "label": "Audio Jack",
+     "value": "USB Type-C"
+    },
+    {
+     "label": "Video",
+     "value": "1080p@30fps"
+    }
+   ]
+  },
+  {
+   "group": "More",
+   "items": [
+    {
+     "label": "Made By",
+     "value": "China"
+    },
+    {
+     "label": "Features",
+     "value": "Accelerometer, Compass, Gyroscope"
+    }
+   ]
+  }
  ]
 }

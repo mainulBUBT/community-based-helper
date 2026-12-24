@@ -12536,6 +12536,266 @@
      "checkedAt": "2026-11-12"
     }
    ]
+  },
+  {
+   "brand": "Realme",
+   "name": "Realme 15 Pro 5G",
+   "releaseYear": 2025,
+   "variants": [
+    {
+     "label": "12GB / 256GB",
+     "attributes": {
+      "ram": "12GB",
+      "storage": "256GB"
+     },
+     "officialPrice": 59999
+    }
+   ],
+   "colors": [
+    "Flowing Silver",
+    "Velvet Green",
+    "Silk Purple"
+   ],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/mobile/realme/realme-15-pro/realme-15-pro-flowing-silver-official-02-500x500.webp",
+    "https://www.startech.com.bd/image/cache/catalog/mobile/realme/realme-15-pro/realme-15-pro-velvet-green-official-01-500x500.webp"
+   ],
+   "specsSource": "https://www.startech.com.bd/realme-15-pro",
+   "offers": [
+    {
+     "variant": "12GB / 256GB",
+     "site": "Star Tech",
+     "url": "https://www.startech.com.bd/realme-15-pro",
+     "price": 59999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "12GB / 256GB",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/realme-15-pro-official",
+     "price": 55400,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "12GB / 256GB",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/realme-15-pro",
+     "price": 47499,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": "Thailand",
+     "checkedAt": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "brand": "Realme",
+   "name": "Realme 15 5G",
+   "releaseYear": 2025,
+   "variants": [
+    {
+     "label": "12GB / 256GB",
+     "attributes": {
+      "ram": "12GB",
+      "storage": "256GB"
+     },
+     "officialPrice": 44999
+    }
+   ],
+   "colors": [
+    "Silk Pink",
+    "Flowing Silver",
+    "Suit Titanium"
+   ],
+   "images": [
+    "https://www.startech.com.bd/image/cache/catalog/mobile/realme/realme-15/realme-15-pro-silk-pink-official-01-500x500.webp",
+    "https://www.startech.com.bd/image/cache/catalog/mobile/realme/realme-15/realme-15-pro-suit-titanium-official-02-500x500.webp"
+   ],
+   "specsSource": "https://www.startech.com.bd/realme-15",
+   "offers": [
+    {
+     "variant": "12GB / 256GB",
+     "site": "Sumash Tech",
+     "url": "https://www.sumashtech.com/product/realme-15-5g-official",
+     "price": 44999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "12GB / 256GB",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/realme-15-official",
+     "price": 41800,
+     "oldPrice": null,
+     "inStock": false,
+     "condition": "official",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "12GB / 256GB",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/realme-15",
+     "price": 40499,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": "India",
+     "checkedAt": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "brand": "Meizu",
+   "name": "Lucky 08 5G",
+   "releaseYear": 2025,
+   "variants": [
+    {
+     "label": "8GB / 256GB",
+     "attributes": {
+      "ram": "8GB",
+      "storage": "256GB"
+     },
+     "officialPrice": null
+    },
+    {
+     "label": "12GB / 256GB",
+     "attributes": {
+      "ram": "12GB",
+      "storage": "256GB"
+     },
+     "officialPrice": null
+    }
+   ],
+   "colors": [
+    "Lucky Clover",
+    "Matte Black",
+    "Star White"
+   ],
+   "images": [
+    "https://dazzle.sgp1.cdn.digitaloceanspaces.com/2026-09/meizu-lucky-08-price-in-bangladesh-1-54239c61-0680-43d4-a861-1c0733ce89aa.jpg",
+    "https://dazzle.sgp1.cdn.digitaloceanspaces.com/2026-09/meizu-lucky-08-price-in-bangladesh-2-0bd6c0a0-981d-4bf5-9140-f83cddd66a4f.jpg"
+   ],
+   "specsSource": "https://www.mobiledokan.com/mobile/meizu-lucky-08",
+   "offers": [
+    {
+     "variant": "8GB / 256GB",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/meizu-lucky-08",
+     "price": 23999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "8GB / 256GB",
+     "site": "Dazzle",
+     "url": "https://dazzle.com.bd/product/meizu-lucky-08-5g",
+     "price": 21990,
+     "oldPrice": 29990,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "8GB / 256GB",
+     "site": "Mobile Buzz BD",
+     "url": "https://mobilebuzzbd.com/product/meizu-lucky-08",
+     "price": 26999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "12GB / 256GB",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/meizu-lucky-08",
+     "price": 27999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "12GB / 256GB",
+     "site": "Dazzle",
+     "url": "https://dazzle.com.bd/product/meizu-lucky-08-5g",
+     "price": 26190,
+     "oldPrice": 29990,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "brand": "Meizu",
+   "name": "Note 22 4G",
+   "releaseYear": 2025,
+   "variants": [
+    {
+     "label": "8GB / 128GB",
+     "attributes": {
+      "ram": "8GB",
+      "storage": "128GB"
+     },
+     "officialPrice": null
+    }
+   ],
+   "colors": [
+    "Eclipse Black",
+    "Graphite Mist",
+    "Steel Blue",
+    "Titanium Lux"
+   ],
+   "images": [
+    "https://dazzle.sgp1.cdn.digitaloceanspaces.com/2026-09/meizu-note-22-4g-price-in-bangladesh-2-84316da1-1738-4b12-9462-e685afdc4994.jpg",
+    "https://dazzle.sgp1.cdn.digitaloceanspaces.com/2026-09/meizu-note-22-4g-price-in-bangladesh-3-c4f7cd47-f68a-4fda-949f-fd306cabe064.jpg"
+   ],
+   "specsSource": "https://www.mobiledokan.com/mobile/meizu-note-22-4g",
+   "offers": [
+    {
+     "variant": "8GB / 128GB",
+     "site": "Kry International",
+     "url": "https://kryinternational.com/products/meizu-note-22-4g",
+     "price": 18999,
+     "oldPrice": null,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "variant": "8GB / 128GB",
+     "site": "Dazzle",
+     "url": "https://dazzle.com.bd/product/meizu-note-22-4g-price-in-bangladesh",
+     "price": 18490,
+     "oldPrice": 20390,
+     "inStock": true,
+     "condition": "unofficial",
+     "region": null,
+     "checkedAt": "2026-12-25"
+    }
+   ]
   }
  ]
 }
