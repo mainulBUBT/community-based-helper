@@ -2,15 +2,13 @@ import { ArrowRight, Megaphone } from "lucide-react";
 import Link from "next/link";
 import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
-import { BudgetMobileDropsShelf } from "@/components/home/BudgetMobileDropsShelf";
+import { CategoryRows } from "@/components/home/CategoryRows";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
-import { DealsOfDayShelf } from "@/components/home/DealsOfDayShelf";
-import { EverydayDealsShelf } from "@/components/home/EverydayDealsShelf";
+import { DealsShelf } from "@/components/home/DealsShelf";
 import { GoldRateBoard } from "@/components/home/GoldRateBoard";
-import { LaptopDealsShelf } from "@/components/home/LaptopDealsShelf";
 import { RecentShelf } from "@/components/home/RecentShelf";
 import { Shelf } from "@/components/home/Shelf";
-import { SkincareShelf } from "@/components/home/SkincareShelf";
+import { SpotlightShelf } from "@/components/home/SpotlightShelf";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { CompareCard } from "@/components/product/CompareCard";
 import { SellerCard } from "@/components/seller/SellerCard";
@@ -22,7 +20,7 @@ import type { HomeData } from "@/types/home";
 export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
   const i18n = i18nFor(lang);
   const { t, prefix } = i18n;
-  const { settings, comparisons, tiles, totalModels, deals, curatedDeals, brands, sellers } = initial;
+  const { settings, comparisons, tiles, totalModels, rows, deals, spotlight, brands, sellers } = initial;
 
   const heroTitle =
     (lang === "en" ? settings.heroTitleEn : settings.heroTitle) ||
@@ -35,7 +33,7 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
     t.home.heroEyebrow;
 
   return (
-    <div className="flex flex-col gap-5 md:gap-6">
+    <div className="flex flex-col gap-6 md:gap-8">
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <section className="relative flex flex-col justify-between gap-5 overflow-hidden rounded-xl bg-hero p-5 text-white shadow-hero md:p-8">
           <span
@@ -93,19 +91,15 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
 
       <RecentShelf />
 
-      <DealsOfDayShelf group={curatedDeals.dealsOfDay} i18n={i18n} />
+      {(settings.showDrops ?? true) && (
+        <DealsShelf deals={deals} interval={settings.dropsInterval ?? 4} i18n={i18n} />
+      )}
 
-      <LaptopDealsShelf group={curatedDeals.laptops} i18n={i18n} />
+      {(settings.showSpotlight ?? true) && spotlight.categories.length > 0 && (
+        <SpotlightShelf categories={spotlight.categories} initial={spotlight.initial} />
+      )}
 
-      <BudgetMobileDropsShelf
-        budgetMobiles={curatedDeals.budgetMobiles}
-        drops={(settings.showDrops ?? true) ? deals : []}
-        i18n={i18n}
-      />
-
-      <SkincareShelf group={curatedDeals.skincare} i18n={i18n} />
-
-      <EverydayDealsShelf group={curatedDeals.everyday} i18n={i18n} />
+      {(settings.showCategoryRows ?? true) && <CategoryRows rows={rows} i18n={i18n} />}
 
       {(settings.showBrands ?? true) && (
         <Shelf className="content-auto">

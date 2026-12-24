@@ -59,38 +59,6 @@ export interface ComparePickData {
   variantLabel: string;
 }
 
-export interface HomeDiscountSeller {
-  id: string;
-  name: string;
-  website: string | null;
-  logo?: string | null;
-}
-
-export interface HomeDiscountItem {
-  card: CardSummary;
-  discountPct: number;
-  saveAmount: number;
-  categoryLabel: string;
-  categoryLabelEn: string;
-  cheapestSeller: HomeDiscountSeller | null;
-  variantId?: string;
-}
-
-export interface HomeDiscountGroup {
-  total: number;
-  minPct: number;
-  maxPct: number;
-  items: HomeDiscountItem[];
-}
-
-export interface HomeCuratedDeals {
-  dealsOfDay: HomeDiscountGroup;
-  laptops: HomeDiscountGroup;
-  budgetMobiles: HomeDiscountGroup;
-  skincare: HomeDiscountGroup;
-  everyday: HomeDiscountGroup;
-}
-
 export interface HomeData {
   settings: SiteSettings;
   comparisons: ComparePickData[];
@@ -98,7 +66,6 @@ export interface HomeData {
   totalModels: number;
   rows: HomeRowData[];
   deals: HomeDealData[];
-  curatedDeals: HomeCuratedDeals;
   spotlight: {
     categories: SpotlightCategory[];
     initial: SpotlightData | null;
