@@ -13,8 +13,8 @@ export function SaveButton({ slug, compact = false }: { slug: string; compact?: 
       aria-pressed={saved}
       aria-label={saved ? t.product.unsave : t.product.save}
       onClick={() => toggleSaved(slug, t.product, lang)}
-      className={`relative z-10 flex items-center justify-center rounded-lg border ${compact ? "size-9 border-transparent bg-surface/90 shadow-sm" : "size-11 bg-surface"} ${
-        saved ? "border-brand text-brand" : "border-line text-dim hover:text-brand"
+      className={`relative z-10 flex items-center justify-center rounded-lg border transition-colors ${compact ? "size-9 border-transparent bg-surface/90 shadow-sm" : "size-11 bg-surface"} ${
+        saved ? "border-brand text-brand-text" : "border-line text-dim hover:border-brand/50 hover:text-brand-text"
       }`}
     >
       <Bookmark size={compact ? 17 : 20} fill={saved ? "currentColor" : "none"} aria-hidden="true" />

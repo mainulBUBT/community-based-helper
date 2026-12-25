@@ -17,10 +17,12 @@ import { VerifiedBadge } from "@/components/seller/VerifiedBadge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Panel } from "@/components/ui/Panel";
 import { ShareButton } from "@/components/ui/ShareButton";
+import { withAffiliate } from "@/config/affiliate";
 import { useCategories } from "@/hooks/useCategories";
 import { useI18n } from "@/hooks/useI18n";
 import { useRecentlyViewed, useRecordView } from "@/hooks/useRecentlyViewed";
 import { useSaved } from "@/hooks/useSaved";
+import { trackEvent } from "@/services/analytics";
 import type { RegionNote } from "@/types/admin";
 import { AXES, type Axis, type Condition, type OfferView, type ProductDetail, type SpecGroup, type Variant } from "@/types/catalog";
 import { byStock, neverCharged, realOldPrice, withVariantLabel } from "@/utils/catalog";
@@ -45,11 +47,17 @@ const readUrlVariant = () => (typeof window === "undefined" ? null : new URLSear
 
 function BuyButton({ offer, className = "" }: { offer: OfferView; className?: string }) {
   const { t } = useI18n();
-  const link = offer.url ?? offer.seller.website;
+  const link = withAffiliate(offer.url ?? offer.seller.website, offer.seller.affiliateCode);
   const base = `flex h-11 items-center justify-center gap-2 rounded-md bg-cta px-5 text-[15px] font-semibold text-cta-ink transition-colors hover:bg-cta-hover ${className}`;
   if (link) {
     return (
-      <a href={link} target="_blank" rel="noopener nofollow" className={base}>
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener nofollow"
+        onClick={() => trackEvent("store-click", `/seller/${offer.seller.id}/`)}
+        className={base}
+      >
         {t.product.goToStore}
         <ExternalLink size={16} aria-hidden="true" />
       </a>
@@ -71,7 +79,7 @@ function Option({ selected, muted = false, onClick, children }: { selected: bool
       aria-pressed={selected}
       onClick={onClick}
       className={`flex min-h-11 flex-col items-start justify-center rounded-md border px-3.5 py-1.5 text-left transition-colors ${
-        selected ? "border-brand bg-brand-soft ring-1 ring-brand" : muted ? "border-dashed border-line text-faint hover:border-dim" : "border-line bg-surface hover:border-dim"
+        selected ? "border-brand bg-brand-soft ring-1 ring-brand" : muted ? "border-dashed border-line text-dim hover:border-brand/40" : "border-line bg-surface hover:border-brand/40"
       }`}
     >
       {children}
@@ -94,7 +102,7 @@ function VariantPicker({ variants, current, onPick, priceOf }: { variants: Varia
             return (
               <Option key={v.id} selected={v.id === current.id} onClick={() => onPick(v.id)}>
                 <span className="text-sm font-semibold">{v.label}</span>
-                {price && <span className="text-xs text-dim">{formatTaka(price, lang)}</span>}
+                {price && <span className="text-xs text-dim tabular-nums">{formatTaka(price, lang)}</span>}
               </Option>
             );
           })}
@@ -142,7 +150,7 @@ function VariantPicker({ variants, current, onPick, priceOf }: { variants: Varia
                     onClick={() => onPick((exact ?? variants.find((v) => v.attributes[axis] === value))!.id)}
                   >
                     <span className="text-sm font-semibold">{value}</span>
-                    <span className="text-xs text-dim">{exact ? (price ? formatTaka(price, lang) : "—") : t.product.unavailable}</span>
+                    <span className="text-xs text-dim tabular-nums">{exact ? (price ? formatTaka(price, lang) : "—") : t.product.unavailable}</span>
                   </Option>
                 );
               })}
@@ -162,9 +170,9 @@ function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | n
       {rows.length > 0 ? (
         <dl className="divide-y divide-line-soft text-sm">
           {rows.map((row) => (
-            <div key={row.key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-3">
+            <div key={row.key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-3 transition-colors hover:bg-surface-2/35">
               <dt className="text-dim">{t.keySpec[row.key]}</dt>
-              <dd className="font-medium text-ink">{row.value}</dd>
+              <dd className="font-medium text-ink tabular-nums">{row.value}</dd>
             </div>
           ))}
         </dl>
@@ -182,9 +190,9 @@ function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | n
               <h3 className="border-y border-line-soft bg-surface-2 px-5 py-2 text-xs font-semibold tracking-wide text-dim uppercase">{(t.specLabels as Record<string, string>)[g.group] ?? g.group}</h3>
               <dl className="divide-y divide-line-soft">
                 {g.items.map((item, i) => (
-                  <div key={`${item.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-2.5">
+                  <div key={`${item.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-2.5 transition-colors hover:bg-surface-2/35">
                     <dt className="text-dim">{(t.specLabels as Record<string, string>)[item.label] ?? item.label}</dt>
-                    <dd className="break-words whitespace-pre-line text-ink">{item.value}</dd>
+                    <dd className="break-words whitespace-pre-line text-ink tabular-nums">{item.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -194,7 +202,7 @@ function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | n
       )}
       {source && (
         <p className="border-t border-line-soft px-5 py-3 text-xs text-dim">
-          <a href={source} target="_blank" rel="noopener nofollow" className="hover:text-brand hover:underline">
+          <a href={source} target="_blank" rel="noopener nofollow" className="hover:text-brand-text hover:underline">
             {t.product.specSource(hostOf(source))}
           </a>
         </p>
@@ -295,18 +303,18 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
   return (
     <div className="flex flex-col gap-4 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
       <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-1 text-[13px] text-dim">
-        <Link href={`${prefix}/`} className="hover:text-brand">
+        <Link href={`${prefix}/`} className="hover:text-brand-text">
           {t.nav.home}
         </Link>
         <ChevronRight size={13} aria-hidden="true" />
-        <Link href={categoryPath(prefix, product.category)} className="hover:text-brand">
+        <Link href={categoryPath(prefix, product.category)} className="hover:text-brand-text">
           {categoryLabel}
         </Link>
         <ChevronRight size={13} aria-hidden="true" />
         {!product.commodity && (
           <>
             {hasBrandPage ? (
-              <Link href={brandPath(prefix, product.brand)} className="hover:text-brand">
+              <Link href={brandPath(prefix, product.brand)} className="hover:text-brand-text">
                 {product.brand}
               </Link>
             ) : (
@@ -315,25 +323,25 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
             <ChevronRight size={13} aria-hidden="true" />
           </>
         )}
-        <span className="truncate text-ink">{product.name}</span>
+        <span className="truncate font-medium text-ink">{product.name}</span>
       </nav>
 
       <SectionNav sections={sections} hero="price" />
 
-      <div id="price" className="grid scroll-mt-32 grid-cols-[minmax(0,1fr)] gap-4 rounded-lg border border-line bg-surface p-4 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:gap-7 md:p-6">
+      <div id="price" className="grid scroll-mt-32 grid-cols-[minmax(0,1fr)] gap-4 rounded-lg border border-line bg-surface p-4 shadow-soft md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:gap-7 md:p-6">
         <ProductGallery key={variant?.attributes.color} product={product} start={imageFor(product.images ?? [], variant?.attributes.color)} />
 
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
               {hasBrandPage ? (
-                <Link href={brandPath(prefix, product.brand)} className="text-xs font-semibold tracking-wider text-brand uppercase hover:underline">
+                <Link href={brandPath(prefix, product.brand)} className="w-fit text-xs font-bold tracking-wider text-brand-text uppercase hover:underline">
                   {product.brand}
                 </Link>
               ) : (
-                <span className="text-xs font-semibold tracking-wider text-brand uppercase">{product.brand}</span>
+                <span className="text-xs font-bold tracking-wider text-brand-text uppercase">{product.brand}</span>
               )}
-              <h1 className="text-[20px] leading-tight font-semibold tracking-tight text-ink md:text-[24px]">{product.name}</h1>
+              <h1 className="text-[20px] leading-tight font-bold tracking-tight text-ink md:text-[24px]">{product.name}</h1>
             </div>
             <div className="flex shrink-0 gap-2">
               <ShareButton title={fullName} className="flex size-11 items-center justify-center rounded-md border border-line bg-surface text-dim hover:border-dim hover:text-ink" />
@@ -357,29 +365,43 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
           )}
 
           {best ? (
-            <div className="flex flex-col gap-2 border-y border-line-soft py-4">
-              <span className="text-[13px] font-medium text-dim">{t.product.lowestLabel}</span>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="text-[24px] leading-none font-bold tracking-tight text-ink md:text-[28px]">{formatTaka(best.price, lang)}</span>
+            <div className="flex flex-col gap-2.5 rounded-md border border-brand/25 bg-gradient-to-br from-brand-soft/65 via-surface to-surface p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[12.5px] font-semibold text-dim">{t.product.lowestLabel}</span>
+                {atMonthLow ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-2.5 py-0.5 text-[11px] font-bold text-ok ring-1 ring-ok/25">
+                    <TrendingDown size={12} aria-hidden="true" />
+                    {t.product.monthLowest}
+                  </span>
+                ) : Number.isFinite(monthLow) ? (
+                  <span className="text-[11.5px] font-medium text-dim tabular-nums">{t.product.monthLow(formatTaka(monthLow, lang))}</span>
+                ) : null}
+              </div>
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span className="text-[26px] leading-none font-bold tracking-tight text-ink tabular-nums md:text-[30px]">{formatTaka(best.price, lang)}</span>
                 {off > 0 && (
                   <>
-                    <span className="text-base text-faint line-through">{formatTaka(reference, lang)}</span>
-                    <span className="rounded bg-sale-soft px-1.5 py-0.5 text-xs font-semibold text-sale">{t.product.off(num(off))}</span>
+                    <span className="text-[15px] text-dim line-through tabular-nums">{formatTaka(reference, lang)}</span>
+                    <span className="rounded-full bg-sale-soft px-2 py-0.5 text-[11.5px] leading-none font-bold text-sale ring-1 ring-sale/25 tabular-nums">{t.product.off(num(off))}</span>
                   </>
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                <SellerLogo seller={best.seller} size={22} />
-                <span className="font-medium text-ink">{t.product.atStore(best.seller.name)}</span>
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-white p-0.5 ring-1 ring-line-soft">
+                  <SellerLogo seller={best.seller} size={18} />
+                </span>
+                <Link href={`${prefix}/seller/${best.seller.id}/`} className="font-semibold text-ink transition-colors hover:text-brand-text">
+                  {t.product.atStore(best.seller.name)}
+                </Link>
                 {best.region && <span className="text-dim">({best.region})</span>}
                 <VerifiedBadge verified={best.seller.verified} lang={lang} />
                 {official && official !== reference && !isReplica(best.condition) && (
-                  <span className="text-dim">
+                  <span className="text-dim tabular-nums">
                     · {warranty ? t.product.officialShort : t.product.listPrice} {formatTaka(official, lang)}
                   </span>
                 )}
               </div>
-              {samePriceCount > 1 && <span className="text-[13px] font-medium text-ok">{t.product.samePriceMore(num(samePriceCount - 1))}</span>}
+              {samePriceCount > 1 && <span className="text-[12.5px] font-semibold text-ok">{t.product.samePriceMore(num(samePriceCount - 1))}</span>}
             </div>
           ) : (
             <EmptyState icon={Store} title={t.product.noOffers} />
@@ -414,7 +436,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
                               <Truck size={15} aria-hidden="true" />
                             </span>
                             <div className="flex min-w-0 flex-col leading-tight">
-                              <span className="text-[11px] font-medium text-faint">{t.product.deliveryLabel}</span>
+                              <span className="text-[11px] font-medium text-dim">{t.product.deliveryLabel}</span>
                               <span className="mt-0.5 truncate text-[13px] font-semibold text-ink tabular-nums">
                                 {range.min === range.max ? formatTaka(range.min, lang) : `${formatTaka(range.min, lang)}–${formatTaka(range.max, lang)}`}
                               </span>
@@ -427,7 +449,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
                               <ShieldCheck size={15} aria-hidden="true" />
                             </span>
                             <div className="flex min-w-0 flex-col leading-tight">
-                              <span className="text-[11px] font-medium text-faint">{t.product.condition}</span>
+                              <span className="text-[11px] font-medium text-dim">{t.product.condition}</span>
                               <span className="mt-0.5 truncate text-[13px] font-semibold text-ink">
                                 {varies ? t.product.variesByShop : single}
                               </span>
@@ -487,7 +509,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
                     }}
                     className={`h-9 rounded px-3.5 text-sm font-medium transition-colors ${!region && c === condition ? "bg-surface text-ink shadow-sm" : "text-dim hover:text-ink"}`}
                   >
-                    {c === "all" ? t.search.all : conditionLabel(t, c, warranty)} <span className="text-faint">({num(c === "all" ? variantOffers.length : variantOffers.filter((o) => o.condition === c).length)})</span>
+                    {c === "all" ? t.search.all : conditionLabel(t, c, warranty)} <span className="text-dim tabular-nums">({num(c === "all" ? variantOffers.length : variantOffers.filter((o) => o.condition === c).length)})</span>
                   </button>
                 ))}
               </div>
@@ -509,7 +531,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
                     onClick={() => setRegion(r)}
                     className={`h-9 rounded-full border px-3.5 text-sm font-medium transition-colors ${region === r ? "border-brand bg-brand-soft text-brand-text" : "border-line hover:border-dim"}`}
                   >
-                    {r ?? t.product.allRegions} <span className="text-faint">({num(r ? variantOffers.filter((o) => primaryRegion(o.region) === r).length : variantOffers.length)})</span>
+                    {r ?? t.product.allRegions} <span className="text-dim tabular-nums">({num(r ? variantOffers.filter((o) => primaryRegion(o.region) === r).length : variantOffers.length)})</span>
                   </button>
                 ))}
               </div>
@@ -550,17 +572,10 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
                   {t.product.checkVariant(variantHint)}
                 </span>
               )}
-              <span className="flex items-center gap-1.5 text-[13px] text-dim">
+              <span className="flex items-center gap-1.5 text-[12.5px] text-dim">
                 <Clock size={14} aria-hidden="true" />
                 {t.product.updated(ago(lastChecked))}
               </span>
-              {atMonthLow && (
-                <span className="flex items-center gap-1.5 text-[13px] font-medium text-ok">
-                  <TrendingDown size={14} aria-hidden="true" />
-                  {t.product.monthLowest}
-                </span>
-              )}
-              {Number.isFinite(monthLow) && !atMonthLow && <span className="text-[13px] text-dim">{t.product.monthLow(formatTaka(monthLow, lang))}</span>}
             </div>
           )}
         </div>
@@ -569,7 +584,16 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
       <PageBanner page="product" />
 
       {shown.length > 0 && (
-        <Panel title={t.product.allPrices} subtitle={product.variants.length > 1 ? variantName : undefined} id="stores">
+        <Panel
+          title={t.product.allPrices}
+          subtitle={product.variants.length > 1 ? variantName : undefined}
+          id="stores"
+          meta={
+            <span className="inline-flex items-center rounded-full bg-brand-soft px-2.5 py-1 text-[11.5px] leading-none font-bold text-brand-text tabular-nums">
+              {t.product.stores(num(shown.length))}
+            </span>
+          }
+        >
           <OffersTable offers={shown} official={official} warranty={warranty} showCondition={kinds.length > 1} commodity={product.commodity} history={history} sharedLinks={sharedLinks} variantHint={variantHint} deliveryClass={deliveryClass} />
         </Panel>
       )}
@@ -606,7 +630,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
           <button
             type="button"
             onClick={open}
-            className="flex h-12 items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-surface text-sm font-medium text-dim hover:border-dim hover:text-ink"
+            className="flex h-12 items-center justify-center gap-2 rounded-lg border border-dashed border-gold/45 bg-gold-soft/45 text-sm font-semibold text-gold-text transition-colors hover:border-gold hover:bg-gold-soft/75"
           >
             <Megaphone size={17} aria-hidden="true" />
             {t.product.reportCta}
@@ -615,9 +639,16 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
       />
 
       {best && (
-        <div className="fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-line bg-surface px-4 py-2.5 shadow-[0_-4px_12px_rgb(0_0_0/0.06)] md:hidden">
+        <div className="fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-line bg-surface/95 px-4 py-2.5 shadow-[0_-6px_16px_rgb(0_0_0/0.08)] backdrop-blur-md md:hidden">
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-lg leading-tight font-bold text-ink">{formatTaka(best.price, lang)}</span>
+            <span className="flex items-center gap-1.5">
+              <span className="text-lg leading-tight font-bold text-ink tabular-nums">{formatTaka(best.price, lang)}</span>
+              {off > 0 && (
+                <span className="rounded-full bg-sale-soft px-1.5 py-0.5 text-[11px] leading-none font-bold text-sale ring-1 ring-sale/25 tabular-nums">
+                  −{num(off)}%
+                </span>
+              )}
+            </span>
             <span className="truncate text-xs text-dim">{t.product.atStore(best.seller.name)}</span>
           </span>
           <BuyButton offer={best} className="h-11 px-5" />

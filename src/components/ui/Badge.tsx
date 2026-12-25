@@ -4,6 +4,7 @@ const TONES = {
   brand: "bg-brand-soft text-brand-text",
   gold: "bg-gold-soft text-gold-text",
   ok: "bg-ok-soft text-ok",
+  sale: "bg-sale-soft text-sale ring-1 ring-sale/25",
   neutral: "bg-surface-2 text-dim",
   solid: "bg-gold text-gold-ink",
 };

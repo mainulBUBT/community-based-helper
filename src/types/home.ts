@@ -18,11 +18,19 @@ export interface HomeRowData {
   items: CardSummary[];
 }
 
+export interface SpotlightSeller {
+  id: string;
+  name: string;
+  website: string | null;
+  logo?: string | null;
+}
+
 export interface HomeDealData {
   card: CardSummary;
   from: number;
   amount: number;
   daysAgo: number;
+  cheapestSeller?: SpotlightSeller | null;
 }
 
 export interface SpotlightCategory {
@@ -33,10 +41,14 @@ export interface SpotlightCategory {
   total: number;
 }
 
+export interface SpotlightItem extends CardSummary {
+  cheapestSeller?: SpotlightSeller | null;
+}
+
 export interface SpotlightData {
   slug: string;
   total: number;
-  items: CardSummary[];
+  items: SpotlightItem[];
 }
 
 export interface CompareOfferData {
@@ -59,6 +71,13 @@ export interface ComparePickData {
   variantLabel: string;
 }
 
+export interface HomeBrandData {
+  slug: string;
+  name: string;
+  count: number;
+  maxOff: number;
+}
+
 export interface HomeData {
   settings: SiteSettings;
   comparisons: ComparePickData[];
@@ -71,5 +90,8 @@ export interface HomeData {
     initial: SpotlightData | null;
   };
   brands: string[];
+  brandCards?: HomeBrandData[];
   sellers: Seller[];
+  sellerCounts?: Record<string, number>;
+  totalSellers?: number;
 }

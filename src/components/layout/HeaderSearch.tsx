@@ -11,7 +11,7 @@ export function HeaderSearch({ placement, examples }: { placement: "desktop" | "
   const show = !/^\/(search|category)(\/|$)/.test(current);
   if (placement === "desktop") {
     return (
-      <div className="hidden w-[clamp(200px,22vw,420px)] min-w-0 shrink md:block">
+      <div className="hidden w-[clamp(260px,30vw,430px)] shrink-0 md:block">
         {show && <SearchBox examples={examples} />}
       </div>
     );

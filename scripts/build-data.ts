@@ -150,7 +150,7 @@ async function main() {
   const catalog = { categories: raw.categories, products: raw.products, sellers: raw.sellers, offers: raw.offers, promos: raw.promos };
   const summaries = raw.products.map((product) => toCard(summarize(catalog, product)));
   await writeFile(path.join(OUT, "summaries.json"), JSON.stringify(summaries));
-  const spotlight = buildSpotlight(raw.categories, summaries);
+  const spotlight = buildSpotlight(raw.categories, summaries, raw.offers, raw.sellers);
   const spotlightDir = path.join(OUT, "spotlight");
   await rm(spotlightDir, { recursive: true, force: true });
   await mkdir(spotlightDir, { recursive: true });

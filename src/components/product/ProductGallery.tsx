@@ -184,7 +184,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
         onMouseMove={current ? moveLens : undefined}
         onMouseLeave={() => setLens(null)}
         {...(canHover ? {} : handlers)}
-        className={`group relative aspect-[16/11] touch-pan-y overflow-hidden rounded-lg border border-line-soft bg-white select-none md:aspect-[4/3] ${current && canHover ? "cursor-zoom-in" : ""}`}
+        className={`group relative aspect-[16/11] touch-pan-y overflow-hidden rounded-lg border border-line bg-white select-none md:aspect-[4/3] ${current && canHover ? "cursor-zoom-in" : ""}`}
       >
         {current ? (
           <div
@@ -223,8 +223,8 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
         )}
 
         {current && !lens && (
-          <span className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-md bg-surface/90 px-2 py-1 text-xs text-dim shadow-sm">
-            <ZoomIn size={14} aria-hidden="true" />
+          <span className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-surface/95 px-2.5 py-1 text-[11.5px] font-medium text-dim shadow-sm ring-1 ring-line-soft backdrop-blur-sm">
+            <ZoomIn size={13} aria-hidden="true" />
             {canHover ? t.product.hoverZoom : t.product.tapZoom}
           </span>
         )}
@@ -251,7 +251,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                 </button>
               </>
             )}
-            <span className="absolute right-3 bottom-3 rounded-md bg-surface/90 px-2 py-0.5 text-xs text-dim shadow-sm">
+            <span className="absolute right-3 bottom-3 rounded-full bg-surface/95 px-2.5 py-0.5 text-[11.5px] font-semibold text-ink shadow-sm ring-1 ring-line-soft backdrop-blur-sm tabular-nums">
               {num(active + 1)}/{num(alive.length)}
             </span>
           </>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, CircleCheck, Clock, Minus } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ChevronDown, CircleCheck, Clock, Minus } from "lucide-react";
 import { useState, type PointerEvent, type ReactNode } from "react";
 import { useElementWidth } from "@/hooks/useElementWidth";
 import { useI18n } from "@/hooks/useI18n";
@@ -17,10 +17,10 @@ const INSET = 8;
 
 function Tile({ label, value, note }: { label: string; value: ReactNode; note?: string }) {
   return (
-    <div className="flex min-w-0 flex-col gap-0.5 rounded-md border border-line-soft bg-surface-2/40 px-3 py-2.5">
-      <span className="text-xs text-dim">{label}</span>
-      <span className="text-base leading-tight font-bold tracking-tight text-ink md:text-lg">{value}</span>
-      {note && <span className="text-xs break-words text-dim">{note}</span>}
+    <div className="flex min-w-0 flex-col gap-0.5 rounded-md border border-line-soft bg-surface-2/50 px-3 py-2.5">
+      <span className="text-[11.5px] font-medium text-dim">{label}</span>
+      <span className="text-base leading-tight font-bold tracking-tight text-ink tabular-nums md:text-lg">{value}</span>
+      {note && <span className="text-[11.5px] break-words text-dim tabular-nums">{note}</span>}
     </div>
   );
 }
@@ -76,7 +76,7 @@ function Change({ from, to }: { from: number; to: number }) {
   }
   const Icon = down ? ArrowDownRight : ArrowUpRight;
   return (
-    <span className={`flex items-center gap-1 ${down ? "text-ok" : "text-sale"}`}>
+    <span className={`flex items-center gap-1 tabular-nums ${down ? "text-ok" : "text-sale"}`}>
       <Icon size={17} aria-hidden="true" />
       {formatTaka(Math.abs(diff), lang)}
     </span>
@@ -139,7 +139,7 @@ export function PriceChart({ history, offers }: { history: PricePoint[]; offers:
 
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[13px]">
-          <span className="min-w-0 truncate">
+          <span className="min-w-0 truncate tabular-nums">
             <span className="text-dim">{dayLabel(shown.day)}: </span>
             <strong className="text-ink">{formatTaka(shown.low, lang)}</strong>
             <span className="text-dim">, {shopOf(shown.lowOfferId)}</span>
@@ -187,26 +187,31 @@ export function PriceChart({ history, offers }: { history: PricePoint[]; offers:
         </div>
       </div>
 
-      <details className="text-[13px]">
-        <summary className="cursor-pointer font-semibold text-brand-text">{t.product.chartTable}</summary>
-        <table className="mt-2 w-full text-left">
-          <thead className="text-xs text-dim">
-            <tr>
-              <th className="py-1 font-semibold">{t.product.chartColDate}</th>
-              <th className="py-1 font-semibold">{t.product.chartColPrice}</th>
-              <th className="py-1 font-semibold">{t.product.chartColShop}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line-soft">
-            {[...changes].reverse().map((p) => (
-              <tr key={p.day}>
-                <td className="py-1.5">{dayLabel(p.day)}</td>
-                <td className="py-1.5 font-semibold text-ink">{formatTaka(p.low, lang)}</td>
-                <td className="py-1.5">{shopOf(p.lowOfferId)}</td>
+      <details className="group text-[13px]">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md border border-line bg-surface-2/50 px-3 py-2 font-semibold text-brand-text transition-colors hover:border-brand/40 hover:bg-brand-soft/60">
+          {t.product.chartTable}
+          <ChevronDown size={15} className="transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="mt-2.5 overflow-hidden rounded-md border border-line-soft">
+          <table className="w-full text-left">
+            <thead className="bg-surface-2/60 text-[11.5px] text-dim">
+              <tr>
+                <th className="px-3 py-2 font-semibold">{t.product.chartColDate}</th>
+                <th className="px-3 py-2 font-semibold">{t.product.chartColPrice}</th>
+                <th className="px-3 py-2 font-semibold">{t.product.chartColShop}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-line-soft">
+              {[...changes].reverse().map((p) => (
+                <tr key={p.day} className="transition-colors hover:bg-surface-2/35">
+                  <td className="px-3 py-2 text-dim">{dayLabel(p.day)}</td>
+                  <td className="px-3 py-2 font-semibold text-ink tabular-nums">{formatTaka(p.low, lang)}</td>
+                  <td className="px-3 py-2 text-ink">{shopOf(p.lowOfferId)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
     </figure>
   );

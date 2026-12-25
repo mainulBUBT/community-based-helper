@@ -114,9 +114,9 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
           e.preventDefault();
           submit(text);
         }}
-        className={`flex items-center gap-2 overflow-hidden rounded-lg border-2 border-brand bg-surface pl-3 ${hero ? "h-14" : "h-11"}`}
+        className={`flex overflow-hidden pl-3 transition-colors ${hero ? "h-14 items-center gap-2 rounded-lg border-2 border-brand bg-surface" : "h-[42px] items-stretch gap-2 rounded-md border border-line bg-surface-2/65 focus-within:border-brand focus-within:bg-surface"}`}
       >
-        <Search size={18} className="shrink-0 text-dim" aria-hidden="true" />
+        <Search size={17} className="shrink-0 self-center text-dim" aria-hidden="true" />
         <div className="relative h-full min-w-0 flex-1">
           {!text && <SearchHint examples={examples} />}
           <input
@@ -138,10 +138,13 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
             onFocus={warmUp}
             onBlur={() => setTimeout(() => setOpen(false), 120)}
             onKeyDown={onKeyDown}
-            className="h-full w-full bg-transparent text-base text-ink outline-none"
+            className={`h-full w-full bg-transparent text-ink outline-none ${hero ? "text-base" : "text-base md:text-sm"}`}
           />
         </div>
-        <button type="submit" className={`h-full bg-brand font-bold text-brand-ink hover:bg-brand-hover ${hero ? "px-6" : "px-4 text-sm"}`}>
+        <button
+          type="submit"
+          className={`flex shrink-0 items-center justify-center whitespace-nowrap font-bold transition-opacity ${hero ? "h-full bg-brand px-6 text-brand-ink hover:bg-brand-hover" : "min-w-[76px] self-stretch border-l border-line-soft bg-hero px-4 text-[13px] text-white hover:opacity-90"}`}
+        >
           {t.search.submit}
         </button>
       </form>

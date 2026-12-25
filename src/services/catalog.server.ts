@@ -5,7 +5,7 @@ import { BUDGET_MIN_PRODUCTS, BUDGETS } from "@/config/budgets";
 import { DEFAULT_SETTINGS } from "@/config/site";
 import type { SiteSettings } from "@/types/admin";
 import type { HomeData } from "@/types/home";
-import { pickHomeBrands, groupBrands, groupProductBrands, type BrandGroup } from "@/utils/brands";
+import { pickHomeBrandCards, pickHomeBrands, groupBrands, groupProductBrands, type BrandGroup } from "@/utils/brands";
 import { byStock, toCard } from "@/utils/catalog";
 import { belongsToCategory } from "@/utils/categories";
 import { brandSlug, safeUrl } from "@/utils/url";
@@ -65,36 +65,10 @@ export const { loadCatalog, listSummaries, listCategories, listSellers, listComp
   loadHistory,
 );
 
-export async function getHomeData(): Promise<HomeData> {
-  const [summaries, categories, allSellers, settings, comparisons, { offers }] = await Promise.all([
-    listSummaries(),
-    listCategories(),
-    listSellers(),
-    getSiteSettings(),
-    listComparisons(),
-    loadCatalog(),
-  ]);
-  const history = await loadHistory(offers.map((o) => o.id));
-  const spotlight = buildSpotlight(categories, summaries);
-  const sellers = [...allSellers].sort((a, b) => Number(b.verified) - Number(a.verified)).slice(0, 5);
-  return {
-    settings,
-    comparisons: compactComparePicks(comparisons),
-    tiles: buildCategoryTiles(categories, summaries),
-    totalModels: summaries.length,
-    rows: buildCategoryRows(categories, summaries),
-    deals: buildDeals(summaries, offers, history),
-    spotlight: {
-      categories: spotlight.categories,
-      initial: spotlight.categories.length ? spotlight.data[spotlight.categories[0].slug] ?? null : null,
-    },
-    brands: pickHomeBrands(summaries),
-    sellers,
-  };
-}
-
-export async function getSellersPage() {
-  const { sellers, products, offers } = await loadCatalog();
+function countProductsBySeller(
+  products: { id: string; variants: { id: string }[] }[],
+  offers: { variantId: string; sellerId: string }[],
+): Record<string, number> {
   const productOf = new Map(products.flatMap((p) => p.variants.map((v) => [v.id, p.id] as const)));
   const bySeller = new Map<string, Set<string>>();
   for (const offer of offers) {
@@ -103,7 +77,51 @@ export async function getSellersPage() {
     const set = bySeller.get(offer.sellerId) ?? new Set<string>();
     bySeller.set(offer.sellerId, set.add(product));
   }
-  const counts: Record<string, number> = Object.fromEntries([...bySeller].map(([id, set]) => [id, set.size]));
+  return Object.fromEntries([...bySeller].map(([id, set]) => [id, set.size]));
+}
+
+export async function getHomeData(): Promise<HomeData> {
+  const [summaries, categories, allSellers, settings, comparisons, { products, offers }] = await Promise.all([
+    listSummaries(),
+    listCategories(),
+    listSellers(),
+    getSiteSettings(),
+    listComparisons(),
+    loadCatalog(),
+  ]);
+  const history = await loadHistory(offers.map((o) => o.id));
+  const spotlight = buildSpotlight(categories, summaries, offers, allSellers);
+  const sellerCounts = countProductsBySeller(products, offers);
+  const sellers = [...allSellers]
+    .sort(
+      (a, b) =>
+        Number(b.verified) - Number(a.verified) ||
+        (sellerCounts[b.id] ?? 0) - (sellerCounts[a.id] ?? 0) ||
+        a.name.localeCompare(b.name),
+    )
+    .slice(0, 6);
+  return {
+    settings,
+    comparisons: compactComparePicks(comparisons),
+    tiles: buildCategoryTiles(categories, summaries),
+    totalModels: summaries.length,
+    rows: buildCategoryRows(categories, summaries),
+    deals: buildDeals(summaries, offers, history, allSellers),
+    spotlight: {
+      categories: spotlight.categories,
+      initial: spotlight.categories.length ? spotlight.data[spotlight.categories[0].slug] ?? null : null,
+    },
+    brands: pickHomeBrands(summaries),
+    brandCards: pickHomeBrandCards(summaries),
+    sellers,
+    sellerCounts,
+    totalSellers: allSellers.length,
+  };
+}
+
+export async function getSellersPage() {
+  const { sellers, products, offers } = await loadCatalog();
+  const counts = countProductsBySeller(products, offers);
   return { sellers, counts };
 }
 

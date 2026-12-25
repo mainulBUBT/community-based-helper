@@ -56,7 +56,7 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
           {t.home.compareEyebrow}
         </Badge>
         {saving > 0 && (
-          <Badge tone="gold">
+          <Badge tone="sale">
             {offPercent > 0 ? t.home.compareOff(num(offPercent)) : t.home.compareSaved(num(saving.toLocaleString(lang === "bn" ? "bn-BD" : "en-IN")))}
           </Badge>
         )}

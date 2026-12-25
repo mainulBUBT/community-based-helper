@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Children, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { Children, useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useI18n } from "@/hooks/useI18n";
 
 // এক কার্ড থেকে পরের কার্ডের দূরত্ব (ফাঁকসহ)
@@ -12,13 +12,39 @@ function cardStep(track: HTMLElement): number {
 
 // হাতে সরানো যায়: মোবাইলে সোয়াইপ, ডেস্কটপে মাউসে টেনে বা তীর চেপে; interval দিলে নিজে নিজেও সরে
 export function SlideTrack({ children, interval }: { children: ReactNode; interval?: number }) {
-  const { t } = useI18n();
+  const { t, num } = useI18n();
   const count = Children.count(children);
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const dragged = useRef(false);
   const [paused, setPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [current, setCurrent] = useState(1);
+  const [progress, setProgress] = useState(0);
+
+  const syncProgress = useCallback(() => {
+    const track = trackRef.current;
+    if (!track || count < 1) return;
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    const ratio = max > 0 ? Math.min(1, Math.max(0, track.scrollLeft / max)) : 0;
+    const step = cardStep(track);
+    const index = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+    setProgress(Math.round(ratio * 100));
+    setCurrent(Math.min(count, Math.max(1, index + 1)));
+  }, [count]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    syncProgress();
+    const ro = new ResizeObserver(syncProgress);
+    ro.observe(track);
+    track.addEventListener("scroll", syncProgress, { passive: true });
+    return () => {
+      ro.disconnect();
+      track.removeEventListener("scroll", syncProgress);
+    };
+  }, [syncProgress]);
 
   const slide = (direction: 1 | -1) => {
     const track = trackRef.current;
@@ -104,6 +130,45 @@ export function SlideTrack({ children, interval }: { children: ReactNode; interv
           <button type="button" onClick={() => slide(1)} aria-label={t.home.slideNext} className={`${arrow} -right-3`}>
             <ChevronRight size={18} aria-hidden="true" />
           </button>
+
+          <div className="mt-2.5 flex items-center justify-between gap-3 md:hidden">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+              {Boolean(interval) && (
+                <span
+                  aria-hidden="true"
+                  className={`size-2 shrink-0 rounded-full ${paused || dragging ? "bg-faint" : "bg-ok motion-safe:animate-pulse"}`}
+                />
+              )}
+              <div aria-hidden="true" className="h-1 flex-1 overflow-hidden rounded-full bg-surface-2">
+                <div
+                  className="h-full rounded-full bg-brand transition-[width] duration-300"
+                  style={{ width: `${Math.max(12, progress)}%` }}
+                />
+              </div>
+              <span className="shrink-0 text-[11px] font-semibold text-dim tabular-nums">
+                {num(current)} / {num(count)}
+              </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => slide(-1)}
+                aria-label={t.home.slidePrev}
+                className="flex size-8 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-brand hover:text-brand-text"
+              >
+                <ChevronLeft size={15} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => slide(1)}
+                aria-label={t.home.slideNext}
+                className="flex size-8 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-brand hover:text-brand-text"
+              >
+                <ChevronRight size={15} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </>
       )}
     </div>

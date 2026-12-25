@@ -93,7 +93,7 @@ export function AppShell({
             <div className="page-container flex h-16 items-center gap-3 lg:gap-4 2xl:gap-6">
               <Link
                 href={`${prefix}/`}
-                className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight text-ink"
+                className="flex min-w-[118px] shrink-0 items-center gap-2 text-xl font-bold tracking-tight text-ink"
               >
                 <BrandMark size={32} />
                 {siteName}
@@ -106,9 +106,9 @@ export function AppShell({
                 <Link
                   href={`${prefix}/saved/`}
                   aria-label={t.nav.saved}
-                  className="hidden size-10 items-center justify-center rounded-lg border border-line text-ink hover:border-brand md:flex"
+                  className="hidden size-9 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-brand/60 hover:bg-surface-2 hover:text-brand-text md:flex"
                 >
-                  <Bookmark size={18} aria-hidden="true" />
+                  <Bookmark size={17} aria-hidden="true" />
                 </Link>
                 <LanguageButton />
                 <ThemeButton />

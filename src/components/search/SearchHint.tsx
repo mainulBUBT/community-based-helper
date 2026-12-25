@@ -32,7 +32,7 @@ export function SearchHint({ examples = [] }: { examples?: string[] }) {
   const previous = index > 0 ? words[(index - 1) % words.length] : null;
 
   return (
-    <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center gap-1 overflow-hidden text-base whitespace-nowrap text-dim">
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center gap-1 overflow-hidden text-[13.5px] whitespace-nowrap text-dim sm:text-sm">
       {t.search.hintLead}
       <span className="relative h-6 min-w-0 flex-1 overflow-hidden leading-6">
         {previous && (

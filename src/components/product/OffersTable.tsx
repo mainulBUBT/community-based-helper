@@ -81,7 +81,7 @@ function PromoSheet({ promos, offer, link }: { promos: Promo[]; offer: OfferView
                   </span>
                   <span className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-sm leading-relaxed font-medium">{promo.text}</span>
-                    {meta && <span className="text-xs text-faint">{meta}</span>}
+                    {meta && <span className="text-xs text-dim">{meta}</span>}
                   </span>
                 </li>
               );
@@ -103,13 +103,13 @@ function InfoLine({ icon: Icon, parts }: { icon: LucideIcon; parts: string[] }) 
   if (!parts.length) return null;
   return (
     <span className="flex min-w-0 items-start gap-2 text-xs leading-5 text-dim">
-      <Icon size={14} className="mt-0.5 shrink-0 text-faint" aria-hidden="true" />
+      <Icon size={14} className="mt-0.5 shrink-0 text-dim/80" aria-hidden="true" />
       <span className="min-w-0 break-words">{parts.join(" · ")}</span>
     </span>
   );
 }
 
-function OfferRow({ offer, official, best, warranty, showCondition, commodity, inflated, sharedLink, variantHint, deliveryClass }: { offer: OfferView; official: number | null; best: boolean; warranty: boolean; showCondition: boolean; commodity: boolean; inflated: boolean; sharedLink: boolean; variantHint: string | null; deliveryClass: string | null | undefined }) {
+function OfferRow({ offer, official, lowest, best, warranty, showCondition, commodity, inflated, sharedLink, variantHint, deliveryClass }: { offer: OfferView; official: number | null; lowest: number | null; best: boolean; warranty: boolean; showCondition: boolean; commodity: boolean; inflated: boolean; sharedLink: boolean; variantHint: string | null; deliveryClass: string | null | undefined }) {
   const { t, ago, lang, prefix, num } = useI18n();
   const { seller } = offer;
   const link = withAffiliate(offer.url ?? seller.website, seller.affiliateCode);
@@ -129,11 +129,12 @@ function OfferRow({ offer, official, best, warranty, showCondition, commodity, i
   const sellerTitle = storeTitle({ commodity }, offer);
 
   const stock = offer.inStock === null ? t.stock.unknown : offer.inStock ? t.stock.yes : t.stock.no;
-  const stockDot = offer.inStock === null ? "bg-faint" : offer.inStock ? "bg-ok" : "bg-danger";
+  const stockDot = offer.inStock === null ? "bg-dim/50" : offer.inStock ? "bg-ok" : "bg-danger";
+  const priceGap = !best && lowest != null && offer.inStock !== false && offer.price > lowest ? offer.price - lowest : 0;
   const warrantyBadge = warrantyBadgeLabel(t, offer, warranty);
   // badge-এ যে ওয়ারেন্টির নাম ইতিমধ্যে আছে সেটা নিচের লাইনে আবার দেখানো হয় না
   const warrantyParts = warrantyDetails(t, offer, num).filter((part) => !showCondition || part !== warrantyBadge);
-  const action = `flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors md:h-10 md:px-4 md:text-sm ${best ? "bg-cta text-cta-ink hover:bg-cta-hover" : "border border-line bg-surface text-ink hover:border-brand hover:text-brand"}`;
+  const action = `flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors md:h-10 md:px-4 md:text-sm ${best ? "bg-cta text-cta-ink hover:bg-cta-hover" : "border border-line bg-surface text-ink hover:border-brand/50 hover:text-brand-text"}`;
 
   const actionButton = link ? (
     <a href={link} target="_blank" rel="noopener nofollow" onClick={() => trackEvent("store-click", `/seller/${seller.id}/`)} className={action}>
@@ -153,7 +154,7 @@ function OfferRow({ offer, official, best, warranty, showCondition, commodity, i
   const badgeItems = hasBadges ? (
     <>
       {/* কমোডিটি পণ্যে দোকান যে ব্র্যান্ডের প্যাকেট বেচে সেটাই আলাদা — নামের পাশে লেবেল */}
-      {offer.brand && <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[10.5px] font-semibold text-dim">{offer.brand}</span>}
+      {offer.brand && <span className="inline-flex shrink-0 items-center rounded-xs bg-surface-2 px-1.5 py-0.5 text-[11px] font-semibold text-dim">{offer.brand}</span>}
       {showCondition && (
         <Badge size="sm" tone={warrantyTone(offer, warranty) ?? TONE[offer.condition] ?? "neutral"}>
           <span className="whitespace-nowrap">{warrantyBadge}</span>
@@ -168,14 +169,16 @@ function OfferRow({ offer, official, best, warranty, showCondition, commodity, i
   ) : null;
 
   return (
-    <li className={`flex flex-col gap-2 px-4 py-4 transition-colors md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-x-6 md:px-5 md:py-5 ${best ? "bg-ok-soft/35" : ""}`}>
+    <li className={`flex flex-col gap-2 px-4 py-4 transition-colors md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-x-6 md:px-5 md:py-5 ${best ? "border-l-[3px] border-l-ok bg-ok-soft/40 pl-[13px] md:pl-[17px]" : "hover:bg-surface-2/30"}`}>
       <div className="flex min-w-0 items-start gap-3">
-        <SellerLogo seller={seller} size={36} />
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-white p-1 ring-1 ring-line-soft">
+          <SellerLogo seller={seller} size={30} />
+        </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <div className="flex min-w-0 items-start justify-between gap-3">
             <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row md:flex-wrap md:items-center md:gap-x-2 md:gap-y-1.5">
               <div className="flex min-w-0 items-center gap-1.5">
-                <Link href={`${prefix}/seller/${seller.id}/`} className="min-w-0 truncate text-[15px] leading-snug font-semibold text-ink hover:text-brand">
+                <Link href={`${prefix}/seller/${seller.id}/`} className="min-w-0 truncate text-[15px] leading-snug font-semibold text-ink transition-colors hover:text-brand-text">
                   {seller.name}
                 </Link>
                 <VerifiedBadge verified={seller.verified} lang={lang} />
@@ -183,10 +186,15 @@ function OfferRow({ offer, official, best, warranty, showCondition, commodity, i
               {badgeItems && <div className="flex flex-wrap items-center gap-1.5 md:gap-2">{badgeItems}</div>}
             </div>
 
-            <span className="flex shrink-0 flex-col items-end md:hidden">
-              {best && <span className="text-[11px] leading-4 font-semibold text-ok">{t.product.cheapest}</span>}
-              <span className="text-[18px] leading-tight font-semibold tracking-tight text-ink tabular-nums">{formatTaka(offer.price, lang)}</span>
-              {oldPrice && oldPrice > offer.price && <span className="text-xs leading-4 text-faint line-through tabular-nums">{formatTaka(oldPrice, lang)}</span>}
+            <span className="flex shrink-0 flex-col items-end gap-0.5 md:hidden">
+              {best && (
+                <span className="rounded-full bg-ok-soft px-2 py-0.5 text-[11px] leading-none font-bold text-ok ring-1 ring-ok/25">
+                  {t.product.cheapest}
+                </span>
+              )}
+              <span className="text-[18px] leading-tight font-bold tracking-tight text-ink tabular-nums">{formatTaka(offer.price, lang)}</span>
+              {oldPrice && oldPrice > offer.price && <span className="text-[11.5px] leading-4 text-dim line-through tabular-nums">{formatTaka(oldPrice, lang)}</span>}
+              {priceGap > 0 && <span className="text-[11px] leading-4 font-medium text-dim tabular-nums">+{formatTaka(priceGap, lang)}</span>}
             </span>
           </div>
 
@@ -231,10 +239,15 @@ function OfferRow({ offer, official, best, warranty, showCondition, commodity, i
       </div>
 
       <div className="hidden shrink-0 items-center gap-6 self-center md:flex">
-        <span className="flex flex-col items-end">
-          {best && <span className="text-[11px] leading-4 font-semibold text-ok">{t.product.cheapest}</span>}
-          <span className="text-[20px] leading-tight font-semibold tracking-tight text-ink tabular-nums">{formatTaka(offer.price, lang)}</span>
-          {oldPrice && oldPrice > offer.price && <span className="text-xs leading-4 text-faint line-through tabular-nums">{formatTaka(oldPrice, lang)}</span>}
+        <span className="flex flex-col items-end gap-0.5">
+          {best && (
+            <span className="rounded-full bg-ok-soft px-2 py-0.5 text-[11px] leading-none font-bold text-ok ring-1 ring-ok/25">
+              {t.product.cheapest}
+            </span>
+          )}
+          <span className="text-[20px] leading-tight font-bold tracking-tight text-ink tabular-nums">{formatTaka(offer.price, lang)}</span>
+          {oldPrice && oldPrice > offer.price && <span className="text-xs leading-4 text-dim line-through tabular-nums">{formatTaka(oldPrice, lang)}</span>}
+          {priceGap > 0 && <span className="text-[11px] leading-4 font-medium text-dim tabular-nums">+{formatTaka(priceGap, lang)}</span>}
         </span>
 
         {actionButton && <span className="flex shrink-0">{actionButton}</span>}
@@ -270,6 +283,7 @@ export function OffersTable({ offers, official, warranty, showCondition, commodi
           key={offer.id}
           offer={offer}
           official={official}
+          lowest={lowest}
           best={available.includes(offer) && offer.price === lowest}
           warranty={warranty}
           showCondition={showCondition}
