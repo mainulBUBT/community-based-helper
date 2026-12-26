@@ -40,4 +40,33 @@ export function responsiveImage(
   return { ...primary, fallback: rest.length ? JSON.stringify(rest) : undefined };
 }
 
-export const imageFallbackScript = `(function(){document.addEventListener("error",function(event){var img=event.target;if(!img||img.tagName!=="IMG")return;if(!img.hasAttribute("data-fb-direct")){var src=img.getAttribute("src")||"";var m=src.match(/[?&]url=([^&]+)/);if(src.indexOf("images.weserv.nl")!==-1&&m){try{img.setAttribute("data-fb-direct","1");img.removeAttribute("srcset");img.removeAttribute("sizes");img.setAttribute("src",decodeURIComponent(m[1]));return}catch(e){}}}var raw=img.getAttribute("data-fb");if(raw){var steps;try{steps=JSON.parse(raw)}catch(e){steps=null}var index=Number(img.getAttribute("data-fb-i")||"0");if(steps&&index<steps.length){img.setAttribute("data-fb-i",String(index+1));img.removeAttribute("srcset");img.removeAttribute("sizes");img.setAttribute("src",steps[index]);return}}var fallback=img.nextElementSibling;if(fallback&&fallback.hasAttribute("data-fb-fallback")){img.style.display="none";fallback.style.display=""}},true)})();`;
+// weserv ঝুলে থাকলে error ইভেন্টই আসে না, ছবির জায়গা ফাঁকাই থেকে যায় — তাই ৬ সেকেন্ড পরও
+// লোড না হওয়া ছবিকে ফলব্যাকের পরের ধাপে (weserv → আসল URL → পরের ছবি → আইকন) এগিয়ে দেওয়া হয়
+export const imageFallbackScript = `(function(){
+var GAP=6000;
+function advance(img){
+var src=img.getAttribute("src")||"";
+if(!img.hasAttribute("data-fb-direct")){
+img.setAttribute("data-fb-direct","1");
+var m=src.match(/[?&]url=([^&]+)/);
+if(src.indexOf("images.weserv.nl")!==-1&&m){img.removeAttribute("srcset");img.removeAttribute("sizes");img.src=decodeURIComponent(m[1]);img.setAttribute("data-fb-t",String(Date.now()));return}
+}
+var list;try{list=JSON.parse(img.getAttribute("data-fb")||"null")}catch(e){list=null}
+var i=Number(img.getAttribute("data-fb-i")||"0");
+if(list&&i<list.length){img.setAttribute("data-fb-i",String(i+1));img.removeAttribute("srcset");img.removeAttribute("sizes");img.src=list[i];img.setAttribute("data-fb-t",String(Date.now()));return}
+img.setAttribute("data-fb-done","1");
+var fb=img.nextElementSibling;
+if(fb&&fb.hasAttribute("data-fb-fallback")){img.style.display="none";fb.style.display=""}
+}
+document.addEventListener("error",function(e){var img=e.target;if(img&&img.tagName==="IMG"&&!img.hasAttribute("data-fb-done"))advance(img)},true);
+setInterval(function(){
+var now=Date.now(),imgs=document.images;
+for(var i=0;i<imgs.length;i++){
+var img=imgs[i];
+if(img.hasAttribute("data-fb-done")||img.complete)continue;
+var t=Number(img.getAttribute("data-fb-t"));
+if(!t){img.setAttribute("data-fb-t",String(now));continue}
+if(now-t>GAP)advance(img);
+}
+},2000);
+})();`;

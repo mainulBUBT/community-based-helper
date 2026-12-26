@@ -77,7 +77,8 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
               width={160}
               height={160}
               alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
               referrerPolicy="no-referrer"
               onError={failImage}

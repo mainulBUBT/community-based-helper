@@ -1,7 +1,7 @@
 // build এর আগে Supabase থেকে পুরো ক্যাটালগ এনে public/data/catalog/ এ বেক করে।
 // সাইট তখন ভিজিটরের ডেটা CDN থেকে দেয়, Supabase এ egress হয় না।
 // Supabase যুক্ত না থাকলে নমুনা ডেটা বেক হয় (ডেমো মোড)।
-import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { DEFAULT_SETTINGS } from "../src/config/site";
@@ -16,6 +16,65 @@ import type { CategoryInfo, Offer, PricePoint, Product, Promo, Seller } from "..
 const OUT = path.join(process.cwd(), "public", "data", "catalog");
 const LOGOS = path.join(process.cwd(), "public", "sellers");
 const SINCE = new Date(Date.now() - 31 * 86400000).toISOString();
+
+// মরা ছবির লিংক আগেই বাদ দিতে প্রতিটা ইউনিক ছবির URL একবার করে জিজ্ঞেস; ফল ক্যাশে থাকে
+// (.cache/image-checks.json) — ঠিক থাকা লিংক সপ্তাহে একবার, মরা লিংক দিনে একবার আবার দেখা হয়
+const IMAGE_CACHE = path.join(process.cwd(), ".cache", "image-checks.json");
+const IMAGE_OK_TTL = 7 * 86400000;
+const IMAGE_DEAD_TTL = 86400000;
+const IMAGE_CONCURRENCY = 12;
+const IMAGE_TIMEOUT = 8000;
+const IMAGE_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36";
+
+interface ImageCheck {
+  ok: boolean;
+  t: number;
+}
+
+async function imageAlive(url: string): Promise<boolean> {
+  try {
+    const res = await fetch(url, { method: "HEAD", headers: { "User-Agent": IMAGE_UA }, redirect: "follow", signal: AbortSignal.timeout(IMAGE_TIMEOUT) });
+    if (res.ok) return true;
+    // কিছু সার্ভার HEAD নেয় না (405/501) বা বট-UA আটকায় — GET-এ আবার দেখা
+    if (res.status !== 405 && res.status !== 501 && res.status !== 403) return false;
+  } catch {}
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": IMAGE_UA, Range: "bytes=0-0" }, redirect: "follow", signal: AbortSignal.timeout(IMAGE_TIMEOUT) });
+    await res.body?.cancel();
+    return res.status < 400;
+  } catch {
+    return false;
+  }
+}
+
+async function checkImages(products: Product[]): Promise<Map<string, boolean>> {
+  const urls = [...new Set(products.flatMap((product) => product.images ?? []))];
+  let cache: Record<string, ImageCheck> = {};
+  try {
+    cache = JSON.parse(await readFile(IMAGE_CACHE, "utf8")) as Record<string, ImageCheck>;
+  } catch {}
+  const now = Date.now();
+  const due = urls.filter((url) => {
+    const hit = cache[url];
+    if (!hit) return true;
+    const ttl = hit.ok ? IMAGE_OK_TTL : IMAGE_DEAD_TTL;
+    return now - hit.t > ttl;
+  });
+  let index = 0;
+  const worker = async () => {
+    while (index < due.length) {
+      const url = due[index++];
+      const ok = await imageAlive(url);
+      cache[url] = { ok, t: now };
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(IMAGE_CONCURRENCY, due.length) }, worker));
+  await mkdir(path.dirname(IMAGE_CACHE), { recursive: true });
+  await writeFile(IMAGE_CACHE, JSON.stringify(cache));
+  const dead = urls.filter((url) => cache[url]?.ok === false);
+  console.log(`ছবি যাচাই: ${urls.length} লিংক, ${due.length} নতুন দেখা, ${dead.length} মরা`);
+  return new Map(urls.map((url) => [url, cache[url]?.ok ?? true]));
+}
 
 // Supabase একবারে ১০০০ সারির বেশি দেয় না
 async function all<T>(run: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
@@ -92,6 +151,15 @@ async function main() {
   const sellers = source.sellers.map((seller) => ({ ...seller, logo: logos.get(seller.id) ?? null }));
   // বন্ধ (active=false) পণ্য বেক হয় না — পুরনো পণ্য ক্যাটাগরি আর লিংক থেকে বাদ পড়ে
   const raw = { ...source, categories, sellers, products: source.products.filter((p) => p.active !== false && shown.has(p.category)) };
+
+  // মরা ছবির লিংক বাদ — যে পণ্যের সব ছবি মরা সেটা হোমের তাকে আসবে না (home-builder ফাঁকা images বাদ দেয়)
+  const checks = await checkImages(raw.products);
+  const before = new Map(raw.products.map((product) => [product.slug, (product.images ?? []).length]));
+  for (const product of raw.products) product.images = (product.images ?? []).filter((src) => checks.get(src) !== false);
+  const imageless = raw.products.filter((product) => (product.images ?? []).length === 0);
+  if (imageless.length) {
+    console.warn(`⚠️  ${imageless.length} পণ্যের ছবি কোনোটাই খোলে না (হোমের তাক থেকে বাদ): ${imageless.slice(0, 8).map((p) => `${p.name} (আগে ${before.get(p.slug)})`).join(", ")}`);
+  }
 
   // ভ্যারিয়েন্ট আর অফারকে পণ্যের ভাগ অনুযায়ী ফাইলে ভাগ করা — বড় ক্যাটালগে এক ফাইল হালকা থাকে
   const variantCategory = new Map<string, string>();
