@@ -61,7 +61,7 @@ export function AppShell({
   children: ReactNode;
 }) {
   const { t, prefix } = i18nFor(lang);
-  const siteName = lang === "en" && settings.nameEn ? settings.nameEn : settings.name;
+  const siteName = settings.name;
   const top = categories.filter((category) => !category.parent);
   const banner = {
     bannerEnabled: settings.bannerEnabled,

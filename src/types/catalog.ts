@@ -195,6 +195,13 @@ export interface OfferView extends Offer {
   promos: Promo[];
 }
 
+export interface SellerPreview {
+  id: string;
+  name: string;
+  website: string | null;
+  logo?: string | null;
+}
+
 export interface ProductSummary {
   product: Product;
   lowest: number | null;
@@ -203,6 +210,7 @@ export interface ProductSummary {
   compareAt: number | null;
   inStock: boolean;
   sellerCount: number;
+  sellers?: SellerPreview[];
   drop: number | null;
 }
 
@@ -225,6 +233,7 @@ export interface CardSummary {
   compareAt: number | null;
   inStock: boolean;
   sellerCount: number;
+  sellers?: SellerPreview[];
 }
 
 export interface Alternative {

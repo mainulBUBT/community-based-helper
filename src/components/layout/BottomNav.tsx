@@ -41,7 +41,7 @@ export function BottomNav({ lang }: { lang: Lang }) {
               aria-current={active ? "page" : undefined}
               className="flex h-16 flex-col items-center justify-end gap-1 pb-2 text-[11px] font-bold text-brand"
             >
-              <span className="-mt-7 flex size-13 items-center justify-center rounded-full border-4 border-surface bg-brand text-brand-ink shadow-lg">
+              <span className="-mt-7 flex size-13 items-center justify-center rounded-full border-4 border-surface bg-hero text-white shadow-lg">
                 <Icon size={24} strokeWidth={2.2} aria-hidden="true" />
               </span>
               {t.nav[key]}

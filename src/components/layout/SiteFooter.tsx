@@ -1,6 +1,5 @@
 import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";
 import type { SiteSettings } from "@/types/admin";
@@ -9,7 +8,13 @@ import { categoryPath } from "@/utils/url";
 import { BrandMark } from "./BrandMark";
 import { FooterMobile } from "./FooterMobile";
 
-const link = "text-sm text-white/75 hover:text-white";
+const navLink =
+  "w-fit text-[13.5px] leading-relaxed text-white/70 transition-colors hover:text-live";
+const headingClass =
+  "mb-1 text-[12px] font-bold tracking-[0.08em] text-white/95 uppercase";
+const headingBnClass = "mb-1 text-[13.5px] font-bold text-white";
+const listSiteClass =
+  "inline-flex h-9 items-center gap-2 rounded-md bg-brand px-3.5 text-[13px] font-semibold text-brand-ink shadow-soft transition-colors hover:bg-brand-hover";
 
 // lucide-react এ আর brand icon নেই, তাই ফেসবুকের "f" নিজে এঁকেছি
 function FacebookIcon({ size }: { size: number }) {
@@ -28,6 +33,32 @@ function YouTubeIcon({ size }: { size: number }) {
   );
 }
 
+function FooterContactLink({
+  href,
+  icon: Icon,
+  label,
+  tabular = false,
+}: {
+  href: string;
+  icon: typeof Phone;
+  label: string;
+  tabular?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      className="group flex min-w-0 flex-1 items-center gap-3 rounded-md border border-white/[0.08] bg-white/[0.04] px-3 py-2.5 transition-colors hover:border-live/35 hover:bg-white/[0.08]"
+    >
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-brand/20 text-live transition-colors group-hover:bg-brand group-hover:text-brand-ink">
+        <Icon size={15} aria-hidden="true" />
+      </span>
+      <span className={`min-w-0 truncate text-[13px] font-medium text-white/85 group-hover:text-white ${tabular ? "tabular-nums" : ""}`}>
+        {label}
+      </span>
+    </a>
+  );
+}
+
 export function SiteFooter({
   settings,
   categories,
@@ -38,7 +69,10 @@ export function SiteFooter({
   lang: Lang;
 }) {
   const { t, num, prefix } = i18nFor(lang);
-  const siteName = lang === "en" && settings.nameEn ? settings.nameEn : settings.name;
+  const siteName = settings.name;
+  const topCategories = categories.filter((c) => !c.parent);
+  const hasContact = Boolean(settings.phone || settings.email);
+  const colTitle = lang === "en" ? headingClass : headingBnClass;
   const socials = [
     settings.facebook && { href: settings.facebook, label: "Facebook", icon: FacebookIcon },
     settings.youtube && { href: settings.youtube, label: "YouTube", icon: YouTubeIcon },
@@ -46,87 +80,145 @@ export function SiteFooter({
 
   return (
     <>
-      <footer className="mt-12 hidden bg-hero text-white md:block">
-        <div className="page-container grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-3">
-            <Link href={`${prefix}/`} className="flex items-center gap-2 text-xl font-bold">
-              <BrandMark size={32} inverted />
-              {siteName}
+      <footer className="relative mt-12 hidden overflow-hidden bg-footer text-white md:block">
+        <div
+          aria-hidden="true"
+          className="h-px bg-gradient-to-r from-transparent via-brand/70 to-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-brand/10 blur-3xl"
+        />
+
+        <div
+          className={`page-container relative grid gap-8 py-12 md:grid-cols-2 lg:gap-6 xl:gap-10 ${
+            hasContact
+              ? "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)_minmax(0,0.75fr)_minmax(0,1.3fr)]"
+              : "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]"
+          }`}
+        >
+          <div className="flex flex-col gap-4 md:col-span-2 lg:col-span-1">
+            <Link href={`${prefix}/`} className="flex w-fit items-center gap-2.5 text-xl font-bold tracking-tight text-white">
+              <BrandMark size={36} inverted />
+              <span>{siteName}</span>
             </Link>
-            <p className="text-sm text-white/75">{(lang === "en" ? settings.taglineEn : settings.tagline) || t.footer.tagline}</p>
-          </div>
-          <nav aria-label={t.footer.categories} className="flex flex-col gap-2">
-            <span className="mb-1 text-sm font-bold">{t.footer.categories}</span>
-            <div className="thin-scrollbar grid max-h-60 grid-cols-2 gap-x-6 gap-y-2 overflow-y-auto pr-2">
-              {categories.map((c) => (
-                <Link key={c.slug} href={categoryPath(prefix, c.slug)} className={link}>
-                  {lang === "en" ? c.nameEn : c.name}
+            <p className="max-w-[34ch] text-[13.5px] leading-relaxed text-white/70">
+              {(lang === "en" ? settings.taglineEn : settings.tagline) || t.footer.tagline}
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {settings.email ? (
+                <a
+                  href={`mailto:${settings.email}?subject=${encodeURIComponent(t.footer.listSiteSubject)}`}
+                  className={listSiteClass}
+                >
+                  <Mail size={14} aria-hidden="true" />
+                  {t.footer.listSite}
+                </a>
+              ) : (
+                <Link href={`${prefix}/contact/`} className={listSiteClass}>
+                  <Mail size={14} aria-hidden="true" />
+                  {t.footer.listSite}
                 </Link>
+              )}
+              {socials.map(({ href, label, icon: Icon }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={label}
+                  className="flex size-9 items-center justify-center rounded-md border border-white/10 bg-white/[0.05] text-white/80 transition-colors hover:border-live/45 hover:bg-white/10 hover:text-white"
+                >
+                  <Icon size={16} />
+                </a>
               ))}
             </div>
-          </nav>
+          </div>
+
           <nav aria-label={t.footer.explore} className="flex flex-col gap-2">
-            <span className="mb-1 text-sm font-bold">{t.footer.explore}</span>
-            <Link href={`${prefix}/search/?sort=drop`} className={link}>
+            <span className={colTitle}>{t.footer.explore}</span>
+            <Link href={`${prefix}/search/?sort=drop`} className={navLink}>
               {t.nav.drops}
             </Link>
-            <Link href={`${prefix}/sellers/`} className={link}>
+            <Link href={`${prefix}/compare/`} className={navLink}>
+              {t.nav.compare}
+            </Link>
+            <Link href={`${prefix}/sellers/`} className={navLink}>
               {t.nav.sellers}
             </Link>
-            <Link href={`${prefix}/saved/`} className={link}>
+            <Link href={`${prefix}/saved/`} className={navLink}>
               {t.nav.saved}
             </Link>
-            <Link href={`${prefix}/about/`} className={link}>
+            <Link href="/sona-rupa/" className={navLink}>
+              {t.footer.goldRates}
+            </Link>
+          </nav>
+
+          <nav aria-label={t.footer.support} className="flex flex-col gap-2">
+            <span className={colTitle}>{t.footer.support}</span>
+            <Link href={`${prefix}/about/`} className={navLink}>
               {t.about.title}
             </Link>
-            <Link href={`${prefix}/faq/`} className={link}>
+            <Link href={`${prefix}/faq/`} className={navLink}>
               {t.faq.title}
             </Link>
-            <Link href={`${prefix}/contact/`} className={link}>
+            <Link href={`${prefix}/contact/`} className={navLink}>
               {t.contact.title}
             </Link>
-            <SubmitPriceButton className={`${link} text-left`}>
-              {t.footer.reportPrice}
-            </SubmitPriceButton>
           </nav>
-          {(settings.phone || settings.email || settings.facebook || settings.youtube) && (
-            <div className="flex flex-col gap-2">
-              <span className="mb-1 text-sm font-bold">{t.footer.contact}</span>
-              {settings.phone && (
-                <a href={`tel:${settings.phone}`} className={`${link} flex items-center gap-2`}>
-                  <Phone size={15} aria-hidden="true" />
-                  {settings.phone}
-                </a>
-              )}
-              {settings.email && (
-                <a href={`mailto:${settings.email}`} className={`${link} flex items-center gap-2`}>
-                  <Mail size={15} aria-hidden="true" />
-                  {settings.email}
-                </a>
-              )}
-              {settings.facebook && (
-                <a href={settings.facebook} target="_blank" rel="noopener" className={`${link} flex items-center gap-2`}>
-                  <FacebookIcon size={15} />
-                  Facebook
-                </a>
-              )}
-              {settings.youtube && (
-                <a href={settings.youtube} target="_blank" rel="noopener" className={`${link} flex items-center gap-2`}>
-                  <YouTubeIcon size={15} />
-                  YouTube
-                </a>
-              )}
+
+          {hasContact && (
+            <div className="flex flex-col gap-2.5 md:col-span-2 lg:col-span-1">
+              <span className={colTitle}>{t.footer.contact}</span>
+              <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
+                {settings.phone && (
+                  <FooterContactLink href={`tel:${settings.phone}`} icon={Phone} label={settings.phone} tabular />
+                )}
+                {settings.email && (
+                  <FooterContactLink href={`mailto:${settings.email}`} icon={Mail} label={settings.email} />
+                )}
+              </div>
             </div>
           )}
         </div>
-        <div className="border-t border-white/10">
+
+        {topCategories.length > 0 && (
+          <div className="relative border-t border-white/[0.08]">
+            <div className="page-container flex flex-col gap-3 py-5 lg:flex-row lg:items-baseline lg:gap-5">
+              <span
+                className={`shrink-0 text-white/55 ${
+                  lang === "en"
+                    ? "text-[11px] font-bold tracking-[0.12em] uppercase"
+                    : "text-[12px] font-bold"
+                }`}
+              >
+                {t.footer.categories}
+              </span>
+              <nav aria-label={t.footer.categories} className="flex flex-wrap gap-1.5">
+                {topCategories.map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={categoryPath(prefix, c.slug)}
+                    className="rounded-xs border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-[12.5px] font-medium text-white/70 transition-colors hover:border-live/35 hover:bg-white/[0.08] hover:text-white"
+                  >
+                    {lang === "en" ? c.nameEn : c.name}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </div>
+        )}
+
+        <div className="relative border-t border-white/[0.08] bg-black/20">
           <div className="page-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
-            <p className="text-xs text-white/60">{t.footer.rights(siteName, num(new Date().getFullYear()))}</p>
-            <nav aria-label={t.footer.more} className="flex gap-4">
-              <Link href={`${prefix}/privacy/`} className="text-xs text-white/60 hover:text-white">
+            <p className="text-[12px] text-white/55">
+              {t.footer.rights(siteName, num(new Date().getFullYear()))}
+            </p>
+            <nav aria-label={t.footer.more} className="flex items-center gap-5">
+              <Link href={`${prefix}/privacy/`} className="text-[12px] text-white/60 transition-colors hover:text-white">
                 {t.privacy.title}
               </Link>
-              <Link href={`${prefix}/terms/`} className="text-xs text-white/60 hover:text-white">
+              <Link href={`${prefix}/terms/`} className="text-[12px] text-white/60 transition-colors hover:text-white">
                 {t.terms.title}
               </Link>
             </nav>

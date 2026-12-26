@@ -29,7 +29,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   tagline: "বিশ্বস্ত সব দোকানের দাম মিলিয়ে দেখুন, কেনার আগেই জানুন কোথায় সবচেয়ে কম।",
   taglineEn: "Compare prices from trusted shops in Bangladesh and know where it's cheapest before you buy.",
   phone: null,
-  email: null,
+  email: "mainulverse@gmail.com",
   facebook: null,
   youtube: "https://www.youtube.com/@dordamApp",
   logoUrl: null,

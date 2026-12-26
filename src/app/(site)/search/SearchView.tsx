@@ -23,13 +23,13 @@ import { trackView } from "@/services/analytics";
 import { listSummaries } from "@/services/catalog";
 import { AXES, type Axis, type ProductSummary } from "@/types/catalog";
 import { byBrandCount, groupBrands } from "@/utils/brands";
-import { byStock } from "@/utils/catalog";
+import { byStock, discountPercent } from "@/utils/catalog";
 import { hasTypo, rankProducts, suggestQueries } from "@/utils/search";
 import { formatTaka } from "@/utils/format";
 import { brandSlug, categoryPath } from "@/utils/url";
 import { sortAxisValues } from "@/utils/variants";
 
-const SORTS = ["popular", "cheap", "expensive", "drop"] as const;
+const SORTS = ["popular", "cheap", "expensive", "drop", "off"] as const;
 const PAGE_SIZE = 30;
 type Sort = (typeof SORTS)[number];
 
@@ -41,6 +41,7 @@ const COMPARE: Record<Sort, (a: ProductSummary, b: ProductSummary) => number> = 
   cheap: (a, b) => (a.lowest ?? Infinity) - (b.lowest ?? Infinity),
   expensive: (a, b) => (b.lowest ?? -1) - (a.lowest ?? -1),
   drop: (a, b) => (b.drop ?? 0) - (a.drop ?? 0),
+  off: (a, b) => discountPercent(b) - discountPercent(a) || (b.drop ?? 0) - (a.drop ?? 0),
 };
 
 const axisValues = (summaries: ProductSummary[], axis: Axis) =>
@@ -90,6 +91,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   const [drawer, setDrawer] = useState(false);
 
   const query = params.get("q") ?? "";
+  const minOff = num(params.get("minOff"));
   const filters = readFilters(params, category, brand);
 
   // প্রতিটা অক্ষরে নয়, খোঁজা শেষ হলে একবার: অ্যাডমিন দেখে কী খোঁজা হচ্ছে
@@ -144,7 +146,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   // কালেকশনের পাতায় (শীত) এডমিনের সাজানো ক্রমই থাকে — রেলেভ্যান্স/জনপ্রিয়তা দিয়ে আবার এলোমেলো করা হয় না
   const curatedOrder = curated && !query && sort === "popular";
   const results = (curatedOrder ? inCategory : ranked.map((r) => r.item))
-    .filter((s) => belongs(s) && matches(s, normalizedFilters, brandSlugs))
+    .filter((s) => belongs(s) && matches(s, normalizedFilters, brandSlugs) && (minOff === null || discountPercent(s) >= minOff))
     .sort((a, b) => (curatedOrder ? byStock(a, b) : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b)));
   const paged = paginate(results, Number(params.get("page")) || 1, PAGE_SIZE);
   const goTo = (page: number) => {
@@ -158,6 +160,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
       ? [{ label: `${formatTaka(filters.min ?? facets.priceFloor, lang)} – ${formatTaka(filters.max ?? facets.priceCeil, lang)}`, patch: { min: null, max: null } }]
       : []),
     ...(filters.inStock ? [{ label: t.search.inStock, patch: { stock: null } }] : []),
+    ...(minOff !== null ? [{ label: t.search.minOff(n(minOff)), patch: { minOff: null } }] : []),
     ...Object.entries(filters.attributes).flatMap(([axis, values]) =>
       values.map((v) => ({ label: `${t.axis[axis as Axis]}: ${v}`, patch: { [axis]: values.filter((x) => x !== v).join(",") || null } })),
     ),
@@ -165,7 +168,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   // বানান ভুল থাকলে ফল মিললেও কাছাকাছি খোঁজার শব্দ দেখাই ("maxbook" → "macbook"); ফিল্টার থাকলে নয়
   const typo = Boolean(data && query && !loading && !active.length && hasTypo(summaries, (s) => s.product, query, categories));
   const nearQueries = typo ? suggestQueries(summaries, (s) => s.product, query, categories) : [];
-  const clearAll = { brand: null, min: null, max: null, stock: null, ...Object.fromEntries(AXES.map((axis) => [axis, null])) };
+  const clearAll = { brand: null, min: null, max: null, stock: null, minOff: null, ...Object.fromEntries(AXES.map((axis) => [axis, null])) };
   const categoryTitle = brand ?? (filters.category ? name(filters.category) : t.search.allProducts);
   const parent = brand ? undefined : find(find(filters.category)?.parent);
   const title = query ? t.search.resultsFor(query) : (heading ?? categoryTitle);

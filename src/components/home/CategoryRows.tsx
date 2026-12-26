@@ -23,7 +23,7 @@ export function CategoryRows({ rows, i18n }: { rows: HomeRowData[]; i18n: SiteI1
             </h2>
             <Link
               href={categoryPath(prefix, row.slug)}
-              className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-brand/25 bg-brand-soft/60 px-2.5 text-[12px] font-semibold whitespace-nowrap text-brand-text transition-colors hover:border-brand hover:bg-brand-soft sm:h-9 sm:gap-1 sm:px-3.5 sm:text-[13px]"
+              className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md border-[1.5px] border-brand/65 bg-brand-soft/75 px-2.5 text-[12px] font-semibold whitespace-nowrap text-brand-text shadow-soft transition-colors hover:border-brand hover:bg-brand-soft sm:h-9 sm:gap-1 sm:px-3.5 sm:text-[13px]"
             >
               <span>{t.home.seeAllIn(num(row.total))}</span>
               <ChevronRight size={14} className="sm:size-[15px]" aria-hidden="true" />

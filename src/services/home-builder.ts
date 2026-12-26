@@ -1,15 +1,27 @@
+import {
+  BUDGET_DEAL_GRID_SIZE,
+  BUDGET_DEAL_MAX_PRICE,
+  DISCOUNT_MAX_PER_CATEGORY,
+  DISCOUNT_MIN_PCT,
+  DISCOUNT_SLIDER_SIZE,
+  ROTATING_MIN_COUNT,
+  ROTATING_POOL_LIMIT,
+} from "@/config/discounts";
 import type { CategoryInfo, Offer, OfferView, PricePoint, ProductSummary, Seller } from "@/types/catalog";
 import type {
   CategoryTileData,
   ComparePickData,
+  DiscountItem,
+  DiscountShelvesData,
   HomeDealData,
   HomeRowData,
+  RotatingCategoryDeals,
   SpotlightCategory,
   SpotlightData,
   SpotlightItem,
   SpotlightSeller,
 } from "@/types/home";
-import { byPopularity, byStock, recentDrops, toCardSummary } from "@/utils/catalog";
+import { byPopularity, byStock, discountPercent, pickSellerPreviews, recentDrops, toCardSummary } from "@/utils/catalog";
 import { belongsToCategory } from "@/utils/categories";
 
 const ROW_SIZE = 6;
@@ -89,6 +101,7 @@ export function buildSpotlight(
   sellers: Seller[] = [],
 ) {
   const cheapestSellerOf = makeCheapestSellerLookup(summaries, offers, sellers);
+  const sellerStackOf = makeSellerStackLookup(summaries, offers, sellers);
 
   const eligible = categories
     .filter((c) => !c.collection && summaries.some((s) => belongsToCategory(categories, c.slug, s.product) && (s.sellerCount ?? 0) >= 3))
@@ -105,10 +118,14 @@ export function buildSpotlight(
         items: [...items]
           .sort(spotlightRank)
           .slice(0, SPOTLIGHT_SIZE)
-          .map((s): SpotlightItem => ({
-            ...toCardSummary(s),
-            cheapestSeller: cheapestSellerOf(s.product.id),
-          })),
+          .map((s): SpotlightItem => {
+            const card = toCardSummary(s);
+            return {
+              ...card,
+              sellers: card.sellers?.length ? card.sellers : sellerStackOf(s.product.id),
+              cheapestSeller: cheapestSellerOf(s.product.id),
+            };
+          }),
       },
     ]),
   );
@@ -123,22 +140,129 @@ export function buildDeals(
 ): HomeDealData[] {
   const byId = new Map(summaries.map((s) => [s.product.id, s]));
   const cheapestSellerOf = makeCheapestSellerLookup(summaries, offers, sellers);
+  const sellerStackOf = makeSellerStackLookup(summaries, offers, sellers);
   return recentDrops(summaries, offers, history)
     .flatMap((drop) => {
       const summary = byId.get(drop.productId);
-      return summary
-        ? [
-            {
-              card: toCardSummary(summary),
-              from: drop.from,
-              amount: drop.amount,
-              daysAgo: drop.daysAgo,
-              cheapestSeller: cheapestSellerOf(drop.productId),
-            },
-          ]
-        : [];
+      if (!summary) return [];
+      const card = toCardSummary(summary);
+      return [
+        {
+          card: {
+            ...card,
+            sellers: card.sellers?.length ? card.sellers : sellerStackOf(drop.productId),
+          },
+          from: drop.from,
+          amount: drop.amount,
+          daysAgo: drop.daysAgo,
+          cheapestSeller: cheapestSellerOf(drop.productId),
+        },
+      ];
     })
     .slice(0, DEAL_SIZE);
+}
+
+function makeSellerStackLookup(summaries: ProductSummary[], offers: Offer[], sellers: Seller[], limit = 3) {
+  const sellerById = new Map(sellers.map((s) => [s.id, s]));
+  const variantToProduct = new Map(
+    summaries.flatMap((s) => s.product.variants.map((v) => [v.id, s.product.id] as const)),
+  );
+  const byProduct = new Map<string, Set<string>>();
+  for (const offer of offers) {
+    if (offer.published === false) continue;
+    const productId = variantToProduct.get(offer.variantId);
+    if (!productId || !sellerById.has(offer.sellerId)) continue;
+    const set = byProduct.get(productId);
+    if (set) set.add(offer.sellerId);
+    else byProduct.set(productId, new Set([offer.sellerId]));
+  }
+  return (productId: string): SpotlightSeller[] => {
+    const ids = byProduct.get(productId);
+    if (!ids?.size) return [];
+    return pickSellerPreviews([...ids].map((id) => sellerById.get(id)!), productId, limit);
+  };
+}
+
+export function buildDiscountShelves(
+  categories: CategoryInfo[],
+  summaries: ProductSummary[],
+  offers: Offer[] = [],
+  sellers: Seller[] = [],
+  excludeSlugs: ReadonlySet<string> = new Set(),
+): DiscountShelvesData {
+  const catBySlug = new Map(categories.map((c) => [c.slug, c]));
+  const cheapestSellerOf = makeCheapestSellerLookup(summaries, offers, sellers);
+  const sellerStackOf = makeSellerStackLookup(summaries, offers, sellers);
+
+  const pool: DiscountItem[] = [];
+  for (const s of summaries) {
+    if (!s.inStock) continue;
+    const offPct = discountPercent(s);
+    if (offPct < DISCOUNT_MIN_PCT || !s.lowest || !s.compareAt) continue;
+    const cat = catBySlug.get(s.product.category);
+    if (!cat || cat.collection?.length) continue;
+    const card = toCardSummary(s);
+    const stack = card.sellers?.length ? card.sellers : sellerStackOf(s.product.id);
+    pool.push({
+      card: { ...card, sellers: stack },
+      save: s.compareAt - s.lowest,
+      offPct,
+      categorySlug: cat.slug,
+      categoryName: cat.name,
+      categoryNameEn: cat.nameEn,
+      cheapestSeller: cheapestSellerOf(s.product.id),
+      sellers: stack,
+    });
+  }
+
+  const pickDiverse = (list: DiscountItem[], limit: number, maxPerCat: number, skip: ReadonlySet<string>) => {
+    const out: DiscountItem[] = [];
+    const perCat = new Map<string, number>();
+    for (const item of list) {
+      if (out.length >= limit) break;
+      if (skip.has(item.card.product.slug)) continue;
+      const used = perCat.get(item.categorySlug) ?? 0;
+      if (used >= maxPerCat) continue;
+      out.push(item);
+      perCat.set(item.categorySlug, used + 1);
+    }
+    return out;
+  };
+
+  const skip = new Set(excludeSlugs);
+  const bySlug = new Map(pool.map((item) => [item.card.product.slug, item]));
+
+  const budgetPool = pool
+    .filter((item) => (item.card.lowest ?? Infinity) <= BUDGET_DEAL_MAX_PRICE)
+    .sort((a, b) => b.offPct - a.offPct || b.save - a.save);
+  const budgetItems = pickDiverse(budgetPool, BUDGET_DEAL_GRID_SIZE, DISCOUNT_MAX_PER_CATEGORY, skip);
+  const budgetMaxOff = budgetItems.reduce((max, item) => Math.max(max, item.offPct), 0);
+
+  const rotating: RotatingCategoryDeals[] = categories
+    .filter((c) => !c.parent && !c.collection?.length)
+    .map((cat) => {
+      const matches = inCategory(categories, cat.slug, summaries)
+        .filter((s) => bySlug.has(s.product.slug))
+        .map((s) => bySlug.get(s.product.slug)!)
+        .sort((a, b) => b.offPct - a.offPct || b.save - a.save);
+      return {
+        slug: cat.slug,
+        name: cat.name,
+        nameEn: cat.nameEn,
+        icon: cat.icon,
+        total: matches.length,
+        maxOff: matches[0]?.offPct ?? 0,
+        items: matches.slice(0, DISCOUNT_SLIDER_SIZE),
+      };
+    })
+    .filter((cat) => cat.total >= ROTATING_MIN_COUNT)
+    .sort((a, b) => b.total - a.total)
+    .slice(0, ROTATING_POOL_LIMIT);
+
+  return {
+    budget: { total: budgetPool.length, maxOff: budgetMaxOff, items: budgetItems },
+    rotating,
+  };
 }
 
 export function compactComparePicks(

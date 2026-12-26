@@ -1,4 +1,8 @@
-import type { CardSummary, Offer, OfferView, PricePoint, ProductSummary } from "@/types/catalog";
+import {
+  DISCOUNT_MIN_SAVE,
+  DISCOUNT_MIN_SELLERS,
+} from "@/config/discounts";
+import type { CardSummary, Offer, OfferView, PricePoint, ProductSummary, Seller, SellerPreview } from "@/types/catalog";
 import { isComparable } from "@/utils/compare";
 
 export const byPrice = (a: { price: number }, b: { price: number }) => a.price - b.price;
@@ -49,7 +53,35 @@ export function sameProduct(a: { brand: string; name: string }, b: { brand: stri
   return x === y || (y.startsWith(x) && SIZE_TAIL.test(y.slice(x.length)));
 }
 
+const hashKey = (input: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+};
+
+// দাম বা নাম ধরে সাজানো হয় না — product-ভিত্তিক deterministic hash, যাতে একই দোকানের লোগো সব কার্ডে না আসে এবং সস্তা দোকানও বোঝা না যায়
+export function pickSellerPreviews(sellers: Seller[], seed: string, limit = 3): SellerPreview[] {
+  return [...sellers]
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.logo)) - Number(Boolean(a.logo)) ||
+        hashKey(`${seed}:${a.id}`) - hashKey(`${seed}:${b.id}`),
+    )
+    .slice(0, limit)
+    .map((s) => ({ id: s.id, name: s.name, website: s.website, logo: s.logo ?? null }));
+}
+
 export const byPopularity = (a: ProductSummary, b: ProductSummary) => b.product.popularity - a.product.popularity;
+
+// আসল ছাড়ের শতাংশ — dates-এর 250g ভার্সনে DB-তে 1kg অফিসিয়াল দাম থাকায় ও কমোডিটিতে ভিন্ন ব্র্যান্ড হওয়ায় বাদ
+export function discountPercent(s: Pick<ProductSummary, "product" | "lowest" | "compareAt" | "sellerCount">): number {
+  if (s.product.commodity || s.product.category === "dates" || s.sellerCount < DISCOUNT_MIN_SELLERS) return 0;
+  if (!s.lowest || !s.compareAt || s.compareAt <= s.lowest || s.compareAt - s.lowest < DISCOUNT_MIN_SAVE) return 0;
+  return Math.round(((s.compareAt - s.lowest) / s.compareAt) * 100);
+}
 
 // নামের বন্ধনীর বাংলা অংশ — "Gur (খেজুরের পাটালি গুড়)" → "খেজুরের পাটালি গুড়" (JSON-LD-র alternateName)
 export function banglaVariant(name: string) {
@@ -86,6 +118,7 @@ export function toCardSummary(summary: ProductSummary): CardSummary {
     compareAt: summary.compareAt,
     inStock: summary.inStock,
     sellerCount: summary.sellerCount,
+    ...(summary.sellers?.length ? { sellers: summary.sellers } : {}),
   };
 }
 

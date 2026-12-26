@@ -32,7 +32,8 @@
   --color-danger: light-dark(#b42318, #f2a3a4);
   --color-bar: light-dark(#0f766e, #0b3b38);
   --color-bar-ink: #ffffff;
-  --color-hero: light-dark(#134e4a, #0b2a28);
+  --color-hero: light-dark(#117f76, #0b3f3a);
+  --color-footer: light-dark(#0b172a, #070f1c);
   --color-accent: light-dark(#c2410c, #fb923c);
   --color-accent-soft: light-dark(#fff1e7, #331c0c);
   --color-hero-ink: #ffffff;

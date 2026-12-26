@@ -114,7 +114,7 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
           e.preventDefault();
           submit(text);
         }}
-        className={`flex overflow-hidden pl-3 transition-colors ${hero ? "h-14 items-center gap-2 rounded-lg border-2 border-brand bg-surface" : "h-[42px] items-stretch gap-2 rounded-md border border-line bg-surface-2/65 focus-within:border-brand focus-within:bg-surface"}`}
+        className={`flex overflow-hidden pl-3 transition-colors ${hero ? "h-14 items-center gap-2 rounded-lg border-2 border-brand bg-surface" : "h-[42px] items-stretch gap-2 rounded-md border border-brand bg-surface-2/65 focus-within:border-brand focus-within:bg-surface"}`}
       >
         <Search size={17} className="shrink-0 self-center text-dim" aria-hidden="true" />
         <div className="relative h-full min-w-0 flex-1">
@@ -143,7 +143,7 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
         </div>
         <button
           type="submit"
-          className={`flex shrink-0 items-center justify-center whitespace-nowrap font-bold transition-opacity ${hero ? "h-full bg-brand px-6 text-brand-ink hover:bg-brand-hover" : "min-w-[76px] self-stretch border-l border-line-soft bg-hero px-4 text-[13px] text-white hover:opacity-90"}`}
+          className={`flex shrink-0 items-center justify-center whitespace-nowrap font-bold transition-opacity ${hero ? "h-full w-[104px] bg-brand text-brand-ink hover:bg-brand-hover" : "w-[88px] self-stretch border-l border-hero bg-hero text-[13px] text-white hover:opacity-90"}`}
         >
           {t.search.submit}
         </button>

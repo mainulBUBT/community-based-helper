@@ -1,17 +1,24 @@
-import { ArrowRight, ChevronRight, Megaphone } from "lucide-react";
+import { ArrowRight, Megaphone } from "lucide-react";
 import Link from "next/link";
 import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
+import { BudgetDealsShelf } from "@/components/home/BudgetDealsShelf";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
 import { DealsShelf } from "@/components/home/DealsShelf";
 import { GoldRateBoard } from "@/components/home/GoldRateBoard";
 import { RecentShelf } from "@/components/home/RecentShelf";
-import { SectionEyebrow } from "@/components/home/Shelf";
+import { RotatingDiscountShelves } from "@/components/home/RotatingDiscountShelves";
+import { ShelfActionLink, ShelfHeader } from "@/components/home/Shelf";
 import { SpotlightShelf } from "@/components/home/SpotlightShelf";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { CompareCard } from "@/components/product/CompareCard";
 import { SellerLogo } from "@/components/seller/SellerLogo";
 import { VerifiedBadge } from "@/components/seller/VerifiedBadge";
+import {
+  BUDGET_DEAL_MAX_PRICE,
+  DISCOUNT_MIN_PCT,
+} from "@/config/discounts";
+import { formatTaka } from "@/utils/format";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";
 import type { HomeData } from "@/types/home";
@@ -19,7 +26,7 @@ import type { HomeData } from "@/types/home";
 export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
   const i18n = i18nFor(lang);
   const { t, num, prefix } = i18n;
-  const { settings, comparisons, tiles, totalModels, deals, spotlight, brands, brandCards, sellers, sellerCounts } = initial;
+  const { settings, comparisons, tiles, totalModels, deals, discountShelves, spotlight, brands, brandCards, sellers, sellerCounts } = initial;
   const maxBrandOff = brandCards?.length ? Math.max(...brandCards.map((b) => b.maxOff), 0) : 0;
 
   const heroTitle =
@@ -38,8 +45,9 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
         <section
           className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-lg bg-hero p-5 text-white shadow-hero ring-1 ring-inset ring-white/12 sm:p-6 md:p-8"
           style={{
-            backgroundImage: "radial-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
+            backgroundImage:
+              "radial-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px), linear-gradient(135deg, #128077 0%, #0b6059 100%)",
+            backgroundSize: "24px 24px, auto",
           }}
         >
           <span
@@ -106,11 +114,25 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
       <RecentShelf />
 
       {(settings.showDrops ?? true) && (
-        <DealsShelf deals={deals} interval={settings.dropsInterval ?? 4} i18n={i18n} />
+        <DealsShelf deals={deals} i18n={i18n} />
       )}
 
       {(settings.showSpotlight ?? true) && spotlight.categories.length > 0 && (
         <SpotlightShelf categories={spotlight.categories} initial={spotlight.initial} />
+      )}
+
+      {(settings.showDrops ?? true) && discountShelves && (
+        <BudgetDealsShelf
+          eyebrow={t.home.budgetDealsTitle}
+          title={t.home.budgetDealsEyebrow(num(discountShelves.budget.maxOff), formatTaka(BUDGET_DEAL_MAX_PRICE, lang))}
+          href={`${prefix}/search/?sort=off&minOff=${DISCOUNT_MIN_PCT}&max=${BUDGET_DEAL_MAX_PRICE}&stock=1`}
+          shelf={discountShelves.budget}
+          i18n={i18n}
+        />
+      )}
+
+      {(settings.showDrops ?? true) && discountShelves && discountShelves.rotating.length > 0 && (
+        <RotatingDiscountShelves pool={discountShelves.rotating} />
       )}
 
       {(settings.showBrands ?? true) && (
@@ -132,9 +154,6 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
                   {t.home.brandUpToOff(num(maxBrandOff))}
                 </span>
               )}
-              <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 text-[11px] leading-none font-bold text-brand-text tabular-nums">
-                {num(brandCards?.length || brands.length)}
-              </span>
             </p>
           </div>
           <BrandMarquee brands={brands} brandCards={brandCards} lang={lang} />
@@ -143,49 +162,58 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
 
       <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
         {(settings.showSellers ?? true) && (
-          <section className="content-auto flex flex-col gap-3.5 rounded-md bg-surface p-3.5 shadow-sm sm:p-4 md:p-5">
-            <div className="flex items-center justify-between gap-3 border-b border-line-soft/70 pb-2.5">
-              <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
-                <SectionEyebrow>{t.seller.verified}</SectionEyebrow>
-                <h2
-                  className={`leading-snug font-bold text-ink ${
-                    lang === "en"
-                      ? "text-[15.5px] tracking-[0.04em] uppercase sm:text-[17px] md:text-[19px]"
-                      : "text-[17px] sm:text-[19px] md:text-[22px]"
-                  }`}
-                >
-                  {t.home.sellers}
-                </h2>
-              </div>
-              <Link
-                href={`${prefix}/sellers/`}
-                className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-brand/25 bg-brand-soft/60 px-2.5 text-[12px] font-semibold whitespace-nowrap text-brand-text transition-colors hover:border-brand hover:bg-brand-soft sm:h-9 sm:gap-1 sm:px-3.5 sm:text-[13px]"
-              >
-                <span>{t.common.seeAll}</span>
-                <ChevronRight size={14} className="sm:size-[15px]" aria-hidden="true" />
-              </Link>
+          <section className="content-auto relative flex flex-col gap-3.5 overflow-hidden rounded-lg bg-gradient-to-br from-brand-soft/65 via-surface to-surface p-3.5 shadow-lift sm:p-4 md:p-5">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage: "radial-gradient(color-mix(in srgb, var(--color-brand) 11%, transparent) 1px, transparent 1px)",
+                backgroundSize: "22px 22px",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-16 size-56 rounded-full border-[30px] border-brand/[0.06]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-8 -right-4 size-32 rounded-full border border-brand/[0.12]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-16 size-48 rounded-full bg-brand/[0.055]"
+            />
+
+            <div className="relative z-10">
+              <ShelfHeader
+                eyebrow={t.seller.verified}
+                title={t.home.sellers}
+                lang={lang}
+                className="border-brand/15"
+                action={<ShelfActionLink href={`${prefix}/sellers/`} label={t.common.seeAll} className="bg-surface/90 shadow-soft" />}
+              />
             </div>
 
-            <div className="grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3">
+            <div className="relative z-10 grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3">
               {sellers.map((seller) => {
                 const count = sellerCounts?.[seller.id] ?? 0;
                 return (
                   <Link
                     key={seller.id}
                     href={`${prefix}/seller/${seller.id}/`}
-                    className="group flex min-w-0 flex-col items-center justify-center gap-2 rounded-sm border border-line bg-surface px-2.5 py-3.5 text-center shadow-soft transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:border-brand/45 hover:shadow-lift"
+                    className="group flex min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-line/80 bg-surface/95 px-2.5 py-3.5 text-center shadow-soft backdrop-blur-[2px] transition-[border-color,box-shadow,transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-brand/45 hover:bg-surface hover:shadow-lift"
                   >
                     <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-white p-1.5 ring-1 ring-line-soft transition-transform duration-150 group-hover:scale-105">
                       <SellerLogo seller={seller} size={36} />
                     </span>
                     <span className="flex w-full min-w-0 flex-col items-center gap-0.5">
                       <span className="flex max-w-full items-center justify-center gap-1">
-                        <span className="truncate text-[13px] font-semibold text-ink transition-colors group-hover:text-brand-text">
+                        <span className="truncate text-sm font-semibold text-ink transition-colors group-hover:text-brand-text">
                           {seller.name}
                         </span>
-                        {seller.verified && <VerifiedBadge verified size={14} lang={lang} />}
+                        {seller.verified && <VerifiedBadge verified size={15} lang={lang} />}
                       </span>
-                      <span className="truncate text-[11px] font-medium text-dim tabular-nums">
+                      <span className="truncate text-xs font-medium text-dim tabular-nums">
                         {count > 0 ? t.seller.products(num(count)) : t.sellerKind[seller.kind]}
                       </span>
                     </span>
@@ -196,10 +224,35 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
           </section>
         )}
 
-        <section className="flex flex-col justify-between gap-6 rounded-md border border-gold/40 border-t-2 border-t-gold bg-gradient-to-br from-gold-soft via-accent-soft/65 to-surface p-5 shadow-lift sm:p-6">
-          <div className="flex flex-col items-start gap-3.5">
-            <span className="flex size-11 items-center justify-center rounded-md bg-gold text-gold-ink shadow-soft">
-              <Megaphone size={20} strokeWidth={2.2} aria-hidden="true" />
+        <section className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-lg bg-gradient-to-br from-gold-soft via-gold-soft/80 to-accent-soft/80 p-5 shadow-lift ring-1 ring-gold/25 sm:p-6">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: "radial-gradient(color-mix(in srgb, var(--color-gold) 15%, transparent) 1px, transparent 1px)",
+              backgroundSize: "20px 20px",
+            }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full border-[32px] border-gold/14"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-8 -right-8 size-32 rounded-full border border-gold/25"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-16 size-52 rounded-full bg-gold/12"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -bottom-16 size-36 rounded-full border-[18px] border-accent/[0.06]"
+          />
+
+          <div className="relative z-10 flex flex-col items-start gap-4">
+            <span className="flex size-12 items-center justify-center rounded-lg bg-gradient-to-br from-gold to-accent text-gold-ink shadow-[0_12px_26px_-10px_rgb(217_119_6/0.6)] ring-4 ring-surface/55">
+              <Megaphone size={22} strokeWidth={2.2} aria-hidden="true" />
             </span>
             <div className="flex flex-col gap-1.5">
               <h2 className="text-[20px] leading-[1.28] font-bold text-ink sm:text-[22px]">{t.home.reportTitle}</h2>
@@ -207,8 +260,8 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
             </div>
           </div>
 
-          <div className="border-t border-gold/25 pt-4">
-            <SubmitPriceButton className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-hero px-5 text-[13.5px] font-bold text-white shadow-soft transition-[opacity,transform] hover:-translate-y-px hover:opacity-90">
+          <div className="relative z-10 border-t border-gold/25 pt-4">
+            <SubmitPriceButton className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-brand px-5 text-[13.5px] font-bold text-brand-ink shadow-[0_12px_24px_-12px_rgb(15_118_110/0.65)] transition-[background-color,transform] hover:-translate-y-px hover:bg-brand-hover">
               {t.home.reportCta}
               <ArrowRight
                 size={15}

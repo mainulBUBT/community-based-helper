@@ -11,7 +11,7 @@ import { belongsToCategory } from "@/utils/categories";
 import { brandSlug, safeUrl } from "@/utils/url";
 import { makeService, type Catalog } from "./catalog-core";
 import type { BakedChunk, BakedManifest } from "./catalog";
-import { buildCategoryRows, buildCategoryTiles, buildDeals, buildSpotlight, compactComparePicks } from "./home-builder";
+import { buildCategoryRows, buildCategoryTiles, buildDeals, buildDiscountShelves, buildSpotlight, compactComparePicks } from "./home-builder";
 
 // build এর সময় সার্ভার-সাইড পেজগুলো একই বেক করা ফাইল সরাসরি ডিস্ক থেকে পড়ে।
 const DIR = path.join(process.cwd(), "public", "data", "catalog");
@@ -100,13 +100,17 @@ export async function getHomeData(): Promise<HomeData> {
         a.name.localeCompare(b.name),
     )
     .slice(0, 6);
+  const deals = buildDeals(summaries, offers, history, allSellers);
+  const dealSlugs = new Set(deals.map((d) => d.card.product.slug));
+  const discountShelves = buildDiscountShelves(categories, summaries, offers, allSellers, dealSlugs);
   return {
     settings,
     comparisons: compactComparePicks(comparisons),
     tiles: buildCategoryTiles(categories, summaries),
     totalModels: summaries.length,
     rows: buildCategoryRows(categories, summaries),
-    deals: buildDeals(summaries, offers, history, allSellers),
+    deals,
+    discountShelves,
     spotlight: {
       categories: spotlight.categories,
       initial: spotlight.categories.length ? spotlight.data[spotlight.categories[0].slug] ?? null : null,

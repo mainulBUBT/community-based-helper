@@ -43,7 +43,7 @@ export function GoldRateBoard({ lang }: { lang: Lang }) {
 
         <Link
           href="/sona-rupa/"
-          className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-gold/45 bg-surface px-2.5 text-[12px] font-bold whitespace-nowrap text-gold-text shadow-soft transition-colors hover:bg-gold-soft sm:h-9 sm:gap-1 sm:px-3.5 sm:text-[13px]"
+          className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md border-[1.5px] border-gold/75 bg-surface px-2.5 text-[12px] font-bold whitespace-nowrap text-gold-text shadow-soft transition-colors hover:border-gold hover:bg-gold-soft sm:h-9 sm:gap-1 sm:px-3.5 sm:text-[13px]"
         >
           সব দেখুন
           <ChevronRight size={14} className="sm:size-[15px]" aria-hidden="true" />

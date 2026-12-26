@@ -1,5 +1,5 @@
 import type { SiteSettings } from "./admin";
-import type { CardSummary, Seller } from "./catalog";
+import type { CardSummary, Seller, SellerPreview } from "./catalog";
 
 export interface CategoryTileData {
   slug: string;
@@ -18,12 +18,7 @@ export interface HomeRowData {
   items: CardSummary[];
 }
 
-export interface SpotlightSeller {
-  id: string;
-  name: string;
-  website: string | null;
-  logo?: string | null;
-}
+export type SpotlightSeller = SellerPreview;
 
 export interface HomeDealData {
   card: CardSummary;
@@ -31,6 +26,38 @@ export interface HomeDealData {
   amount: number;
   daysAgo: number;
   cheapestSeller?: SpotlightSeller | null;
+}
+
+export interface DiscountItem {
+  card: CardSummary;
+  save: number;
+  offPct: number;
+  categorySlug: string;
+  categoryName: string;
+  categoryNameEn: string;
+  cheapestSeller?: SpotlightSeller | null;
+  sellers?: SpotlightSeller[];
+}
+
+export interface RotatingCategoryDeals {
+  slug: string;
+  name: string;
+  nameEn: string;
+  icon?: string;
+  total: number;
+  maxOff: number;
+  items: DiscountItem[];
+}
+
+export interface DiscountShelfData {
+  total: number;
+  maxOff: number;
+  items: DiscountItem[];
+}
+
+export interface DiscountShelvesData {
+  budget: DiscountShelfData;
+  rotating: RotatingCategoryDeals[];
 }
 
 export interface SpotlightCategory {
@@ -85,6 +112,7 @@ export interface HomeData {
   totalModels: number;
   rows: HomeRowData[];
   deals: HomeDealData[];
+  discountShelves?: DiscountShelvesData;
   spotlight: {
     categories: SpotlightCategory[];
     initial: SpotlightData | null;

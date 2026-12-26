@@ -1,5 +1,5 @@
 import { findCheaperAlternatives } from "@/utils/alternatives";
-import { byPrice, byStock, realOldPrice, toCardSummary } from "@/utils/catalog";
+import { byPrice, byStock, pickSellerPreviews, realOldPrice, toCardSummary } from "@/utils/catalog";
 import { isReplica } from "@/utils/categories";
 import { capacityIn } from "@/utils/variants";
 import type { Alternative, CategoryInfo, Offer, OfferView, PricePoint, Product, ProductDetail, ProductSummary, Promo, Seller } from "@/types/catalog";
@@ -45,6 +45,12 @@ export function summarize(catalog: Catalog, product: Product): ProductSummary {
   const listPrice = listed ? officialPrice : null;
   const reference = Math.max(realOldPrice(best?.oldPrice, officialPrice) ?? 0, listPrice ?? 0);
   const compareAt = lowest && reference > lowest ? reference : null;
+  const sellerById = new Map(catalog.sellers.map((s) => [s.id, s]));
+  const uniqueSellerIds = [...new Set(offers.map((o) => o.sellerId))];
+  const sellerPreviews = pickSellerPreviews(
+    uniqueSellerIds.map((id) => sellerById.get(id)).filter((s): s is Seller => Boolean(s)),
+    product.id,
+  );
   return {
     product,
     lowest,
@@ -53,7 +59,8 @@ export function summarize(catalog: Catalog, product: Product): ProductSummary {
     condition: best?.condition ?? null,
     compareAt,
     inStock: offers.some((o) => o.inStock !== false),
-    sellerCount: new Set(offers.map((o) => o.sellerId)).size,
+    sellerCount: uniqueSellerIds.length,
+    ...(sellerPreviews.length ? { sellers: sellerPreviews } : {}),
     drop: compareAt && lowest ? compareAt - lowest : null,
   };
 }

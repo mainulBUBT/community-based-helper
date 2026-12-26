@@ -26,19 +26,19 @@ export function CategoryTiles({ tiles, total, lang }: { tiles: CategoryTileData[
                 <Snowflake size={44} aria-hidden="true" className="pointer-events-none absolute -right-2 -bottom-2 z-0 text-gold/20" />
               )}
               <span
-                className={`relative z-10 flex size-10 items-center justify-center rounded-full transition-colors ${
+                className={`relative z-10 flex size-11 items-center justify-center rounded-full transition-colors ${
                   tile.collection
                     ? "bg-gold text-gold-ink"
                     : "bg-brand-soft text-brand-text group-hover:bg-brand group-hover:text-brand-ink"
                 }`}
               >
-                <CategoryIcon name={tile.icon} size={19} />
+                <CategoryIcon name={tile.icon} size={20} />
               </span>
               <span className="relative z-10 flex flex-col items-center gap-0.5 pt-0.5">
-                <span className="text-[12px] leading-tight font-semibold text-ink sm:text-[12.5px]">
+                <span className="text-[13px] leading-tight font-semibold text-ink">
                   {lang === "en" ? tile.nameEn : tile.name}
                 </span>
-                <span className="text-[11px] leading-tight font-medium text-dim tabular-nums">
+                <span className="text-xs leading-tight font-medium text-dim tabular-nums">
                   {t.home.models(num(tile.count))}
                 </span>
               </span>
@@ -58,14 +58,14 @@ export function CategoryTiles({ tiles, total, lang }: { tiles: CategoryTileData[
           href={`${prefix}/search/`}
           className="group flex w-[92px] shrink-0 flex-col items-center justify-center gap-1 rounded-md border border-dashed border-line bg-surface px-1.5 py-2.5 text-center shadow-sm transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-brand/50 sm:w-[104px] sm:px-2"
         >
-          <span className="flex size-10 items-center justify-center rounded-full bg-surface-2 text-dim transition-colors group-hover:bg-brand-soft group-hover:text-brand-text">
-            <AllCategoriesIcon size={19} />
+          <span className="flex size-11 items-center justify-center rounded-full bg-surface-2 text-dim transition-colors group-hover:bg-brand-soft group-hover:text-brand-text">
+            <AllCategoriesIcon size={20} />
           </span>
           <span className="flex flex-col items-center gap-0.5 pt-0.5">
-            <span className="text-[12px] leading-tight font-semibold text-ink sm:text-[12.5px]">
+            <span className="text-[13px] leading-tight font-semibold text-ink">
               {t.home.allCategories}
             </span>
-            <span className="text-[11px] leading-tight font-medium text-dim tabular-nums">
+            <span className="text-xs leading-tight font-medium text-dim tabular-nums">
               {t.home.models(num(total))}
             </span>
           </span>
