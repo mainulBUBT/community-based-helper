@@ -100,7 +100,7 @@ export default function DashboardPage() {
         <Panel
           title={t.admin.dashboard.lastDays(num(14))}
           action={
-            <Link href="/admin/visitors/" className="text-sm font-semibold text-brand">
+            <Link href="/admin/visitors/" className="text-sm font-semibold text-brand-text hover:underline">
               {t.admin.common.details}
             </Link>
           }
@@ -112,7 +112,7 @@ export default function DashboardPage() {
         <Panel
           title={t.admin.dashboard.regularJobs}
           action={
-            <Link href="/admin/jobs/" className="text-sm font-semibold text-brand">
+            <Link href="/admin/jobs/" className="text-sm font-semibold text-brand-text hover:underline">
               {t.admin.dashboard.allJobs}
             </Link>
           }
@@ -124,7 +124,7 @@ export default function DashboardPage() {
                   <span className="truncate font-semibold">{t.admin.jobs.info[job.id as keyof typeof t.admin.jobs.info]?.name ?? job.name}</span>
                   <span className="truncate text-[13px] text-dim">{job.lastMessage ?? t.admin.dashboard.neverRan}</span>
                 </span>
-                <span className={`shrink-0 text-[13px] font-semibold ${job.lastStatus === "failed" ? "text-brand" : "text-dim"}`}>
+                <span className={`shrink-0 text-[13px] font-semibold ${job.lastStatus === "failed" ? "text-brand-text" : "text-dim"}`}>
                   {job.lastRunAt ? ago(job.lastRunAt) : t.admin.dashboard.never}
                 </span>
               </li>

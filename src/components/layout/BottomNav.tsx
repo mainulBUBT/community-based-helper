@@ -39,9 +39,9 @@ export function BottomNav({ lang }: { lang: Lang }) {
               key={href}
               href={`${prefix}${href}`}
               aria-current={active ? "page" : undefined}
-              className="flex h-16 flex-col items-center justify-end gap-1 pb-2 text-[11px] font-bold text-brand"
+              className="flex h-16 flex-col items-center justify-end gap-1 pb-2 text-[11px] font-bold text-brand-text"
             >
-              <span className="-mt-7 flex size-13 items-center justify-center rounded-full border-4 border-surface bg-hero text-white shadow-lg">
+              <span className="-mt-7 flex size-13 items-center justify-center rounded-full border-4 border-surface bg-brand text-brand-ink shadow-lg transition-colors hover:bg-brand-hover">
                 <Icon size={24} strokeWidth={2.2} aria-hidden="true" />
               </span>
               {t.nav[key]}
@@ -53,7 +53,7 @@ export function BottomNav({ lang }: { lang: Lang }) {
             key={href}
             href={`${prefix}${href}`}
             aria-current={active ? "page" : undefined}
-            className={`flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-brand" : "text-dim"}`}
+            className={`flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-brand-text" : "text-dim"}`}
           >
             <Icon size={21} aria-hidden="true" />
             {t.nav[key]}

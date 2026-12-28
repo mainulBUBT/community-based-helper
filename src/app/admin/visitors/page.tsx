@@ -21,7 +21,7 @@ const flag = (code: string) => String.fromCodePoint(...[...code].map((c) => 0x1f
 
 const pageLink = (path: string, label = path) =>
   safeUrl(path, { relative: true }) ? (
-    <a href={path} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-brand">
+    <a href={path} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-brand-text">
       {label}
     </a>
   ) : (

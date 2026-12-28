@@ -11,7 +11,7 @@ import { belongsToCategory } from "@/utils/categories";
 import { brandSlug, safeUrl } from "@/utils/url";
 import { makeService, type Catalog } from "./catalog-core";
 import type { BakedChunk, BakedManifest } from "./catalog";
-import { buildCategoryRows, buildCategoryTiles, buildDeals, buildDiscountShelves, buildSpotlight, compactComparePicks } from "./home-builder";
+import { buildCategoryTiles, buildDeals, buildDiscountShelves, buildSpotlight, compactComparePicks } from "./home-builder";
 
 // build এর সময় সার্ভার-সাইড পেজগুলো একই বেক করা ফাইল সরাসরি ডিস্ক থেকে পড়ে।
 const DIR = path.join(process.cwd(), "public", "data", "catalog");
@@ -92,7 +92,7 @@ export async function getHomeData(): Promise<HomeData> {
   const history = await loadHistory(offers.map((o) => o.id));
   const spotlight = buildSpotlight(categories, summaries, offers, allSellers);
   const sellerCounts = countProductsBySeller(products, offers);
-  const sellers = [...allSellers]
+  const topSellers = [...allSellers]
     .sort(
       (a, b) =>
         Number(b.verified) - Number(a.verified) ||
@@ -100,15 +100,35 @@ export async function getHomeData(): Promise<HomeData> {
         a.name.localeCompare(b.name),
     )
     .slice(0, 6);
+  // হোমে শুধু নাম, লোগো, verified ও পণ্য-সংখ্যা দরকার — পুরো delivery নীতি/ঠিকানা RSC পেলোডে পাঠানো হয় না
+  const sellers = topSellers.map((s) => ({
+    id: s.id,
+    name: s.name,
+    kind: s.kind,
+    website: s.website,
+    phone: null,
+    whatsapp: null,
+    facebook: null,
+    area: null,
+    verified: s.verified,
+    active: s.active,
+    logo: s.logo ?? null,
+  }));
+  const homeSellerCounts = Object.fromEntries(topSellers.map((s) => [s.id, sellerCounts[s.id] ?? 0]));
   const deals = buildDeals(summaries, offers, history, allSellers);
   const dealSlugs = new Set(deals.map((d) => d.card.product.slug));
-  const discountShelves = buildDiscountShelves(categories, summaries, offers, allSellers, dealSlugs);
+  const rawDiscounts = buildDiscountShelves(categories, summaries, offers, allSellers, dealSlugs);
+  // প্রথম ক্যাটাগরি SSR HTML-এ থাকে; বাকিগুলো ক্লায়েন্টে /data/catalog/rotating/<slug>.json থেকে আসে যাতে মোবাইল পেলোড ~95KB হালকা হয়
+  const discountShelves = {
+    budget: rawDiscounts.budget,
+    rotating: rawDiscounts.rotating.map((cat, i) => (i === 0 ? cat : { ...cat, items: [] })),
+  };
   return {
     settings,
     comparisons: compactComparePicks(comparisons),
     tiles: buildCategoryTiles(categories, summaries),
     totalModels: summaries.length,
-    rows: buildCategoryRows(categories, summaries),
+    rows: [],
     deals,
     discountShelves,
     spotlight: {
@@ -118,7 +138,7 @@ export async function getHomeData(): Promise<HomeData> {
     brands: pickHomeBrands(summaries),
     brandCards: pickHomeBrandCards(summaries),
     sellers,
-    sellerCounts,
+    sellerCounts: homeSellerCounts,
     totalSellers: allSellers.length,
   };
 }

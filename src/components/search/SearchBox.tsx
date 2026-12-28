@@ -20,10 +20,11 @@ interface SearchBoxProps {
   defaultValue?: string;
   variant?: "hero" | "bar";
   examples?: string[];
+  placeholder?: string;
   onSearch?: (query: string) => void;
 }
 
-export function SearchBox({ defaultValue = "", variant = "bar", examples, onSearch }: SearchBoxProps) {
+export function SearchBox({ defaultValue = "", variant = "bar", examples, placeholder, onSearch }: SearchBoxProps) {
   const router = useRouter();
   const { t, lang, prefix } = useI18n();
   const { categories } = useCategories();
@@ -118,12 +119,13 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
       >
         <Search size={17} className="shrink-0 self-center text-dim" aria-hidden="true" />
         <div className="relative h-full min-w-0 flex-1">
-          {!text && <SearchHint examples={examples} />}
+          {!text && !placeholder && <SearchHint examples={examples} />}
           <input
             ref={input}
             type="search"
             enterKeyHint="search"
             role="combobox"
+            placeholder={placeholder}
             aria-label={t.search.label}
             aria-expanded={showList}
             aria-controls={listId}
@@ -138,12 +140,12 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
             onFocus={warmUp}
             onBlur={() => setTimeout(() => setOpen(false), 120)}
             onKeyDown={onKeyDown}
-            className={`h-full w-full bg-transparent text-ink outline-none ${hero ? "text-base" : "text-base md:text-sm"}`}
+            className={`h-full w-full bg-transparent text-ink outline-none placeholder:text-dim ${hero ? "text-base" : "text-base md:text-sm"}`}
           />
         </div>
         <button
           type="submit"
-          className={`flex shrink-0 items-center justify-center whitespace-nowrap font-bold transition-opacity ${hero ? "h-full w-[104px] bg-brand text-brand-ink hover:bg-brand-hover" : "w-[88px] self-stretch border-l border-hero bg-hero text-[13px] text-white hover:opacity-90"}`}
+          className={`flex shrink-0 items-center justify-center whitespace-nowrap font-bold transition-colors ${hero ? "h-full w-[104px] bg-brand text-brand-ink hover:bg-brand-hover" : "w-[88px] self-stretch border-l border-brand bg-brand text-[13px] text-brand-ink hover:border-brand-hover hover:bg-brand-hover"}`}
         >
           {t.search.submit}
         </button>
@@ -171,7 +173,7 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, onSear
                 </>
               ) : option.kind === "smart" ? (
                 <>
-                  <Sparkles size={16} className="text-brand" aria-hidden="true" />
+                  <Sparkles size={16} className="text-brand-text" aria-hidden="true" />
                   <span className="flex-1 truncate">{option.text}</span>
                 </>
               ) : (

@@ -12,7 +12,7 @@ export function FooterMobile({ label, children }: { label: string; children: Rea
       aria-label={label}
       className={`border-t border-line-soft bg-surface md:hidden ${lifted ? "pb-[calc(8.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(5rem+env(safe-area-inset-bottom))]"}`}
     >
-      <div className="page-container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+      <div className="page-container flex flex-col gap-2.5 py-3">
         {children}
       </div>
     </nav>

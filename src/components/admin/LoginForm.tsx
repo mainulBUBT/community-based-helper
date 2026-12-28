@@ -90,18 +90,18 @@ export function LoginForm({ onDone, recovering = false }: { onDone: () => void; 
         <button
           type="submit"
           disabled={busy || (needsCaptcha && !captcha)}
-          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-brand font-bold text-brand-ink disabled:opacity-60"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-brand font-bold text-brand-ink transition-colors hover:bg-brand-hover disabled:opacity-60"
         >
           {busy && <Spinner size={18} />}
           {busy ? t.admin.login.busy : needsCaptcha && !captcha ? t.admin.login.checkingHuman : submit}
         </button>
         {mode === "login" && !isDemo && (
-          <button type="button" onClick={() => setMode("forgot")} className="self-start text-sm font-semibold text-brand">
+          <button type="button" onClick={() => setMode("forgot")} className="self-start text-sm font-semibold text-brand-text hover:underline">
             {t.admin.login.forgotLink}
           </button>
         )}
         {mode === "forgot" && (
-          <button type="button" onClick={() => setMode("login")} className="self-start text-sm font-semibold text-brand">
+          <button type="button" onClick={() => setMode("login")} className="self-start text-sm font-semibold text-brand-text hover:underline">
             {t.admin.login.backToLogin}
           </button>
         )}

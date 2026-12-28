@@ -25,7 +25,7 @@ import { telLink } from "@/utils/format";
 import { specsToText, textToSpecs } from "@/utils/specs";
 import { variantLabel } from "@/utils/variants";
 
-const iconButton = "flex size-10 items-center justify-center rounded-xl border border-line text-dim hover:border-brand hover:text-brand";
+const iconButton = "flex size-10 items-center justify-center rounded-xl border border-line text-dim hover:border-brand hover:text-brand-text";
 const toPrice = (value: FormDataEntryValue | null) => Number(String(value ?? "").replace(/\D/g, "")) || null;
 
 async function loadEditor(id: string) {
@@ -258,7 +258,7 @@ function OfferRow({ offer, seller, phone, website, onChange }: { offer: Offer; s
         <div className="flex flex-col gap-1.5">
           <span className="flex flex-wrap items-center gap-1.5 font-semibold">
             {offer.url ? (
-              <a href={offer.url} target="_blank" rel="noopener nofollow" title={t.admin.editor.sourceLink} className="inline-flex items-center gap-1.5 hover:text-brand">
+              <a href={offer.url} target="_blank" rel="noopener nofollow" title={t.admin.editor.sourceLink} className="inline-flex items-center gap-1.5 hover:text-brand-text">
                 {seller}
                 <ExternalLink size={13} className="text-faint" aria-hidden="true" />
               </a>
@@ -305,11 +305,11 @@ function OfferRow({ offer, seller, phone, website, onChange }: { offer: Offer; s
           </label>
           {!offer.url &&
             (phone ? (
-              <a href={telLink(phone)} className="text-[13px] font-semibold text-brand">
+              <a href={telLink(phone)} className="text-[13px] font-semibold text-brand-text hover:underline">
                 {phone}
               </a>
             ) : website ? (
-              <a href={website} target="_blank" rel="noopener nofollow" className="text-[13px] text-dim hover:text-brand">
+              <a href={website} target="_blank" rel="noopener nofollow" className="text-[13px] text-dim hover:text-brand-text">
                 {website.replace(/^https?:\/\//, "").replace(/\/+$/, "")}
               </a>
             ) : (
@@ -394,7 +394,7 @@ export function ProductEditor() {
   if (!data?.product) {
     return (
       <p>
-        {t.admin.editor.notFound} <Link href="/admin/products/" className="font-semibold text-brand">{t.admin.editor.backToList}</Link>
+        {t.admin.editor.notFound} <Link href="/admin/products/" className="font-semibold text-brand-text hover:underline">{t.admin.editor.backToList}</Link>
       </p>
     );
   }
@@ -464,7 +464,7 @@ export function ProductEditor() {
               {rows.length === 0 ? (
                 <p className="px-5 py-4 text-dim">
                   {t.admin.editor.noOffers}{" "}
-                  <Link href="/admin/products/" className="font-semibold text-brand">
+                  <Link href="/admin/products/" className="font-semibold text-brand-text hover:underline">
                     {t.admin.editor.setManually}
                   </Link>
                 </p>

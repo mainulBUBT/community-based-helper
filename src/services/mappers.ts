@@ -70,7 +70,13 @@ export const toSeller = (row: Row): Seller => ({
   affiliateCode: str(row.affiliate_code),
   verified: Boolean(row.verified),
   active: Boolean(row.active),
-  delivery: (row.delivery as SellerDelivery | null | undefined) ?? null,
+  delivery: (() => {
+    const raw = row.delivery as SellerDelivery | null | undefined;
+    if (!raw) return null;
+    return Array.isArray(raw.links)
+      ? { ...raw, links: raw.links.map((link) => ({ ...link, url: link.url ? safeUrl(link.url) : link.url })) }
+      : raw;
+  })(),
 });
 
 export const fromSeller = (seller: Omit<Seller, "id">) => ({

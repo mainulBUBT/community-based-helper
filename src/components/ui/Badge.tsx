@@ -11,7 +11,7 @@ const TONES = {
 
 const SIZES = {
   md: "rounded-md px-2 py-0.5 text-xs font-semibold",
-  sm: "rounded-xs px-1.5 py-0.5 text-[10px] font-bold",
+  sm: "rounded-xs px-1.5 py-0.5 text-[11px] leading-tight font-bold",
 };
 
 export function Badge({ tone = "neutral", size = "md", title, children }: { tone?: keyof typeof TONES; size?: keyof typeof SIZES; title?: string; children: ReactNode }) {

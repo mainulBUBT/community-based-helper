@@ -5,13 +5,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CategoryIcon } from "@/components/product/CategoryIcon";
 import { ProductIcon } from "@/components/product/ProductIcon";
 import { ProductPrice } from "@/components/product/ProductPrice";
+import { SaveButton } from "@/components/product/SaveButton";
 import { SellerAvatarStack } from "@/components/seller/SellerAvatarStack";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
 import { spotlightUrl } from "@/services/catalog";
 import type { SpotlightCategory, SpotlightData, SpotlightItem } from "@/types/home";
+import { discountPercent } from "@/utils/catalog";
 import { categoryPath } from "@/utils/url";
-import { ShelfActionLink, ShelfCornerArt, ShelfHeader } from "./Shelf";
+import { HorizontalCardMeta, ShelfActionLink, ShelfCornerArt, ShelfHeader } from "./Shelf";
 
 const SPOTLIGHT_SIZE = 12;
 const MIN_AUTO_ITEMS = 3;
@@ -66,11 +68,28 @@ export function SpotlightShelf({
     };
   }, [syncTabs]);
 
-  const load = useCallback((slug: string) => {
-    if (!slug || loaded.current.has(slug) || pending.current.has(slug)) return;
+  const controllers = useRef<Set<AbortController>>(new Set());
+
+  useEffect(() => {
+    const set = controllers.current;
+    return () => {
+      for (const c of set) c.abort();
+      set.clear();
+    };
+  }, []);
+
+  const load = useCallback((slug: string, onDone?: () => void) => {
+    if (!slug) return;
+    if (loaded.current.has(slug)) {
+      onDone?.();
+      return;
+    }
+    if (pending.current.has(slug)) return;
     pending.current.add(slug);
-    setLoading(slug);
-    fetch(spotlightUrl(slug))
+    if (!onDone) setLoading(slug);
+    const controller = new AbortController();
+    controllers.current.add(controller);
+    fetch(spotlightUrl(slug), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`spotlight ${slug}: ${response.status}`);
         return response.json() as Promise<SpotlightData>;
@@ -78,9 +97,11 @@ export function SpotlightShelf({
       .then((result) => {
         loaded.current.add(slug);
         setData((prev) => ({ ...prev, [slug]: result }));
+        onDone?.();
       })
       .catch(() => {})
       .finally(() => {
+        controllers.current.delete(controller);
         pending.current.delete(slug);
         setLoading((current) => (current === slug ? null : current));
       });
@@ -104,17 +125,15 @@ export function SpotlightShelf({
     if (pickedRef.current) return;
     const pool = categories.filter((c) => c.total >= MIN_AUTO_ITEMS);
     if (!pool.length) return;
-    const id = requestAnimationFrame(() => {
-      if (pickedRef.current) return;
-      pickedRef.current = true;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      if (!pick || pick.slug === active) return;
+    pickedRef.current = true;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!pick || pick.slug === active) return;
+    // ডেটা আসার পরই স্লাইড বদলায় — যাতে SSR কার্ড সরিয়ে ১২টা skeleton ফ্ল্যাশ না হয়
+    load(pick.slug, () => {
       setActive(pick.slug);
-      load(pick.slug);
       const btn = tabsRef.current?.querySelector<HTMLButtonElement>(`[data-slug="${CSS.escape(pick.slug)}"]`);
       centerTab(btn);
     });
-    return () => cancelAnimationFrame(id);
   }, [categories, load, centerTab, active]);
 
   const current = categories.find((c) => c.slug === active) ?? first;
@@ -177,8 +196,8 @@ export function SpotlightShelf({
               onFocus={() => load(c.slug)}
               className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
                 activeTab
-                  ? "border-brand bg-brand text-brand-ink"
-                  : "border-line bg-surface text-ink hover:border-brand"
+                  ? "border-brand bg-brand text-brand-ink hover:border-brand-hover hover:bg-brand-hover"
+                  : "border-line bg-surface text-ink hover:border-brand hover:text-brand-text"
               }`}
             >
               <CategoryIcon name={c.icon} size={14} />
@@ -191,16 +210,13 @@ export function SpotlightShelf({
       <div aria-busy={busy} className="relative z-10">
         {items.length ? (
           <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
-            {items.map(({ product, lowest, compareAt, inStock, sellerCount, sellers }, i) => {
-              const off =
-                lowest && compareAt && compareAt > lowest
-                  ? Math.round(((compareAt - lowest) / compareAt) * 100)
-                  : 0;
+            {items.map((item, i) => {
+              const { product, lowest, compareAt, inStock, sellerCount, sellers } = item;
+              const off = discountPercent(item);
               return (
               <li key={product.slug} className="min-w-0">
-                <Link
-                  href={`${prefix}/product/${product.slug}/`}
-                  className={`group flex h-full min-w-0 items-center gap-3 rounded-sm border p-2.5 transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:shadow-lift sm:gap-3.5 sm:p-3 ${cardClass(i)}`}
+                <article
+                  className={`group relative flex h-full min-w-0 items-center gap-3 rounded-sm border p-2.5 transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:shadow-lift sm:gap-3.5 sm:p-3 ${cardClass(i)}`}
                 >
                   <div className="relative flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-line-soft bg-white p-1 sm:size-[104px] lg:size-[108px]">
                     {i < 3 && (
@@ -213,32 +229,35 @@ export function SpotlightShelf({
                     <ProductIcon product={product} size="fill" plain />
                   </div>
 
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <div className="flex min-w-0 items-center justify-between gap-2">
-                      <span className="truncate text-xs leading-snug font-semibold tracking-wide text-dim uppercase">
+                  <HorizontalCardMeta
+                    kicker={
+                      <span className="text-xs leading-snug font-semibold tracking-wide text-dim uppercase">
                         {product.brand}
                       </span>
-                      {off > 0 && (
-                        <span className="shrink-0 rounded-xs bg-sale-soft px-2 py-0.5 text-xs leading-none font-bold text-sale ring-1 ring-sale/25 tabular-nums">
-                          −{num(off)}%
-                        </span>
-                      )}
-                    </div>
-                    <span className="line-clamp-2 text-sm leading-5 font-semibold text-ink transition-colors group-hover:text-brand-text sm:text-[15px]">
-                      {product.name}
-                    </span>
-                    {lowest && (
-                      <div className="pt-0.5">
+                    }
+                    title={
+                      <Link
+                        href={`${prefix}/product/${product.slug}/`}
+                        className="line-clamp-2 text-sm leading-5 font-semibold text-ink transition-colors after:absolute after:inset-0 group-hover:text-brand-text sm:text-[15px]"
+                      >
+                        {product.name}
+                      </Link>
+                    }
+                    offPct={off}
+                    offLabel={off > 0 ? `−${num(off)}%` : undefined}
+                    price={
+                      lowest ? (
                         <ProductPrice
                           lowest={lowest}
                           compareAt={compareAt}
                           showFrom
                           i18n={i18n}
-                          priceClassName="text-base"
+                          priceClassName="text-base @min-[310px]:text-[17px]"
+                          className="@min-[310px]:justify-end @min-[310px]:text-right"
                         />
-                      </div>
-                    )}
-                    <div className="pt-0.5">
+                      ) : null
+                    }
+                    footer={
                       <SellerAvatarStack
                         sellers={sellers}
                         total={sellerCount}
@@ -246,9 +265,10 @@ export function SpotlightShelf({
                         size={20}
                         inStock={inStock}
                       />
-                    </div>
-                  </div>
-                </Link>
+                    }
+                  />
+                  <SaveButton slug={product.slug} compact className="self-start sm:self-center" />
+                </article>
               </li>
               );
             })}

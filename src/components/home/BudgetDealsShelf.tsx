@@ -3,12 +3,13 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ProductGlyph } from "@/components/product/ProductIcon";
 import { ProductPrice } from "@/components/product/ProductPrice";
+import { SaveButton } from "@/components/product/SaveButton";
 import { SellerAvatarStack } from "@/components/seller/SellerAvatarStack";
 import type { SiteI18n } from "@/i18n/site";
 import type { DiscountItem, DiscountShelfData } from "@/types/home";
 import { formatTaka } from "@/utils/format";
 import { responsiveImage } from "@/utils/image";
-import { ShelfCornerArt, ShelfHeader } from "./Shelf";
+import { HorizontalCardMeta, ShelfCornerArt, ShelfHeader } from "./Shelf";
 
 const HERO_WIDTHS = [240, 480] as const;
 const ROW_WIDTHS = [96, 192] as const;
@@ -50,7 +51,7 @@ function BudgetThumb({
         loading="lazy"
         decoding="async"
         referrerPolicy="no-referrer"
-        className="size-full object-contain transition-transform duration-300 group-hover:scale-105"
+        className="size-full overflow-hidden object-contain text-transparent transition-transform duration-300 group-hover:scale-105"
       />
       <span
         data-fb-fallback=""
@@ -78,37 +79,46 @@ function FeaturedBudgetCard({
         <span className="absolute top-2 left-2 z-10 rounded-xs bg-sale-soft px-2 py-0.5 text-xs leading-none font-bold text-sale ring-1 ring-sale/25 tabular-nums">
           −{num(item.offPct)}%
         </span>
+        <span className="absolute top-2 right-2 z-10">
+          <SaveButton slug={item.card.product.slug} compact />
+        </span>
         <BudgetThumb item={item} featured />
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <div className="flex items-center justify-between gap-2">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 min-[500px]:max-sm:grid min-[500px]:max-sm:grid-cols-[minmax(0,1fr)_auto] min-[500px]:max-sm:items-center min-[500px]:max-sm:gap-x-4 min-[500px]:max-sm:gap-y-1">
+        <div className="flex items-center justify-between gap-2 min-[500px]:max-sm:col-start-1 min-[500px]:max-sm:row-start-1">
           <span className="truncate text-xs font-semibold text-brand-text">
             {lang === "en" ? item.categoryNameEn : item.categoryName}
           </span>
-          <span className="shrink-0 rounded-xs bg-ok-soft px-2 py-0.5 text-xs leading-none font-bold text-ok tabular-nums">
+          <span className="shrink-0 rounded-xs bg-ok-soft px-2 py-0.5 text-xs leading-none font-bold text-ok tabular-nums min-[500px]:max-sm:hidden">
             {t.home.saveAmount(formatTaka(item.save, lang))}
           </span>
         </div>
 
         <Link
           href={`${prefix}/product/${item.card.product.slug}/`}
-          className="line-clamp-2 text-[15px] leading-snug font-bold text-ink transition-colors after:absolute after:inset-0 hover:text-brand-text sm:text-[16px]"
+          className="line-clamp-2 text-[15px] leading-snug font-bold text-ink transition-colors after:absolute after:inset-0 hover:text-brand-text sm:text-[16px] min-[500px]:max-sm:col-start-1 min-[500px]:max-sm:row-start-2"
         >
           {item.card.product.name}
         </Link>
 
-        <ProductPrice
-          lowest={item.card.lowest}
-          compareAt={item.card.compareAt}
-          showFrom
-          i18n={i18n}
-          priceClassName="text-[18px] sm:text-[19px]"
-        />
+        <div className="flex flex-col items-start gap-1 min-[500px]:max-sm:col-start-2 min-[500px]:max-sm:row-span-3 min-[500px]:max-sm:row-start-1 min-[500px]:max-sm:items-end min-[500px]:max-sm:text-right">
+          <span className="hidden shrink-0 rounded-xs bg-ok-soft px-2 py-0.5 text-xs leading-none font-bold text-ok tabular-nums min-[500px]:max-sm:inline-flex">
+            {t.home.saveAmount(formatTaka(item.save, lang))}
+          </span>
+          <ProductPrice
+            lowest={item.card.lowest}
+            compareAt={item.card.compareAt}
+            showFrom
+            i18n={i18n}
+            priceClassName="text-[18px] sm:text-[19px]"
+            className="min-[500px]:max-sm:justify-end min-[500px]:max-sm:text-right"
+          />
+        </div>
 
-        <div className="mt-auto pt-0.5">
+        <div className="mt-auto pt-0.5 min-[500px]:max-sm:col-start-1 min-[500px]:max-sm:row-start-3 min-[500px]:max-sm:mt-0">
           <SellerAvatarStack
-            sellers={item.sellers}
+            sellers={item.card.sellers}
             total={item.card.sellerCount}
             lang={lang}
             size={20}
@@ -150,7 +160,7 @@ export function BudgetDealsShelf({
         className="border-sale/15"
       />
 
-      <div className="relative z-10 grid gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-5 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+      <div className={`relative z-10 grid gap-4 ${rows.length > 0 ? "lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-5 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)]" : ""}`}>
         <div className="flex flex-col gap-3">
           <div className="grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {featured.map((item) => (
@@ -167,57 +177,60 @@ export function BudgetDealsShelf({
           </Link>
         </div>
 
+        {rows.length > 0 && (
         <ol className="flex min-w-0 flex-col justify-between divide-y divide-line-soft rounded-md bg-surface/92 px-2.5 py-1 shadow-soft ring-1 ring-line-soft/70 backdrop-blur-[2px] sm:px-3.5">
           {rows.map((item) => {
             const { product, lowest, compareAt, inStock, sellerCount } = item.card;
             return (
               <li key={product.slug} className="min-w-0 flex-1">
-                <Link
-                  href={`${prefix}/product/${product.slug}/`}
-                  className="group flex h-full items-center gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-surface-2/65 sm:gap-3.5 sm:px-2"
-                >
+                <article className="group relative flex h-full items-center gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-surface-2/65 sm:gap-3.5 sm:px-2">
                   <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-line-soft bg-white p-1 sm:size-[88px] lg:size-[92px]">
                     <BudgetThumb item={item} />
                   </div>
 
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <div className="flex min-w-0 items-center justify-between gap-2">
-                      <span className="min-w-0 flex-1 truncate text-sm leading-snug font-semibold text-ink transition-colors group-hover:text-brand-text sm:text-[15px]">
+                  <HorizontalCardMeta
+                    kicker={
+                      <span className="inline-flex rounded-xs bg-surface-2 px-2 py-0.5 text-xs leading-none font-medium text-dim">
+                        {lang === "en" ? item.categoryNameEn : item.categoryName}
+                      </span>
+                    }
+                    title={
+                      <Link
+                        href={`${prefix}/product/${product.slug}/`}
+                        className="line-clamp-2 text-sm leading-snug font-semibold text-ink transition-colors after:absolute after:inset-0 group-hover:text-brand-text sm:text-[15px]"
+                      >
                         {product.name}
-                      </span>
-                      <span className="shrink-0 rounded-xs bg-sale-soft px-2 py-0.5 text-xs leading-none font-bold text-sale ring-1 ring-sale/25 tabular-nums">
-                        −{num(item.offPct)}%
-                      </span>
-                    </div>
-
-                    <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                      </Link>
+                    }
+                    offPct={item.offPct}
+                    offLabel={`−${num(item.offPct)}%`}
+                    price={
                       <ProductPrice
                         lowest={lowest}
                         compareAt={compareAt}
                         showFrom
                         i18n={i18n}
-                        priceClassName="text-[15px] sm:text-base"
+                        priceClassName="text-base @min-[310px]:text-[17px]"
+                        className="@min-[310px]:justify-end @min-[310px]:text-right"
                       />
-                      <span className="shrink-0 rounded-xs bg-surface-2 px-2 py-0.5 text-xs leading-none font-medium text-dim">
-                        {lang === "en" ? item.categoryNameEn : item.categoryName}
-                      </span>
-                    </div>
-
-                    <div className="pt-0.5">
+                    }
+                    footer={
                       <SellerAvatarStack
-                        sellers={item.sellers}
+                        sellers={item.card.sellers}
                         total={sellerCount}
                         lang={lang}
                         size={20}
                         inStock={inStock}
                       />
-                    </div>
-                  </div>
-                </Link>
+                    }
+                  />
+                  <SaveButton slug={product.slug} compact className="self-start sm:self-center" />
+                </article>
               </li>
             );
           })}
         </ol>
+        )}
       </div>
     </section>
   );

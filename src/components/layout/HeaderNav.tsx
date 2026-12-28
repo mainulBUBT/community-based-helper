@@ -1,6 +1,6 @@
 "use client";
 
-import { GitCompareArrows, House, TrendingDown } from "lucide-react";
+import { GitCompareArrows, TrendingDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { i18nFor } from "@/i18n/site";
@@ -21,9 +21,8 @@ export function HeaderNav({ lang }: { lang: Lang }) {
     >
       <Link
         href={`${prefix}/`}
-        className={`flex h-16 items-center gap-1 border-b-2 px-1 text-sm font-semibold transition-colors ${current === "/" ? "border-brand text-brand-text" : "border-transparent text-ink hover:text-brand-text"}`}
+        className={`flex h-16 items-center border-b-2 px-1 text-sm font-semibold transition-colors ${current === "/" ? "border-brand text-brand-text" : "border-transparent text-ink hover:text-brand-text"}`}
       >
-        <House size={14} strokeWidth={2.3} aria-hidden="true" />
         {t.nav.home}
       </Link>
       <CategoryMenu />

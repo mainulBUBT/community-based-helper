@@ -71,7 +71,7 @@ export function BrandIcon({
       />
       <span
         data-fb-fallback=""
-        className={`flex items-center justify-center rounded-sm bg-brand-soft text-xs font-bold text-brand ${className}`}
+        className={`flex items-center justify-center rounded-sm bg-brand-soft text-xs font-bold text-brand-text ${className}`}
         style={{ display: "none", width: size, height: size }}
       >
         {brand.slice(0, 1)}

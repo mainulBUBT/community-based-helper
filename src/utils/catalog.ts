@@ -4,6 +4,7 @@ import {
 } from "@/config/discounts";
 import type { CardSummary, Offer, OfferView, PricePoint, ProductSummary, Seller, SellerPreview } from "@/types/catalog";
 import { isComparable } from "@/utils/compare";
+import { cleanProductImages } from "@/utils/image";
 
 export const byPrice = (a: { price: number }, b: { price: number }) => a.price - b.price;
 
@@ -77,7 +78,12 @@ export function pickSellerPreviews(sellers: Seller[], seed: string, limit = 3): 
 export const byPopularity = (a: ProductSummary, b: ProductSummary) => b.product.popularity - a.product.popularity;
 
 // আসল ছাড়ের শতাংশ — dates-এর 250g ভার্সনে DB-তে 1kg অফিসিয়াল দাম থাকায় ও কমোডিটিতে ভিন্ন ব্র্যান্ড হওয়ায় বাদ
-export function discountPercent(s: Pick<ProductSummary, "product" | "lowest" | "compareAt" | "sellerCount">): number {
+export function discountPercent(s: {
+  product: Pick<ProductSummary["product"], "category" | "commodity">;
+  lowest: number | null;
+  compareAt: number | null;
+  sellerCount: number;
+}): number {
   if (s.product.commodity || s.product.category === "dates" || s.sellerCount < DISCOUNT_MIN_SELLERS) return 0;
   if (!s.lowest || !s.compareAt || s.compareAt <= s.lowest || s.compareAt - s.lowest < DISCOUNT_MIN_SAVE) return 0;
   return Math.round(((s.compareAt - s.lowest) / s.compareAt) * 100);
@@ -97,7 +103,7 @@ export const byStock = (a: { inStock: boolean | null }, b: { inStock: boolean | 
 // কার্ডে প্রথম ছবি ভাঙলে পরেরটা দেখাতে তিনটা ছবি রাখা (স্পেক/বিবরণ বাদ, ফাইল হালকা)
 export function toCard(summary: ProductSummary): ProductSummary {
   const { id, slug, name, brand, category, releaseYear, popularity, variants, images, tags, commodity } = summary.product;
-  return { ...summary, product: { id, slug, name, brand, category, releaseYear, popularity, variants, images: images?.slice(0, 3), ...(tags?.length ? { tags } : {}), ...(commodity ? { commodity: true } : {}), ...(isComparable(summary.product) ? { comparable: true } : {}) } };
+  return { ...summary, product: { id, slug, name, brand, category, releaseYear, popularity, variants, images: cleanProductImages(images).slice(0, 3), ...(tags?.length ? { tags } : {}), ...(commodity ? { commodity: true } : {}), ...(isComparable(summary.product) ? { comparable: true } : {}) } };
 }
 
 // ব্রাউজারে পাঠানোর জন্য সবচেয়ে হালকা কার্ড: ভার্সন, আইডি, বছর, জনপ্রিয়তা, ট্যাগ বাদ
@@ -110,7 +116,7 @@ export function toCardSummary(summary: ProductSummary): CardSummary {
       brand,
       category,
       ...(commodity ? { commodity: true } : {}),
-      images: images?.slice(0, 2),
+      images: cleanProductImages(images).slice(0, 2),
     },
     lowest: summary.lowest,
     size: summary.size,

@@ -16,7 +16,7 @@ import { deletePromo, listAllPromos, savePromo } from "@/services/admin/offers";
 import { listAllSellers } from "@/services/admin/sellers";
 import type { Promo, Seller } from "@/types/catalog";
 
-const iconButton = "flex size-10 items-center justify-center rounded-xl border border-line text-dim hover:border-brand hover:text-brand";
+const iconButton = "flex size-10 items-center justify-center rounded-xl border border-line text-dim hover:border-brand hover:text-brand-text";
 
 async function loadData() {
   const [promos, sellers] = await Promise.all([listAllPromos(), listAllSellers()]);

@@ -117,7 +117,7 @@ export function SubmitPriceDialog({ product, fixed, trigger }: SubmitPriceDialog
           <button
             type="submit"
             disabled={sending || (needsCaptcha && !captcha)}
-            className="flex h-12 items-center justify-center gap-2 rounded-md bg-brand font-bold text-brand-ink disabled:opacity-60"
+            className="flex h-12 items-center justify-center gap-2 rounded-md bg-brand font-bold text-brand-ink transition-colors hover:bg-brand-hover disabled:opacity-60"
           >
             <Send size={18} aria-hidden="true" />
             {sending ? t.report.sending : needsCaptcha && !captcha ? t.report.checking : t.report.send}

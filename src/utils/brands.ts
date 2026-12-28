@@ -1,5 +1,6 @@
 import { BRAND_MIN_PRODUCTS, HOME_BRAND_LIMIT, HOME_BRAND_MIN_PRODUCTS, brandRank } from "@/config/brands";
 import type { Product, ProductSummary } from "@/types/catalog";
+import { discountPercent } from "@/utils/catalog";
 import type { HomeBrandData } from "@/types/home";
 import { brandSlug } from "@/utils/url";
 
@@ -58,11 +59,10 @@ export function pickHomeBrandCards(summaries: readonly ProductSummary[]): HomeBr
   const groups = selectHomeBrandGroups(summaries);
   const maxOffBySlug = new Map<string, number>();
   for (const s of summaries) {
-    if (s.product.commodity) continue;
+    const off = discountPercent(s);
+    if (!off) continue;
     const slug = brandSlug(s.product.brand);
-    if (!slug || !s.lowest || !s.compareAt || s.compareAt <= s.lowest) continue;
-    const off = Math.round(((s.compareAt - s.lowest) / s.compareAt) * 100);
-    if (off > (maxOffBySlug.get(slug) ?? 0)) maxOffBySlug.set(slug, off);
+    if (slug && off > (maxOffBySlug.get(slug) ?? 0)) maxOffBySlug.set(slug, off);
   }
   return groups
     .map((b): HomeBrandData => ({ ...b, maxOff: maxOffBySlug.get(b.slug) ?? 0 }))

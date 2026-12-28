@@ -1,9 +1,10 @@
 "use client";
 
-import { BatteryCharging, Camera, Check, Cpu, Info, ListChecks, Plus, Search, Shield, Store, Tag, X, type LucideIcon } from "lucide-react";
+import { BatteryCharging, Camera, Check, Cpu, Info, ListChecks, Plus, RotateCcw, Search, Shield, Store, Tag, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { SectionEyebrow } from "@/components/home/Shelf";
 import { ProductIcon } from "@/components/product/ProductIcon";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { ShareButton } from "@/components/ui/ShareButton";
@@ -158,7 +159,12 @@ const differs = (row: Row) => new Set(row.values).size > 1;
 // অফিসিয়াল-আনঅফিসিয়াল বা আলাদা ভার্সনের (128GB বনাম 256GB) দাম মিলিয়ে "কম দাম" বলা যায় না
 function pricesComparable(views: View[]) {
   if (views.some((v) => !v.choice) || new Set(views.map((v) => v.condition)).size !== 1) return false;
-  return new Set(views.map((v) => sizeKey(v.label)).filter(Boolean)).size <= 1;
+  const keys = views.map((v) => sizeKey(v.label));
+  if (keys.some(Boolean) && keys.some((k) => !k)) return false;
+  if (new Set(keys.filter(Boolean)).size > 1) return false;
+  // RAM/স্টোরেজ দুটোই থাকলে শুধু বড় ইউনিট নয়, পুরো ভার্সন মিলিয়ে দেখা হয় (8/512 বনাম 16/512)
+  const fullSizes = views.map((v) => (v.label ?? "").toLowerCase().replace(/\s+/g, "")).filter(Boolean);
+  return new Set(fullSizes).size <= 1;
 }
 
 function useRows(views: View[], details: Detail[] | null): Row[] {
@@ -244,10 +250,24 @@ function sharedRows(details: Detail[], shownKeys: KeySpec[]): Row[] {
 
 function Picker({ items, summaries, searchRef, onPick, onClose }: { items: ProductSummary[]; summaries: ProductSummary[]; searchRef: RefObject<HTMLInputElement | null>; onPick: (slug: string) => void; onClose?: () => void }) {
   const { t, lang } = useI18n();
-  const { categories } = useCategories();
+  const { categories, name: categoryName } = useCategories();
   const [query, setQuery] = useState("");
+  const [pickedCat, setPickedCat] = useState<string>("all");
   const taken = new Set(items.map((s) => s.product.slug));
-  const category = items[0]?.product.category;
+  const lockedCategory = items[0]?.product.category;
+  const availableCategories = useMemo(() => {
+    if (lockedCategory) return [];
+    const counts = new Map<string, number>();
+    for (const s of summaries) {
+      if (!s.product.comparable) continue;
+      counts.set(s.product.category, (counts.get(s.product.category) ?? 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([slug, count]) => ({ slug, count }));
+  }, [lockedCategory, summaries]);
+  const activeCat = !lockedCategory && pickedCat !== "all" && availableCategories.some((c) => c.slug === pickedCat) ? pickedCat : "all";
+  const category = lockedCategory ?? (activeCat === "all" ? undefined : activeCat);
   const pool = summaries.filter((s) => s.product.comparable && (!category || s.product.category === category) && !taken.has(s.product.slug));
   const prices = items.flatMap((s) => (s.lowest !== null ? [s.lowest] : []));
   const target = prices.length ? prices.reduce((sum, p) => sum + p, 0) / prices.length : null;
@@ -257,38 +277,136 @@ function Picker({ items, summaries, searchRef, onPick, onClose }: { items: Produ
     : [...pool].sort((a, b) => distance(a) - distance(b) || b.product.popularity - a.product.popularity);
 
   return (
-    <section className="flex flex-col gap-3 rounded-lg bg-surface p-4 ring-1 ring-line">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-bold">{t.compare.pickTitle}</h2>
+    <section className="flex flex-col gap-3 rounded-lg bg-surface p-4 shadow-soft ring-1 ring-line">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-bold text-ink">{t.compare.pickTitle}</h2>
+          {lockedCategory && (
+            <span className="rounded-xs bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-text">
+              {t.compare.inCategory(categoryName(lockedCategory))}
+            </span>
+          )}
+        </div>
         {onClose && (
           <button type="button" onClick={onClose} className="text-sm font-semibold text-dim hover:text-ink hover:underline">
             {t.compare.close}
           </button>
         )}
       </div>
-      <label className="flex h-11 items-center gap-2 rounded-md border border-line px-3 transition-shadow focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/25">
+      <label className="flex h-11 items-center gap-2 rounded-md border border-line bg-surface-2/50 px-3 transition-shadow focus-within:border-brand focus-within:bg-surface focus-within:ring-4 focus-within:ring-brand/20">
         <Search size={16} className="shrink-0 text-dim" aria-hidden="true" />
-        <input ref={searchRef} autoFocus={Boolean(onClose)} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.compare.pickHint} aria-label={t.compare.pickHint} className="w-full min-w-0 bg-transparent text-sm outline-none" />
+        <input ref={searchRef} autoFocus={Boolean(onClose)} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.compare.pickHint} aria-label={t.compare.pickHint} className="w-full min-w-0 bg-transparent text-sm outline-none sm:text-[15px]" />
       </label>
+      {!lockedCategory && availableCategories.length >= 2 && (
+        <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap">
+          <button
+            type="button"
+            aria-pressed={activeCat === "all"}
+            onClick={() => setPickedCat("all")}
+            className={`h-8 shrink-0 rounded-full border px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
+              activeCat === "all"
+                ? "border-brand bg-brand text-brand-ink"
+                : "border-line bg-surface text-ink hover:border-brand/60 hover:text-brand-text"
+            }`}
+          >
+            {t.compare.allCategories}
+          </button>
+          {availableCategories.map(({ slug }) => (
+            <button
+              key={slug}
+              type="button"
+              aria-pressed={activeCat === slug}
+              onClick={() => setPickedCat(slug)}
+              className={`h-8 shrink-0 rounded-full border px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
+                activeCat === slug
+                  ? "border-brand bg-brand text-brand-ink"
+                  : "border-line bg-surface text-ink hover:border-brand/60 hover:text-brand-text"
+              }`}
+            >
+              {categoryName(slug)}
+            </button>
+          ))}
+        </div>
+      )}
       {!query.trim() && matches.length > 0 && <span className="text-xs font-semibold text-dim">{t.compare.popular}</span>}
       {matches.length === 0 ? (
         <p className="py-4 text-center text-sm text-dim">{query.trim() ? t.compare.noMatch(query.trim()) : t.compare.noOthers}</p>
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {matches.slice(0, PICK_LIMIT).map((s) => (
-            <li key={s.product.id}>
-              <button type="button" onClick={() => onPick(s.product.slug)} className="flex w-full items-center gap-3 rounded-md border border-line-soft p-2 text-left transition-colors hover:border-brand">
+            <li key={s.product.id} className="min-w-0">
+              <button type="button" onClick={() => onPick(s.product.slug)} className="flex w-full items-center gap-3 rounded-md border border-line-soft bg-surface p-2 text-left transition-[border-color,background-color] hover:border-brand/60 hover:bg-brand-soft/30">
                 <ProductIcon product={s.product} size="sm" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-sm font-semibold">{s.product.name}</span>
-                  <span className="text-xs text-dim">{s.product.brand}</span>
+                  <span className="truncate text-sm font-semibold text-ink">{s.product.name}</span>
+                  <span className="truncate text-xs text-dim">
+                    {lockedCategory ? s.product.brand : `${s.product.brand} · ${categoryName(s.product.category)}`}
+                  </span>
                 </span>
-                {s.lowest !== null && <span className="shrink-0 text-sm font-bold">{formatTaka(s.lowest, lang)}</span>}
+                {s.lowest !== null && <span className="shrink-0 text-sm font-bold text-ink tabular-nums">{formatTaka(s.lowest, lang)}</span>}
               </button>
             </li>
           ))}
         </ul>
       )}
+    </section>
+  );
+}
+
+function PopularPairs({ summaries, onSelect }: { summaries: ProductSummary[]; onSelect: (a: string, b: string) => void }) {
+  const { t, lang } = useI18n();
+  const { name: categoryName } = useCategories();
+  const pairs = useMemo(() => {
+    const byCat = new Map<string, ProductSummary[]>();
+    for (const s of summaries) {
+      if (!s.product.comparable || s.lowest === null || !s.inStock) continue;
+      const list = byCat.get(s.product.category) ?? [];
+      list.push(s);
+      byCat.set(s.product.category, list);
+    }
+    return [...byCat.entries()]
+      .filter(([, list]) => list.length >= 2)
+      .sort((a, b) => b[1].length - a[1].length)
+      .slice(0, 4)
+      .map(([slug, list]) => {
+        const sorted = [...list].sort((x, y) => y.product.popularity - x.product.popularity);
+        return { slug, a: sorted[0], b: sorted[1] };
+      });
+  }, [summaries]);
+
+  if (!pairs.length) return null;
+
+  return (
+    <section className="flex flex-col gap-3 rounded-lg bg-surface p-4 shadow-soft ring-1 ring-line-soft">
+      <h2 className="text-sm font-bold text-ink">{t.compare.popularPairs}</h2>
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {pairs.map(({ slug, a, b }) => (
+          <button
+            key={slug}
+            type="button"
+            onClick={() => onSelect(a.product.slug, b.product.slug)}
+            className="group flex items-center gap-3 rounded-md border border-line-soft bg-surface-2/40 p-2.5 text-left transition-[border-color,background-color,box-shadow] hover:border-brand/50 hover:bg-brand-soft/30 hover:shadow-soft"
+          >
+            <div className="flex shrink-0 items-center -space-x-2">
+              <span className="rounded-sm bg-white p-0.5 ring-1 ring-line">
+                <ProductIcon product={a.product} size="xs" plain />
+              </span>
+              <span className="rounded-sm bg-white p-0.5 ring-1 ring-line">
+                <ProductIcon product={b.product} size="xs" plain />
+              </span>
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-[11px] font-semibold text-brand-text">{categoryName(slug)}</span>
+              <span className="truncate text-[13px] font-semibold text-ink">
+                {a.product.name} <span className="font-normal text-dim">{t.compare.vs}</span> {b.product.name}
+              </span>
+              <span className="truncate text-xs text-dim tabular-nums">
+                {a.lowest !== null ? formatTaka(a.lowest, lang) : ""} · {b.lowest !== null ? formatTaka(b.lowest, lang) : ""}
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
     </section>
   );
 }
@@ -324,10 +442,10 @@ function Column({ view, many, onPick, onRemove }: { view: View; many: boolean; o
       </div>
       <div className={`flex min-w-0 flex-1 flex-col lg:self-stretch ${many ? "gap-1 sm:gap-1.5" : "gap-1.5"}`}>
         <span className={`truncate text-[11px] font-semibold tracking-wider text-dim uppercase ${many ? "hidden sm:block" : ""}`}>{product.brand}</span>
-        <Link href={href} className={`line-clamp-2 font-semibold hover:text-brand ${many ? "min-h-8 text-xs leading-4 sm:min-h-10 sm:text-[13px] sm:leading-5 md:text-sm" : "min-h-10 text-sm leading-5 md:text-base md:leading-6"}`}>
+        <Link href={href} className={`line-clamp-2 font-semibold hover:text-brand-text ${many ? "min-h-8 text-xs leading-4 sm:min-h-10 sm:text-[13px] sm:leading-5 md:text-sm" : "min-h-10 text-sm leading-5 md:text-base md:leading-6"}`}>
           {product.name}
         </Link>
-        <span className={`leading-tight font-bold tracking-tight text-ink ${many ? "text-sm sm:text-base md:text-lg" : "text-lg md:text-xl"}`}>{lowest !== null ? formatTaka(lowest, lang) : t.compare.noPrice}</span>
+        <span className={`leading-tight font-bold tracking-tight text-ink tabular-nums ${many ? "text-sm sm:text-base md:text-lg" : "text-lg md:text-xl"}`}>{lowest !== null ? formatTaka(lowest, lang) : t.compare.noPrice}</span>
         {choices.length > 1 && many && (
           <select
             value={choice?.id}
@@ -360,7 +478,7 @@ function Column({ view, many, onPick, onRemove }: { view: View; many: boolean; o
         <span className={`flex flex-wrap items-center gap-1 ${tiny}`}>
           {size && choices.length <= 1 && <span className="font-semibold text-ink">{size}</span>}
           {kind && (
-            <span className={`rounded-xs py-px font-semibold whitespace-nowrap ${many ? "px-0.5 text-[10px] sm:px-1 sm:text-xs" : "px-1"} ${condition === "official" ? "bg-surface-2 text-dim" : "bg-gold-soft text-gold-text"}`}>
+            <span className={`rounded-xs py-px font-semibold whitespace-nowrap ${many ? "px-1 text-[11px] sm:text-xs" : "px-1.5 text-xs"} ${condition === "official" ? "bg-surface-2 text-dim" : "bg-gold-soft text-gold-text"}`}>
               {kind}
             </span>
           )}
@@ -368,7 +486,7 @@ function Column({ view, many, onPick, onRemove }: { view: View; many: boolean; o
         </span>
         {shop && (
           <span className={`flex min-w-0 items-start gap-1 text-ink ${tiny}`}>
-            <Store size={13} className={`mt-px shrink-0 text-brand ${many ? "hidden sm:block" : ""}`} aria-hidden="true" />
+            <Store size={13} className={`mt-px shrink-0 text-brand-text ${many ? "hidden sm:block" : ""}`} aria-hidden="true" />
             <span className={`min-w-0 ${many ? "line-clamp-2 sm:line-clamp-none" : ""}`}>
               {many ? (
                 <>
@@ -403,20 +521,38 @@ function Column({ view, many, onPick, onRemove }: { view: View; many: boolean; o
 
 function Edge({ items, rows }: { items: ProductSummary[]; rows: Row[] }) {
   const { t, num } = useI18n();
+  const winCounts = items.map((_, side) => rows.filter((r) => r.winners.includes(side)).length);
+  const topCount = Math.max(0, ...winCounts);
+  const uniqueLeader = topCount > 0 && winCounts.filter((c) => c === topCount).length === 1;
   return (
-    <section className="flex flex-col gap-3 rounded-lg bg-surface p-4 ring-1 ring-line">
-      <h2 className="font-bold">{t.compare.edge}</h2>
-      <div className="grid gap-3 md:grid-cols-2">
+    <section className="flex flex-col gap-3 rounded-lg bg-surface p-4 shadow-soft ring-1 ring-line">
+      <h2 className="font-bold text-ink">{t.compare.edge}</h2>
+      <div className={items.length === 3 ? "grid gap-3 md:grid-cols-3" : "grid gap-3 md:grid-cols-2"}>
         {items.map((summary, side) => {
           const wins = rows.filter((r) => r.winners.includes(side));
+          const isLeader = uniqueLeader && wins.length === topCount;
           return (
-            <div key={summary.product.id} className="flex gap-3 rounded-md border border-line-soft p-3">
+            <div
+              key={summary.product.id}
+              className={`flex gap-3 rounded-md border p-3 ${
+                isLeader
+                  ? "border-ok/40 bg-ok-soft/35 ring-1 ring-ok/20"
+                  : "border-line-soft bg-surface"
+              }`}
+            >
               <ProductIcon product={summary.product} size="sm" />
-              <div className="flex min-w-0 flex-col gap-2">
-                <span className="text-sm font-semibold">
-                  {summary.product.name}
-                  <span className="font-normal text-dim"> · {wins.length ? t.compare.aheadIn(num(wins.length)) : t.compare.aheadNone}</span>
-                </span>
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-sm font-semibold text-ink">
+                    {summary.product.name}
+                    <span className="font-normal text-dim"> · {wins.length ? t.compare.aheadIn(num(wins.length)) : t.compare.aheadNone}</span>
+                  </span>
+                  {isLeader && (
+                    <span className="rounded-xs bg-ok px-1.5 py-0.5 text-[10.5px] leading-none font-bold text-white">
+                      {t.compare.leader}
+                    </span>
+                  )}
+                </div>
                 {wins.length > 0 && (
                   <span className="flex flex-wrap gap-1.5">
                     {wins.map((r) => (
@@ -438,7 +574,7 @@ function Edge({ items, rows }: { items: ProductSummary[]; rows: Row[] }) {
 
 function Bar({ value, max, win }: { value: number | null; max: number; win: boolean }) {
   if (value === null || max <= 0) return null;
-  const width = BAR_WIDTHS[Math.max(0, Math.round((value / max) * BAR_WIDTHS.length) - 1)];
+  const width = BAR_WIDTHS[Math.min(BAR_WIDTHS.length - 1, Math.max(0, Math.round((value / max) * BAR_WIDTHS.length) - 1))];
   return (
     <span className="mt-auto block h-1 rounded-full bg-line-soft">
       <span className={`block h-1 rounded-full ${width} ${win ? "bg-ok" : "bg-dim/40"}`} />
@@ -450,17 +586,19 @@ function ShopList({ shops }: { shops: Shop[] | null }) {
   const { lang } = useI18n();
   if (!shops) return <span>—</span>;
   return (
-    <ul className="flex flex-col gap-1">
-      {shops.map((shop) => (
-        <li key={shop.name} className="flex flex-wrap items-baseline justify-between gap-x-2">
+    <ul className="flex flex-col gap-1.5">
+      {shops.map((shop, i) => (
+        <li key={`${shop.name}-${i}`} className="flex flex-wrap items-baseline justify-between gap-x-2">
           {shop.url ? (
-            <a href={shop.url} target="_blank" rel="noopener nofollow" className="max-w-full truncate hover:text-brand hover:underline">
+            <a href={shop.url} target="_blank" rel="noopener nofollow" className="max-w-full truncate hover:text-brand-text hover:underline">
               {shop.name}
             </a>
           ) : (
             <span className="max-w-full truncate">{shop.name}</span>
           )}
-          <span className="shrink-0 font-semibold">{formatTaka(shop.price, lang)}</span>
+          <span className={`shrink-0 tabular-nums ${i === 0 ? "font-bold text-ok" : "font-semibold text-ink"}`}>
+            {formatTaka(shop.price, lang)}
+          </span>
         </li>
       ))}
     </ul>
@@ -478,13 +616,13 @@ function Table({ items, prices, labels, rows, loading, failed, onRetry }: { item
   return (
     <section className="rounded-lg bg-surface ring-1 ring-line">
       <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
-        <h2 className="font-bold">{t.compare.specs}</h2>
+        <h2 className="font-bold text-ink">{t.compare.specs}</h2>
         <button
           type="button"
           role="switch"
           aria-checked={onlyDiff}
           onClick={() => setOnlyDiff(!onlyDiff)}
-          className="flex shrink-0 items-center gap-2 text-[13px] font-semibold text-dim hover:text-ink"
+          className="flex min-h-9 shrink-0 items-center gap-2 text-[13px] font-semibold text-dim hover:text-ink"
         >
           {t.compare.onlyDiff}
           <span className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${onlyDiff ? "bg-brand" : "bg-line"}`}>
@@ -492,16 +630,16 @@ function Table({ items, prices, labels, rows, loading, failed, onRetry }: { item
           </span>
         </button>
       </div>
-      <div className={`sticky top-[var(--header-h,4rem)] z-10 grid ${cols} border-y border-line-soft bg-surface py-2 md:gap-4 ${many ? "gap-2 px-3 sm:gap-3 sm:px-4" : "gap-3 px-4"}`}>
+      <div className={`sticky top-[var(--header-h,4rem)] z-10 grid ${cols} border-y border-line-soft bg-surface/95 py-2.5 shadow-soft backdrop-blur-[2px] md:gap-4 ${many ? "gap-2 px-3 sm:gap-3 sm:px-4" : "gap-3 px-4"}`}>
         {items.map((s, i) => (
           <div key={s.product.id} className="flex min-w-0 items-center gap-2">
             <span className={many ? "hidden md:block" : ""}>
               <ProductIcon product={s.product} size="xs" />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-[13px] font-semibold">{s.product.name}</span>
+              <span className="truncate text-[13px] font-semibold text-ink">{s.product.name}</span>
               {prices[i] != null && (
-                <span className="truncate text-xs text-dim">
+                <span className="truncate text-xs text-dim tabular-nums">
                   {formatTaka(prices[i], lang)}
                   {labels[i] && ` · ${labels[i]}`}
                 </span>
@@ -593,7 +731,18 @@ export function CompareView() {
   const params = useSearchParams();
   const [picking, setPicking] = useState(false);
   const pickerSearch = useRef<HTMLInputElement>(null);
-  const requested = [...new Set((params.get("p") ?? "").split(",").filter(Boolean))];
+  const rawSlugs = (params.get("p") ?? "").split(",");
+  const rawVersions = (params.get("v") ?? "").split(VERSION_SEPARATOR);
+  const requestedPairs: { slug: string; version: string | null }[] = [];
+  const seenSlugs = new Set<string>();
+  for (let i = 0; i < rawSlugs.length; i += 1) {
+    const slug = rawSlugs[i]?.trim();
+    if (!slug || seenSlugs.has(slug)) continue;
+    seenSlugs.add(slug);
+    requestedPairs.push({ slug, version: rawVersions[i] || null });
+  }
+  const requested = requestedPairs.map((pair) => pair.slug);
+  const versionMap = new Map(requestedPairs.map((pair) => [pair.slug, pair.version]));
   const { data, error, loading, reload } = useAsync(listSummaries, []);
   const found = requested.flatMap((slug) => data?.find((s) => s.product.slug === slug) ?? []);
   const items = found.filter((s) => s.product.category === found[0]?.product.category).slice(0, MAX_ITEMS);
@@ -602,8 +751,7 @@ export function CompareView() {
   const details = useAsync(() => (items.length > 1 ? loadDetails(items).then((list) => ({ key, list })) : Promise.resolve(null)), [key, data]);
   const current = details.data?.key === key ? details.data.list : null;
   // বাছা ভার্সন লিংকে থাকে (&v=256GB|1TB, p-এর ক্রমে), তাই শেয়ার বা reload করলেও একই ভার্সন খোলে
-  const versions = (params.get("v") ?? "").split(VERSION_SEPARATOR);
-  const versionOf = (slug: string) => versions[requested.indexOf(slug)] || null;
+  const versionOf = (slug: string) => versionMap.get(slug) ?? null;
   const views: View[] = items.map((summary, i) => {
     const detail = current?.[i];
     const wanted = versionOf(summary.product.slug);
@@ -617,14 +765,26 @@ export function CompareView() {
   const shareTitle = share?.title;
   const shareDescription = items.length > 1 ? share?.description : null;
 
+  const originalMeta = useRef<{ title: string; description: string | null } | null>(null);
+
   // পাতার ভেতরে পণ্য বদলালে Next নিজের static শিরোনাম আবার বসায়, তাই বদলালেই আমাদেরটা ফিরিয়ে দিই
   useEffect(() => {
-    if (!shareTitle) return;
-    const site = document.title.split(" | ").at(-1);
-    const wanted = site && site !== document.title ? `${shareTitle} | ${site}` : shareTitle;
+    const meta = document.querySelector('meta[name="description"]');
+    if (!originalMeta.current) {
+      originalMeta.current = { title: document.title, description: meta?.getAttribute("content") ?? null };
+    }
+    if (!shareTitle) {
+      if (document.title !== originalMeta.current.title) document.title = originalMeta.current.title;
+      if (originalMeta.current.description !== null && meta?.getAttribute("content") !== originalMeta.current.description) {
+        meta?.setAttribute("content", originalMeta.current.description);
+      }
+      return;
+    }
+    const baseTitle = originalMeta.current.title;
+    const site = baseTitle.split(" | ").at(-1);
+    const wanted = site && site !== baseTitle ? `${shareTitle} | ${site}` : shareTitle;
     const apply = () => {
       if (document.title !== wanted) document.title = wanted;
-      const meta = document.querySelector('meta[name="description"]');
       if (shareDescription && meta?.getAttribute("content") !== shareDescription) meta?.setAttribute("content", shareDescription);
     };
     apply();
@@ -658,28 +818,74 @@ export function CompareView() {
   const openSlots = Math.max(0, 2 - items.length);
   const many = items.length > 2;
 
+  const clearAll = () => {
+    setPicking(false);
+    router.replace(pathname, { scroll: false });
+  };
+  const selectPair = (a: string, b: string) => {
+    setPicking(false);
+    go([
+      { slug: a, version: null },
+      { slug: b, version: null },
+    ]);
+  };
+
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-xl font-bold md:text-2xl">{t.compare.title}</h1>
-        {items.length > 1 && (
-          <ShareButton
-            title={items.map((s) => s.product.name).join(` ${t.compare.vs} `)}
-            label
-            className="flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-dim hover:border-dim hover:text-ink"
+    <div className="flex flex-col gap-4 md:gap-5">
+      <header className="relative flex flex-col gap-3 rounded-lg bg-gradient-to-br from-brand-soft/75 via-surface to-surface p-4 shadow-lift ring-1 ring-brand/15 sm:p-5 md:p-6">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
+          <span
+            className="absolute inset-0"
+            style={{
+              backgroundImage: "radial-gradient(color-mix(in srgb, var(--color-brand) 10%, transparent) 1px, transparent 1px)",
+              backgroundSize: "22px 22px",
+            }}
           />
-        )}
-      </div>
+          <span className="absolute -top-20 -right-16 size-56 rounded-full border-[30px] border-brand/[0.06]" />
+          <span className="absolute -top-8 -right-4 size-32 rounded-full border border-brand/[0.12]" />
+        </div>
+
+        <div className="relative z-20 flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <SectionEyebrow>{t.compare.eyebrow}</SectionEyebrow>
+            <h1 className="text-2xl leading-tight font-bold text-ink md:text-[28px]">{t.compare.title}</h1>
+            <p className="max-w-[58ch] text-sm text-dim">
+              {items.length > 1
+                ? items.map((s) => s.product.name).join(` ${t.compare.vs} `)
+                : t.compare.subtitleEmpty}
+            </p>
+          </div>
+          {items.length > 0 && (
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={clearAll}
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface/95 px-3 text-[13px] font-semibold text-dim shadow-soft transition-colors hover:border-brand/50 hover:text-ink"
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>{t.compare.reset}</span>
+              </button>
+              {items.length > 1 && (
+                <ShareButton
+                  title={share?.title ?? items.map((s) => s.product.name).join(` ${t.compare.vs} `)}
+                  label
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border-[1.5px] border-brand/60 bg-surface/95 px-3 text-[13px] font-semibold whitespace-nowrap text-brand-text shadow-soft transition-colors hover:border-brand hover:bg-brand-soft"
+                />
+              )}
+            </div>
+          )}
+        </div>
+      </header>
       {dropped > 0 && (
         <p className="flex items-start gap-2 rounded-md border border-gold/30 bg-gold-soft px-3.5 py-2.5 text-[13px] text-gold-text">
           <Info size={15} className="mt-px shrink-0" aria-hidden="true" />
           {t.compare.dropped(num(dropped))}
         </p>
       )}
-      <section className="flex flex-col gap-4 rounded-lg bg-surface p-3 ring-1 ring-line md:p-5">
+      <section className="flex flex-col gap-4 rounded-lg bg-surface p-3 shadow-soft ring-1 ring-line md:p-5">
         <div className={`@container relative grid divide-x divide-line-soft md:-mx-5 ${many ? "-mx-1.5 sm:-mx-3" : "-mx-3"} ${COLS[Math.max(2, items.length)]}`}>
           {items.length === 2 && (
-            <span className="absolute top-[calc(25cqw-12px)] left-1/2 z-10 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-[11px] font-bold text-dim ring-1 ring-line md:top-1/2 md:size-9 md:text-xs">
+            <span className="absolute top-[calc(25cqw-12px)] left-1/2 z-10 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-soft text-[11px] font-bold text-brand-text shadow-soft ring-1 ring-brand/25 md:top-1/2 md:size-9 md:text-xs">
               {t.compare.vs}
             </span>
           )}
@@ -698,7 +904,7 @@ export function CompareView() {
               <button
                 type="button"
                 onClick={() => pickerSearch.current?.focus()}
-                className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-line text-center text-sm font-semibold text-dim hover:border-brand hover:text-brand md:mx-auto md:max-w-56 lg:mx-0 lg:aspect-auto lg:h-40 lg:max-w-none"
+                className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-line bg-surface-2/40 text-center text-sm font-semibold text-dim transition-colors hover:border-brand hover:bg-brand-soft/35 hover:text-brand-text md:mx-auto md:max-w-56 lg:mx-0 lg:aspect-auto lg:h-40 lg:max-w-none"
               >
                 <Plus size={22} aria-hidden="true" />
                 {t.compare.pickSlot}
@@ -710,13 +916,14 @@ export function CompareView() {
           <button
             type="button"
             onClick={() => setPicking(true)}
-            className="flex h-10 items-center justify-center gap-1.5 rounded-md border border-dashed border-line text-sm font-semibold text-dim hover:border-brand hover:text-brand"
+            className="flex h-10 items-center justify-center gap-1.5 rounded-md border border-dashed border-line bg-surface-2/30 text-sm font-semibold text-dim transition-colors hover:border-brand hover:bg-brand-soft/35 hover:text-brand-text"
           >
             <Plus size={16} aria-hidden="true" />
             {t.compare.addMore(num(MAX_ITEMS))}
           </button>
         )}
       </section>
+      {items.length === 0 && <PopularPairs summaries={data} onSelect={selectPair} />}
       {canAdd && (openSlots > 0 || picking) && <Picker items={items} summaries={data} searchRef={pickerSearch} onPick={add} onClose={items.length > 1 ? () => setPicking(false) : undefined} />}
       {items.length > 1 && current && <Edge items={items} rows={rows} />}
       {items.length > 1 && <Table items={items} prices={views.map((v) => v.price)} labels={views.map((v) => (v.detail && v.detail.choices.length > 1 ? v.label : null))} rows={rows} loading={details.loading} failed={Boolean(details.error) && !current} onRetry={details.reload} />}

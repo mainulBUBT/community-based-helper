@@ -9,7 +9,7 @@ export function IconPicker({ name, defaultValue }: { name: string; defaultValue:
     <div className="flex flex-col gap-1.5 text-sm font-semibold">
       <input type="hidden" name={name} value={value} />
       <span className="flex items-center gap-2">
-        <span className="flex size-11 items-center justify-center rounded-lg bg-brand-soft text-brand">
+        <span className="flex size-11 items-center justify-center rounded-lg bg-brand-soft text-brand-text">
           <CategoryIcon name={value} size={20} />
         </span>
         <span className="font-normal text-dim">{value}</span>

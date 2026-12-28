@@ -16,7 +16,7 @@ export function ContactLinks({ settings }: { settings: SiteSettings }) {
           key={href}
           href={href}
           {...(external ? { target: "_blank", rel: "noopener" } : {})}
-          className="flex h-10 items-center gap-2 rounded-md border border-line px-3.5 text-sm font-semibold text-ink hover:border-brand hover:text-brand"
+          className="flex h-10 items-center gap-2 rounded-md border border-line px-3.5 text-sm font-semibold text-ink hover:border-brand hover:text-brand-text"
         >
           <Icon size={16} aria-hidden="true" />
           {label}

@@ -149,6 +149,14 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
     .filter((s) => belongs(s) && matches(s, normalizedFilters, brandSlugs) && (minOff === null || discountPercent(s) >= minOff))
     .sort((a, b) => (curatedOrder ? byStock(a, b) : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b)));
   const paged = paginate(results, Number(params.get("page")) || 1, PAGE_SIZE);
+  const rangeStart = (paged.page - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(paged.page * PAGE_SIZE, results.length);
+  const rangeSummary = results.length > 0 ? t.search.showingRange(n(rangeStart), n(rangeEnd), n(results.length)) : "";
+  const searchPlaceholder = filters.category
+    ? t.search.searchIn(name(filters.category))
+    : brand
+      ? t.search.searchIn(brand)
+      : t.search.searchAllPlaceholder;
   const goTo = (page: number) => {
     update({ page: page > 1 ? String(page) : null });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -177,13 +185,13 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
         <nav aria-label="breadcrumb" className="flex min-w-0 items-center gap-1 text-sm text-dim">
-          <Link href={`${prefix}/`} className="hover:text-brand">
+          <Link href={`${prefix}/`} className="hover:text-brand-text">
             {t.nav.home}
           </Link>
           {parent && (
             <>
               <ChevronRight size={14} aria-hidden="true" />
-              <Link href={categoryPath(prefix, parent.slug)} className="shrink-0 hover:text-brand">
+              <Link href={categoryPath(prefix, parent.slug)} className="shrink-0 hover:text-brand-text">
                 {name(parent.slug)}
               </Link>
             </>
@@ -191,7 +199,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
           <ChevronRight size={14} aria-hidden="true" />
           {crumb && filters.category ? (
             <>
-              <Link href={categoryPath(prefix, filters.category)} className="shrink-0 hover:text-brand">
+              <Link href={categoryPath(prefix, filters.category)} className="shrink-0 hover:text-brand-text">
                 {categoryTitle}
               </Link>
               <ChevronRight size={14} aria-hidden="true" />
@@ -204,44 +212,49 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
         <ShareButton
           title={title}
           label
-          className="flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-dim hover:border-dim hover:text-ink"
+          className="flex h-9 shrink-0 items-center gap-1.5 rounded-sm border border-line bg-surface px-3 text-sm font-semibold text-dim shadow-sm hover:border-dim hover:text-ink"
         />
       </div>
 
-      <div className="max-w-2xl">
-        <SearchBox key={query} defaultValue={query} onSearch={(q) => update({ q: q || null })} />
+      <div className="flex flex-col gap-3 border-b border-line pb-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-bold tracking-tight text-ink sm:text-2xl">{title}</h1>
+          {!loading && <p className="mt-0.5 text-sm text-dim tabular-nums">{t.search.count(n(results.length))}</p>}
+        </div>
+        <div className="w-full lg:max-w-md lg:shrink-0">
+          <SearchBox key={`${query}-${filters.category ?? brand ?? "all"}`} defaultValue={query} placeholder={searchPlaceholder} onSearch={(q) => update({ q: q || null })} />
+        </div>
       </div>
 
       {!brand && facets.brands.length > 0 && <BrandRow brands={facets.brands} selected={normalizedFilters.brands} onSelect={(b) => update({ brand: b })} />}
       {extra}
 
-      <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="hidden self-start overflow-y-auto overscroll-contain rounded-lg bg-surface ring-1 ring-line lg:sticky lg:top-32 lg:block lg:max-h-[calc(100dvh-9rem)]">
+      <div className="grid gap-5 lg:grid-cols-[256px_minmax(0,1fr)]">
+        <aside className="hidden self-start overflow-y-auto overscroll-contain rounded-sm border border-line bg-surface shadow-sm lg:sticky lg:top-[calc(var(--header-h,4.5rem)+1rem)] lg:block lg:max-h-[calc(100dvh-var(--header-h,4.5rem)-2rem)]">
           <FilterPanel filters={normalizedFilters} facets={facets} update={update} />
         </aside>
 
         <section className="flex min-w-0 flex-col gap-4">
-          <div className="grid grid-cols-2 items-center gap-3 rounded-lg bg-surface px-4 py-3 ring-1 ring-line lg:flex">
-            <div className="col-span-2 flex min-w-0 flex-1 items-baseline justify-between gap-3 lg:flex-col lg:items-start lg:gap-0">
-              <h1 className="truncate text-lg font-bold">{title}</h1>
-              {!loading && <span className="shrink-0 text-xs whitespace-nowrap text-dim">{t.search.count(n(results.length))}</span>}
-            </div>
+          <div className="grid grid-cols-2 items-center gap-2.5 rounded-sm border border-line bg-surface px-3.5 py-2.5 shadow-sm lg:flex lg:justify-between lg:gap-4">
             <button
               type="button"
               onClick={() => setDrawer(true)}
-              className="flex h-10 items-center justify-center gap-2 rounded-md border border-line px-3 text-sm font-semibold hover:border-brand lg:hidden"
+              className="flex h-9 items-center justify-center gap-2 rounded-sm border border-line px-3 text-sm font-semibold transition-colors hover:border-brand hover:text-brand-text lg:hidden"
             >
-              <SlidersHorizontal size={16} aria-hidden="true" />
+              <SlidersHorizontal size={15} aria-hidden="true" />
               {t.search.filters}
               {active.length > 0 && <span className="rounded-full bg-brand px-1.5 text-xs text-brand-ink">{n(active.length)}</span>}
             </button>
-            <label className="flex min-w-0 items-center gap-2 text-sm">
+            <p className="hidden text-sm font-medium text-dim tabular-nums lg:block">
+              {!loading && rangeSummary}
+            </p>
+            <label className="flex min-w-0 items-center gap-2 text-sm lg:shrink-0">
               <span className="hidden shrink-0 text-dim lg:inline">{t.search.sortBy}</span>
               <select
                 value={sort}
                 aria-label={t.search.sortBy}
                 onChange={(e) => update({ sort: e.target.value === "popular" ? null : e.target.value })}
-                className="h-10 w-full min-w-0 rounded-md border border-line bg-surface px-2 font-semibold outline-none focus:border-brand lg:w-auto"
+                className="h-9 w-full min-w-0 rounded-sm border border-line bg-surface px-2.5 font-semibold outline-none focus:border-brand lg:w-auto"
               >
                 {SORTS.map((s) => (
                   <option key={s} value={s}>
@@ -312,7 +325,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
               <SubmitPriceDialog
                 product={query}
                 trigger={(open) => (
-                  <button type="button" onClick={open} className="h-11 rounded-md bg-brand px-5 font-bold text-brand-ink">
+                  <button type="button" onClick={open} className="h-11 rounded-md bg-brand px-5 font-bold text-brand-ink transition-colors hover:bg-brand-hover">
                     {t.search.tellUs}
                   </button>
                 )}
@@ -322,10 +335,10 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
             <>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
                 {paged.items.map((summary, i) => (
-                  <ProductCard key={summary.product.id} summary={summary} i18n={i18n} loading={i < 4 ? "eager" : "lazy"} />
+                  <ProductCard key={summary.product.id} summary={summary} i18n={i18n} loading={i < 10 ? "eager" : "lazy"} />
                 ))}
               </div>
-              <Pagination page={paged.page} pages={paged.pages} onChange={goTo} labels={t.common.pager} format={n} />
+              <Pagination page={paged.page} pages={paged.pages} onChange={goTo} labels={t.common.pager} format={n} summary={rangeSummary} />
             </>
           )}
         </section>
@@ -348,7 +361,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
               <button type="button" onClick={() => update(clearAll)} className="h-11 flex-1 rounded-md border border-line font-semibold">
                 {t.search.clear}
               </button>
-              <button type="button" onClick={() => setDrawer(false)} className="h-11 flex-[2] rounded-md bg-brand font-bold text-brand-ink">
+              <button type="button" onClick={() => setDrawer(false)} className="h-11 flex-[2] rounded-md bg-brand font-bold text-brand-ink transition-colors hover:bg-brand-hover">
                 {t.search.showResults(n(results.length))}
               </button>
             </div>

@@ -16,7 +16,7 @@ export function SectionHeader({ title, subtitle, href, linkLabel }: SectionHeade
         {subtitle && <p className="text-sm text-dim">{subtitle}</p>}
       </div>
       {href && linkLabel && (
-        <Link href={href} className="flex shrink-0 items-center gap-0.5 text-sm font-semibold text-brand hover:text-brand-hover">
+        <Link href={href} className="flex shrink-0 items-center gap-0.5 text-sm font-semibold text-brand-text hover:text-brand-hover hover:underline">
           {linkLabel}
           <ChevronRight size={16} aria-hidden="true" />
         </Link>

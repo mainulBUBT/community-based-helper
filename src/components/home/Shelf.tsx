@@ -1,6 +1,6 @@
 import { ArrowRight, ChevronRight, Tag } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { CategoryIcon } from "@/components/product/CategoryIcon";
 import type { Lang } from "@/lib/preferences";
 
@@ -33,6 +33,7 @@ export function ShelfCornerArt({
   variant: ShelfArtVariant;
   icon?: string;
 }) {
+  const dropFadeId = useId();
   return (
     <div
       aria-hidden="true"
@@ -48,14 +49,14 @@ export function ShelfCornerArt({
             className="absolute top-0 right-0 h-full w-full text-gold/[0.45]"
           >
             <defs>
-              <linearGradient id="dordam-drop-fade" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={dropFadeId} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="currentColor" stopOpacity="0.34" />
                 <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path
               d="M42 20C78 20 92 48 124 44C156 40 172 68 214 78V120H42Z"
-              fill="url(#dordam-drop-fade)"
+              fill={`url(#${dropFadeId})`}
             />
             <path
               d="M42 20C78 20 92 48 124 44C156 40 172 68 214 78"
@@ -180,6 +181,52 @@ export function ShelfActionLink({
   );
 }
 
+export function HorizontalCardMeta({
+  kicker,
+  title,
+  footer,
+  price,
+  offPct = 0,
+  offLabel,
+}: {
+  kicker: ReactNode;
+  title: ReactNode;
+  footer: ReactNode;
+  price: ReactNode;
+  offPct?: number;
+  offLabel?: string;
+}) {
+  return (
+    <div className="@container min-w-0 flex-1">
+      <div className="flex min-w-0 flex-col gap-1 @min-[310px]:grid @min-[310px]:grid-cols-[minmax(0,1fr)_auto] @min-[310px]:items-center @min-[310px]:gap-x-4 @min-[310px]:gap-y-1">
+        <div className="flex min-w-0 items-center justify-between gap-2 @min-[310px]:col-start-1 @min-[310px]:row-start-1">
+          <span className="min-w-0 truncate">{kicker}</span>
+          {offPct > 0 && offLabel && (
+            <span className="shrink-0 rounded-xs bg-sale-soft px-2 py-0.5 text-xs leading-none font-bold text-sale ring-1 ring-sale/25 tabular-nums @min-[310px]:hidden">
+              {offLabel}
+            </span>
+          )}
+        </div>
+
+        <div className="min-w-0 @min-[310px]:col-start-1 @min-[310px]:row-start-2">{title}</div>
+
+        {(price || (offPct > 0 && offLabel)) && (
+          <div className="pt-0.5 @min-[310px]:col-start-2 @min-[310px]:row-span-3 @min-[310px]:row-start-1 @min-[310px]:flex @min-[310px]:flex-col @min-[310px]:items-end @min-[310px]:gap-1 @min-[310px]:pt-0 @min-[310px]:text-right">
+            {offPct > 0 && offLabel && (
+              <span className="hidden shrink-0 rounded-xs bg-sale-soft px-2 py-0.5 text-xs leading-none font-bold text-sale ring-1 ring-sale/25 tabular-nums @min-[310px]:inline-flex">
+                {offLabel}
+              </span>
+            )}
+            {price}
+          </div>
+        )}
+
+        <div className="pt-0.5 @min-[310px]:col-start-1 @min-[310px]:row-start-3">{footer}</div>
+      </div>
+    </div>
+  );
+}
+
 export function SeeAllCard({
   href,
   label,
@@ -198,7 +245,7 @@ export function SeeAllCard({
       href={href}
       className={`group flex h-full min-w-0 items-center justify-center rounded-sm border border-dashed border-brand/35 bg-brand-soft/35 p-4 text-center transition-[border-color,background-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:border-brand hover:bg-brand-soft/65 hover:shadow-lift ${
         compact
-          ? "min-h-[104px] flex-row gap-3 sm:text-left lg:flex-col lg:gap-2.5 lg:text-center"
+          ? "min-h-[104px] flex-row gap-3 text-left lg:flex-col lg:gap-2.5 lg:text-center"
           : "min-h-[190px] flex-col gap-2.5 sm:min-h-[220px]"
       } ${className}`}
     >

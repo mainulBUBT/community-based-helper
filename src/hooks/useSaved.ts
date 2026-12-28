@@ -36,6 +36,7 @@ export function toggleSaved(slug: string, text: ToggleText, lang: Lang) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   } catch {
+    savedStore.set(slugs);
     showToast(text.saveFailed);
     return;
   }
@@ -55,6 +56,28 @@ export function useSavedState(slug: string) {
     () => savedStore.get().includes(slug),
     () => false,
   );
+}
+
+export function clearSaved(text: { cleared: string; saveFailed: string }, lang: Lang) {
+  const previous = savedStore.get();
+  if (!previous.length) return;
+  savedStore.set(NONE);
+  try {
+    localStorage.setItem(STORAGE_KEY, "[]");
+  } catch {
+    savedStore.set(previous);
+    showToast(text.saveFailed);
+    return;
+  }
+  showToast(text.cleared);
+  const sync = () => {
+    for (const slug of previous) syncAlert(slug, false, lang).catch(() => {});
+  };
+  if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+    window.requestIdleCallback(sync, { timeout: 1500 });
+  } else {
+    setTimeout(sync, 250);
+  }
 }
 
 export function useSaved() {

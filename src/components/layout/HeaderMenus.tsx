@@ -64,17 +64,23 @@ function Dropdown({ label, children }: { label: string; children: (close: () => 
     clearTimeout(timer.current);
     setOpen(true);
   };
+  const toggle = () => {
+    clearTimeout(timer.current);
+    setOpen((prev) => !prev);
+  };
   const hide = () => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setOpen(false), 150);
   };
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <div ref={ref} onMouseEnter={show} onMouseLeave={hide} className="static">
       <button
         type="button"
         aria-expanded={open}
-        onClick={show}
+        onClick={toggle}
         className={`flex h-16 items-center gap-1 border-b-2 px-1 text-sm font-semibold transition-colors ${open ? "border-brand text-brand-text" : "border-transparent text-ink hover:text-brand-text"}`}
       >
         {label}
@@ -132,7 +138,7 @@ export function CategoryMenu() {
             <div className={`flex min-w-0 flex-col gap-4 overflow-y-auto overscroll-contain pb-4 ${PANEL_HEIGHT}`}>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-lg font-bold">{label(current)}</span>
-                <Link href={categoryPath(prefix, current.slug)} onClick={close} className="text-sm font-semibold text-brand hover:underline">
+                <Link href={categoryPath(prefix, current.slug)} onClick={close} className="text-sm font-semibold text-brand-text hover:underline">
                   {t.megaMenu.seeAll(label(current))} →
                 </Link>
               </div>
@@ -143,7 +149,7 @@ export function CategoryMenu() {
                       <span className="text-[11px] font-semibold tracking-wider text-dim uppercase">{t.megaMenu.subcategories}</span>
                       <div className="flex flex-wrap gap-2">
                         {children.map((c) => (
-                          <Link key={c.slug} href={categoryPath(prefix, c.slug)} onClick={close} className="rounded-full border border-line px-3 py-1.5 text-sm hover:border-brand hover:text-brand">
+                          <Link key={c.slug} href={categoryPath(prefix, c.slug)} onClick={close} className="rounded-full border border-line px-3 py-1.5 text-sm hover:border-brand hover:text-brand-text">
                             {label(c)}
                           </Link>
                         ))}
@@ -154,7 +160,7 @@ export function CategoryMenu() {
                     <span className="text-[11px] font-semibold tracking-wider text-dim uppercase">{t.megaMenu.brands}</span>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
                       {brands.map((brand) => (
-                        <Link key={brand} href={`${categoryPath(prefix, current.slug)}?brand=${encodeURIComponent(brand)}`} onClick={close} className="text-ink hover:text-brand">
+                        <Link key={brand} href={`${categoryPath(prefix, current.slug)}?brand=${encodeURIComponent(brand)}`} onClick={close} className="text-ink hover:text-brand-text">
                           {brand}
                         </Link>
                       ))}
@@ -199,7 +205,7 @@ export function BrandMenu() {
   const needle = query.trim().toLowerCase();
   const shown = brands.filter((b) => (needle ? b.name.toLowerCase().includes(needle) : !letter || initial(b.name) === letter));
   const chip = (on: boolean) =>
-    `flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 text-xs font-semibold ${on ? "bg-brand text-white" : "text-dim hover:bg-surface-2 hover:text-ink"}`;
+    `flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 text-xs font-semibold transition-colors ${on ? "bg-brand text-brand-ink hover:bg-brand-hover" : "text-dim hover:bg-surface-2 hover:text-ink"}`;
 
   return (
     <div onMouseEnter={() => setOpened(true)} onFocus={() => setOpened(true)}>
@@ -237,7 +243,7 @@ export function BrandMenu() {
                       key={slug}
                       href={count >= BRAND_MIN_PRODUCTS ? brandPath(prefix, name) : `${prefix}/search/?brand=${encodeURIComponent(name)}`}
                       onClick={close}
-                      className="flex items-center gap-2 rounded-md border border-line-soft px-2.5 py-1.5 text-sm font-semibold hover:border-brand hover:text-brand"
+                      className="flex items-center gap-2 rounded-md border border-line-soft px-2.5 py-1.5 text-sm font-semibold hover:border-brand hover:text-brand-text"
                     >
                       <span className="flex-1 truncate">{name}</span>
                       <span className="text-xs font-normal text-dim">{num(count)}</span>

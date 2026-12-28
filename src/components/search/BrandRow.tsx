@@ -27,7 +27,7 @@ export function BrandRow({ brands, selected, onSelect }: { brands: string[]; sel
   }, [order]);
 
   const chip = (on: boolean) =>
-    `h-9 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors ${on ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface hover:border-brand"}`;
+    `h-9 shrink-0 rounded-full border px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${on ? "border-brand bg-brand text-brand-ink hover:border-brand-hover hover:bg-brand-hover" : "border-line bg-surface text-ink hover:border-brand hover:text-brand-text"}`;
 
   return (
     <div className="hidden items-start gap-2 md:flex">
@@ -43,7 +43,7 @@ export function BrandRow({ brands, selected, onSelect }: { brands: string[]; sel
           type="button"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className="flex h-9 shrink-0 items-center gap-1 rounded-full border border-dashed border-line px-3 text-sm font-semibold text-dim hover:border-brand hover:text-ink"
+          className="flex h-9 shrink-0 items-center gap-1 rounded-full border border-dashed border-line bg-surface px-3.5 text-[13px] font-semibold whitespace-nowrap text-dim transition-colors hover:border-brand hover:text-brand-text"
         >
           {open ? t.search.less : t.search.more(num(hidden))}
           {open ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}

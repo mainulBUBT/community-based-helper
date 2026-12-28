@@ -6,7 +6,7 @@ import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { DEFAULT_SETTINGS } from "../src/config/site";
 import { summarize } from "../src/services/catalog-core";
-import { buildSpotlight } from "../src/services/home-builder";
+import { buildDeals, buildDiscountShelves, buildSpotlight } from "../src/services/home-builder";
 import { toCategory, toOffer, toPricePoint, toProduct, toPromo, toSeller } from "../src/services/mappers";
 import { toCard } from "../src/utils/catalog";
 import { safeUrl } from "../src/utils/url";
@@ -157,8 +157,17 @@ async function main() {
   for (const [slug, data] of Object.entries(spotlight.data)) {
     await writeFile(path.join(spotlightDir, `${slug}.json`), JSON.stringify(data));
   }
+  const deals = buildDeals(summaries, raw.offers, raw.history, raw.sellers);
+  const dealSlugs = new Set(deals.map((d) => d.card.product.slug));
+  const { rotating } = buildDiscountShelves(raw.categories, summaries, raw.offers, raw.sellers, dealSlugs);
+  const rotatingDir = path.join(OUT, "rotating");
+  await rm(rotatingDir, { recursive: true, force: true });
+  await mkdir(rotatingDir, { recursive: true });
+  for (const cat of rotating) {
+    await writeFile(path.join(rotatingDir, `${cat.slug}.json`), JSON.stringify(cat));
+  }
   const offers = raw.offers.length;
-  console.log(`${live ? "লাইভ Supabase" : "নমুনা ডেটা"} থেকে বেক হলো: ${raw.products.length} পণ্য, ${offers} দাম, ${chunks.size} ভাগ, ${spotlight.categories.length} স্পটলাইট → public/data/catalog/`);
+  console.log(`${live ? "লাইভ Supabase" : "নমুনা ডেটা"} থেকে বেক হলো: ${raw.products.length} পণ্য, ${offers} দাম, ${chunks.size} ভাগ, ${spotlight.categories.length} স্পটলাইট, ${rotating.length} রোটেটিং → public/data/catalog/`);
 }
 
 main().catch((error) => {

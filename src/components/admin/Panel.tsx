@@ -27,7 +27,7 @@ export function Panel({ title, action, children }: { title?: string; action?: Re
 }
 
 export function StatCard({ label, value, hint, tone = "ink" }: { label: string; value: ReactNode; hint?: string; tone?: "ink" | "gold" | "brand" }) {
-  const color = { ink: "text-ink", gold: "text-gold-text", brand: "text-brand" }[tone];
+  const color = { ink: "text-ink", gold: "text-gold-text", brand: "text-brand-text" }[tone];
   return (
     <div className="flex flex-col gap-1 rounded-2xl border border-line-soft bg-surface p-4">
       <span className="text-sm text-dim">{label}</span>
@@ -37,5 +37,5 @@ export function StatCard({ label, value, hint, tone = "ink" }: { label: string; 
   );
 }
 
-export const primaryButton = "h-10 rounded-xl bg-brand px-4 text-sm font-bold text-brand-ink disabled:opacity-60";
+export const primaryButton = "h-10 rounded-xl bg-brand px-4 text-sm font-bold text-brand-ink transition-colors hover:bg-brand-hover disabled:opacity-60";
 export const secondaryButton = "h-10 rounded-xl border border-line bg-surface px-4 text-sm font-semibold hover:border-brand disabled:opacity-60";

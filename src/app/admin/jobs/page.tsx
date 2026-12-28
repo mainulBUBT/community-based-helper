@@ -69,7 +69,7 @@ function JobCard({ job, now, onChanged }: { job: Job; now: number; onChanged: ()
     <li className={`flex flex-col rounded-2xl border bg-surface ${failed ? "border-sale/40" : "border-line-soft"}`}>
       <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
         <div className="flex items-start gap-3">
-          <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${failed ? "bg-sale-soft text-sale" : "bg-brand-soft text-brand"}`}>
+          <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${failed ? "bg-sale-soft text-sale" : "bg-brand-soft text-brand-text"}`}>
             <Icon size={20} aria-hidden="true" />
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -102,7 +102,7 @@ function JobCard({ job, now, onChanged }: { job: Job; now: number; onChanged: ()
               <p>
                 <strong>{t.admin.jobs.whatToDo}: </strong>
                 {info.ifFails}{" "}
-                <Link href="/admin/logs/" className="font-semibold text-brand hover:underline">
+                <Link href="/admin/logs/" className="font-semibold text-brand-text hover:underline">
                   {t.admin.nav.logs}
                 </Link>
               </p>
@@ -113,7 +113,7 @@ function JobCard({ job, now, onChanged }: { job: Job; now: number; onChanged: ()
           <Disclosure summary={t.admin.jobs.lastResult}>
             <div className="mt-2 flex flex-col gap-1.5 rounded-xl bg-surface-2/60 px-3.5 py-3 text-[13px]">
               <p className="break-words">{job.lastMessage}</p>
-              <Link href="/admin/logs/" className="w-fit font-semibold text-brand hover:underline">
+              <Link href="/admin/logs/" className="w-fit font-semibold text-brand-text hover:underline">
                 {t.admin.jobs.allRuns}
               </Link>
             </div>

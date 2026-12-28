@@ -5,6 +5,7 @@ import { Panel } from "@/components/ui/Panel";
 import { useI18n } from "@/hooks/useI18n";
 import type { SellerDelivery, SellerDeliveryLink } from "@/types/catalog";
 import { dayRange, takaRange } from "@/utils/format";
+import { safeUrl } from "@/utils/url";
 
 // নীতি-লিংকের টাইপ অনুযায়ী আইকন; অচেনা টাইপে লিংক হলে ExternalLink, নোট হলে Info
 const LINK_ICONS: [RegExp, LucideIcon][] = [
@@ -146,14 +147,16 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
         {pills.length > 0 && (
           <div className="flex flex-wrap gap-2 px-4 pb-4 md:px-5 md:pb-5">
             {pills.map((link, i) => {
+              const href = safeUrl(link.url);
+              if (!href) return null;
               const Icon = linkIcon(link);
               return (
                 <a
                   key={`${link.type}-${i}`}
-                  href={link.url!}
+                  href={href}
                   target="_blank"
                   rel="noopener nofollow"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand-text"
                 >
                   <Icon size={13} className="text-faint" aria-hidden="true" />
                   {link.label ?? t.seller.policiesTitle}

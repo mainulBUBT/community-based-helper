@@ -225,7 +225,7 @@ export default function CategoriesPage() {
                   <tr key={category.slug}>
                     <td className="px-5 py-3">
                       <span className="flex items-center gap-3">
-                        <span className="flex size-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                        <span className="flex size-9 items-center justify-center rounded-lg bg-brand-soft text-brand-text">
                           <CategoryIcon name={category.icon} size={18} />
                         </span>
                         <span className="flex flex-col">

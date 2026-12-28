@@ -6,7 +6,7 @@ import { useI18n } from "@/hooks/useI18n";
 import type { Seller } from "@/types/catalog";
 import { splitList, telLink, whatsappLink } from "@/utils/format";
 
-const link = "font-semibold tracking-wide text-brand hover:underline";
+const link = "font-semibold tracking-wide text-brand-text hover:underline";
 
 function Line({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
   return (

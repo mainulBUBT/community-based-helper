@@ -47,7 +47,7 @@ export async function CategoryPage({ slug, lang }: { slug: string; lang: Lang })
     <nav aria-label={t.budget.links} className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
       <span className="shrink-0 text-xs font-semibold text-faint">{t.budget.links}:</span>
       {budgets.map((b) => (
-        <Link key={b.budget} href={`${categoryPath(prefix, slug)}${budgetSlug(b.budget)}/`} className="shrink-0 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand hover:text-brand">
+        <Link key={b.budget} href={`${categoryPath(prefix, slug)}${budgetSlug(b.budget)}/`} className="shrink-0 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand-text">
           {t.budget.chip(lang === "bn" ? formatTaka(b.budget, lang).replace("৳", "") : formatTaka(b.budget, lang))}
         </Link>
       ))}

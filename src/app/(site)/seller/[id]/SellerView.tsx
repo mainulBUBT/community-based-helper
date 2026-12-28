@@ -4,6 +4,7 @@ import { ChevronRight, ExternalLink, Search, SearchX, Tag } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { ProductIcon } from "@/components/product/ProductIcon";
+import { SaveButton } from "@/components/product/SaveButton";
 import { SellerContact } from "@/components/seller/SellerContact";
 import { SellerDeliveryInfo } from "@/components/seller/SellerDeliveryInfo";
 import { SellerLogo } from "@/components/seller/SellerLogo";
@@ -43,11 +44,11 @@ export function SellerView({ initial }: { initial: Detail }) {
   return (
     <div className="flex flex-col gap-5">
       <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-1 text-[13px] text-dim">
-        <Link href={`${prefix}/`} className="hover:text-brand">
+        <Link href={`${prefix}/`} className="hover:text-brand-text">
           {t.nav.home}
         </Link>
         <ChevronRight size={13} aria-hidden="true" />
-        <Link href={`${prefix}/sellers/`} className="hover:text-brand">
+        <Link href={`${prefix}/sellers/`} className="hover:text-brand-text">
           {t.nav.sellers}
         </Link>
         <ChevronRight size={13} aria-hidden="true" />
@@ -83,7 +84,7 @@ export function SellerView({ initial }: { initial: Detail }) {
                 </a>
               )}
               {seller.facebook && (
-                <a href={seller.facebook} target="_blank" rel="noopener nofollow" className="text-center text-sm font-semibold text-brand">
+                <a href={seller.facebook} target="_blank" rel="noopener nofollow" className="text-center text-sm font-semibold text-brand-text hover:underline">
                   {t.seller.facebook}
                 </a>
               )}
@@ -150,16 +151,20 @@ export function SellerView({ initial }: { initial: Detail }) {
               const sharedWarranty = sameWarranty ? warranties[0] : t.product.warrantyVaries;
               const meta = [...new Set([product.brand, sharedCondition, sharedWarranty].filter(Boolean))].join(" · ");
               return (
-                <Link
+                <article
                   key={product.id}
-                  href={`${prefix}/product/${product.slug}/`}
-                  className="group flex items-start gap-3 border-b border-line-soft px-4 py-3 transition-colors hover:bg-surface-2 md:px-5 lg:odd:border-r"
+                  className="group relative flex items-start gap-3 border-b border-line-soft px-4 py-3 transition-colors hover:bg-surface-2 md:px-5 lg:odd:border-r"
                 >
                   <ProductIcon product={product} size="sm" />
                   <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <span className="flex min-w-0 flex-col">
                       <span className="text-xs text-dim">{meta}</span>
-                      <span className="line-clamp-2 text-[15px] font-semibold group-hover:text-brand">{product.name}</span>
+                      <Link
+                        href={`${prefix}/product/${product.slug}/`}
+                        className="line-clamp-2 text-[15px] font-semibold after:absolute after:inset-0 group-hover:text-brand-text"
+                      >
+                        {product.name}
+                      </Link>
                     </span>
                     <span className="flex flex-wrap gap-1.5">
                       {items.map(({ offer, variant }) => {
@@ -173,8 +178,11 @@ export function SellerView({ initial }: { initial: Detail }) {
                       })}
                     </span>
                   </span>
-                  <ChevronRight size={18} className="shrink-0 self-center text-faint" aria-hidden="true" />
-                </Link>
+                  <div className="flex shrink-0 items-center gap-1.5 self-center">
+                    <SaveButton slug={product.slug} compact />
+                    <ChevronRight size={18} className="text-faint" aria-hidden="true" />
+                  </div>
+                </article>
               );
             })}
           </div>

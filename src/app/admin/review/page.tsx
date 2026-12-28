@@ -70,7 +70,7 @@ function ShopLink({ url, label }: { url?: string; label?: string }) {
   const href = safeUrl(url);
   if (!href) return null;
   return (
-    <a href={href} target="_blank" rel="noopener nofollow" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
+    <a href={href} target="_blank" rel="noopener nofollow" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline">
       <ExternalLink size={14} aria-hidden="true" />
       {label ?? t.admin.review.openShop}
     </a>
@@ -188,11 +188,11 @@ function MatchCard({ item, ctx, onDone }: { item: ReviewItem; ctx: Context; onDo
           <PriceContext ctx={ctx} variantId={variantId} sellerId={p.sellerId} />
           {taken && <p className="text-[13px] font-semibold text-danger">{t.admin.review.taken}</p>}
           {product ? (
-            <Link href={`/admin/products/edit/?id=${product.id}`} className="w-fit text-sm font-semibold text-brand hover:underline">
+            <Link href={`/admin/products/edit/?id=${product.id}`} className="w-fit text-sm font-semibold text-brand-text hover:underline">
               {t.admin.review.addVariant}
             </Link>
           ) : (
-            <Link href="/admin/products/" className="w-fit text-sm font-semibold text-brand hover:underline">
+            <Link href="/admin/products/" className="w-fit text-sm font-semibold text-brand-text hover:underline">
               {t.admin.review.createProduct}
             </Link>
           )}
@@ -344,7 +344,7 @@ function SubmissionCard({ item, ctx, onDone }: { item: ReviewItem; ctx: Context;
             <Choice tone="yes" label={t.admin.review.submissionYes} hint={t.admin.review.submissionYesHint} disabled={busy || !product} />
             <Choice tone="no" label={t.admin.review.submissionNo} hint={t.admin.review.submissionNoHint} disabled={busy} onClick={reject} />
             {!product && (
-              <Link href="/admin/products/" className="self-start text-sm font-semibold text-brand hover:underline sm:self-center">
+              <Link href="/admin/products/" className="self-start text-sm font-semibold text-brand-text hover:underline sm:self-center">
                 {t.admin.review.createProduct}
               </Link>
             )}

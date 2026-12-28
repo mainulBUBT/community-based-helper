@@ -1,9 +1,9 @@
 import {
   BUDGET_DEAL_GRID_SIZE,
   BUDGET_DEAL_MAX_PRICE,
+  DISCOUNT_GRID_SIZE,
   DISCOUNT_MAX_PER_CATEGORY,
   DISCOUNT_MIN_PCT,
-  DISCOUNT_SLIDER_SIZE,
   ROTATING_MIN_COUNT,
   ROTATING_POOL_LIMIT,
 } from "@/config/discounts";
@@ -64,43 +64,12 @@ export function buildCategoryRows(categories: CategoryInfo[], summaries: Product
 const spotlightRank = (a: ProductSummary, b: ProductSummary) =>
   byStock(a, b) || b.product.popularity + b.sellerCount * 5 - (a.product.popularity + a.sellerCount * 5);
 
-function makeCheapestSellerLookup(summaries: ProductSummary[], offers: Offer[], sellers: Seller[]) {
-  const sellerById = new Map(sellers.map((s) => [s.id, s]));
-  const variantToProduct = new Map(
-    summaries.flatMap((s) => s.product.variants.map((v) => [v.id, s.product.id] as const)),
-  );
-  const offersByProduct = new Map<string, Offer[]>();
-  for (const offer of offers) {
-    if (offer.published === false) continue;
-    const productId = variantToProduct.get(offer.variantId);
-    if (!productId || !sellerById.has(offer.sellerId)) continue;
-    const list = offersByProduct.get(productId);
-    if (list) list.push(offer);
-    else offersByProduct.set(productId, [offer]);
-  }
-  return (productId: string): SpotlightSeller | null => {
-    const list = offersByProduct.get(productId);
-    if (!list?.length) return null;
-    const inStock = list.filter((o) => o.inStock !== false);
-    const pool = inStock.length ? inStock : list;
-    let best = pool[0];
-    for (let i = 1; i < pool.length; i++) {
-      if (pool[i].price < best.price) best = pool[i];
-    }
-    const seller = sellerById.get(best.sellerId);
-    return seller
-      ? { id: seller.id, name: seller.name, website: seller.website, logo: seller.logo ?? null }
-      : null;
-  };
-}
-
 export function buildSpotlight(
   categories: CategoryInfo[],
   summaries: ProductSummary[],
   offers: Offer[] = [],
   sellers: Seller[] = [],
 ) {
-  const cheapestSellerOf = makeCheapestSellerLookup(summaries, offers, sellers);
   const sellerStackOf = makeSellerStackLookup(summaries, offers, sellers);
 
   const eligible = categories
@@ -123,7 +92,6 @@ export function buildSpotlight(
             return {
               ...card,
               sellers: card.sellers?.length ? card.sellers : sellerStackOf(s.product.id),
-              cheapestSeller: cheapestSellerOf(s.product.id),
             };
           }),
       },
@@ -139,7 +107,6 @@ export function buildDeals(
   sellers: Seller[] = [],
 ): HomeDealData[] {
   const byId = new Map(summaries.map((s) => [s.product.id, s]));
-  const cheapestSellerOf = makeCheapestSellerLookup(summaries, offers, sellers);
   const sellerStackOf = makeSellerStackLookup(summaries, offers, sellers);
   return recentDrops(summaries, offers, history)
     .flatMap((drop) => {
@@ -155,7 +122,6 @@ export function buildDeals(
           from: drop.from,
           amount: drop.amount,
           daysAgo: drop.daysAgo,
-          cheapestSeller: cheapestSellerOf(drop.productId),
         },
       ];
     })
@@ -191,7 +157,6 @@ export function buildDiscountShelves(
   excludeSlugs: ReadonlySet<string> = new Set(),
 ): DiscountShelvesData {
   const catBySlug = new Map(categories.map((c) => [c.slug, c]));
-  const cheapestSellerOf = makeCheapestSellerLookup(summaries, offers, sellers);
   const sellerStackOf = makeSellerStackLookup(summaries, offers, sellers);
 
   const pool: DiscountItem[] = [];
@@ -210,8 +175,6 @@ export function buildDiscountShelves(
       categorySlug: cat.slug,
       categoryName: cat.name,
       categoryNameEn: cat.nameEn,
-      cheapestSeller: cheapestSellerOf(s.product.id),
-      sellers: stack,
     });
   }
 
@@ -252,7 +215,7 @@ export function buildDiscountShelves(
         icon: cat.icon,
         total: matches.length,
         maxOff: matches[0]?.offPct ?? 0,
-        items: matches.slice(0, DISCOUNT_SLIDER_SIZE),
+        items: matches.slice(0, DISCOUNT_GRID_SIZE),
       };
     })
     .filter((cat) => cat.total >= ROTATING_MIN_COUNT)

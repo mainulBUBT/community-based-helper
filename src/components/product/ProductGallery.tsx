@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type TouchEvent } from "react";
 import { useI18n } from "@/hooks/useI18n";
 import type { Product } from "@/types/catalog";
-import { isRemoteImage, optimizedImage, optimizedSrcSet } from "@/utils/image";
+import { cleanProductImages, isDirectOnlyHost, isRemoteImage, optimizedImage, optimizedSrcSet } from "@/utils/image";
 import { ProductIcon } from "./ProductIcon";
 
 const ZOOM = 2.2;
@@ -140,7 +140,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
   const [active, setActive] = useState(start);
   const [lens, setLens] = useState<{ x: number; y: number } | null>(null);
   const [viewer, setViewer] = useState(false);
-  const images = product.images ?? [];
+  const images = cleanProductImages(product.images);
   // ভাঙা ছবি (মরা হোস্ট/ফাইল) লুকিয়ে ফেলা হয় — সব ভাঙলে পণ্যের আইকন দেখায়
   const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
   const [direct, setDirect] = useState<ReadonlySet<string>>(new Set());
@@ -152,7 +152,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
       return next;
     });
   const failImage = (src: string) => {
-    if (!direct.has(src) && isRemoteImage(src)) {
+    if (!direct.has(src) && isRemoteImage(src) && !isDirectOnlyHost(src)) {
       setDirect((prev) => {
         if (prev.has(src)) return prev;
         const next = new Set(prev);
@@ -164,9 +164,10 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
     markBroken(src);
   };
   const alive = images.filter((src) => !broken.has(src));
-  const current = alive[active];
+  const safeActive = alive.length ? Math.min(active, alive.length - 1) : 0;
+  const current = alive[safeActive];
   const alt = product.commodity ? product.name : `${product.brand} ${product.name}`;
-  const step = (by: number) => setActive((i) => (i + by + alive.length) % alive.length);
+  const step = (by: number) => setActive((i) => (Math.min(i, alive.length - 1) + by + alive.length) % alive.length);
   const { drag, handlers } = useSwipe(
     (by) => alive.length > 1 && step(by),
     () => current && setViewer(true),
@@ -189,7 +190,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
         {current ? (
           <div
             className="flex h-full transition-transform duration-300 ease-out"
-            style={{ transform: `translateX(calc(${-active * 100}% + ${drag}px))`, transitionDuration: drag ? "0ms" : undefined }}
+            style={{ transform: `translateX(calc(${-safeActive * 100}% + ${drag}px))`, transitionDuration: drag ? "0ms" : undefined }}
           >
             {alive.map((src, i) => (
               <div key={src} className="flex h-full w-full shrink-0 items-center justify-center overflow-hidden">
@@ -198,6 +199,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                     // hydration-এর আগে ভাঙলে onError মিস হয় — mount-এই ধরে ফেলা
                     if (el?.complete && el.naturalWidth === 0) failImage(src);
                   }}
+                  data-react-fb="1"
                   src={direct.has(src) ? src : optimizedImage(src, 1200)}
                   srcSet={direct.has(src) ? undefined : optimizedSrcSet(src, [480, 800, 1200])}
                   sizes="(min-width: 768px) 640px, 100vw"
@@ -207,10 +209,10 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                   draggable={false}
                   referrerPolicy="no-referrer"
                   decoding="async"
-                  loading={i === active ? "eager" : "lazy"}
+                  loading={i === safeActive ? "eager" : "lazy"}
                   fetchPriority={i === start ? "high" : "auto"}
                   onError={() => failImage(src)}
-                  style={i === active && lens ? { transform: `scale(${ZOOM})`, transformOrigin: `${lens.x}% ${lens.y}%` } : undefined}
+                  style={i === safeActive && lens ? { transform: `scale(${ZOOM})`, transformOrigin: `${lens.x}% ${lens.y}%` } : undefined}
                   className="size-full object-contain p-4 transition-transform duration-150 ease-out md:p-6"
                 />
               </div>
@@ -237,7 +239,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                   type="button"
                   onClick={() => step(-1)}
                   aria-label={t.product.prevImage}
-                  className="absolute top-1/2 left-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/90 text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100"
+                  className="absolute top-1/2 left-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/90 text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100"
                 >
                   <ChevronLeft size={18} aria-hidden="true" />
                 </button>
@@ -245,14 +247,14 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                   type="button"
                   onClick={() => step(1)}
                   aria-label={t.product.nextImage}
-                  className="absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/90 text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100"
+                  className="absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/90 text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100"
                 >
                   <ChevronRight size={18} aria-hidden="true" />
                 </button>
               </>
             )}
             <span className="absolute right-3 bottom-3 rounded-full bg-surface/95 px-2.5 py-0.5 text-[11.5px] font-semibold text-ink shadow-sm ring-1 ring-line-soft backdrop-blur-sm tabular-nums">
-              {num(active + 1)}/{num(alive.length)}
+              {num(safeActive + 1)}/{num(alive.length)}
             </span>
           </>
         )}
@@ -262,7 +264,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
         <>
           <div className="flex justify-center gap-1.5 md:hidden" aria-hidden="true">
             {alive.map((src, i) => (
-              <span key={src} className={`h-1.5 rounded-full transition-all ${i === active ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />
+              <span key={src} className={`h-1.5 rounded-full transition-all ${i === safeActive ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />
             ))}
           </div>
           <div className="hidden flex-wrap gap-1.5 md:flex">
@@ -273,15 +275,16 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
                 onClick={() => setActive(i)}
                 onMouseEnter={() => setActive(i)}
                 aria-label={`${t.product.galleryShot} ${num(i + 1)}`}
-                aria-current={i === active}
+                aria-current={i === safeActive}
                 className={`flex size-14 shrink-0 items-center justify-center rounded-md bg-white ring-1 transition-shadow ${
-                  i === active ? "ring-2 ring-brand" : "ring-line hover:ring-brand/60"
+                  i === safeActive ? "ring-2 ring-brand" : "ring-line hover:ring-brand/60"
                 }`}
               >
                 <img
                   ref={(el) => {
                     if (el?.complete && el.naturalWidth === 0) failImage(src);
                   }}
+                  data-react-fb="1"
                   src={direct.has(src) ? src : optimizedImage(src, 160)}
                   srcSet={direct.has(src) ? undefined : optimizedSrcSet(src, [80, 160])}
                   sizes="56px"
@@ -300,7 +303,7 @@ export function ProductGallery({ product, start = 0 }: { product: Product; start
         </>
       )}
 
-      {viewer && current && <Viewer images={alive} index={active} alt={alt} direct={direct} onClose={() => setViewer(false)} onStep={step} onBroken={failImage} />}
+      {viewer && current && <Viewer images={alive} index={safeActive} alt={alt} direct={direct} onClose={() => setViewer(false)} onStep={step} onBroken={failImage} />}
     </div>
   );
 }

@@ -27,7 +27,7 @@ function ProductList({ products, icon: Icon, label, onPick }: { products: Produc
             type="button"
             aria-label={label(product.name)}
             onClick={() => onPick(product.slug)}
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-line hover:border-brand hover:text-brand"
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-line hover:border-brand hover:text-brand-text"
           >
             <Icon size={16} aria-hidden="true" />
           </button>

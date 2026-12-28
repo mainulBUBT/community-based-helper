@@ -11,7 +11,7 @@ export function Tabs<T extends string>({ tabs, active, onChange, label, idPrefix
           aria-selected={active === id}
           aria-controls={`${idPrefix}-${id}`}
           onClick={() => onChange(id)}
-          className={`-mb-px h-11 shrink-0 border-b-2 px-4 text-sm font-semibold whitespace-nowrap transition-colors ${active === id ? "border-brand text-brand" : "border-transparent text-dim hover:text-ink"}`}
+          className={`-mb-px h-11 shrink-0 border-b-2 px-4 text-sm font-semibold whitespace-nowrap transition-colors ${active === id ? "border-brand text-brand-text" : "border-transparent text-dim hover:text-ink"}`}
         >
           {text}
         </button>

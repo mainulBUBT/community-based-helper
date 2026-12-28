@@ -11,12 +11,14 @@ export function SellerAvatarStack({
   lang,
   size = 20,
   inStock = true,
+  loading,
 }: {
   sellers?: SellerPreview[];
   total: number;
   lang: Lang;
   size?: number;
   inStock?: boolean;
+  loading?: "lazy" | "eager";
 }) {
   const { t, num } = i18nFor(lang);
   const visible = (sellers ?? []).slice(0, MAX_AVATARS);
@@ -45,9 +47,9 @@ export function SellerAvatarStack({
           <span
             key={seller.id}
             style={{ width: size, height: size }}
-            className="flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-[2px] ring-2 ring-surface"
+            className="flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-[1px] ring-1 ring-line"
           >
-            <SellerLogo seller={seller} size={size - 4} />
+            <SellerLogo seller={seller} size={size - 2} loading={loading} plain />
           </span>
         ))}
       </span>

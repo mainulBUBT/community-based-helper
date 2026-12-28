@@ -21,7 +21,7 @@ export default async function GlobalNotFound() {
             {en.notFound.title}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <Link href="/" className="flex h-11 items-center rounded-md bg-brand px-5 font-bold text-brand-ink">
+            <Link href="/" className="flex h-11 items-center rounded-md bg-brand px-5 font-bold text-brand-ink transition-colors hover:bg-brand-hover">
               {bn.notFound.cta}
             </Link>
             <Link href="/en/" lang="en" className="flex h-11 items-center rounded-md border border-line px-5 font-semibold">

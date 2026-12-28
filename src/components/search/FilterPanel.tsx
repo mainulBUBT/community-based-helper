@@ -5,7 +5,7 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { useCategories } from "@/hooks/useCategories";
 import { useI18n } from "@/hooks/useI18n";
 import type { Axis } from "@/types/catalog";
-import { formatTaka } from "@/utils/format";
+import { formatTaka, parseTaka } from "@/utils/format";
 
 export interface Filters {
   category: string | null;
@@ -36,12 +36,12 @@ function Section({ title, open = true, count = 0, children }: { title: string; o
   const [initial] = useState(open);
   return (
     <details open={initial} className="group border-b border-line-soft last:border-b-0">
-      <summary className="flex h-12 cursor-pointer list-none items-center gap-2 px-4 text-sm font-bold">
+      <summary className="flex h-11 cursor-pointer list-none items-center gap-2 px-3.5 text-sm font-bold">
         {title}
         {count > 0 && <span className="rounded-full bg-brand px-1.5 text-xs text-brand-ink">{num(count)}</span>}
         <ChevronDown size={16} className="ml-auto text-dim transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <div className="flex flex-col gap-2 px-4 pb-4">{children}</div>
+      <div className="flex flex-col gap-1.5 px-3.5 pb-3">{children}</div>
     </details>
   );
 }
@@ -118,7 +118,10 @@ function Budget({ filters, facets, update }: { filters: Filters; facets: Facets;
       <div className="relative mt-2 mb-3 h-1.5 rounded-full bg-line">
         <div
           className="absolute h-1.5 rounded-full bg-brand"
-          style={{ left: `${((low - facets.priceFloor) / span) * 100}%`, right: `${100 - ((high - facets.priceFloor) / span) * 100}%` }}
+          style={{
+            left: `${Math.max(0, Math.min(100, ((low - facets.priceFloor) / span) * 100))}%`,
+            right: `${Math.max(0, Math.min(100, 100 - ((high - facets.priceFloor) / span) * 100))}%`,
+          }}
         />
         <input
           type="range"
@@ -151,8 +154,8 @@ function Budget({ filters, facets, update }: { filters: Filters; facets: Facets;
             <input
               inputMode="numeric"
               value={formatTaka(value, lang)}
-              onChange={(e) => set(Number(e.target.value.replace(/\D/g, "")) || 0)}
-              className="w-full bg-transparent text-sm font-semibold outline-none"
+              onChange={(e) => set(parseTaka(e.target.value) || 0)}
+              className="w-full bg-transparent text-sm font-semibold tabular-nums outline-none"
             />
           </label>
         ))}

@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { ProductGlyph } from "@/components/product/ProductIcon";
 import { ProductPrice } from "@/components/product/ProductPrice";
+import { SaveButton } from "@/components/product/SaveButton";
 import { SellerAvatarStack } from "@/components/seller/SellerAvatarStack";
 import { useI18n } from "@/hooks/useI18n";
 import { useRecentlyViewed } from "@/hooks/useRecentlyViewed";
@@ -45,10 +46,7 @@ export function RecentShelf() {
 
           return (
             <div key={product.slug} className="w-[288px] shrink-0 snap-start sm:w-[316px]">
-              <Link
-                href={`${prefix}/product/${product.slug}/`}
-                className="group flex h-full min-w-0 items-center gap-3 rounded-sm border border-line bg-surface p-3 transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:border-brand/40 hover:shadow-lift"
-              >
+              <article className="group relative flex h-full min-w-0 items-center gap-3 rounded-sm border border-line bg-surface p-3 transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:border-brand/40 hover:shadow-lift">
                 <div className="flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-sm border border-line-soft bg-white p-1.5 sm:size-[76px]">
                   {image ? (
                     <>
@@ -63,7 +61,7 @@ export function RecentShelf() {
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
-                        className="size-full object-contain transition-transform duration-200 group-hover:scale-105"
+                        className="size-full overflow-hidden object-contain text-transparent transition-transform duration-200 group-hover:scale-105"
                       />
                       <span
                         data-fb-fallback=""
@@ -90,9 +88,12 @@ export function RecentShelf() {
                     )}
                   </div>
 
-                  <span className="line-clamp-2 text-sm leading-5 font-semibold text-ink transition-colors group-hover:text-brand-text">
+                  <Link
+                    href={`${prefix}/product/${product.slug}/`}
+                    className="line-clamp-2 text-sm leading-5 font-semibold text-ink transition-colors after:absolute after:inset-0 group-hover:text-brand-text"
+                  >
                     {product.name}
-                  </span>
+                  </Link>
 
                   <ProductPrice
                     lowest={lowest}
@@ -102,7 +103,7 @@ export function RecentShelf() {
                     priceClassName="text-base"
                   />
 
-                  <div className="pt-0.5">
+                  <div className="flex items-center justify-between gap-2 pt-0.5">
                     <SellerAvatarStack
                       sellers={sellers}
                       total={sellerCount}
@@ -110,9 +111,10 @@ export function RecentShelf() {
                       size={20}
                       inStock={inStock}
                     />
+                    <SaveButton slug={product.slug} compact />
                   </div>
                 </div>
-              </Link>
+              </article>
             </div>
           );
         })}

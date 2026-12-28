@@ -160,7 +160,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-dvh items-center justify-center text-brand">
+      <div className="flex min-h-dvh items-center justify-center text-brand-text">
         <Spinner size={32} label={t.admin.loading} />
       </div>
     );

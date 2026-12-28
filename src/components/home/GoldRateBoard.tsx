@@ -30,7 +30,7 @@ export function GoldRateBoard({ lang }: { lang: Lang }) {
           <div className="flex min-w-0 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="inline-flex w-fit items-center gap-1.5 rounded-xs bg-surface/95 px-1.5 py-0.5 text-[11px] leading-none font-bold text-gold-text ring-1 ring-gold/30">
-                <SellerLogo seller={BAJUS} size={14} />
+                <SellerLogo seller={BAJUS} size={14} loading="eager" />
                 বাজুস ঘোষিত
               </span>
               <FreshnessChip compact />

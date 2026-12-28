@@ -77,6 +77,9 @@ export function SiteFooter({
     settings.facebook && { href: settings.facebook, label: "Facebook", icon: FacebookIcon },
     settings.youtube && { href: settings.youtube, label: "YouTube", icon: YouTubeIcon },
   ].filter(Boolean) as { href: string; label: string; icon: typeof FacebookIcon }[];
+  const listSiteHref = settings.email
+    ? `mailto:${settings.email}?subject=${encodeURIComponent(t.footer.listSiteSubject)}`
+    : `${prefix}/contact/`;
 
   return (
     <>
@@ -107,15 +110,12 @@ export function SiteFooter({
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               {settings.email ? (
-                <a
-                  href={`mailto:${settings.email}?subject=${encodeURIComponent(t.footer.listSiteSubject)}`}
-                  className={listSiteClass}
-                >
+                <a href={listSiteHref} className={listSiteClass}>
                   <Mail size={14} aria-hidden="true" />
                   {t.footer.listSite}
                 </a>
               ) : (
-                <Link href={`${prefix}/contact/`} className={listSiteClass}>
+                <Link href={listSiteHref} className={listSiteClass}>
                   <Mail size={14} aria-hidden="true" />
                   {t.footer.listSite}
                 </Link>
@@ -228,26 +228,46 @@ export function SiteFooter({
 
       {/* মোবাইলে ফুটারের বদলে ছোট, হালকা একটা সারি */}
       <FooterMobile label={t.footer.follow}>
-        <div className="flex items-center gap-2.5">
-          <span className="text-[11px] font-semibold text-dim">{t.footer.follow}</span>
-          {socials.map(({ href, label, icon: Icon }) => (
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-semibold whitespace-nowrap text-dim">{t.footer.follow}</span>
+            {socials.map(({ href, label, icon: Icon }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener"
+                aria-label={label}
+                className="flex size-7 items-center justify-center rounded-full bg-brand-soft text-brand-text transition hover:bg-brand hover:text-brand-ink active:scale-95"
+              >
+                <Icon size={14} />
+              </a>
+            ))}
+          </div>
+          {settings.email ? (
             <a
-              key={href}
-              href={href}
-              target="_blank"
-              rel="noopener"
-              aria-label={label}
-              className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-brand-text transition hover:bg-brand hover:text-brand-ink active:scale-95"
+              href={listSiteHref}
+              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-brand/30 bg-brand-soft/80 px-2.5 text-[11px] font-semibold whitespace-nowrap text-brand-text transition-colors hover:border-brand hover:bg-brand-soft"
             >
-              <Icon size={15} />
+              <Mail size={12} aria-hidden="true" />
+              {t.footer.listSite}
             </a>
-          ))}
+          ) : (
+            <Link
+              href={listSiteHref}
+              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-brand/30 bg-brand-soft/80 px-2.5 text-[11px] font-semibold whitespace-nowrap text-brand-text transition-colors hover:border-brand hover:bg-brand-soft"
+            >
+              <Mail size={12} aria-hidden="true" />
+              {t.footer.listSite}
+            </Link>
+          )}
         </div>
-        <div className="flex gap-4 text-[11px] text-dim">
-          <Link href={`${prefix}/privacy/`} className="hover:text-brand">
+        <div className="flex items-center justify-center gap-x-4 border-t border-line-soft/70 pt-2 text-[11px] text-dim">
+          <Link href={`${prefix}/privacy/`} className="hover:text-brand-text">
             {t.privacy.title}
           </Link>
-          <Link href={`${prefix}/terms/`} className="hover:text-brand">
+          <span aria-hidden="true" className="text-line">·</span>
+          <Link href={`${prefix}/terms/`} className="hover:text-brand-text">
             {t.terms.title}
           </Link>
         </div>

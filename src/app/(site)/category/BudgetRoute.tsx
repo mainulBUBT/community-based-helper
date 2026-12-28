@@ -73,7 +73,7 @@ export async function BudgetPage({ slug, budget, lang }: { slug: string; budget:
         <nav aria-label={t.budget.others} className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-faint">{t.budget.others}:</span>
           {others.map((b) => (
-            <Link key={b.budget} href={`${categoryPath(prefix, slug)}${budgetSlug(b.budget)}/`} className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-ink hover:border-brand hover:text-brand">
+            <Link key={b.budget} href={`${categoryPath(prefix, slug)}${budgetSlug(b.budget)}/`} className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand-text">
               {t.budget.chip(amountLabel(b.budget, lang))}
             </Link>
           ))}

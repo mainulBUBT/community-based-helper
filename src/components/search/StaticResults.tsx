@@ -24,13 +24,13 @@ export function StaticResults({ t, prefix, title, trail = [], heading, summaries
   return (
     <div className="flex flex-col gap-4">
       <nav aria-label="breadcrumb" className="flex items-center gap-1 text-sm text-dim">
-        <Link href={`${prefix}/`} className="hover:text-brand">
+        <Link href={`${prefix}/`} className="hover:text-brand-text">
           {t.nav.home}
         </Link>
         {trail.map((c) => (
           <span key={c.href} className="flex items-center gap-1">
             <ChevronRight size={14} aria-hidden="true" />
-            <Link href={c.href} className="hover:text-brand">
+            <Link href={c.href} className="hover:text-brand-text">
               {c.name}
             </Link>
           </span>
@@ -39,9 +39,9 @@ export function StaticResults({ t, prefix, title, trail = [], heading, summaries
         <span className="text-ink">{title}</span>
       </nav>
       {extra}
-      <div className="flex items-baseline justify-between gap-3 rounded-lg bg-surface px-4 py-3 ring-1 ring-line">
-        <h1 className="truncate text-lg font-bold">{heading ?? title}</h1>
-        <span className="shrink-0 text-xs text-dim">{t.search.count(prefix ? count : toBnDigits(count))}</span>
+      <div className="flex flex-col gap-0.5 border-b border-line pb-4">
+        <h1 className="truncate text-xl font-bold tracking-tight text-ink sm:text-2xl">{heading ?? title}</h1>
+        <span className="shrink-0 text-sm text-dim tabular-nums">{t.search.count(prefix ? count : toBnDigits(count))}</span>
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         {summaries.slice(0, 30).map((summary) => (

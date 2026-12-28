@@ -46,8 +46,8 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
           className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-lg bg-hero p-5 text-white shadow-hero ring-1 ring-inset ring-white/12 sm:p-6 md:p-8"
           style={{
             backgroundImage:
-              "radial-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px), linear-gradient(135deg, #128077 0%, #0b6059 100%)",
-            backgroundSize: "24px 24px, auto",
+              "radial-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
           }}
         >
           <span
@@ -204,7 +204,7 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
                     className="group flex min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-line/80 bg-surface/95 px-2.5 py-3.5 text-center shadow-soft backdrop-blur-[2px] transition-[border-color,box-shadow,transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-brand/45 hover:bg-surface hover:shadow-lift"
                   >
                     <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-white p-1.5 ring-1 ring-line-soft transition-transform duration-150 group-hover:scale-105">
-                      <SellerLogo seller={seller} size={36} />
+                      <SellerLogo seller={seller} size={36} onWhite />
                     </span>
                     <span className="flex w-full min-w-0 flex-col items-center gap-0.5">
                       <span className="flex max-w-full items-center justify-center gap-1">

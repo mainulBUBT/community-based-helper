@@ -54,7 +54,7 @@ export default function TrackPage() {
                 <li key={key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-2.5">
                   <span className="min-w-0 font-semibold break-all">{group.query}</span>
                   <span className="flex shrink-0 items-center gap-3 text-xs text-faint">
-                    {group.count > 1 && <span className="font-bold text-brand">×{group.count}</span>}
+                    {group.count > 1 && <span className="font-bold text-brand-text">×{group.count}</span>}
                     {ago(group.last)}
                   </span>
                 </li>
@@ -83,7 +83,7 @@ export default function TrackPage() {
                     return (
                       <tr key={id}>
                         <td className="px-5 py-2.5">
-                          <a href={`/seller/${id}/`} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-brand">
+                          <a href={`/seller/${id}/`} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-brand-text">
                             {seller?.name ?? id}
                           </a>
                           {seller?.area && <p className="text-xs text-faint">{seller.area}</p>}

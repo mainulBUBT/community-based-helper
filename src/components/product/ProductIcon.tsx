@@ -1,11 +1,67 @@
 /* eslint-disable @next/next/no-img-element */
-import { Laptop, Smartphone, Sparkles, Tablet, Watch } from "lucide-react";
+import {
+  Baby,
+  BatteryCharging,
+  Camera,
+  Coffee,
+  Cpu,
+  Droplets,
+  Fan,
+  Footprints,
+  HardDrive,
+  Headphones,
+  Laptop,
+  MemoryStick,
+  Monitor,
+  Package,
+  Palette,
+  PenTool,
+  Router,
+  Scissors,
+  Smartphone,
+  Snowflake,
+  Sparkles,
+  Speaker,
+  Tablet,
+  Watch,
+  type LucideIcon,
+} from "lucide-react";
 import type { ProductVisual } from "@/types/catalog";
 import { responsiveImage } from "@/utils/image";
 
-const ICONS = { mobile: Smartphone, laptop: Laptop, tablet: Tablet, watch: Watch, skincare: Sparkles };
-
-const iconKind = (category: string): keyof typeof ICONS => (category in ICONS ? (category as keyof typeof ICONS) : "mobile");
+const ICONS: Record<string, LucideIcon> = {
+  mobile: Smartphone,
+  laptop: Laptop,
+  tablet: Tablet,
+  desktop: Cpu,
+  "graphics-card": Cpu,
+  ram: MemoryStick,
+  monitor: Monitor,
+  watch: Watch,
+  audio: Headphones,
+  speaker: Speaker,
+  ssd: HardDrive,
+  "power-bank": BatteryCharging,
+  charger: BatteryCharging,
+  "charger-fan": Fan,
+  "water-purifier": Droplets,
+  "electric-kettle": Coffee,
+  router: Router,
+  camera: Camera,
+  stylus: PenTool,
+  skincare: Sparkles,
+  makeup: Palette,
+  trimmer: Scissors,
+  sneakers: Footprints,
+  baby: Baby,
+  diapers: Baby,
+  "baby-care": Baby,
+  honey: Package,
+  dates: Package,
+  "date-jaggery": Package,
+  "organic-foods": Package,
+  winter: Snowflake,
+};
 
 const BOXES = {
   xs: "size-9 rounded-sm",
@@ -42,7 +98,7 @@ const SIZES = {
 };
 
 export function ProductGlyph({ category, size = 40 }: { category: string; size?: number }) {
-  const Icon = ICONS[iconKind(category)];
+  const Icon = ICONS[category] ?? Package;
   return <Icon size={size} strokeWidth={1.6} aria-hidden="true" />;
 }
 

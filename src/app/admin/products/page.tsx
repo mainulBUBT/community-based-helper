@@ -300,7 +300,7 @@ export default function ProductsAdminPage() {
                   return (
                   <tr key={product.id}>
                     <td className="px-5 py-3">
-                      <Link href={`/admin/products/edit/?id=${product.id}`} className="font-semibold hover:text-brand">
+                      <Link href={`/admin/products/edit/?id=${product.id}`} className="font-semibold hover:text-brand-text">
                         {product.brand} {product.name}
                       </Link>
                       {issues.length > 0 && (
@@ -324,7 +324,7 @@ export default function ProductsAdminPage() {
                           target="_blank"
                           rel="noopener"
                           title={t.admin.editor.viewOnSite}
-                          className="inline-flex size-9 items-center justify-center rounded-lg border border-line text-dim hover:border-brand hover:text-brand"
+                          className="inline-flex size-9 items-center justify-center rounded-lg border border-line text-dim hover:border-brand hover:text-brand-text"
                         >
                           <ExternalLink size={16} aria-hidden="true" />
                           <span className="sr-only">{t.admin.editor.viewOnSite}</span>

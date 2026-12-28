@@ -22,7 +22,7 @@ export function PageBanner({ page }: { page: BannerPage }) {
       href={href}
       prefetch={false}
       onClick={() => trackEvent("banner-click", pathname)}
-      className="block overflow-hidden rounded-lg ring-1 ring-line"
+      className="block overflow-hidden rounded-sm border border-line shadow-sm"
     >
       <picture>
         {bannerImageMobile && <source media="(min-width: 768px)" srcSet={bannerImage} width={1600} height={200} />}

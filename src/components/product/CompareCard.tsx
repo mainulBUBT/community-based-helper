@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { useI18n } from "@/hooks/useI18n";
 import type { ComparePickData } from "@/types/home";
 import { formatTaka } from "@/utils/format";
-import { isRemoteImage, optimizedImage, optimizedSrcSet } from "@/utils/image";
+import { cleanProductImages, isDirectOnlyHost, isRemoteImage, optimizedImage, optimizedSrcSet } from "@/utils/image";
 import { ProductIcon } from "./ProductIcon";
 
 // প্রতিবার পাতা খুললে একবার; পাতার ভেতরে ঘোরাঘুরিতে কার্ড বদলায় না
@@ -26,10 +26,10 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
   const pick = picks[Math.floor(roll * picks.length)];
   if (!pick) return null;
   const { product, compareAt } = pick.summary;
-  const photo = !failed && product.images?.[0];
+  const photo = !failed && cleanProductImages(product.images)[0];
   const proxied = photo && directSrc !== photo;
   const failImage = () => {
-    if (photo && directSrc !== photo && isRemoteImage(photo)) {
+    if (photo && directSrc !== photo && isRemoteImage(photo) && !isDirectOnlyHost(photo)) {
       setDirectSrc(photo);
       return;
     }
@@ -77,24 +77,26 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
               width={160}
               height={160}
               alt={product.commodity ? product.name : `${product.brand} ${product.name}`}
-              loading="lazy"
+              data-react-fb="1"
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
               referrerPolicy="no-referrer"
               onError={failImage}
-              className="size-full object-contain p-1.5"
+              className="size-full overflow-hidden object-contain p-1.5 text-transparent"
             />
           ) : (
             <ProductIcon product={product} size="fill" plain />
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <span className="text-[9.5px] font-bold tracking-widest text-faint uppercase">
+          <span className="text-[11px] font-bold tracking-widest text-dim uppercase">
             {product.brand}
           </span>
           {/* পুরো কার্ডটাই এই লিংকে ক্লিকযোগ্য (দোকানের সারি আর বোতাম ওপরে থাকে) */}
           <Link
             href={link}
-            className="mt-1 block line-clamp-2 text-[15px] leading-snug font-semibold text-ink after:absolute after:inset-0 hover:text-brand"
+            className="mt-1 block line-clamp-2 text-[15px] leading-snug font-semibold text-ink after:absolute after:inset-0 hover:text-brand-text"
           >
             {product.name}
           </Link>
@@ -108,18 +110,18 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
               {formatTaka(lowestPrice, lang)}
             </span>
             {compareAt && saving > 0 && (
-              <span className="text-[11px] text-faint line-through tabular-nums">{formatTaka(compareAt, lang)}</span>
+              <span className="text-[11px] text-dim line-through tabular-nums">{formatTaka(compareAt, lang)}</span>
             )}
           </span>
         )}
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-line-soft px-4 pt-2.5 pb-1.5">
-        <span className="text-[10px] font-bold tracking-wider text-dim uppercase">
+        <span className="text-[11px] font-bold tracking-wider text-dim uppercase">
           {t.home.compareByShop}
         </span>
         {moreShops > 0 && (
-          <span className="shrink-0 text-[11px] font-semibold text-faint">{t.home.compareMore(num(moreShops))}</span>
+          <span className="shrink-0 text-[11px] font-semibold text-dim">{t.home.compareMore(num(moreShops))}</span>
         )}
       </div>
 
@@ -133,7 +135,7 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
                 href={link}
                 className={`relative z-10 flex max-h-13 min-h-9 min-w-0 flex-1 items-center gap-2.5 rounded-xs px-2 transition-colors hover:bg-surface-2 ${best ? "bg-ok-soft/40" : ""}`}
               >
-                <SellerLogo seller={offer.seller} size={22} />
+                <SellerLogo seller={offer.seller} size={22} loading="eager" />
                 <span className="flex min-w-0 flex-1 items-center gap-1.5">
                   <span className="truncate text-[13px] font-semibold text-ink">
                     {offer.seller.name}
@@ -145,12 +147,12 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
                   )}
                 </span>
                 {delta > 0 && (
-                  <span className="flex w-[72px] shrink-0 items-center justify-end gap-0.5 text-[11px] font-medium whitespace-nowrap text-dim tabular-nums sm:w-20">
+                  <span className="hidden shrink-0 items-center justify-end gap-0.5 text-[11px] font-medium whitespace-nowrap text-dim tabular-nums min-[380px]:flex sm:w-20">
                     <TrendingUp size={12} strokeWidth={2.5} className="shrink-0 text-sale" aria-hidden="true" />
                     {`+${formatTaka(delta, lang)}`}
                   </span>
                 )}
-                <span className="w-20 shrink-0 text-right text-[13px] font-bold whitespace-nowrap text-ink tabular-nums sm:w-[88px]">
+                <span className="shrink-0 text-right text-[13px] font-bold whitespace-nowrap text-ink tabular-nums sm:w-[88px]">
                   {formatTaka(offer.price, lang)}
                 </span>
               </Link>
@@ -163,7 +165,7 @@ export function CompareCard({ picks }: { picks: ComparePickData[] }) {
         <span className="min-w-0 truncate">
           {t.home.compareFound(num(pick.sellerTotal))}
           {gap > 0 && (
-            <span className="ms-1.5 text-faint">{t.home.compareGap(formatTaka(gap, lang))}</span>
+            <span className="ms-1.5 text-dim">{t.home.compareGap(formatTaka(gap, lang))}</span>
           )}
         </span>
         <Link
