@@ -1357,6 +1357,16 @@ export const stores: Store[] = [
     path: "/",
     condition: "official",
   }),
+  sitemapStore({
+    id: "praazo",
+    name: "Praazo",
+    origin: "https://praazo.com",
+    sample: "https://praazo.com/product/kemei-km-234-cordless-hair-clipper-and-beard-trimmer-for-men/",
+    sitemap: "https://praazo.com/product-sitemap.xml",
+    path: "/product/",
+    condition: "unofficial",
+    variants: wooVariants,
+  }),
 ];
 
 // ঘণ্টার সীমা কড়া দোকান: মিনিটে একটা অনুরোধেও এক রানে সীমা শেষ হয়ে যায়, তাই পড়া ঘণ্টা জুড়ে ছড়ানো

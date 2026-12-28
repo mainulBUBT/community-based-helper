@@ -18,8 +18,8 @@ export type Match =
   | { kind: "sure"; product: CatalogProduct; variant: CatalogVariant }
   | { kind: "ambiguous"; product: CatalogProduct; variants: CatalogVariant[] };
 
-// "Nord CE5" ≠ Nord 5, "Reno15 F" ≠ Reno15, "Redmi Note 15" ≠ Redmi 15
-const MODIFIERS = new Set(["pro", "max", "plus", "ultra", "mini", "lite", "fe", "fold", "flip", "edge", "air", "neo", "se", "prime", "power", "turbo", "4g", "5g", "ce", "f", "fs", "note"]);
+// "Nord CE5" ≠ Nord 5, "Reno15 F" ≠ Reno15, "Redmi Note 15" ≠ Redmi 15, "Watch 6 Nano"/"Watch 6RN" ≠ Watch 6
+const MODIFIERS = new Set(["pro", "max", "plus", "ultra", "mini", "lite", "fe", "fold", "flip", "edge", "air", "neo", "se", "prime", "power", "turbo", "4g", "5g", "ce", "f", "fs", "note", "nano", "rn"]);
 // নেটওয়ার্ক-শব্দ নামে না থাকলেও চলে, যদি ওই নামের পরিবারের কারও নামেই ওই শব্দ না থাকে:
 // "Redmi 15 4G" পাতা "Redmi 15" এ বসে; "Note 14 5G" পাতা "Note 14 4G" এ বসে না (পরিবারে দুটোই আছে)
 const NETWORK = new Set(["4g", "5g"]);

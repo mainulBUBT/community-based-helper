@@ -1,6 +1,13 @@
 {
   "category": "trimmer",
-  "sites": [],
+  "sites": [
+    {
+      "name": "Praazo",
+      "website": "https://praazo.com",
+      "note": "WooCommerce; Kemei, VGR, HTC, Philips-এর ট্রিমার, নামে মডেল কোডসহ।",
+      "verified": false
+    }
+  ],
   "products": [
     {
       "brand": "VGR",

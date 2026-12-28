@@ -40,6 +40,12 @@
    "name": "Gadget Breeze",
    "website": "https://gadgetbreeze.com.bd",
    "note": "Small gadget shop; only extra source found for Redmi Watch 6 Active (no warranty stated)."
+  },
+  {
+   "name": "Praazo",
+   "website": "https://praazo.com",
+   "note": "WooCommerce; Oraimo, Haylou, Kieslect, Redmi-র স্মার্টওয়াচ।",
+   "verified": false
   }
  ],
  "products": [
