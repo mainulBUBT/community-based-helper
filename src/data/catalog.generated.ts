@@ -183,6 +183,18 @@ export const catalogSellers: Seller[] = [
   "active": true
  },
  {
+  "id": "praazo.com",
+  "name": "Praazo",
+  "kind": "website",
+  "website": "https://praazo.com/",
+  "phone": null,
+  "whatsapp": null,
+  "facebook": null,
+  "area": null,
+  "verified": false,
+  "active": true
+ },
+ {
   "id": "umrelo.com.bd",
   "name": "Umrelo",
   "kind": "website",

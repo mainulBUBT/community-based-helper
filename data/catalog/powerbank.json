@@ -25,6 +25,12 @@
       "name": "Gadget & Gear",
       "website": "https://gadgetandgear.com",
       "note": "Anker Zolo A110E-এর অফিসিয়াল লিস্টিং; /category/power-bank পেজ থেকে দাম।"
+    },
+    {
+      "name": "Praazo",
+      "website": "https://praazo.com",
+      "note": "WooCommerce; Oraimo আর Baseus-এর পাওয়ার ব্যাংক, মডেল কোড নামেই থাকে।",
+      "verified": false
     }
   ],
   "products": [

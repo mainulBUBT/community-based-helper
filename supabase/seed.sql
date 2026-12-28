@@ -31,6 +31,8 @@ insert into sellers (name, kind, website, verified) select 'Motion View', 'websi
 update sellers set verified = true where website ilike '%motionview.com.bd%';
 insert into sellers (name, kind, website, verified) select 'Gadget Breeze', 'website', 'https://gadgetbreeze.com.bd/', true where not exists (select 1 from sellers where website ilike '%gadgetbreeze.com.bd%');
 update sellers set verified = true where website ilike '%gadgetbreeze.com.bd%';
+insert into sellers (name, kind, website, verified) select 'Praazo', 'website', 'https://praazo.com/', false where not exists (select 1 from sellers where website ilike '%praazo.com%');
+update sellers set verified = false where website ilike '%praazo.com%';
 insert into sellers (name, kind, website, verified) select 'Umrelo', 'website', 'https://umrelo.com.bd/', true where not exists (select 1 from sellers where website ilike '%umrelo.com.bd%');
 update sellers set verified = true where website ilike '%umrelo.com.bd%';
 insert into sellers (name, kind, website, verified) select 'Dolbear', 'website', 'https://dolbear.com.bd/', true where not exists (select 1 from sellers where website ilike '%dolbear.com.bd%');

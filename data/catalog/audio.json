@@ -45,6 +45,12 @@
    "name": "Gadget Breeze",
    "website": "https://gadgetbreeze.com.bd",
    "note": "WooCommerce; নেকব্যান্ডের বড় তালিকা (Hoco, Acefast, QCY, Oraimo)। একই পণ্যের দুটো পাতা থাকলে একটাই নেওয়া।"
+  },
+  {
+   "name": "Praazo",
+   "website": "https://praazo.com",
+   "note": "WooCommerce; ইয়ারবাড-নেকব্যান্ড-হেডফোনে Oraimo, QCY, Anker Soundcore, Realme, Hoco-র বড় তালিকা। About-এ নিজেরাই বলে কিছু পণ্য copied — distributor যাচাই নেই।",
+   "verified": false
   }
  ],
  "products": [
