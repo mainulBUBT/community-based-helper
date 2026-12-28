@@ -216,7 +216,13 @@ async function main() {
   }
   // খোঁজা, সাজেশন আর সেভ পাতা শুধু কার্ড দেখায়: পুরো ক্যাটালগের বদলে এই হালকা ফাইল (স্পেক, বিবরণ, দামের ইতিহাস ছাড়া)
   const catalog = { categories: raw.categories, products: raw.products, sellers: raw.sellers, offers: raw.offers, promos: raw.promos };
-  const summaries = raw.products.map((product) => toCard(summarize(catalog, product)));
+  const rawSummaries = raw.products.map((product) => toCard(summarize(catalog, product)));
+  const deals = buildDeals(rawSummaries, raw.offers, raw.history, raw.sellers);
+  const recentDropBySlug = new Map(deals.map((d) => [d.card.product.slug, d.amount]));
+  const summaries = rawSummaries.map((s) => {
+    const amount = recentDropBySlug.get(s.product.slug);
+    return amount ? { ...s, recentDrop: amount } : s;
+  });
   await writeFile(path.join(OUT, "summaries.json"), JSON.stringify(summaries));
   const spotlight = buildSpotlight(raw.categories, summaries, raw.offers, raw.sellers);
   const spotlightDir = path.join(OUT, "spotlight");
@@ -225,7 +231,6 @@ async function main() {
   for (const [slug, data] of Object.entries(spotlight.data)) {
     await writeFile(path.join(spotlightDir, `${slug}.json`), JSON.stringify(data));
   }
-  const deals = buildDeals(summaries, raw.offers, raw.history, raw.sellers);
   const dealSlugs = new Set(deals.map((d) => d.card.product.slug));
   const { rotating } = buildDiscountShelves(raw.categories, summaries, raw.offers, raw.sellers, dealSlugs);
   const rotatingDir = path.join(OUT, "rotating");

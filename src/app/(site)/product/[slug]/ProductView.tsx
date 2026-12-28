@@ -162,43 +162,60 @@ function VariantPicker({ variants, current, onPick, priceOf }: { variants: Varia
   );
 }
 
+function SpecGroupsList({ specs }: { specs: SpecGroup[] }) {
+  const { t } = useI18n();
+  return (
+    <>
+      {specs.map((g) => (
+        <section key={g.group}>
+          <h3 className="border-y border-line-soft bg-surface-2 px-5 py-2 text-xs font-semibold tracking-wide text-dim uppercase">
+            {(t.specLabels as Record<string, string>)[g.group] ?? g.group}
+          </h3>
+          <dl className="divide-y divide-line-soft">
+            {g.items.map((item, i) => (
+              <div key={`${item.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-2.5 transition-colors hover:bg-surface-2/35">
+                <dt className="text-dim">{(t.specLabels as Record<string, string>)[item.label] ?? item.label}</dt>
+                <dd className="break-words whitespace-pre-line text-ink tabular-nums">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </>
+  );
+}
+
 function SpecsPanel({ specs, source }: { specs: SpecGroup[]; source?: string | null }) {
   const { t } = useI18n();
   const rows = keySpecs(specs);
   return (
     <Panel title={t.product.specs} id="specs">
       {rows.length > 0 ? (
-        <dl className="divide-y divide-line-soft text-sm">
-          {rows.map((row) => (
-            <div key={row.key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-3 transition-colors hover:bg-surface-2/35">
-              <dt className="text-dim">{t.keySpec[row.key]}</dt>
-              <dd className="font-medium text-ink tabular-nums">{row.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <>
+          <dl className="divide-y divide-line-soft text-sm">
+            {rows.map((row) => (
+              <div key={row.key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-3 transition-colors hover:bg-surface-2/35">
+                <dt className="text-dim">{t.keySpec[row.key]}</dt>
+                <dd className="font-medium text-ink tabular-nums">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {specs.length > 0 && (
+            <details className="group border-t border-line-soft text-sm">
+              <summary className="flex cursor-pointer list-none items-center justify-center gap-1.5 px-5 py-3 font-semibold text-brand-text hover:bg-surface-2">
+                {t.product.allSpecs}
+                <ChevronDown size={16} className="transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <SpecGroupsList specs={specs} />
+            </details>
+          )}
+        </>
+      ) : specs.length > 0 ? (
+        <div className="text-sm">
+          <SpecGroupsList specs={specs} />
+        </div>
       ) : (
         <p className="px-5 py-4 text-sm text-dim">{t.product.specsMissing}</p>
-      )}
-      {specs.length > 0 && (
-        <details className="group border-t border-line-soft text-sm">
-          <summary className="flex cursor-pointer list-none items-center justify-center gap-1.5 px-5 py-3 font-semibold text-brand-text hover:bg-surface-2">
-            {t.product.allSpecs}
-            <ChevronDown size={16} className="transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          {specs.map((g) => (
-            <section key={g.group}>
-              <h3 className="border-y border-line-soft bg-surface-2 px-5 py-2 text-xs font-semibold tracking-wide text-dim uppercase">{(t.specLabels as Record<string, string>)[g.group] ?? g.group}</h3>
-              <dl className="divide-y divide-line-soft">
-                {g.items.map((item, i) => (
-                  <div key={`${item.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-2.5 transition-colors hover:bg-surface-2/35">
-                    <dt className="text-dim">{(t.specLabels as Record<string, string>)[item.label] ?? item.label}</dt>
-                    <dd className="break-words whitespace-pre-line text-ink tabular-nums">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ))}
-        </details>
       )}
       {source && (
         <p className="border-t border-line-soft px-5 py-3 text-xs text-dim">
@@ -266,7 +283,9 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
   const fullName = `${product.brand} ${product.name}`;
 
   const official = variant?.officialPrice ?? null;
-  const reference = best ? Math.max(realOldPrice(neverCharged(best, history) ? null : best.oldPrice, official) ?? 0, best.condition === "official" || (!warranty && !isReplica(best.condition)) ? (official ?? 0) : 0) : 0;
+  const allowOfficialDiscount = !product.commodity && product.category !== "dates";
+  const listRef = allowOfficialDiscount && best && (best.condition === "official" || (!warranty && !isReplica(best.condition))) ? (official ?? 0) : 0;
+  const reference = best ? Math.max(realOldPrice(neverCharged(best, history) ? null : best.oldPrice, allowOfficialDiscount ? official : null) ?? 0, listRef) : 0;
   const off = best && reference > best.price ? Math.round(((reference - best.price) / reference) * 100) : 0;
   const variantLowest = (id: string) => {
     const matching = offers.filter((o) => o.variantId === id && inView(o));
@@ -329,7 +348,9 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
       <SectionNav sections={sections} hero="price" />
 
       <div id="price" className="grid scroll-mt-32 grid-cols-[minmax(0,1fr)] gap-4 rounded-lg border border-line bg-surface p-4 shadow-soft md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:gap-7 md:p-6">
-        <ProductGallery key={variant?.attributes.color} product={product} start={imageFor(product.images ?? [], variant?.attributes.color)} />
+        <div className="min-w-0 md:sticky md:top-[calc(var(--header-h,4rem)+1rem)] md:self-start">
+          <ProductGallery key={variant?.attributes.color} product={product} start={imageFor(product.images ?? [], variant?.attributes.color)} />
+        </div>
 
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
@@ -367,7 +388,9 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
           {best ? (
             <div className="flex flex-col gap-2.5 rounded-md border border-brand/25 bg-gradient-to-br from-brand-soft/65 via-surface to-surface p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[12.5px] font-semibold text-dim">{t.product.lowestLabel}</span>
+                <span className="inline-flex w-fit items-center rounded-full bg-ok-soft px-2.5 py-0.5 text-[12px] leading-none font-bold text-ok ring-1 ring-ok/25">
+                  {t.product.lowestLabel}
+                </span>
                 {atMonthLow ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-2.5 py-0.5 text-[11px] font-bold text-ok ring-1 ring-ok/25">
                     <TrendingDown size={12} aria-hidden="true" />
@@ -388,7 +411,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
               </div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-white p-0.5 ring-1 ring-line-soft">
-                  <SellerLogo seller={best.seller} size={18} />
+                  <SellerLogo seller={best.seller} size={18} onWhite />
                 </span>
                 <Link href={`${prefix}/seller/${best.seller.id}/`} className="font-semibold text-ink transition-colors hover:text-brand-text">
                   {t.product.atStore(best.seller.name)}
@@ -449,7 +472,7 @@ export function ProductView({ initial, regionNotes, hasBrandPage = false }: { in
                               <ShieldCheck size={15} aria-hidden="true" />
                             </span>
                             <div className="flex min-w-0 flex-col leading-tight">
-                              <span className="text-[11px] font-medium text-dim">{t.product.condition}</span>
+                              <span className="text-[11px] font-medium text-dim">{t.product.warrantyLabel}</span>
                               <span className="mt-0.5 truncate text-[13px] font-semibold text-ink">
                                 {varies ? t.product.variesByShop : single}
                               </span>

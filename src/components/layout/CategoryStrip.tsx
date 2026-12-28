@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { CategoryIcon } from "@/components/product/CategoryIcon";
+import { DISCOUNT_MIN_PCT } from "@/config/discounts";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";
 import type { CategoryInfo } from "@/types/catalog";
@@ -62,7 +63,7 @@ export function CategoryStrip({ categories, lang }: { categories: CategoryInfo[]
         </Link>
         <span className="mx-2 h-5 w-px shrink-0 bg-white/25" />
         <Link
-          href={`${prefix}/search/?sort=drop`}
+          href={`${prefix}/search/?sort=off&minOff=${DISCOUNT_MIN_PCT}&stock=1`}
           className="flex h-8 shrink-0 items-center rounded-md px-3 text-sm font-semibold hover:bg-white/10"
         >
           {t.nav.drops}

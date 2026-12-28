@@ -100,7 +100,7 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
                 <div key={row.key} className="flex flex-col gap-1.5 px-4 py-3 md:px-5">
                   {row.label && (
                     <p className="flex items-center gap-1.5 text-xs font-semibold text-dim">
-                      <Truck size={13} className="text-faint" aria-hidden="true" />
+                      <Truck size={13} className="text-dim" aria-hidden="true" />
                       {row.label}
                     </p>
                   )}
@@ -108,8 +108,8 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
                     <div key={line.key} className="flex items-baseline justify-between gap-3 text-sm">
                       <span className="text-dim">{line.label}</span>
                       <span className="flex items-baseline gap-2 text-right">
-                        <span className="font-semibold text-ink">{fee(line.amount, line.max)}</span>
-                        {line.days && <span className="text-xs whitespace-nowrap text-dim">{line.days}</span>}
+                        <span className="font-semibold text-ink tabular-nums">{fee(line.amount, line.max)}</span>
+                        {line.days && <span className="text-xs whitespace-nowrap text-dim tabular-nums">{line.days}</span>}
                       </span>
                     </div>
                   ))}
@@ -123,7 +123,7 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line-soft px-4 py-2.5 text-xs text-dim md:px-5">
             {meta.map(({ icon: Icon, text }) => (
               <span key={text} className="inline-flex items-center gap-1.5">
-                <Icon size={13} className="text-faint" aria-hidden="true" />
+                <Icon size={13} className="text-dim" aria-hidden="true" />
                 {text}
               </span>
             ))}
@@ -158,9 +158,9 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
                   rel="noopener nofollow"
                   className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand-text"
                 >
-                  <Icon size={13} className="text-faint" aria-hidden="true" />
+                  <Icon size={13} className="text-dim" aria-hidden="true" />
                   {link.label ?? t.seller.policiesTitle}
-                  <ExternalLink size={12} className="text-faint" aria-hidden="true" />
+                  <ExternalLink size={12} className="text-dim" aria-hidden="true" />
                 </a>
               );
             })}

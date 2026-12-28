@@ -82,7 +82,7 @@ export function HomeView({ initial, lang }: { initial: HomeData; lang: Lang }) {
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link
-                href={`${prefix}/search/?sort=drop`}
+                href={`${prefix}/search/?sort=off&minOff=${DISCOUNT_MIN_PCT}&stock=1`}
                 className="inline-flex h-11 shrink-0 items-center rounded-md border border-white/30 bg-white/10 px-4 text-[13.5px] font-semibold text-white transition-colors hover:border-white/55 hover:bg-white/15 md:h-[46px] md:px-5 md:text-[14.5px]"
               >
                 {t.home.heroSecondary}

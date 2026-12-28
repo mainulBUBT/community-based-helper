@@ -13,8 +13,10 @@ import { Chip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Panel } from "@/components/ui/Panel";
 import { ShareButton } from "@/components/ui/ShareButton";
+import { withAffiliate } from "@/config/affiliate";
 import { useCategories } from "@/hooks/useCategories";
 import { useI18n } from "@/hooks/useI18n";
+import { trackEvent } from "@/services/analytics";
 import type { getSellerDetail } from "@/services/catalog.server";
 import type { Condition, Offer } from "@/types/catalog";
 import { conditionLabel, warrantyLabel } from "@/utils/categories";
@@ -74,9 +76,10 @@ export function SellerView({ initial }: { initial: Detail }) {
             <div className="grid gap-2 md:w-72 md:shrink-0">
               {seller.website && (
                 <a
-                  href={seller.website}
+                  href={withAffiliate(seller.website, seller.affiliateCode) ?? seller.website}
                   target="_blank"
                   rel="noopener nofollow"
+                  onClick={() => trackEvent("store-click", `/seller/${seller.id}/`)}
                   className="flex h-11 items-center justify-center gap-2 rounded-md bg-cta px-5 text-[15px] font-semibold text-cta-ink transition-colors hover:bg-cta-hover"
                 >
                   {t.product.goToStore}
@@ -128,11 +131,11 @@ export function SellerView({ initial }: { initial: Detail }) {
             {kinds.length > 1 && (
               <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
                 <Chip selected={!category} onClick={() => setCategory(null)}>
-                  {t.search.all} <span className="font-normal text-faint">({num(groups.length)})</span>
+                  {t.search.all} <span className="font-normal text-dim tabular-nums">({num(groups.length)})</span>
                 </Chip>
                 {kinds.map((slug) => (
                   <Chip key={slug} selected={category === slug} onClick={() => setCategory(slug)}>
-                    {categoryName(slug)} <span className="font-normal text-faint">({num(counts.get(slug) ?? 0)})</span>
+                    {categoryName(slug)} <span className="font-normal text-dim tabular-nums">({num(counts.get(slug) ?? 0)})</span>
                   </Chip>
                 ))}
               </div>
@@ -180,7 +183,7 @@ export function SellerView({ initial }: { initial: Detail }) {
                   </span>
                   <div className="flex shrink-0 items-center gap-1.5 self-center">
                     <SaveButton slug={product.slug} compact />
-                    <ChevronRight size={18} className="text-faint" aria-hidden="true" />
+                    <ChevronRight size={18} className="text-dim" aria-hidden="true" />
                   </div>
                 </article>
               );

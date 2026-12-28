@@ -9,7 +9,7 @@ export function DealsShelf({ deals, i18n }: { deals: HomeDealData[]; i18n: SiteI
   const { t, num, lang, prefix } = i18n;
   if (!deals.length) return null;
 
-  const href = `${prefix}/search/?sort=drop`;
+  const href = `${prefix}/search/?sort=drop&dropped=1`;
   const seeAllLabel = t.home.seeAllIn(num(deals.length));
   const items = deals.slice(0, DISCOUNT_GRID_SIZE);
 

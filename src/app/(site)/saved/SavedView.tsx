@@ -8,6 +8,7 @@ import { PriceAlertToggle } from "@/components/product/PriceAlertToggle";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { DISCOUNT_MIN_PCT } from "@/config/discounts";
 import { useAsync } from "@/hooks/useAsync";
 import { useCategories } from "@/hooks/useCategories";
 import { useI18n } from "@/hooks/useI18n";
@@ -196,7 +197,7 @@ export function SavedView() {
 
           <div className="mt-2 grid w-full max-w-xl grid-cols-1 gap-2.5 min-[440px]:grid-cols-3">
             <Link
-              href={`${prefix}/search/?sort=drop`}
+              href={`${prefix}/search/?sort=off&minOff=${DISCOUNT_MIN_PCT}&stock=1`}
               className="group flex items-center justify-center gap-2 rounded-md border border-line bg-surface-2/60 px-3 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-sale/40 hover:bg-sale-soft hover:text-sale min-[440px]:flex-col min-[440px]:py-3.5"
             >
               <TrendingDown size={18} className="shrink-0 text-sale" aria-hidden="true" />

@@ -1,5 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import { DISCOUNT_MIN_PCT } from "@/config/discounts";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";
 import type { SiteSettings } from "@/types/admin";
@@ -137,7 +138,7 @@ export function SiteFooter({
 
           <nav aria-label={t.footer.explore} className="flex flex-col gap-2">
             <span className={colTitle}>{t.footer.explore}</span>
-            <Link href={`${prefix}/search/?sort=drop`} className={navLink}>
+            <Link href={`${prefix}/search/?sort=off&minOff=${DISCOUNT_MIN_PCT}&stock=1`} className={navLink}>
               {t.nav.drops}
             </Link>
             <Link href={`${prefix}/compare/`} className={navLink}>
