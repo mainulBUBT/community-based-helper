@@ -69,7 +69,7 @@ export const en: Messages = {
     days: (n) => `${plural(n, "day")} ago`,
   },
   home: {
-    heroTitle: "Shop prices at a glance",
+    heroTitle: "Compare product prices at a glance",
     heroEyebrow: "BD price tracker",
     heroSub: "Check history, drops, and warranty.",
     heroPrimary: "Compare prices",

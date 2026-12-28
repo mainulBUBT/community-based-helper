@@ -68,7 +68,7 @@ export const bn = {
     days: (n: string) => `${n} দিন আগে`,
   },
   home: {
-    heroTitle: "কোন দোকানে কত দাম, এক নজরে",
+    heroTitle: "একই পণ্যের দাম, এক নজরে",
     heroEyebrow: "দাম তুলনা প্ল্যাটফর্ম",
     heroSub: "দামের ইতিহাস, ছাড় ও ওয়ারেন্টি মিলিয়ে কিনুন।",
     heroPrimary: "দাম তুলনা করুন",
