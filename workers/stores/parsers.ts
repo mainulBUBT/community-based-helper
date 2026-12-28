@@ -10,6 +10,8 @@ type Json = Record<string, unknown>;
 
 const COLOR = /colou?r/i;
 const REGION = /region|country/i;
+// দোকান রঙের ঘরে সাইজও লেখে (Lavishta-র "color: 85g/550g") — সাইজ-লেখা ভ্যালু রঙ নয়, তাই বাদ নয়
+const SIZE_VALUE = /^\d+(?:\.\d+)?\s*(?:g|gm|kg|ml|l|pcs?)\b/i;
 const MAX_COMBOS = 12;
 
 const isObject = (value: unknown): value is Json => Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -74,7 +76,7 @@ function variant(attributes: [unknown, unknown][], price: unknown, oldPrice: unk
   const pairs = attributes.map(([name, value]) => [String(name ?? ""), String(value ?? "").trim()] as const).filter(([, value]) => value);
   return [
     {
-      options: pairs.filter(([name]) => !COLOR.test(name) && !REGION.test(name)).map(([, value]) => value),
+      options: pairs.filter(([name, value]) => SIZE_VALUE.test(value) || (!COLOR.test(name) && !REGION.test(name))).map(([, value]) => value),
       region: pairs.find(([name]) => REGION.test(name))?.[1] ?? null,
       price: amount,
       oldPrice: old && old > amount ? old : null,
