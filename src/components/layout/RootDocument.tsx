@@ -1,7 +1,7 @@
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
-import { preload as preloadResource } from "react-dom";
+import { preconnect, preload as preloadResource } from "react-dom";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 import { Toaster } from "@/components/ui/Toaster";
 import { popupInitScript } from "@/lib/popup";
@@ -20,6 +20,8 @@ export async function RootDocument({ lang, children, popup = true }: { lang: Lan
   const popupImage = popup && settings.popupEnabled && settings.popupImage && settings.popupLink ? settings.popupImage : null;
   const popupScript = popupImage ? popupInitScript(popupImage, settings.popupLink) : null;
   if (popupImage) preloadResource(popupImage, { as: "image", fetchPriority: "high" });
+  // সব পণ্যের ছবি weserv দিয়ে যায় — আগেই সংযোগ গাঁথলে প্রথম ছবিও দ্রুত আসে
+  preconnect("https://images.weserv.nl");
   return (
     <html lang={lang} className={`${latin.variable} ${bengali.variable}`} suppressHydrationWarning>
       <body>

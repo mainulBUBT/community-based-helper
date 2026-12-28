@@ -28,6 +28,9 @@ const ROW_SIZE = 6;
 const SPOTLIGHT_SIZE = 12;
 const DEAL_SIZE = 20;
 
+// ছবি নেই এমন পণ্য (মরা ছবির লিংক বাদ পড়া) তাকের কার্ডে খালি আইকন হয়ে বসে থাকে — হোমে দেখাই না
+const hasImage = (summary: ProductSummary) => (summary.product.images?.length ?? 0) > 0;
+
 const inCategory = (categories: CategoryInfo[], slug: string, summaries: ProductSummary[]) =>
   summaries.filter((s) => belongsToCategory(categories, slug, s.product));
 
@@ -48,13 +51,14 @@ export function buildCategoryRows(categories: CategoryInfo[], summaries: Product
     .filter((c) => !c.parent && c.showOnHome !== false)
     .map((c) => {
       const items = inCategory(categories, c.slug, summaries).sort((a, b) => byStock(a, b) || byPopularity(a, b));
-      return items.length
+      const visible = items.filter(hasImage).slice(0, ROW_SIZE);
+      return visible.length
         ? {
             slug: c.slug,
             name: c.name,
             nameEn: c.nameEn,
             total: items.length,
-            items: items.slice(0, ROW_SIZE).map(toCardSummary),
+            items: visible.map(toCardSummary),
           }
         : null;
     })
@@ -85,6 +89,7 @@ export function buildSpotlight(
         slug: meta.slug,
         total: meta.total,
         items: [...items]
+          .filter(hasImage)
           .sort(spotlightRank)
           .slice(0, SPOTLIGHT_SIZE)
           .map((s): SpotlightItem => {
@@ -111,7 +116,7 @@ export function buildDeals(
   return recentDrops(summaries, offers, history)
     .flatMap((drop) => {
       const summary = byId.get(drop.productId);
-      if (!summary) return [];
+      if (!summary || !hasImage(summary)) return [];
       const card = toCardSummary(summary);
       return [
         {
@@ -161,7 +166,7 @@ export function buildDiscountShelves(
 
   const pool: DiscountItem[] = [];
   for (const s of summaries) {
-    if (!s.inStock) continue;
+    if (!s.inStock || !hasImage(s)) continue;
     const offPct = discountPercent(s);
     if (offPct < DISCOUNT_MIN_PCT || !s.lowest || !s.compareAt) continue;
     const cat = catBySlug.get(s.product.category);

@@ -26,6 +26,8 @@ const LOCAL_HOSTS = [
   "skyland.com.bd",
   "smartdeal.com.bd",
   "glowellabd.com",
+  // ২৯ ডিসেম্বর: GitHub এর prices run এ ২৫৭ অফার ২২ ডিসেম্বর থেকে পুরনো (run ওদের পড়তে পারে না), ঘরের IP থেকে পাতা ঠিকই খোলে
+  "arafatelecom.com",
 ];
 
 // GitHub এর IP তে 403, তবে দাম Jina দিয়ে GitHub থেকেই আসে; শুধু নতুন পণ্য খোঁজা (পুরো তালিকা) ঘরের IP থেকে
