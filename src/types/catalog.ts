@@ -213,6 +213,7 @@ export interface ProductSummary {
   sellerCount: number;
   sellers?: SellerPreview[];
   drop: number | null;
+  recentDrop?: number | null;
 }
 
 export type ProductVisual = Pick<Product, "name" | "brand" | "category" | "images" | "commodity">;

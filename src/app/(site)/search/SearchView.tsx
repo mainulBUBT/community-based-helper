@@ -92,6 +92,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
 
   const query = params.get("q") ?? "";
   const minOff = num(params.get("minOff"));
+  const onlyDropped = params.get("dropped") === "1";
   const filters = readFilters(params, category, brand);
 
   // প্রতিটা অক্ষরে নয়, খোঁজা শেষ হলে একবার: অ্যাডমিন দেখে কী খোঁজা হচ্ছে
@@ -144,10 +145,24 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   const approximate = Boolean(query) && ranked.some((r) => r.partial);
   const byRelevance = (a: ProductSummary, b: ProductSummary) => (relevance.get(b) ?? 0) - (relevance.get(a) ?? 0);
   // কালেকশনের পাতায় (শীত) এডমিনের সাজানো ক্রমই থাকে — রেলেভ্যান্স/জনপ্রিয়তা দিয়ে আবার এলোমেলো করা হয় না
+  const hasRecentDropData = summaries.some((s) => s.recentDrop !== undefined);
   const curatedOrder = curated && !query && sort === "popular";
   const results = (curatedOrder ? inCategory : ranked.map((r) => r.item))
-    .filter((s) => belongs(s) && matches(s, normalizedFilters, brandSlugs) && (minOff === null || discountPercent(s) >= minOff))
-    .sort((a, b) => (curatedOrder ? byStock(a, b) : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) || COMPARE[sort](a, b)));
+    .filter(
+      (s) =>
+        belongs(s) &&
+        matches(s, normalizedFilters, brandSlugs) &&
+        (minOff === null || discountPercent(s) >= minOff) &&
+        (!onlyDropped || ((hasRecentDropData ? s.recentDrop : s.drop) ?? 0) > 0),
+    )
+    .sort((a, b) =>
+      curatedOrder
+        ? byStock(a, b)
+        : (query && sort === "popular" ? byRelevance(a, b) || byStock(a, b) : byStock(a, b)) ||
+          (onlyDropped && sort === "drop" && hasRecentDropData
+            ? (b.recentDrop ?? 0) - (a.recentDrop ?? 0)
+            : COMPARE[sort](a, b)),
+    );
   const paged = paginate(results, Number(params.get("page")) || 1, PAGE_SIZE);
   const rangeStart = (paged.page - 1) * PAGE_SIZE + 1;
   const rangeEnd = Math.min(paged.page * PAGE_SIZE, results.length);
@@ -169,6 +184,7 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
       : []),
     ...(filters.inStock ? [{ label: t.search.inStock, patch: { stock: null } }] : []),
     ...(minOff !== null ? [{ label: t.search.minOff(n(minOff)), patch: { minOff: null } }] : []),
+    ...(onlyDropped ? [{ label: t.search.recentDrops, patch: { dropped: null } }] : []),
     ...Object.entries(filters.attributes).flatMap(([axis, values]) =>
       values.map((v) => ({ label: `${t.axis[axis as Axis]}: ${v}`, patch: { [axis]: values.filter((x) => x !== v).join(",") || null } })),
     ),
@@ -176,8 +192,8 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
   // বানান ভুল থাকলে ফল মিললেও কাছাকাছি খোঁজার শব্দ দেখাই ("maxbook" → "macbook"); ফিল্টার থাকলে নয়
   const typo = Boolean(data && query && !loading && !active.length && hasTypo(summaries, (s) => s.product, query, categories));
   const nearQueries = typo ? suggestQueries(summaries, (s) => s.product, query, categories) : [];
-  const clearAll = { brand: null, min: null, max: null, stock: null, minOff: null, ...Object.fromEntries(AXES.map((axis) => [axis, null])) };
-  const categoryTitle = brand ?? (filters.category ? name(filters.category) : t.search.allProducts);
+  const clearAll = { brand: null, min: null, max: null, stock: null, minOff: null, dropped: null, ...Object.fromEntries(AXES.map((axis) => [axis, null])) };
+  const categoryTitle = brand ?? (filters.category ? name(filters.category) : onlyDropped ? t.home.drops : t.search.allProducts);
   const parent = brand ? undefined : find(find(filters.category)?.parent);
   const title = query ? t.search.resultsFor(query) : (heading ?? categoryTitle);
 

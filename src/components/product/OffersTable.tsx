@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Banknote, CalendarClock, ChevronRight, CreditCard, ExternalLink, Gift, Package, Percent, Phone, ShieldCheck, Tag, Truck, Wallet, X, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Banknote, CalendarClock, ChevronRight, Clock, CreditCard, ExternalLink, Gift, Package, Percent, Phone, RotateCcw, ShieldCheck, Store, Tag, TrendingUp, Truck, Wallet, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SellerLogo } from "@/components/seller/SellerLogo";
@@ -99,12 +99,27 @@ function PromoSheet({ promos, offer, link }: { promos: Promo[]; offer: OfferView
   );
 }
 
-function InfoLine({ icon: Icon, parts }: { icon: LucideIcon; parts: string[] }) {
-  if (!parts.length) return null;
+function InfoPill({
+  icon: Icon,
+  label,
+  tone = "neutral",
+  className = "",
+}: {
+  icon: LucideIcon;
+  label: string;
+  tone?: "neutral" | "ok" | "brand" | "gold";
+  className?: string;
+}) {
+  const tones = {
+    neutral: "bg-surface-2 text-ink/85",
+    ok: "bg-ok-soft/75 text-ok",
+    brand: "bg-brand-soft/75 text-brand-text",
+    gold: "bg-gold-soft/85 text-gold-text",
+  };
   return (
-    <span className="flex min-w-0 items-start gap-2 text-xs leading-5 text-dim">
-      <Icon size={14} className="mt-0.5 shrink-0 text-dim/80" aria-hidden="true" />
-      <span className="min-w-0 break-words">{parts.join(" · ")}</span>
+    <span className={`inline-flex max-w-full items-start gap-1 rounded-xs px-2 text-[11.5px] leading-5 font-medium ${tones[tone]} ${className}`}>
+      <Icon size={12} className="mt-1 shrink-0" aria-hidden="true" />
+      <span className="min-w-0 break-words text-left tabular-nums">{label}</span>
     </span>
   );
 }
@@ -129,12 +144,23 @@ function OfferRow({ offer, official, lowest, best, warranty, showCondition, comm
   const sellerTitle = storeTitle({ commodity }, offer);
 
   const stock = offer.inStock === null ? t.stock.unknown : offer.inStock ? t.stock.yes : t.stock.no;
-  const stockDot = offer.inStock === null ? "bg-dim/50" : offer.inStock ? "bg-ok" : "bg-danger";
+  const stockDot = offer.inStock === null ? "bg-dim/60" : offer.inStock ? "bg-ok" : "bg-danger";
+  const stockPillTone = offer.inStock === null ? "bg-surface-2 text-dim" : offer.inStock ? "bg-ok-soft/70 text-ok" : "bg-danger/10 text-danger";
   const priceGap = !best && lowest != null && offer.inStock !== false && offer.price > lowest ? offer.price - lowest : 0;
   const warrantyBadge = warrantyBadgeLabel(t, offer, warranty);
   // badge-এ যে ওয়ারেন্টির নাম ইতিমধ্যে আছে সেটা নিচের লাইনে আবার দেখানো হয় না
   const warrantyParts = warrantyDetails(t, offer, num).filter((part) => !showCondition || part !== warrantyBadge);
-  const action = `flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors md:h-10 md:px-4 md:text-sm ${best ? "bg-cta text-cta-ink hover:bg-cta-hover" : "border border-line bg-surface text-ink hover:border-brand/50 hover:text-brand-text"}`;
+  const pickupLabel =
+    seller.delivery?.pickup === 0
+      ? t.product.freePickup
+      : typeof seller.delivery?.pickup === "number"
+        ? `${t.seller.pickupBadge} ${formatTaka(seller.delivery.pickup, lang)}`
+        : null;
+  const returnLabel =
+    seller.delivery?.returnDays != null
+      ? t.seller.returnDays(num(seller.delivery.returnDays))
+      : null;
+  const action = `flex h-8 shrink-0 items-center justify-center gap-1 rounded-md px-2.5 text-xs font-semibold whitespace-nowrap transition-colors md:h-10 md:gap-1.5 md:px-4 md:text-sm ${best ? "bg-cta text-cta-ink hover:bg-cta-hover" : "border-[1.5px] border-brand/50 bg-surface text-brand-text hover:border-brand hover:bg-brand-soft"}`;
 
   const actionButton = link ? (
     <a href={link} target="_blank" rel="noopener nofollow" onClick={() => trackEvent("store-click", `/seller/${seller.id}/`)} className={action}>
@@ -148,6 +174,19 @@ function OfferRow({ offer, official, lowest, best, warranty, showCondition, comm
         {t.seller.call}
       </a>
     )
+  );
+
+  const stockInfo = (
+    <>
+      <span className={`inline-flex items-center gap-1.5 rounded-xs px-2 text-[11.5px] leading-5 font-medium ${stockPillTone}`}>
+        <span className={`size-1.5 shrink-0 rounded-full ${stockDot}`} aria-hidden="true" />
+        <span>{stock}</span>
+      </span>
+      <span className="inline-flex items-center gap-1 text-[11px] text-dim">
+        <Clock size={11.5} className="shrink-0" aria-hidden="true" />
+        {ago(offer.checkedAt)}
+      </span>
+    </>
   );
 
   const hasBadges = Boolean(offer.brand || showCondition || offer.region);
@@ -169,63 +208,46 @@ function OfferRow({ offer, official, lowest, best, warranty, showCondition, comm
   ) : null;
 
   return (
-    <li className={`flex flex-col gap-2 px-4 py-4 transition-colors md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-x-6 md:px-5 md:py-5 ${best ? "border-l-[3px] border-l-ok bg-ok-soft/40 pl-[13px] md:pl-[17px]" : "hover:bg-surface-2/30"}`}>
-      <div className="flex min-w-0 items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-white p-1 ring-1 ring-line-soft">
-          <SellerLogo seller={seller} size={30} />
+    <li className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2.5 px-3.5 py-2.5 transition-colors md:items-center md:gap-x-6 md:px-5 md:py-4 ${best ? "border-l-[3px] border-l-ok bg-ok-soft/35 pl-[11.5px] md:pl-[17px]" : "hover:bg-surface-2/30"}`}>
+      <div className="flex min-w-0 items-start gap-2.5 md:gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-white p-1 ring-1 ring-line-soft md:size-11 md:p-1.5">
+          <SellerLogo seller={seller} size={30} onWhite />
         </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <div className="flex min-w-0 items-start justify-between gap-3">
-            <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row md:flex-wrap md:items-center md:gap-x-2 md:gap-y-1.5">
-              <div className="flex min-w-0 items-center gap-1.5">
-                <Link href={`${prefix}/seller/${seller.id}/`} className="min-w-0 truncate text-[15px] leading-snug font-semibold text-ink transition-colors hover:text-brand-text">
-                  {seller.name}
-                </Link>
-                <VerifiedBadge verified={seller.verified} lang={lang} />
-              </div>
-              {badgeItems && <div className="flex flex-wrap items-center gap-1.5 md:gap-2">{badgeItems}</div>}
+        <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <div className="flex min-w-0 items-center gap-1.5">
+              <Link href={`${prefix}/seller/${seller.id}/`} className="min-w-0 truncate text-[15px] leading-snug font-bold text-ink transition-colors hover:text-brand-text">
+                {seller.name}
+              </Link>
+              <VerifiedBadge verified={seller.verified} lang={lang} />
             </div>
+            {badgeItems && <div className="flex flex-wrap items-center gap-1.5">{badgeItems}</div>}
+          </div>
 
-            <span className="flex shrink-0 flex-col items-end gap-0.5 md:hidden">
-              {best && (
-                <span className="rounded-full bg-ok-soft px-2 py-0.5 text-[11px] leading-none font-bold text-ok ring-1 ring-ok/25">
-                  {t.product.cheapest}
-                </span>
-              )}
-              <span className="text-[18px] leading-tight font-bold tracking-tight text-ink tabular-nums">{formatTaka(offer.price, lang)}</span>
-              {oldPrice && oldPrice > offer.price && <span className="text-[11.5px] leading-4 text-dim line-through tabular-nums">{formatTaka(oldPrice, lang)}</span>}
-              {priceGap > 0 && <span className="text-[11px] leading-4 font-medium text-dim tabular-nums">+{formatTaka(priceGap, lang)}</span>}
+          {sellerTitle && <span className="text-[13px] leading-snug text-dim">{sellerTitle}</span>}
+
+          <div className="flex flex-wrap items-center gap-1 md:gap-1.5">
+            {stockInfo}
+            {priceGap > 0 && <InfoPill icon={TrendingUp} label={t.product.aboveLowestShort(formatTaka(priceGap, lang))} tone="gold" className="md:hidden" />}
+            {deliveryParts.map((part) => (
+              <InfoPill key={part} icon={Truck} label={part} />
+            ))}
+            {seller.delivery?.cod && <InfoPill icon={Banknote} label={t.product.cod} />}
+            {pickupLabel && <InfoPill icon={Store} label={pickupLabel} tone="brand" />}
+            {returnLabel && <InfoPill icon={RotateCcw} label={`${t.seller.returns}: ${returnLabel}`} />}
+            {warrantyParts.length > 0 && <InfoPill icon={ShieldCheck} label={warrantyParts.join(" · ")} />}
+            {!link && seller.phone && <InfoPill icon={Phone} label={seller.phone} />}
+          </div>
+
+          {sharedLink && variantHint && (
+            <span className="flex items-start gap-1.5 rounded-xs bg-gold-soft/75 px-2.5 py-1.5 text-xs leading-5 font-medium text-gold-text">
+              <AlertTriangle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
+              {t.product.checkVariant(variantHint)}
             </span>
-          </div>
-
-          {sellerTitle && <span className="text-[13px] leading-relaxed text-dim">{sellerTitle}</span>}
-
-          <div className="flex min-w-0 flex-col gap-1">
-            <div className="flex min-w-0 items-center justify-between gap-3">
-              <span className="flex min-w-0 items-center gap-2 text-xs leading-5 text-dim">
-                <span className="flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
-                  <span className={`size-1.5 rounded-full ${stockDot}`} />
-                </span>
-                <span className="min-w-0 break-words">
-                  {stock}, {ago(offer.checkedAt)}
-                </span>
-              </span>
-              {actionButton && <span className="flex shrink-0 md:hidden">{actionButton}</span>}
-            </div>
-            <InfoLine icon={Truck} parts={deliveryParts} />
-            {seller.delivery?.cod && <InfoLine icon={Banknote} parts={[t.product.cod]} />}
-            {warrantyParts.length > 0 && <InfoLine icon={ShieldCheck} parts={warrantyParts} />}
-            {sharedLink && variantHint && (
-              <span className="flex items-start gap-2 text-xs leading-5 font-medium text-gold-text">
-                <AlertTriangle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
-                {t.product.checkVariant(variantHint)}
-              </span>
-            )}
-            {!link && seller.phone && <span className="text-[13px] font-semibold text-ink">{seller.phone}</span>}
-          </div>
+          )}
 
           {offer.promos.length > 0 && (
-            <div className="flex flex-col gap-1 pt-0.5">
+            <div className="flex flex-col gap-1">
               <PromoSheet promos={offer.promos} offer={offer} link={link} />
               {offer.promos.map((promo) => (
                 <span key={promo.id} className="hidden items-start gap-1.5 text-xs leading-5 font-medium text-gold-text md:flex">
@@ -238,19 +260,16 @@ function OfferRow({ offer, official, lowest, best, warranty, showCondition, comm
         </div>
       </div>
 
-      <div className="hidden shrink-0 items-center gap-6 self-center md:flex">
-        <span className="flex flex-col items-end gap-0.5">
-          {best && (
-            <span className="rounded-full bg-ok-soft px-2 py-0.5 text-[11px] leading-none font-bold text-ok ring-1 ring-ok/25">
-              {t.product.cheapest}
-            </span>
-          )}
-          <span className="text-[20px] leading-tight font-bold tracking-tight text-ink tabular-nums">{formatTaka(offer.price, lang)}</span>
-          {oldPrice && oldPrice > offer.price && <span className="text-xs leading-4 text-dim line-through tabular-nums">{formatTaka(oldPrice, lang)}</span>}
-          {priceGap > 0 && <span className="text-[11px] leading-4 font-medium text-dim tabular-nums">+{formatTaka(priceGap, lang)}</span>}
-        </span>
-
-        {actionButton && <span className="flex shrink-0">{actionButton}</span>}
+      <div className="flex shrink-0 flex-col items-end gap-0.5 self-start md:self-center">
+        {best && (
+          <span className="rounded-full bg-gold-soft px-2 py-0.5 text-[11px] leading-none font-bold text-gold-text ring-1 ring-gold/30">
+            {t.product.cheapest}
+          </span>
+        )}
+        <span className="text-[17px] leading-tight font-bold tracking-tight text-ink tabular-nums md:text-[20px]">{formatTaka(offer.price, lang)}</span>
+        {oldPrice && oldPrice > offer.price && <span className="text-[11px] leading-4 text-dim line-through tabular-nums md:text-xs">{formatTaka(oldPrice, lang)}</span>}
+        {priceGap > 0 && <span className="hidden max-w-56 text-right text-[11px] leading-4 font-medium text-dim tabular-nums md:block">{t.product.aboveLowest(formatTaka(priceGap, lang))}</span>}
+        {actionButton && <span className="mt-1 flex md:mt-2">{actionButton}</span>}
       </div>
     </li>
   );

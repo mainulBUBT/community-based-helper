@@ -22,7 +22,9 @@ export function SellerContact({ seller }: { seller: Seller }) {
   const phones = splitList(seller.phone);
   const whatsapps = splitList(seller.whatsapp);
   const areas = splitList(seller.area);
-  if (!phones.length && !whatsapps.length && !areas.length && !seller.address) return null;
+  const address = seller.address?.trim() ?? "";
+  const showArea = areas.length > 0 && (!address || !areas.every((a) => address.toLowerCase().includes(a.toLowerCase())));
+  if (!phones.length && !whatsapps.length && !showArea && !address) return null;
 
   return (
     <ul className="flex flex-col gap-2 border-t border-line-soft pt-3 text-sm">
@@ -44,14 +46,14 @@ export function SellerContact({ seller }: { seller: Seller }) {
           ))}
         </Line>
       )}
-      {areas.length > 0 && (
+      {showArea && (
         <Line icon={MapPin}>
           <span className="text-ink">{areas.join(", ")}</span>
         </Line>
       )}
-      {seller.address && (
+      {address && (
         <Line icon={MapPin}>
-          <span className="text-ink">{seller.address}</span>
+          <span className="text-ink">{address}</span>
         </Line>
       )}
     </ul>

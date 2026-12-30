@@ -3,6 +3,7 @@
 import { GitCompareArrows, TrendingDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { DISCOUNT_MIN_PCT } from "@/config/discounts";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";
 import { BrandMenu, CategoryMenu } from "./HeaderMenus";
@@ -28,7 +29,7 @@ export function HeaderNav({ lang }: { lang: Lang }) {
       <CategoryMenu />
       <BrandMenu />
       <Link
-        href={`${prefix}/search/?sort=drop`}
+        href={`${prefix}/search/?sort=off&minOff=${DISCOUNT_MIN_PCT}&stock=1`}
         className="inline-flex h-8 items-center gap-1 rounded-md bg-sale-soft px-2.5 text-sm font-bold text-sale ring-1 ring-sale/25 transition-colors hover:ring-sale/50"
       >
         <TrendingDown size={14} strokeWidth={2.4} aria-hidden="true" />

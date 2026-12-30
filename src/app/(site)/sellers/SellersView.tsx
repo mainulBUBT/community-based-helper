@@ -139,7 +139,7 @@ export function SellersView({ sellers: all, counts }: { sellers: Seller[]; count
       </header>
 
       <section className="flex flex-col gap-2.5 rounded-lg bg-surface p-3 shadow-soft ring-1 ring-line-soft sm:flex-row sm:items-center sm:p-3.5">
-        <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-md border border-line bg-surface-2/60 px-3 focus-within:border-brand focus-within:bg-surface">
+        <label className="flex h-11 w-full shrink-0 items-center gap-2 rounded-md border border-line bg-surface-2/60 px-3 focus-within:border-brand focus-within:bg-surface sm:h-10 sm:w-auto sm:min-w-0 sm:flex-1">
           <Search size={17} className="shrink-0 text-dim" aria-hidden="true" />
           <input
             type="search"
@@ -147,7 +147,7 @@ export function SellersView({ sellers: all, counts }: { sellers: Seller[]; count
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.seller.search}
             aria-label={t.seller.search}
-            className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink outline-none sm:text-[15px]"
+            className="h-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-dim sm:text-sm"
           />
         </label>
 
