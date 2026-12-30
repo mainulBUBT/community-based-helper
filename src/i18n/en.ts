@@ -331,6 +331,7 @@ export const en: Messages = {
     no: "No",
     returns: "Return or exchange",
     returnDays: (n) => `within ${n} days`,
+    returnPolicyConditions: (hours) => `Eligible returns or exchanges may be requested within ${hours} hours, subject to the conditions and approval in the published policy.`,
     pickup: "Store pickup",
     pickupUnavailable: "No pickup",
     tierDevice: "Devices",

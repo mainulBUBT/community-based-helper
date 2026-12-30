@@ -462,6 +462,14 @@ Lira Import আর Her Happy Skin যোগ হলো (robots.txt আর Terms �
 - **বাদ রাখা:** Johnson's Baby Cream (দোকানভেদে ৩১৭–১,৩৫০ টাকা, দেশভেদে আলাদা মাল), NeoCare-এর MedEasy/BanglaShoppers ডায়াপার (প্যাকে কয়টা মেলে না, দাম উল্টোপাল্টা), Mum Mum ডায়াপার (দোকানভেদে প্যাক আলাদা), শিশু ফর্মুলা আর Cerelac (দুধের বিকল্প নিয়ে ২০১৩-এর আইন; সিদ্ধান্ত বাকি), Fay Cotton Buds (শুধু Arogga), Arogga-র "Imported" Aveeno, বেবি টুথপেস্ট (প্রতি ফ্লেভারে আলাদা পাতা, পরে)।
 - **খেয়াল:** Kodomo Pink Hanabaki-তে Shajgoj-এর দাম Arogga-র প্রায় অর্ধেক (দুটোই স্টকে নেই)। BanglaShoppers স্টক দেয় না (`inStock: null`)।
 
+### Hello Junior অফার যাচাই (৩০ ডিসেম্বর ২০২৬)
+
+- ১০টি product page-এর দাম ও destination মিলেছে। Aveeno Baby Daily Care Lotion 150ml (SKU AVL150) লাইভ পেজে Sold out, তাই offer out of stock; CeraVe 473ml, Sebamed 50ml ও Sudocrem 60g-ও out of stock।
+- সব প্রকাশিত Hello Junior offer-এর verified delivery আলাদা করে ঢাকা ৳৮০ / ঢাকার বাইরে ৳১২০। Seller page-এ এই দুই হার আগেই ছিল; offer-level override-গুলো একই চার্জ দেখানো বন্ধ করতে migration `20261230220000_hellojunior-corrections.sql` এ ঠিক করা হয়েছে।
+- Refund/return/exchange policy-তে যোগ্য অনুরোধ delivery-র ৭২ ঘণ্টার মধ্যে করতে হয়; পণ্যের অবস্থা, প্যাকেজিং, inspection ও Hello Junior-এর approval প্রযোজ্য। Seller page-এ localized clarification দেখাতে `returnApprovalRequired` রাখা হয়েছে, এবং policy-র link অক্ষত।
+- Hello Junior-এর Kodomo pages 50ml/100ml, অথচ Dordam-এর Pink Hanabaki variants 50g/100g। কোনটি একই package size তা নিশ্চিত না হওয়া পর্যন্ত দুই offer `published=false`; catalog-এর canonical gram labels অপরিবর্তিত।
+- Sudocrem 60g page-এর title Antiseptic Healing Cream বললেও বর্ণনা/ছবিতে Baby Care Cream বলা আছে এবং seller নিজেই jar-এর নাম ও ingredients যাচাই করতে বলে। Formula নিশ্চিত না হওয়া পর্যন্ত এই offer-ও `published=false`; profile-এর Antiseptic Healing Cream-এর সাথে মিলে গেছে বলে দেখানো হবে না।
+
 ### নতুন প্রজন্মের ফোন (২৭ অক্টোবর ২০২৬)
 
 Samsung-এর S/Z সিরিজ, Pixel আর বড় ব্র্যান্ডের নতুন ফোন ছিল না। ১৬টা দোকানের পুরো listing (~৬৫,০০০ লিংক) থেকে worker-এর নিজের `findProducts` দিয়ে পাতা বাছা, `readPage` দিয়ে পড়া, `place()` দিয়ে ভার্সনে বসানো — মানে রাতের `discover` যেভাবে মেলায় হুবহু সেভাবে। ৩৪টা ফোন, ৬৬টা ভার্সন, ~২৭০টা দাম; প্রতিটা ভার্সন ২+ দোকানে (Pixel 11 Pro XL আর Reno15 Pro ঠিক ২টায়), `worker:check` ০ মেলেনি, সব ছবি ২০০।

@@ -116,6 +116,7 @@ export interface SellerDelivery {
   outsideDays?: { min: number; max: number } | null;
   cod: boolean | null;
   returnDays: number | null;
+  returnApprovalRequired?: boolean;
   // দোকান থেকে পিকআপ: চার্জ (০ = ফ্রি) | false = নেই | null = জানা নেই
   pickup?: number | false | null;
   rules?: SellerDeliveryRule[] | null;

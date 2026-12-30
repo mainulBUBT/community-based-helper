@@ -331,6 +331,7 @@ export const bn = {
     no: "নেই",
     returns: "ফেরত বা বদল",
     returnDays: (n: string) => `${n} দিনের মধ্যে`,
+    returnPolicyConditions: (hours: string) => `ফেরত বা বদলের যোগ্য অনুরোধ ${hours} ঘণ্টার মধ্যে করা যেতে পারে; প্রকাশিত নীতির শর্ত ও অনুমোদন প্রযোজ্য।`,
     pickup: "দোকান থেকে পিকআপ",
     pickupUnavailable: "পিকআপ নেই",
     tierDevice: "ডিভাইস",

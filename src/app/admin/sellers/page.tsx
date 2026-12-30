@@ -25,9 +25,10 @@ const amount = (value: FormDataEntryValue | null) => {
 const DELIVERY_KEYS = ["dhaka", "outside", "minDays", "maxDays", "cod", "returnDays"] as const;
 const sameDelivery = (a: SellerDelivery | null | undefined, b: SellerDelivery | null) => DELIVERY_KEYS.every((key) => (a?.[key] ?? null) === (b?.[key] ?? null));
 
-function readDelivery(form: FormData): SellerDelivery | null {
+function readDelivery(form: FormData, current: SellerDelivery | null | undefined): SellerDelivery | null {
   const cod = form.get("cod");
   const delivery: SellerDelivery = {
+    ...current,
     dhaka: amount(form.get("dhaka")),
     outside: amount(form.get("outside")),
     minDays: amount(form.get("minDays")),
@@ -35,7 +36,18 @@ function readDelivery(form: FormData): SellerDelivery | null {
     cod: cod === "yes" ? true : cod === "no" ? false : null,
     returnDays: amount(form.get("returnDays")),
   };
-  return DELIVERY_KEYS.some((key) => delivery[key] != null) ? delivery : null;
+  const hasAdditionalInfo = Boolean(
+    current &&
+      (current.dhakaMax != null ||
+        current.outsideMax != null ||
+        current.dhakaDays != null ||
+        current.outsideDays != null ||
+        current.returnApprovalRequired ||
+        current.pickup != null ||
+        current.rules?.length ||
+        current.links?.length),
+  );
+  return DELIVERY_KEYS.some((key) => delivery[key] != null) || hasAdditionalInfo ? delivery : null;
 }
 
 function SellerForm({ seller, onClose }: { seller: Seller; onClose: (saved: boolean) => void }) {
@@ -59,7 +71,7 @@ function SellerForm({ seller, onClose }: { seller: Seller; onClose: (saved: bool
       affiliateCode: orNull(form.get("affiliateCode")),
       verified: form.get("verified") === "on",
     };
-    const delivery = readDelivery(form);
+    const delivery = readDelivery(form, seller.delivery);
     const deliveryChanged = !sameDelivery(seller.delivery, delivery);
     if (!next.website && !next.phone) {
       showToast(t.admin.sellers.needWebsiteOrPhone);

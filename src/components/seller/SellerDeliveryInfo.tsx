@@ -69,6 +69,9 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
   }
 
   const hasUnknown = info.dhaka == null || info.outside == null || info.cod == null;
+  const returnNotice = info.returnApprovalRequired && info.returnDays != null
+    ? t.seller.returnPolicyConditions(num(info.returnDays * 24))
+    : null;
   // নীতি-লিংক পিল হিসেবে (URL লুকানো), লেখা-নোট সতর্কতা-কলআউট হিসেবে
   const pills = (info.links ?? []).filter((link) => link.url);
   const notices = (info.links ?? []).filter((link) => !link.url && link.text);
@@ -77,7 +80,7 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
     info.pickup != null && { icon: Store, text: `${t.seller.pickup}: ${info.pickup === false ? t.seller.pickupUnavailable : fee(info.pickup)}` },
     info.returnDays != null && { icon: RotateCcw, text: `${t.seller.returns}: ${t.seller.returnDays(num(info.returnDays))}` },
   ].filter((item): item is { icon: LucideIcon; text: string } => Boolean(item));
-  if (!rows.length && !meta.length && !pills.length && !notices.length && !hasUnknown) return null;
+  if (!rows.length && !meta.length && !pills.length && !notices.length && !returnNotice && !hasUnknown) return null;
 
   return (
     <Panel title={t.seller.deliveryTitle}>
@@ -130,8 +133,14 @@ export function SellerDeliveryInfo({ delivery }: { delivery: SellerDelivery | nu
           </div>
         )}
 
-        {notices.length > 0 && (
+        {(returnNotice || notices.length > 0) && (
           <ul className="flex flex-col gap-1.5 px-4 py-3 md:px-5">
+            {returnNotice && (
+              <li className="flex items-start gap-2 rounded-md border border-gold/30 bg-gold-soft px-3 py-2 text-xs leading-relaxed text-gold-text">
+                <Info size={13} className="mt-px shrink-0" aria-hidden="true" />
+                <span className="min-w-0">{returnNotice}</span>
+              </li>
+            )}
             {notices.map((link, i) => {
               const Icon = linkIcon(link);
               return (

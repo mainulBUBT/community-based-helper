@@ -20,6 +20,7 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 ```jsonc
 {
   "dhaka": 220, "outside": 220, "cod": true, "minDays": 2, "maxDays": 3,
+  "returnDays": 3, "returnApprovalRequired": true,
   "dhakaDays": { "min": 1, "max": 2 },      // ঢাকা/বাইরে আলাদা দিন (না থাকলে minDays/maxDays)
   "outsideDays": { "min": 3, "max": 5 },
   "pickup": 0,                    // ৳ চার্জ (০ = ফ্রি) | false = পিকআপ নেই | key নেই = জানা নেই
@@ -35,6 +36,8 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
   ]
 }
 ```
+
+`returnApprovalRequired` শুধু প্রকাশিত নীতিতে approval বা eligibility conditions স্পষ্ট থাকলে ব্যবহার হবে; SellerDeliveryInfo তখন `returnDays`-কে ঘণ্টায় দেখিয়ে শর্ত/অনুমোদনের localized clarification যোগ করে। `returnDays` একা এই শর্ত বোঝায় না।
 
 নিয়ম (QA-যাচাইকৃত, ২০ ডিসেম্বর): `"pickup": "paid"` শব্দ নেই — paid হলে চার্জের সংখ্যা; weight-based চার্জ (Startech "আকার-ওজন অনুযায়ী") কাঠামোয় ধরা হয় না, `shipping-notice` দিয়েই চলে; অচেনা `if`/`type` উপেক্ষা হয়, কিছু ভাঙে না। `rules[].label`, `dhakaDays`, `outsideDays` ২১ ডিসেম্বর যোগ।
 
@@ -56,6 +59,7 @@ Vertech-এর data correction request থেকে শুরু: তাদে�
 - **পণ্য-পাতার কেনার বক্সের নিচে ≤ ৩টা চিপ** (ProductView): `ডেলিভারি ৳X` / `৳min–max দোকানভেদে`, `ওয়ারেন্টি …` / `ওয়ারেন্টি দোকানভেদে`, `কিছু দোকানে অগ্রিম লাগে` (payment লিংক থাকলে)। কিছু না থাকলে চিপ সম্পূর্ণ লুকায় — খালি `—` নয়।
 - **Offers টেবিলের row-এ**: warranty badge (kind + মেয়াদ + রিপ্লেসমেন্ট, নিজস্ব টোন), `warranty_note` ShieldCheck লাইনে, আর delivery — অফারে যাচাই করা চার্জ → শ্রেণি rule → base (`offerDeliveryCharges`)।
 - **দোকানের পাতায়** (SellerDeliveryInfo, ২১ ডিসেম্বর রিডিজাইন): একটাই রেট-তালিকা — প্রতিটা শ্রেণি আলাদা সারি (লেবেলসহ), ঢাকা/বাইরে চার্জ+দিন এক লাইনে; চার্জ **ও দিন দুটোই** সমান হলেই "সারা দেশে" এক লাইনে merge, নইলে দুই লাইন। base আলাদা দেখায় শুধু শ্রেণি rule সব শ্রেণি না ঢাকলে ("অন্যান্য পণ্য")। নিচে একবার মেটা (COD, পিকআপ, ফেরত), তারপর গোল্ড নোট আর নীতি-লিংক পিল।
+- **৩০ ডিসেম্বর Hello Junior:** seller delivery-তে `returnApprovalRequired` সত্য হলে localized callout-এ ফেরত/বদলের নির্দিষ্ট সময়, নীতির শর্ত ও approval দেখায়; শুধু `returnDays` থেকে এসব শর্ত অনুমান হয় না।
 
 ## শ্রেণি কীভাবে ঠিক হয় (২১ ডিসেম্বর, নির্দিষ্ট করা)
 
