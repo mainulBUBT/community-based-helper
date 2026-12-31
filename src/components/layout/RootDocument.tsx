@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { preconnect, preload as preloadResource } from "react-dom";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 import { Toaster } from "@/components/ui/Toaster";
+import { clarityInitScript } from "@/lib/clarity";
 import { popupInitScript } from "@/lib/popup";
 import { preferencesInitScript, splashInitScript, type Lang } from "@/lib/preferences";
 import { imageFallbackScript } from "@/utils/image";
@@ -35,6 +36,7 @@ export async function RootDocument({ lang, children, popup = true }: { lang: Lan
         {cloudflareAnalyticsToken && (
           <Script id="cloudflare-analytics" strategy="afterInteractive" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })} />
         )}
+        {settings.clarityId && <script dangerouslySetInnerHTML={{ __html: clarityInitScript(settings.clarityId) }} />}
       </body>
     </html>
   );

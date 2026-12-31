@@ -706,6 +706,8 @@ export const adminEn: AdminMessages = {
     analyticsTitle: "Visitor counting",
     analyticsToken: "Cloudflare Web Analytics token",
     analyticsHint: "Adds Cloudflare's free analytics too. Our own visitor count runs without it.",
+    clarityId: "Microsoft Clarity ID",
+    clarityHint: "Create a project at clarity.microsoft.com and paste its ID to enable session recordings and heatmaps (watch what visitors actually do). Leave empty to keep it off.",
     savedToast: "Saved. The whole site picks it up on the next build",
     auditSection: "Business, home page & SEO",
   },

@@ -92,6 +92,7 @@ export interface SiteSettings {
   seoTitleEn: string;
   seoDescriptionEn: string;
   cloudflareAnalyticsToken: string | null;
+  clarityId: string | null;
   heroTitle: string;
   heroTitleEn: string;
   heroEyebrow: string;

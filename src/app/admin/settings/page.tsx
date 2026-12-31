@@ -68,6 +68,7 @@ function SettingsForm({ initial }: { initial: SiteSettings }) {
           seoTitleEn: value("seoTitleEn") ?? "",
           seoDescriptionEn: value("seoDescriptionEn") ?? "",
           cloudflareAnalyticsToken: value("cloudflareAnalyticsToken"),
+          clarityId: value("clarityId"),
           heroTitle: value("heroTitle") ?? initial.heroTitle,
           heroTitleEn: value("heroTitleEn") ?? initial.heroTitleEn,
           heroEyebrow: value("heroEyebrow") ?? "",
@@ -143,6 +144,12 @@ function SettingsForm({ initial }: { initial: SiteSettings }) {
               name="cloudflareAnalyticsToken"
               defaultValue={initial.cloudflareAnalyticsToken ?? ""}
               hint={t.admin.settings.analyticsHint}
+            />
+            <Field
+              label={t.admin.settings.clarityId}
+              name="clarityId"
+              defaultValue={initial.clarityId ?? ""}
+              hint={t.admin.settings.clarityHint}
             />
           </div>
         </Panel>

@@ -703,6 +703,8 @@ export const adminBn = {
     analyticsTitle: "ভিজিটর গোনা",
     analyticsToken: "Cloudflare Web Analytics token",
     analyticsHint: "দিলে Cloudflare এর ফ্রি অ্যানালিটিক্সও চালু হবে। নিজেদের ভিজিটর হিসাব এটা ছাড়াই চলে।",
+    clarityId: "Microsoft Clarity ID",
+    clarityHint: "clarity.microsoft.com এ প্রজেক্ট খুলে ID দিলে ভিজিটরের সেশন-রেকর্ডিং আর হিটম্যাপ চালু হবে (ভিডিওর মতো দেখা যাবে কে কী করলো)। খালি রাখলে বন্ধ।",
     savedToast: "সেভ হলো। সাইট পরেরবার বানানোর সময় সবখানে বদলাবে",
     auditSection: "ব্যবসা, হোম পেজ ও SEO",
   },

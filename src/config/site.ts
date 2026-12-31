@@ -38,6 +38,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   seoTitleEn: "Dordam – Compare Prices in Bangladesh: Mobiles, Laptops & More",
   seoDescriptionEn: "See the same product's price from trusted shops in Bangladesh side by side — mobiles, laptops, gadgets and more. Check where it's cheapest before you buy.",
   cloudflareAnalyticsToken: null,
+  clarityId: null,
   heroTitle: "একই পণ্যের দাম, এক নজরে",
   heroTitleEn: "Compare product prices at a glance",
   heroEyebrow: "বাংলাদেশের বিশ্বস্ত দোকান",
