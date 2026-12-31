@@ -80,3 +80,212 @@
 /en/product/aecooly-th01-tower-wall-mount-fan/ /en/category/fan/ 301
 /seller/e1a59273-f5f6-4a34-aaf0-8e9b7543ab29/ /sellers/ 301
 /en/seller/e1a59273-f5f6-4a34-aaf0-8e9b7543ab29/ /en/sellers/ 301
+
+# ৩১ ডিসেম্বর ২০২৬: GSC "524 not indexed" + ভিজিটর লগের 404 URL — মার্জ/ডিলিস্ট পণ্য, মুছে ফেলা দোকান, পাতলা ব্র্যান্ড, পুরনো রুট
+
+# মধু: ব্র্যান্ড-ডুপ্লিকেট পণ্য টাইপ-পণ্যে মার্জ
+/product/ashol-sundarban-natural-honey/ /product/modhu-sundarban-natural-honey/ 301
+/en/product/ashol-sundarban-natural-honey/ /en/product/modhu-sundarban-natural-honey/ 301
+/product/ashol-sundarban-flower-honey/ /product/modhu-sundarban-natural-honey/ 301
+/en/product/ashol-sundarban-flower-honey/ /en/product/modhu-sundarban-natural-honey/ 301
+/product/ashol-blackseed-flower-honey/ /product/modhu-black-seed-flower-honey/ 301
+/en/product/ashol-blackseed-flower-honey/ /en/product/modhu-black-seed-flower-honey/ 301
+/product/ashol-lychee-flower-honey/ /product/modhu-litchi-flower-honey/ 301
+/en/product/ashol-lychee-flower-honey/ /en/product/modhu-litchi-flower-honey/ 301
+/product/ashol-mustard-flower-honey/ /product/modhu-mustard-flower-honey/ 301
+/en/product/ashol-mustard-flower-honey/ /en/product/modhu-mustard-flower-honey/ 301
+/product/aci-pure-multifloral-honey/ /product/modhu-mixed-flower-honey/ 301
+/en/product/aci-pure-multifloral-honey/ /en/product/modhu-mixed-flower-honey/ 301
+/product/modern-herbal-black-cumin-flower-honey/ /product/modhu-black-seed-flower-honey/ 301
+/en/product/modern-herbal-black-cumin-flower-honey/ /en/product/modhu-black-seed-flower-honey/ 301
+/product/khaas-food-black-seed-honey/ /product/modhu-black-seed-flower-honey/ 301
+/en/product/khaas-food-black-seed-honey/ /en/product/modhu-black-seed-flower-honey/ 301
+/product/farmers-gold-black-seed-honey/ /product/modhu-black-seed-flower-honey/ 301
+/en/product/farmers-gold-black-seed-honey/ /en/product/modhu-black-seed-flower-honey/ 301
+/product/acure-mixed-flower-honey/ /product/modhu-mixed-flower-honey/ 301
+/en/product/acure-mixed-flower-honey/ /en/product/modhu-mixed-flower-honey/ 301
+/product/dabur-sundarbans-honey/ /product/dabur-honey/ 301
+/en/product/dabur-sundarbans-honey/ /en/product/dabur-honey/ 301
+
+# খেজুরের গুড়: ব্র্যান্ড-পণ্য টাইপ-পণ্যে মার্জ
+/product/khaas-food-jhola-gur/ /product/khejur-jhola-gur/ 301
+/en/product/khaas-food-jhola-gur/ /en/product/khejur-jhola-gur/ 301
+/product/farmers-gold-jhola-gur/ /product/khejur-jhola-gur/ 301
+/en/product/farmers-gold-jhola-gur/ /en/product/khejur-jhola-gur/ 301
+/product/khaas-food-patali-gur/ /product/khejur-patali-gur/ 301
+/en/product/khaas-food-patali-gur/ /en/product/khejur-patali-gur/ 301
+/product/farmers-gold-patali-gur/ /product/khejur-patali-gur/ 301
+/en/product/farmers-gold-patali-gur/ /en/product/khejur-patali-gur/ 301
+/product/root-date-jaggery-powder/ /product/khejur-date-jaggery-powder/ 301
+/en/product/root-date-jaggery-powder/ /en/product/khejur-date-jaggery-powder/ 301
+/product/root-date-jaggery-cubes/ /product/khejur-date-jaggery-cubes/ 301
+/en/product/root-date-jaggery-cubes/ /en/product/khejur-date-jaggery-cubes/ 301
+
+# সরিষার তেল
+/product/sorisha-tel/ /product/mustard-oil/ 301
+/en/product/sorisha-tel/ /en/product/mustard-oil/ 301
+
+# স্নিকার্স: ভেগান ভার্সন বাদ → OG
+/product/adidas-samba-vegan/ /product/adidas-samba-og/ 301
+/en/product/adidas-samba-vegan/ /en/product/adidas-samba-og/ 301
+
+# স্কিনকেয়ার: 50ml বাদ, 100ml মূল পণ্য
+/product/skin1004-madagascar-centella-ampoule-50ml/ /product/skin1004-madagascar-centella-ampoule-100ml/ 301
+/en/product/skin1004-madagascar-centella-ampoule-50ml/ /en/product/skin1004-madagascar-centella-ampoule-100ml/ 301
+
+# মোবাইল: অস্পষ্ট পুরনো স্লাগ → 5G প্রো
+/product/xiaomi-redmi-note-14-pro/ /product/xiaomi-redmi-note-14-pro-5g/ 301
+/en/product/xiaomi-redmi-note-14-pro/ /en/product/xiaomi-redmi-note-14-pro-5g/ 301
+
+# ডিলিস্ট পণ্য: নির্দিষ্ট বদলি নেই → সংশ্লিষ্ট ক্যাটাগরি
+/product/havit-tw969-lite/ /category/earbuds/ 301
+/en/product/havit-tw969-lite/ /en/category/earbuds/ 301
+/product/anker-b121b-100w-3-port-usb-wall-charger/ /category/charger/ 301
+/en/product/anker-b121b-100w-3-port-usb-wall-charger/ /en/category/charger/ 301
+/product/ugreen-x517-25w-type-c-gan-fast-charger/ /category/charger/ 301
+/en/product/ugreen-x517-25w-type-c-gan-fast-charger/ /en/category/charger/ 301
+
+# কেটলি ছাঁটাই (৩১ ডিসেম্বর): লুকানো মডেল → কেটলি ক্যাটাগরি
+/product/walton-wk-jumbo-5l-electric-kettle/ /category/electric-kettle/ 301
+/en/product/walton-wk-jumbo-5l-electric-kettle/ /en/category/electric-kettle/ 301
+/product/walton-wk-ljss150n-electric-kettle/ /category/electric-kettle/ 301
+/en/product/walton-wk-ljss150n-electric-kettle/ /en/category/electric-kettle/ 301
+/product/vision-vsn-2017-2l-electric-kettle/ /category/electric-kettle/ 301
+/en/product/vision-vsn-2017-2l-electric-kettle/ /en/category/electric-kettle/ 301
+/product/vision-vis-ek-008-1-5l-electric-kettle/ /category/electric-kettle/ 301
+/en/product/vision-vis-ek-008-1-5l-electric-kettle/ /en/category/electric-kettle/ 301
+/product/vision-vis-ek-020-1l-smart-glass-electric-kettle/ /category/electric-kettle/ 301
+/en/product/vision-vis-ek-020-1l-smart-glass-electric-kettle/ /en/category/electric-kettle/ 301
+/product/miyako-mk-47nc-4-7l-automatic-electric-jug-kettle/ /category/electric-kettle/ 301
+/en/product/miyako-mk-47nc-4-7l-automatic-electric-jug-kettle/ /en/category/electric-kettle/ 301
+/product/miyako-mjk-bst-15-1-5l-automatic-electric-kettle/ /category/electric-kettle/ 301
+/en/product/miyako-mjk-bst-15-1-5l-automatic-electric-kettle/ /en/category/electric-kettle/ 301
+/product/miyako-mjk-180-ssb-1-8l-electric-jug-kettle/ /category/electric-kettle/ 301
+/en/product/miyako-mjk-180-ssb-1-8l-electric-jug-kettle/ /en/category/electric-kettle/ 301
+/product/gazi-gazi-gb-pw-1826-o-1-8l-electric-kettle/ /category/electric-kettle/ 301
+/en/product/gazi-gazi-gb-pw-1826-o-1-8l-electric-kettle/ /en/category/electric-kettle/ 301
+/product/gazi-gazi-gb-pw-1826-g-1-8l-electric-kettle/ /category/electric-kettle/ 301
+/en/product/gazi-gazi-gb-pw-1826-g-1-8l-electric-kettle/ /en/category/electric-kettle/ 301
+/product/gazi-gazi-gb-p0822-0-8l-electric-kettle/ /category/electric-kettle/ 301
+/en/product/gazi-gazi-gb-p0822-0-8l-electric-kettle/ /en/category/electric-kettle/ 301
+
+# মুছে ফেলা দোকান (১২টি) → দোকান তালিকা
+/seller/1882c31f-7836-498e-bc7f-7830fdcc0072/ /sellers/ 301
+/en/seller/1882c31f-7836-498e-bc7f-7830fdcc0072/ /en/sellers/ 301
+/seller/1ba4b396-0852-486c-8956-abf821b48adb/ /sellers/ 301
+/en/seller/1ba4b396-0852-486c-8956-abf821b48adb/ /en/sellers/ 301
+/seller/42ef6ff4-0cee-432d-921e-109aa5ba6b7a/ /sellers/ 301
+/en/seller/42ef6ff4-0cee-432d-921e-109aa5ba6b7a/ /en/sellers/ 301
+/seller/ba7e092d-4efb-4669-9ce0-820d4523ad41/ /sellers/ 301
+/en/seller/ba7e092d-4efb-4669-9ce0-820d4523ad41/ /en/sellers/ 301
+/seller/ba7e092d-4efb-4669-9ce0-820d4523ad41 /sellers/ 301
+/seller/b937a119-6170-4fe5-a10d-882a24280bcf/ /sellers/ 301
+/en/seller/b937a119-6170-4fe5-a10d-882a24280bcf/ /en/sellers/ 301
+/seller/682e19ee-209d-4276-b6b2-db31da765124/ /sellers/ 301
+/en/seller/682e19ee-209d-4276-b6b2-db31da765124/ /en/sellers/ 301
+/seller/d0869644-a664-4995-a849-bfcfe5d67a79/ /sellers/ 301
+/en/seller/d0869644-a664-4995-a849-bfcfe5d67a79/ /en/sellers/ 301
+/seller/8b268357-8a9a-4498-859c-6aae3dae2e64/ /sellers/ 301
+/en/seller/8b268357-8a9a-4498-859c-6aae3dae2e64/ /en/sellers/ 301
+/seller/5143569f-c6d5-40eb-9ea1-01e1da82f4d5/ /sellers/ 301
+/en/seller/5143569f-c6d5-40eb-9ea1-01e1da82f4d5/ /en/sellers/ 301
+/seller/4795de62-7f3b-49e8-86bd-1e8b3485c751/ /sellers/ 301
+/en/seller/4795de62-7f3b-49e8-86bd-1e8b3485c751/ /en/sellers/ 301
+/seller/795d88a4-08a4-4d66-98ce-ce0e9bf97f11/ /sellers/ 301
+/en/seller/795d88a4-08a4-4d66-98ce-ce0e9bf97f11/ /en/sellers/ 301
+
+# পাতলা/কমোডিটি ব্র্যান্ড পেজ (২ পণ্যের নিচে) → ওই একটা পণ্য
+/brand/redmi/ /product/redmi-watch-6-lite/ 301
+/en/brand/redmi/ /en/product/redmi-watch-6-lite/ 301
+/brand/beauty-glazed/ /product/beauty-glazed-glazed-glow-lip-oil/ 301
+/en/brand/beauty-glazed/ /en/product/beauty-glazed-glazed-glow-lip-oil/ 301
+/brand/mashrook/ /product/mashrook-dates/ 301
+/en/brand/mashrook/ /en/product/mashrook-dates/ 301
+/brand/kent/ /product/kent-grand-star-ro-uv-uf-9l/ 301
+/en/brand/kent/ /en/product/kent-grand-star-ro-uv-uf-9l/ 301
+/brand/rongdhonu/ /product/rongdhonu-premium-dry-dates-khurma/ 301
+/en/brand/rongdhonu/ /en/product/rongdhonu-premium-dry-dates-khurma/ 301
+/brand/the-derma-co/ /product/the-derma-co-10-niacinamide-face-serum-for-acne-marks-30ml/ 301
+/en/brand/the-derma-co/ /en/product/the-derma-co-10-niacinamide-face-serum-for-acne-marks-30ml/ 301
+/brand/hifuture/ /product/hifuture-futuremate/ 301
+/en/brand/hifuture/ /en/product/hifuture-futuremate/ 301
+/brand/klairs/ /product/klairs-supple-preparation-unscented-toner-180ml/ 301
+/en/brand/klairs/ /en/product/klairs-supple-preparation-unscented-toner-180ml/ 301
+/brand/etude/ /product/etude-dear-darling-water-tint/ 301
+/en/brand/etude/ /en/product/etude-dear-darling-water-tint/ 301
+/brand/simple/ /product/simple-refreshing-facial-wash-150ml/ 301
+/en/brand/simple/ /en/product/simple-refreshing-facial-wash-150ml/ 301
+/brand/kieslect/ /product/kieslect-actor-bt-calling-smart-watch/ 301
+/en/brand/kieslect/ /en/product/kieslect-actor-bt-calling-smart-watch/ 301
+/brand/xundd/ /product/xundd-xdot-063-clip-fan/ 301
+/en/brand/xundd/ /en/product/xundd-xdot-063-clip-fan/ 301
+/brand/ajwa/ /product/ajwa-dates/ 301
+/en/brand/ajwa/ /en/product/ajwa-dates/ 301
+/brand/streax/ /product/streax-vitariche-gloss-hair-serum-115ml/ 301
+/en/brand/streax/ /en/product/streax-vitariche-gloss-hair-serum-115ml/ 301
+/brand/netac/ /product/netac-basic-ddr4-laptop/ 301
+/en/brand/netac/ /en/product/netac-basic-ddr4-laptop/ 301
+/brand/zte/ /product/zte-nubia-a36/ 301
+/en/brand/zte/ /en/product/zte-nubia-a36/ 301
+/brand/lexar/ /product/lexar-thor-ddr4/ 301
+/en/brand/lexar/ /en/product/lexar-thor-ddr4/ 301
+/brand/saffola/ /product/saffola-honey/ 301
+/en/brand/saffola/ /en/product/saffola-honey/ 301
+/brand/hamdard/ /product/hamdard-honey/ 301
+/en/brand/hamdard/ /en/product/hamdard-honey/ 301
+/brand/shefa-a/ /product/shefaa-natural-honey/ 301
+/en/brand/shefa-a/ /en/product/shefaa-natural-honey/ 301
+/brand/maryam-mabroom/ /product/maryam-mabroom-dates/ 301
+/en/brand/maryam-mabroom/ /en/product/maryam-mabroom-dates/ 301
+/en/brand/maryam-mabroom /en/product/maryam-mabroom-dates/ 301
+/brand/walton/ /product/walton-wk-ljss120n-electric-kettle/ 301
+/en/brand/walton/ /en/product/walton-wk-ljss120n-electric-kettle/ 301
+
+# ব্র্যান্ডের সব পণ্য মার্জ/ডিলিস্ট → সংশ্লিষ্ট ক্যাটাগরি
+/brand/khaas-food/ /category/date-jaggery/ 301
+/en/brand/khaas-food/ /en/category/date-jaggery/ 301
+/brand/root/ /category/date-jaggery/ 301
+/en/brand/root/ /en/category/date-jaggery/ 301
+/brand/farmer-s-gold/ /category/date-jaggery/ 301
+/en/brand/farmer-s-gold/ /en/category/date-jaggery/ 301
+/brand/ashol/ /category/honey/ 301
+/en/brand/ashol/ /en/category/honey/ 301
+/brand/mustard/ /category/honey/ 301
+/en/brand/mustard/ /en/category/honey/ 301
+/brand/vision/ /category/electric-kettle/ 301
+/en/brand/vision/ /en/category/electric-kettle/ 301
+/brand/miyako/ /category/electric-kettle/ 301
+/en/brand/miyako/ /en/category/electric-kettle/ 301
+/brand/warmac/ /category/fan/ 301
+/en/brand/warmac/ /en/category/fan/ 301
+
+# পুরনো ক্যাটাগরি/রুট
+/category/ghee-oil/ /category/oil-ghee/ 301
+/en/category/ghee-oil/ /en/category/oil-ghee/ 301
+/category/monitor/under-10000/ /category/monitor/ 301
+/en/category/monitor/under-10000/ /en/category/monitor/ 301
+/category/monitor/under-10000 /category/monitor/ 301
+/en/category/monitor/under-10000 /en/category/monitor/ 301
+/desktop/ /category/desktop/ 301
+/en/desktop/ /en/category/desktop/ 301
+/charger/ /category/charger/ 301
+/en/charger/ /en/category/charger/ 301
+/shops /sellers/ 301
+/shops/ /sellers/ 301
+/en/shops /en/sellers/ 301
+/en/shops/ /en/sellers/ 301
+/markets /sellers/ 301
+/markets/ /sellers/ 301
+/en/markets /en/sellers/ 301
+/en/markets/ /en/sellers/ 301
+/markets/compare /compare/ 301
+/markets/compare/ /compare/ 301
+/bn/markets/compare /compare/ 301
+/sona-rupa/sonar-bhari-ozon-22-karet/ /sona-rupa/ 301
+/product/ / 301
+/en/product/ /en/ 301
+
+# পুরনো বাংলা প্রিফিক্স: /bn/* এখন রুটে
+/bn / 301
+/bn/ / 301
+/bn/* /:splat 301
