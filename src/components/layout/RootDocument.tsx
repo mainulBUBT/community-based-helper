@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { preconnect, preload as preloadResource } from "react-dom";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 import { Toaster } from "@/components/ui/Toaster";
-import { clarityInitScript } from "@/lib/clarity";
+import { clarityLoaderScript } from "@/lib/clarity";
 import { popupInitScript } from "@/lib/popup";
 import { preferencesInitScript, splashInitScript, type Lang } from "@/lib/preferences";
 import { imageFallbackScript } from "@/utils/image";
@@ -15,7 +15,7 @@ const latin = Inter({ subsets: ["latin"], variable: "--font-latin", display: "sw
 const bengali = Noto_Sans_Bengali({ subsets: ["bengali"], variable: "--font-bengali", display: "swap" });
 
 // bn, en আর admin তিনটা আলাদা root layout, যাতে স্ট্যাটিক HTML এই সঠিক lang থাকে
-export async function RootDocument({ lang, children, popup = true }: { lang: Lang; children: ReactNode; popup?: boolean }) {
+export async function RootDocument({ lang, children, popup = true, clarity = true }: { lang: Lang; children: ReactNode; popup?: boolean; clarity?: boolean }) {
   const settings = await getSiteSettings();
   const { cloudflareAnalyticsToken } = settings;
   const popupImage = popup && settings.popupEnabled && settings.popupImage && settings.popupLink ? settings.popupImage : null;
@@ -36,7 +36,7 @@ export async function RootDocument({ lang, children, popup = true }: { lang: Lan
         {cloudflareAnalyticsToken && (
           <Script id="cloudflare-analytics" strategy="afterInteractive" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })} />
         )}
-        {settings.clarityId && <script dangerouslySetInnerHTML={{ __html: clarityInitScript(settings.clarityId) }} />}
+        {clarity && <script dangerouslySetInnerHTML={{ __html: clarityLoaderScript(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "", process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "") }} />}
       </body>
     </html>
   );
