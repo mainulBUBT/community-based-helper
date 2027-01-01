@@ -1,7 +1,7 @@
 "use client";
 
 import { GitCompareArrows, TrendingDown } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { DISCOUNT_MIN_PCT } from "@/config/discounts";
 import { i18nFor } from "@/i18n/site";

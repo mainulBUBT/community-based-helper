@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CategoryIcon } from "@/components/product/CategoryIcon";
 import { ProductIcon } from "@/components/product/ProductIcon";

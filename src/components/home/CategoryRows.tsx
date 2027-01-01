@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { SiteI18n } from "@/i18n/site";
 import type { HomeRowData } from "@/types/home";

@@ -1,8 +1,7 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/ui/Link";
 import { useState, type FormEvent } from "react";
 import { ConditionSelect } from "@/components/admin/ConditionSelect";
 import { Field, Select, TextArea } from "@/components/admin/Field";
@@ -69,7 +68,6 @@ const EXAMPLE: VariantAttributes = { chip: "M5", ram: "8GB", storage: "256GB", s
 
 function ProductForm() {
   const { t, lang } = useAdminI18n();
-  const router = useRouter();
   const { categories } = useAdminCategories();
   const [category, setCategory] = useState("");
   const axes = categories.find((c) => c.slug === (category || categories[0]?.slug))?.axes ?? [];
@@ -91,7 +89,7 @@ function ProductForm() {
         variants,
       });
       showToast(t.admin.products.added);
-      router.push(`/admin/products/edit/?id=${id}`);
+      window.location.assign(`/admin/products/edit/?id=${id}`);
     } catch (error) {
       showToast(error instanceof DuplicateProductError ? t.admin.products.duplicate(error.existing) : t.admin.products.addFailed);
     }

@@ -1,8 +1,8 @@
 "use client";
 
 import { CheckCircle2, Circle, ExternalLink, Trash2 } from "lucide-react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "@/components/ui/Link";
+import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Field, Select, TextArea } from "@/components/admin/Field";
 import { PageTitle, Panel, primaryButton, secondaryButton } from "@/components/admin/Panel";
@@ -386,7 +386,6 @@ export function ProductEditor() {
   const { categories } = useAdminCategories();
   const { run } = useAdminAction();
   const id = useSearchParams().get("id") ?? "";
-  const router = useRouter();
   const { data, loading, error, reload } = useAsync(() => loadEditor(id), [id]);
 
   if (loading) return <ListSkeleton />;
@@ -416,7 +415,7 @@ export function ProductEditor() {
               className="h-10 rounded-xl border border-danger px-4 text-sm font-bold text-danger"
               onClick={async () => {
                 if (!confirm(t.admin.editor.confirmDeleteProduct(product.name))) return;
-                if (await run(() => deleteProduct(product), t.admin.editor.productDeleted)) router.push("/admin/products/");
+                if (await run(() => deleteProduct(product), t.admin.editor.productDeleted)) window.location.assign("/admin/products/");
               }}
             >
               {t.admin.editor.deleteProduct}

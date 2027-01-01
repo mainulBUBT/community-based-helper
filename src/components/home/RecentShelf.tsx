@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ProductGlyph } from "@/components/product/ProductIcon";
 import { ProductPrice } from "@/components/product/ProductPrice";
 import { SaveButton } from "@/components/product/SaveButton";

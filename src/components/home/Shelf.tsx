@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronRight, Tag } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useId, type ReactNode } from "react";
 import { CategoryIcon } from "@/components/product/CategoryIcon";
 import type { Lang } from "@/lib/preferences";

@@ -1,7 +1,6 @@
 "use client";
 
 import { Clock, Search, Sparkles } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { startNavProgress } from "@/components/layout/NavProgress";
 import { ProductIcon } from "@/components/product/ProductIcon";
@@ -25,7 +24,6 @@ interface SearchBoxProps {
 }
 
 export function SearchBox({ defaultValue = "", variant = "bar", examples, placeholder, onSearch }: SearchBoxProps) {
-  const router = useRouter();
   const { t, lang, prefix } = useI18n();
   const { categories } = useCategories();
   const listId = useId();
@@ -73,7 +71,7 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, placeh
     if (onSearch) return onSearch(value.trim());
     const href = `${prefix}/search/${value.trim() ? `?q=${encodeURIComponent(value.trim())}` : ""}`;
     startNavProgress(href);
-    router.push(href);
+    window.location.assign(href);
   }
 
   function choose(option: Option) {
@@ -87,7 +85,7 @@ export function SearchBox({ defaultValue = "", variant = "bar", examples, placeh
     input.current?.blur();
     const href = `${prefix}/product/${option.summary.product.slug}/`;
     startNavProgress(href);
-    router.push(href);
+    window.location.assign(href);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {

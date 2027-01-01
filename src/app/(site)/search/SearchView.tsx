@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronRight, SearchX, SlidersHorizontal, X } from "lucide-react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "@/components/ui/Link";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { SubmitPriceDialog } from "@/components/forms/SubmitPriceDialog";
 import { startNavProgress } from "@/components/layout/NavProgress";
@@ -81,7 +81,6 @@ function GridSkeleton() {
 
 // ক্যাটাগরি পেজে সার্ভার ওই ভাগের পণ্য দিয়ে দেয়, তখন পুরো ক্যাটালগ আর নামাতে হয় না
 export function SearchView({ category, brand, initial, extra, heading, crumb, curated = false }: { category?: string; brand?: string; initial?: ProductSummary[]; extra?: ReactNode; heading?: string; crumb?: string; curated?: boolean }) {
-  const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const i18n = useI18n();
@@ -114,12 +113,12 @@ export function SearchView({ category, brand, initial, extra, heading, crumb, cu
       if (category && "category" in patch && patch.category !== category) {
         const href = `${patch.category ? categoryPath(prefix, patch.category) : `${prefix}/search/`}${suffix}`;
         startNavProgress(href);
-        router.push(href);
+        window.location.assign(href);
       } else {
-        router.replace(`${pathname}${suffix}`, { scroll: false });
+        window.history.replaceState(null, "", `${pathname}${suffix}`);
       }
     },
-    [category, pathname, prefix, router],
+    [category, pathname, prefix],
   );
 
   const summaries = data ?? [];

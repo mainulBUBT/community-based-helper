@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Bookmark, GitCompareArrows, Store, Trash2, TrendingDown } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useMemo, useState } from "react";
 import { SectionEyebrow } from "@/components/home/Shelf";
 import { PriceAlertToggle } from "@/components/product/PriceAlertToggle";

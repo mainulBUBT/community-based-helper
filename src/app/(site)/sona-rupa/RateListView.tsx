@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Coins, Gem, Landmark, TrendingDown, TrendingUp } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { SellerLogo } from "@/components/seller/SellerLogo";
 import { useI18n } from "@/hooks/useI18n";
 import { BAJUS, RATES, UPDATED_LABEL, type MetalRate } from "./rates";

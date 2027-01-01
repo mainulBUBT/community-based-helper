@@ -25,6 +25,7 @@
     "catalog:build": "node --import tsx scripts/import-catalog.mjs",
     "build:data": "node --env-file-if-exists=.env.local --import tsx scripts/build-data.ts",
     "prebuild": "npm run build:data",
+    "postbuild": "node scripts/clean-rsc.mjs",
     "predev": "npm run build:data"
   },
   "dependencies": {

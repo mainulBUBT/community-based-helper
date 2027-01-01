@@ -16,3 +16,21 @@
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/brands/*
+  Cache-Control: public, max-age=604800
+
+/sellers/*
+  Cache-Control: public, max-age=604800
+
+/banners/*
+  Cache-Control: public, max-age=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+/data/catalog/*
+  Cache-Control: public, max-age=300, s-maxage=3600

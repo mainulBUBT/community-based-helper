@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";

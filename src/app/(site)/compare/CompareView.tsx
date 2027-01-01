@@ -1,8 +1,8 @@
 "use client";
 
 import { BatteryCharging, Camera, Check, Cpu, Info, ListChecks, Plus, RotateCcw, Search, Shield, Store, Tag, X, type LucideIcon } from "lucide-react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "@/components/ui/Link";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { SectionEyebrow } from "@/components/home/Shelf";
 import { ProductIcon } from "@/components/product/ProductIcon";
@@ -726,7 +726,6 @@ function Table({ items, prices, labels, rows, loading, failed, onRetry }: { item
 
 export function CompareView() {
   const { t, num, lang } = useI18n();
-  const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const [picking, setPicking] = useState(false);
@@ -796,7 +795,7 @@ export function CompareView() {
   const go = (next: { slug: string; version: string | null }[]) => {
     const chosen = next.map((n) => n.version ?? "");
     const v = chosen.some(Boolean) ? `&v=${encodeURIComponent(chosen.join(VERSION_SEPARATOR))}` : "";
-    router.replace(`${pathname}?p=${next.map((n) => encodeURIComponent(n.slug)).join(",")}${v}`, { scroll: false });
+    window.history.replaceState(null, "", `${pathname}?p=${next.map((n) => encodeURIComponent(n.slug)).join(",")}${v}`);
   };
   const selection = () => items.map((s) => ({ slug: s.product.slug, version: versionOf(s.product.slug) }));
   const add = (slug: string) => {
@@ -820,7 +819,7 @@ export function CompareView() {
 
   const clearAll = () => {
     setPicking(false);
-    router.replace(pathname, { scroll: false });
+    window.history.replaceState(null, "", pathname);
   };
   const selectPair = (a: string, b: string) => {
     setPicking(false);

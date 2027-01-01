@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, Banknote, CalendarClock, ChevronRight, Clock, CreditCard, ExternalLink, Gift, Package, Percent, Phone, RotateCcw, ShieldCheck, Store, Tag, TrendingUp, Truck, Wallet, X, type LucideIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useEffect, useRef, useState } from "react";
 import { SellerLogo } from "@/components/seller/SellerLogo";
 import { VerifiedBadge } from "@/components/seller/VerifiedBadge";

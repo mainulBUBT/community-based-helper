@@ -1,5 +1,5 @@
 import { ArrowRight, Megaphone } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { SubmitPriceButton } from "@/components/forms/SubmitPriceButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
 import { BudgetDealsShelf } from "@/components/home/BudgetDealsShelf";

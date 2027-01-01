@@ -1,8 +1,8 @@
 "use client";
 
 import { Languages, Moon, Sun } from "lucide-react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "@/components/ui/Link";
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { useI18n } from "@/hooks/useI18n";
 import { otherLanguagePath } from "@/utils/locale-path";
@@ -25,7 +25,6 @@ export function ThemeButton() {
 export function LanguageButton() {
   const { t, prefix } = useI18n();
   const pathname = usePathname();
-  const router = useRouter();
   const next = prefix ? "bn" : "en";
   const href = otherLanguagePath(pathname, !prefix);
   return (
@@ -34,7 +33,7 @@ export function LanguageButton() {
       onClick={(event) => {
         event.preventDefault();
         setLang(next);
-        router.push(`${href}${window.location.search}`);
+        window.location.assign(`${href}${window.location.search}`);
       }}
       aria-label={t.common.languageLabel}
       title={t.common.language}

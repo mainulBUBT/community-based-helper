@@ -1,5 +1,5 @@
 import { Banknote, ChevronRight, Globe, MapPin, Store } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { i18nFor } from "@/i18n/site";
 import type { Lang } from "@/lib/preferences";
 import type { Seller } from "@/types/catalog";
