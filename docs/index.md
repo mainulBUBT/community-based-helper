@@ -90,6 +90,8 @@ Supabase, Cloudflare আর ডোমেইনে চালু করার প�
 
 51. ✅ **পণ্যের গ্যালারি অটো-প্লে + অসীম লুপ (১ জানুয়ারি):** `ProductGallery`-তে ২+ ছবিতে প্রতি ৪ সেকেন্ডে স্লাইড নিজে থেকে এগোয়; ছোঁয়া, হোভার, ফুলস্ক্রিন ভিউয়ার বা লুকানো ট্যাবে থামে, শেষ ইন্টার‌্যাকশনের ৭ সেকেন্ড পর আবার চালু। সোয়াইপ/তীর/থাম্বনেইলে একটা একটা করে দেখা যায়। অসীম লুপ (`useLoopTrack`): প্রথম-শেষ স্লাইডের ক্লোন দুই মাথায়, তাই ৪/৪ থেকে "next"-এ প্রথম ছবি ডান দিক থেকে স্লাইড হয়ে ঢোকে — উল্টো দিকে লাফিয়ে ফেরে না; ক্লোনে পৌঁছে transitionend-এ ট্রানজিশন বন্ধ করে চুপিচুপি সত্যি স্লাইডে বসে। ফুলস্ক্রিন ভিউয়ারেও একই লুপ। পাশের স্লাইড eager লোড (wrap-এ ফাঁকা দেখায় না)। মোবাইল এমুলেশনে Playwright দিয়ে ১৪ ধাপের ইন্টার‌্যাকশন টেস্ট সব পাস (অটোপ্লে, সোয়াইপ, দুই দিকের wrap, ভিউয়ার, idle-resume); `typecheck`, `lint`, `build` পাস। দেখুন [02-user-pages](features/02-user-pages.md)।
 
+52. ✅ **স্নিকার্সে trending ১৫টা নতুন পণ্য (২ জানুয়ারি):** ৮ দোকানের sitemap + হোমপেজের trending/new-arrival সেকশন মিলিয়ে, ২-দোকান রুলে (নতুন লঞ্চ ছাড়): Air Jordan 1 Low x Travis Scott (৫ দোকান), Jumpman Jack x Travis Scott, SB Dunk Low x Otomo, AF1 x North Face (৩ করে), SB Dunk Low x Staple, U471 x Junya Watanabe, 204L, Superblast 3, FuelCell Supercomp, FuelCell Rebel v5, Killshot 2, Taekwondo, Run Star Trainer, LV Trainer (২ করে), Mind 001 (Ragen একা, নতুন লঞ্চ)। ৩৫ নতুন দাম পণ্য-পাতা থেকে যাচাই; Shopify ৩ দোকানের `/products/` পথ Cloudflare WAF এখন বট-ডাকে 429 দেয় বলে দাম playwright ব্রাউজারে আনা হয়েছে। `catalog:build`, `db:seed`, typecheck/lint/build পাস, DB যাচাই। দেখুন [data-sources](features/17-data-sources.md)।
+
 ## ফিচার ট্র্যাকার
 
 | # | ফিচার | অবস্থা | ফাইল |
